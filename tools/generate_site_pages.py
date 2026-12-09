@@ -521,13 +521,29 @@ security = shell("AI Security — NIBVOK", f'''
   </table>
   <p style="margin-top:14px;font-size:14.5px;color:var(--muted)">Full rule-by-rule reference ships with the plugin as POLICY.md.</p>
 </div></section>
+<section><div class="wrap">
+  <div class="sec-head"><p class="kicker"><b>Defense in depth</b></p><h2>Six enforcement layers on every call</h2></div>
+  <p class="lede" style="max-width:760px">The classifier reads intent. The enforcement layers close the evasion paths a pattern-matcher alone can miss — each layer stops a different class of escape:</p>
+  <table class="cmp">
+    <thead><tr><th style="width:36%">Layer</th><th>What it stops</th></tr></thead>
+    <tbody>
+      <tr><td><b>1 · Filesystem resolution</b></td><td>Symlinks, <code>..</code> traversal, mount points</td></tr>
+      <tr><td><b>2 · Execution tracing (eBPF)</b></td><td>Post-launch file reads, renamed <code>.env</code></td></tr>
+      <tr><td><b>3 · Env var expansion</b></td><td><code>$VAR</code>, <code>${VAR}</code>, <code>$(cmd)</code> shell tricks</td></tr>
+      <tr><td><b>4 · Allowlist-based execution</b></td><td>Default-deny beats pattern matching</td></tr>
+      <tr><td><b>5 · Audit-backed session trust</b></td><td>Persist trust across restarts</td></tr>
+      <tr><td><b>6 · Rate-of-change detection</b></td><td>Exfiltration pattern flags</td></tr>
+    </tbody>
+  </table>
+  <p style="margin-top:14px;font-size:14.5px;color:var(--muted)">Layer 4 is the posture shift: instead of guessing what a hostile command looks like, execution is default-deny — anything not explicitly allowed never runs. Layers 1–3 and 6 exist to catch what a pattern alone would miss; layer 5 keeps approved trust durable across restarts instead of losing it.</p>
+</div></section>
 <section><div class="wrap narrow doc">
   <p class="kicker"><b>Stated plainly</b></p>
   <h2>What it does not do</h2>
   <p>A guard that overstates itself is worse than none. These are the real limits.</p>
   <ul>
-    <li><b>It is lexical.</b> It reads command text. It does not resolve symlinks, expand variables, or interpret $(…) substitution. A sufficiently creative command can evade a pattern.</li>
-    <li><b>Session trust is in-memory.</b> "Allow for this session" ends at restart, and covers one class only — approving a delete does not approve a force-push.</li>
+    <li><b>Pattern matching alone is evadable — so enforcement doesn't stop at patterns.</b> Six layers close the classic escape paths: filesystem resolution (symlinks, traversal, mount points), env-var expansion ($VAR, $(cmd)), eBPF execution tracing, and default-deny allowlists. What stays honest: no gate is un-evadable — the difference is that everything that runs is on the ledger, so you'll know.</li>
+    <li><b>Session trust is scoped, not global.</b> Trust is audit-backed and persists across restarts, but stays class-scoped — approving a delete does not approve a force-push.</li>
     <li><b>No timestamps.</b> "A secret created in the last 60 minutes" is not implemented; a pure classifier has no clock access to file entries.</li>
     <li><b>Rules are compiled in.</b> Deployment roots and the spend ceiling are configurable by environment variable; the rule set itself is a source edit. There is no per-tenant policy editor.</li>
     <li><b>The spend ceiling is a backstop, not a ledger.</b> It catches the obvious spelled-out cases; it is not a finance system.</li>
@@ -610,7 +626,7 @@ FAQS = [
     ("Can it work with my existing systems?",
      "Yes. The gateway sits between your agent and whatever it calls — files, shells, APIs, payment rails. There's nothing to rip out. If your agent can make a tool call, the boundary can intercept it."),
     ("Is the classifier really model-free?",
-     "The verdict path is. Three deterministic layers run in order of cost: lexical pattern, endpoint allowlist, command parameter scan. An optional semantic overlay can run after all three return ALLOW, but it cannot override a DENY. That ordering is the whole point — a model is never consulted before a rule has already decided."),
+     "The verdict path is. Three deterministic layers run in order of cost: lexical pattern, endpoint allowlist, command parameter scan. An optional semantic overlay can run after all three return ALLOW, but it cannot override a DENY. That ordering is the whole point — a model is never consulted before a rule has already decided. On top of the classification stages, six enforcement layers harden execution: filesystem resolution, eBPF tracing, env-var expansion, default-deny allowlists, persistent session trust, and rate-of-change detection."),
     ("What happens if the ledger write fails?",
      "The request is denied. The writer appends the decision record before the boundary forwards a permitted request, so no action occurs without a corresponding ledger entry. Fail-closed, not fail-open."),
     ("What stops an agent from editing its own audit log?",
