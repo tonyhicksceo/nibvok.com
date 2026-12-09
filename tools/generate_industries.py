@@ -453,7 +453,7 @@ NAV = '''<header>
         </ul><a class="all" href="agents-v3.html#roster">All agents — the roster →</a></div></div>
       </div>
       <div class="nav-item">
-        <a href="#" class="trigger">AI Industries
+        <a href="#industries" class="trigger">AI Industries
           <svg class="chev" width="9" height="6" viewBox="0 0 10 7" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
         </a>
         <div class="mega"><div class="mega-col"><ul>
@@ -769,6 +769,8 @@ TEMPLATE = '''<!DOCTYPE html>
     </div>
   </div>
 
+  {industries}
+
   <section id="d1">
     <div class="wrap">
       <div class="sec-head">
@@ -954,7 +956,6 @@ TEMPLATE = '''<!DOCTYPE html>
     </div>
   </section>
 
-  {industries}
 </main>
 {footer}
 </body>
