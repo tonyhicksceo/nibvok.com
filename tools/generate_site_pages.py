@@ -160,17 +160,20 @@ FOOTER = '''<footer>
         <span class="foot-cert">✔ NIBVOK-CERTIFIED · 40/44</span>
       </div>
       <div><h4>Product</h4><ul>
+        <li><a href="/ai-security-products-v2.html">Products</a></li>
         <li><a href="downloads-v1.html">Downloads</a></li>
         <li><a href="certification-v1.html">Certification</a></li>
-        <li><a href="https://github.com/nibvok" target="_blank" rel="noopener">GitHub ↗</a></li>
+        <li><a href="https://github.com/tonyhicksceo/nibvok.com" target="_blank" rel="noopener">GitHub ↗</a></li>
         <li><a href="pricing-v1.html">Pricing</a></li>
       </ul></div>
       <div><h4>Resources</h4><ul>
-          <li><a href="homepage-v13.html#doctrine">48 Rules doctrine</a></li>
+        <li><a href="/faq/">Resources</a></li>
+        <li><a href="/pages/doctrine/">48 Rules doctrine</a></li>
         <li><a href="security-v1.html">Security</a></li>
         <li><a href="contact-v1.html">Contact</a></li>
       </ul></div>
       <div><h4>Legal</h4><ul>
+        <li><a href="/pages/legal/">Legal hub</a></li>
         <li><a href="privacy-v1.html">Privacy</a></li>
         <li><a href="terms-v1.html">Terms</a></li>
         <li><a href="refund-v1.html">Refund policy</a></li>
