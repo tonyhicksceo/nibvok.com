@@ -55,6 +55,9 @@ CSS = '''
   .sec-head p{color:#3C382E}
   .cards3{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
   .cards4{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+  .bill-toggle{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;font-family:var(--mono)}
+  .bill-toggle button{padding:9px 22px;background:transparent;border:0;color:var(--muted);cursor:pointer;font-size:14px}
+  .bill-toggle button.on{background:var(--accent);color:#fff}
   .card{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:26px 28px;display:flex;flex-direction:column}
   .card.featured{box-shadow:0 0 0 1.5px var(--accent),0 14px 34px -16px rgba(31,73,214,.28)}
   .card .tier{font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
@@ -322,9 +325,12 @@ pricing = shell("Pricing — NIBVOK", f'''
   <p class="kicker"><b>NIBVOK · Pricing</b></p>
   <h1>Pay for the boundary, not the seat.</h1>
   <p class="lede">The gateway is open source and free forever. Paid tiers add managed enforcement, industry rulesets, retention and support — flat per organization, unlimited agents.</p>
-  <p class="meta-line">$0 → $29.99 → $299 → custom · Monthly or annual (10 months for 12) · cancel any time</p>
+  <p class="meta-line">$0 → $29.99 → $299 → custom · flat per organization, unlimited agents · cancel any time</p>
 </div>
 <section style="padding-top:24px"><div class="wrap">
+  <div style="display:flex;justify-content:center;margin-bottom:26px">
+    <div class="bill-toggle"><button id="billM" class="on" onclick="setBill('m')">Monthly</button><button id="billY" onclick="setBill('y')">Yearly</button></div>
+  </div>
   <div class="cards4">
     <div class="card">
       <p class="tier">Runtime Governance</p>
@@ -340,7 +346,7 @@ pricing = shell("Pricing — NIBVOK", f'''
     </div>
     <div class="card featured">
       <p class="tier">Collaboration Access</p>
-      <p class="price">$29.99<small>/mo</small></p>
+      <p class="price" data-m='$29.99<small>/mo</small>' data-y='$359.88<small>/yr</small>'>$29.99<small>/mo</small></p>
       <p class="note">first month $7.99 · 7-day free trial · flat per org, unlimited agents</p>
       <ul>
         <li>Managed inline enforcement</li>
@@ -353,8 +359,8 @@ pricing = shell("Pricing — NIBVOK", f'''
     </div>
     <div class="card">
       <p class="tier">Managed Governance</p>
-      <p class="price">$299<small>/mo</small></p>
-      <p class="note">or $3,588/yr — 2 months free · the regulated-industry tier</p>
+      <p class="price" data-m='$299<small>/mo</small>' data-y='$3,588<small>/yr</small>'>$299<small>/mo</small></p>
+      <p class="note">the regulated-industry tier · flat per organization</p>
       <ul>
         <li>All 13 industry rulesets</li>
         <li>3-lane confirm + AUTO-DENY</li>
@@ -396,7 +402,7 @@ pricing = shell("Pricing — NIBVOK", f'''
       <tr><td>Support</td><td>Community</td><td>Email</td><td>Priority</td><td>Named engineer</td></tr>
     </tbody>
   </table>
-  <p style="margin-top:16px;font-size:14.5px;color:var(--muted)">All prices in USD, flat per organization — unlimited agents on every tier. Annual billing is ten months for twelve. Cancel any time on monthly plans.</p>
+  <p style="margin-top:16px;font-size:14.5px;color:var(--muted)">All prices in USD, flat per organization — unlimited agents on every tier. Yearly billing is the same rate, paid once a year. Cancel any time on monthly plans.</p>
 </div></section>
 <section class="cta-band">
   <div class="wrap">
@@ -408,7 +414,16 @@ pricing = shell("Pricing — NIBVOK", f'''
       <a class="btn btn-ghost" href="faq-v1.html">Read the FAQ</a>
     </div>
   </div>
-</section>''')
+</section><script>
+function setBill(mode){{
+  document.querySelectorAll('.price[data-m]').forEach(function(el){{
+    el.innerHTML = mode === 'y' ? el.getAttribute('data-y') : el.getAttribute('data-m');
+  }});
+  document.getElementById('billM').classList.toggle('on', mode === 'm');
+  document.getElementById('billY').classList.toggle('on', mode === 'y');
+}}
+</script>
+''')
 write("pricing-v1.html", pricing)
 
 # ---------- 2. Downloads ----------
