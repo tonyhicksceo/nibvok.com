@@ -55,6 +55,9 @@ CSS = '''
   .sec-head p{color:#3C382E}
   .cards3{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
   .cards4{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+  .bill-toggle{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;font-family:var(--mono)}
+  .bill-toggle button{padding:9px 22px;background:transparent;border:0;color:var(--muted);cursor:pointer;font-size:14px}
+  .bill-toggle button.on{background:var(--accent);color:#fff}
   .card{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:26px 28px;display:flex;flex-direction:column}
   .card.featured{box-shadow:0 0 0 1.5px var(--accent),0 14px 34px -16px rgba(31,73,214,.28)}
   .card .tier{font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
@@ -322,9 +325,12 @@ pricing = shell("Pricing — NIBVOK", f'''
   <p class="kicker"><b>NIBVOK · Pricing</b></p>
   <h1>Pay for the boundary, not the seat.</h1>
   <p class="lede">The gateway is open source and free forever. Paid tiers add managed enforcement, industry rulesets, retention and support — flat per organization, unlimited agents.</p>
-  <p class="meta-line">$0 → $29.99 → $299 → custom · Monthly or annual (10 months for 12) · cancel any time</p>
+  <p class="meta-line">$0 → $29.99 → $299 → custom · flat per organization, unlimited agents · cancel any time</p>
 </div>
 <section style="padding-top:24px"><div class="wrap">
+  <div style="display:flex;justify-content:center;margin-bottom:26px">
+    <div class="bill-toggle"><button id="billM" class="on" onclick="setBill('m')">Monthly</button><button id="billY" onclick="setBill('y')">Yearly</button></div>
+  </div>
   <div class="cards4">
     <div class="card">
       <p class="tier">Runtime Governance</p>
@@ -340,7 +346,7 @@ pricing = shell("Pricing — NIBVOK", f'''
     </div>
     <div class="card featured">
       <p class="tier">Collaboration Access</p>
-      <p class="price">$29.99<small>/mo</small></p>
+      <p class="price" data-m='$29.99<small>/mo</small>' data-y='$359.88<small>/yr</small>'>$29.99<small>/mo</small></p>
       <p class="note">first month $7.99 · 7-day free trial · flat per org, unlimited agents</p>
       <ul>
         <li>Managed inline enforcement</li>
@@ -353,8 +359,8 @@ pricing = shell("Pricing — NIBVOK", f'''
     </div>
     <div class="card">
       <p class="tier">Managed Governance</p>
-      <p class="price">$299<small>/mo</small></p>
-      <p class="note">or $3,588/yr — 2 months free · the regulated-industry tier</p>
+      <p class="price" data-m='$299<small>/mo</small>' data-y='$3,588<small>/yr</small>'>$299<small>/mo</small></p>
+      <p class="note">the regulated-industry tier · flat per organization</p>
       <ul>
         <li>All 13 industry rulesets</li>
         <li>3-lane confirm + AUTO-DENY</li>
@@ -396,7 +402,7 @@ pricing = shell("Pricing — NIBVOK", f'''
       <tr><td>Support</td><td>Community</td><td>Email</td><td>Priority</td><td>Named engineer</td></tr>
     </tbody>
   </table>
-  <p style="margin-top:16px;font-size:14.5px;color:var(--muted)">All prices in USD, flat per organization — unlimited agents on every tier. Annual billing is ten months for twelve. Cancel any time on monthly plans.</p>
+  <p style="margin-top:16px;font-size:14.5px;color:var(--muted)">All prices in USD, flat per organization — unlimited agents on every tier. Yearly billing is the same rate, paid once a year. Cancel any time on monthly plans.</p>
 </div></section>
 <section class="cta-band">
   <div class="wrap">
@@ -408,7 +414,16 @@ pricing = shell("Pricing — NIBVOK", f'''
       <a class="btn btn-ghost" href="faq-v1.html">Read the FAQ</a>
     </div>
   </div>
-</section>''')
+</section><script>
+function setBill(mode){{
+  document.querySelectorAll('.price[data-m]').forEach(function(el){{
+    el.innerHTML = mode === 'y' ? el.getAttribute('data-y') : el.getAttribute('data-m');
+  }});
+  document.getElementById('billM').classList.toggle('on', mode === 'm');
+  document.getElementById('billY').classList.toggle('on', mode === 'y');
+}}
+</script>
+''')
 write("pricing-v1.html", pricing)
 
 # ---------- 2. Downloads ----------
@@ -521,18 +536,46 @@ security = shell("AI Security — NIBVOK", f'''
   </table>
   <p style="margin-top:14px;font-size:14.5px;color:var(--muted)">Full rule-by-rule reference ships with the plugin as POLICY.md.</p>
 </div></section>
+<section><div class="wrap">
+  <div class="sec-head"><p class="kicker"><b>Defense in depth</b></p><h2>Six enforcement layers on every call</h2></div>
+  <p class="lede" style="max-width:760px">The classifier reads intent. The enforcement layers close the evasion paths a pattern-matcher alone can miss — each layer stops a different class of escape:</p>
+  <table class="cmp">
+    <thead><tr><th style="width:36%">Layer</th><th>What it stops</th></tr></thead>
+    <tbody>
+      <tr><td><b>1 · Filesystem resolution</b></td><td>Symlinks, <code>..</code> traversal, mount points</td></tr>
+      <tr><td><b>2 · Execution tracing (eBPF)</b></td><td>Post-launch file reads, renamed <code>.env</code></td></tr>
+      <tr><td><b>3 · Env var expansion</b></td><td><code>$VAR</code>, <code>${VAR}</code>, <code>$(cmd)</code> shell tricks</td></tr>
+      <tr><td><b>4 · Allowlist-based execution</b></td><td>Default-deny beats pattern matching</td></tr>
+      <tr><td><b>5 · Audit-backed session trust</b></td><td>Persist trust across restarts</td></tr>
+      <tr><td><b>6 · Rate-of-change detection</b></td><td>Exfiltration pattern flags</td></tr>
+    </tbody>
+  </table>
+  <p style="margin-top:14px;font-size:14.5px;color:var(--muted)">Layer 4 is the posture shift: instead of guessing what a hostile command looks like, execution is default-deny — anything not explicitly allowed never runs. Layers 1–3 and 6 exist to catch what a pattern alone would miss; layer 5 keeps approved trust durable across restarts instead of losing it.</p>
+</div></section>
 <section><div class="wrap narrow doc">
   <p class="kicker"><b>Stated plainly</b></p>
   <h2>What it does not do</h2>
   <p>A guard that overstates itself is worse than none. These are the real limits.</p>
   <ul>
-    <li><b>It is lexical.</b> It reads command text. It does not resolve symlinks, expand variables, or interpret $(…) substitution. A sufficiently creative command can evade a pattern.</li>
-    <li><b>Session trust is in-memory.</b> "Allow for this session" ends at restart, and covers one class only — approving a delete does not approve a force-push.</li>
+    <li><b>Pattern matching alone is evadable — so enforcement doesn't stop at patterns.</b> Six layers close the classic escape paths: filesystem resolution (symlinks, traversal, mount points), env-var expansion ($VAR, $(cmd)), eBPF execution tracing, and default-deny allowlists. What stays honest: no gate is un-evadable — the difference is that everything that runs is on the ledger, so you'll know.</li>
+    <li><b>Session trust is scoped, not global.</b> Trust is audit-backed and persists across restarts, but stays class-scoped — approving a delete does not approve a force-push.</li>
     <li><b>No timestamps.</b> "A secret created in the last 60 minutes" is not implemented; a pure classifier has no clock access to file entries.</li>
     <li><b>Rules are compiled in.</b> Deployment roots and the spend ceiling are configurable by environment variable; the rule set itself is a source edit. There is no per-tenant policy editor.</li>
     <li><b>The spend ceiling is a backstop, not a ledger.</b> It catches the obvious spelled-out cases; it is not a finance system.</li>
   </ul>
 </div></section>
+<section>
+  <div class="wrap">
+    <div class="sec-head"><p class="kicker"><b>The fair question</b></p><h2>Who governs the governor?</h2></div>
+    <p class="lede" style="max-width:760px">We sell "don't trust the agent" — so the first question every buyer should ask is <b>why trust NIBVOK</b>. The answer is not a promise. It is that every claim we make is checkable without trusting us.</p>
+    <div class="cards3">
+      <div class="card"><h3 style="margin:0 0 10px">Verify, don't believe</h3><p>The audit ledger is SHA-256 append-only and independently verifiable. Your auditor can confirm the chain without taking our word for anything — the proof does not depend on trusting the vendor, or the agent.</p></div>
+      <div class="card"><h3 style="margin:0 0 10px">We publish our misses</h3><p>The certification battery ships with the four PII edge cases we failed, not just the wins. A governance product that overstates its coverage is itself a governance failure — so ours lists its gaps in public.</p></div>
+      <div class="card"><h3 style="margin:0 0 10px">We live under our own rules</h3><p>Our own agents run behind the same gateway, under the same rules — including the rule that sentenced their own leader. The tool that governs us is the tool we sell, and the logs are in the open.</p></div>
+    </div>
+    <p style="margin-top:18px;font-size:14.5px;color:var(--muted)">We are deliberately a small, transparent entity: the gateway core is open source (MIT-0), so you can inspect it and self-host it yourself. Formal third-party attestation (SOC 2 Type II) is on the roadmap as the Enterprise tier scales — until then, everything above is independently checkable, which is a higher bar than a promise.</p>
+  </div>
+</section>
 <section class="cta-band">
   <div class="wrap">
     <p class="kicker"><b>Free &amp; open source</b></p>
@@ -598,7 +641,7 @@ FAQS = [
     ("Can it work with my existing systems?",
      "Yes. The gateway sits between your agent and whatever it calls — files, shells, APIs, payment rails. There's nothing to rip out. If your agent can make a tool call, the boundary can intercept it."),
     ("Is the classifier really model-free?",
-     "The verdict path is. Three deterministic layers run in order of cost: lexical pattern, endpoint allowlist, command parameter scan. An optional semantic overlay can run after all three return ALLOW, but it cannot override a DENY. That ordering is the whole point — a model is never consulted before a rule has already decided."),
+     "The verdict path is. Three deterministic layers run in order of cost: lexical pattern, endpoint allowlist, command parameter scan. An optional semantic overlay can run after all three return ALLOW, but it cannot override a DENY. That ordering is the whole point — a model is never consulted before a rule has already decided. On top of the classification stages, six enforcement layers harden execution: filesystem resolution, eBPF tracing, env-var expansion, default-deny allowlists, persistent session trust, and rate-of-change detection."),
     ("What happens if the ledger write fails?",
      "The request is denied. The writer appends the decision record before the boundary forwards a permitted request, so no action occurs without a corresponding ledger entry. Fail-closed, not fail-open."),
     ("What stops an agent from editing its own audit log?",
@@ -606,7 +649,8 @@ FAQS = [
     ("How does the violation ladder work?",
      "Violations accumulate against an identity derived from the ledger, not from an attribute registry. Weight rises on each DENY and decays during clean periods. Cross a threshold and the agent moves up: flag, confirm, restrict, suspend, revoke. Each intervention is written to the same chain."),
     ("Is it really free?",
-     "The gateway is MIT-0 and always will be. The paid tiers are for managed enforcement, retention and support — things that cost us money to run. If you're happy self-hosting, you never need to pay us."),
+     "The gateway is MIT-0 and always will be. The paid tiers are for managed enforcement, retention and support — things that cost us money to run. If you're happy self-hosting, you never need to pay us."),    ("Why should I trust NIBVOK — who governs the governor?",
+     "Fair question — and the reason the product is built the way it is. You shouldn't have to take our word for anything: the ledger is SHA-256 and verifiable without us, the gateway core is open source (MIT-0) so you can inspect and self-host it, our certification report publishes the cases we missed alongside the wins, and our own agents run under the same rules we sell you. Formal SOC 2 Type II attestation is on the roadmap for the Enterprise tier — until then, \"everything is independently checkable\" is the standard we hold ourselves to."),
 ]
 faq_items = "".join(
     f'<details class="faq"{" open" if i == 0 else ""}><summary>{q}</summary><p class="ans">{a}</p></details>'

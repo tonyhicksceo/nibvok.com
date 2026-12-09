@@ -113,3 +113,12 @@ homepage → signin-v1.html → console-v1.html; console brand/homepage links ba
 ## Live-site bugs found during analysis
 - deny-chalkboard.jpg 404s on the homepage
 - Member Gate sign-in + "Enter the demo workspace" buttons are inert (console markup is in the DOM but never unhidden)
+
+## 2026-12-09 (evening)
+- Security page: new "Who governs the governor?" trust section (verify-don't-believe / published-misses / dogfooding cards + honest SOC 2 roadmap note)
+- FAQ: new "Why should I trust NIBVOK?" entry
+- Pricing ladder unified sitewide: $0 / $29.99 (intro $7.99, 7-day trial) / $299·$3,588 Managed / Custom Enterprise — 4-tier page + comparison table
+- Homepage: Collaboration card corrected to $29.99 + intro/trial note; 12-product catalog moved under hero
+- Nav fully flattened: zero dropdowns site-wide (5 plain links); Resources -> /faq/, Security Governance -> /pages/security/
+- Footer: Products / GitHub (real repo) / doctrine / Legal hub links adopted
+- Backend merged their doctrine + legal-hub + products pages into main (conflict on pricing/index.html resolved in favor of the 4-tier ladder)
