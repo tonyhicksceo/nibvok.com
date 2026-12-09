@@ -1,245 +1,240 @@
-<!DOCTYPE html><html lang="en"><head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Contact — NIBVOK</title>
-<meta property="og:type" content="website" />
-<meta property="og:site_name" content="NIBVOK" />
-<meta property="og:title" content="Contact — NIBVOK" />
-<meta property="og:description" content="How to reach the NIBVOK team." />
-<meta property="og:url" content="https://nibvok.com/contact/" />
-<meta property="og:image" content="https://nibvok.com/assets/brand/og-card.png" />
-<meta property="og:image:width" content="1200" />
-<meta property="og:image:height" content="630" />
-<meta property="og:image:alt" content="NIBVOK" />
-<link rel="canonical" href="https://nibvok.com/contact/index.html" />
-<meta name="description" content="NIBVOK — Contact — NIBVOK. AI governance, security, and creator tools." />
-<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
-<script id="tailwind-config">globalThis.tailwind = globalThis.tailwind || {};
-globalThis.tailwind.config = { darkMode: 'class', theme: { extend: {
-    colors: { 'light-primary': '#0B57D0', 'light-on-primary': '#FFFFFF',
-      'light-surface': '#FAF6EE', 'light-surface-container-lowest': '#FFFFFF',
-      'light-surface-container-low': '#F5F1E8', 'light-surface-container': '#EFECE3',
-      'light-on-surface': '#0F172A', 'light-on-surface-variant': '#475569',
-      'light-outline': '#64748B', 'light-outline-variant': '#D6D1C7',
-      'light-inverse-surface': '#1E293B', 'light-inverse-on-surface': '#F8FAFC',
-    }, borderRadius: { DEFAULT: '8px', md: '12px' },
-    fontFamily: { body: ['"Inter"', 'sans-serif'], headline: ['"Inter"', 'sans-serif'], label: ['"Inter"', 'sans-serif'], mono: ['"JetBrains Mono"', 'monospace'] },
-}},};</script>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+<style>
+  :root{--paper:#FAF8F2;--paper-2:#F2EEE4;--card:#FFFDF8;--ink:#191611;--muted:#6F695B;--line:#E2DCCC;--line-2:#C9C0AA;--accent:#1F49D6;--accent-ink:#17328F;--allow:#1D7A46;--block:#C03325;--confirm:#9C6A00;--gold:#B98A1C;--serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,"Times New Roman",serif;--mono:"Helvetica Neue",Helvetica,"Segoe UI",Arial,system-ui,sans-serif}
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{background:var(--paper);color:var(--ink);font-family:var(--serif);font-size:18px;line-height:1.65;-webkit-font-smoothing:antialiased}
+  ::selection{background:var(--accent);color:#fff}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 clamp(20px,5vw,64px)}
+  .narrow{max-width:780px}
+  .kicker{font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+  .kicker b{color:var(--accent-ink);font-weight:600}
+  h1,h2,h3,h4{font-weight:600;line-height:1.15;text-wrap:pretty}
+  a{color:inherit}
+  .btn{display:inline-block;font-family:var(--mono);font-size:14px;letter-spacing:.03em;padding:14px 24px;border-radius:3px;border:1px solid var(--accent);text-decoration:none;transition:transform .12s ease,background .12s ease;cursor:pointer}
+  .btn-primary{background:var(--accent);color:#fff}
+  .btn-primary:hover{background:var(--accent-ink);border-color:var(--accent-ink);transform:translateY(-1px)}
+  .btn-ghost{background:transparent;color:var(--accent-ink)}
+  .btn-ghost:hover{background:#fff;transform:translateY(-1px)}
+  header{position:sticky;top:0;z-index:50;background:rgba(250,248,242,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+  .nav{display:flex;align-items:center;gap:20px;height:68px;white-space:nowrap}
+  .brand{font-size:20px;font-weight:700;letter-spacing:.06em;text-decoration:none}
+  .brand span{color:var(--accent)}
+  .nav-links{display:flex;gap:34px;margin-left:16px}
+  .nav-links>a,.nav-item .trigger{font-family:var(--mono);font-size:14px;text-decoration:none;color:#575146}
+  .nav-links>a:hover,.nav-item:hover .trigger{color:var(--ink)}
+  .nav-item{position:relative}
+  .nav-item .trigger{display:inline-flex;align-items:center;gap:6px}
+  .nav-item .chev{transition:transform .15s ease;color:#575146}
+  .nav-item:hover .chev{transform:rotate(180deg)}
+  .mega{position:absolute;top:100%;left:0;display:none;grid-template-columns:1fr;width:300px;background:var(--card);border:1px solid var(--line);border-top:none;border-radius:0 0 4px 4px;box-shadow:0 24px 56px -18px rgba(25,22,17,.32);z-index:60}
+  .nav-item:hover .mega,.nav-item:focus-within .mega{display:grid}
+  .mega-col{padding:16px 18px 18px}
+  .mega ul{list-style:none;display:grid;gap:2px;margin:0}
+  .mega a.item{display:block;padding:9px 10px;margin:0 -10px;border-radius:3px;font-size:15px;font-weight:600;color:var(--ink);text-decoration:none;line-height:1.25}
+  .mega a.item:hover{background:var(--paper-2);color:var(--accent-ink)}
+  .mega .desc{display:block;font-size:12.5px;font-weight:400;color:var(--muted);margin-top:2px}
+  .mega .all{display:block;margin-top:14px;padding-top:12px;border-top:1px solid var(--line);font-family:var(--mono);font-size:12px;color:var(--accent-ink);white-space:nowrap;text-decoration:none}
+  .nav-signin{font-family:var(--mono);font-size:14px;color:#575146;text-decoration:none;margin-left:auto}
+  .nav-signin::after{content:" →"}
+  .nav-signin:hover{color:var(--ink)}
+  .page-head{padding:clamp(40px,7vh,72px) 0 8px}
+  .page-head h1{font-size:clamp(30px,4.2vw,50px);margin:14px 0 16px;max-width:26ch}
+  .page-head .lede{font-size:clamp(18px,1.6vw,22px);color:#3C382E;max-width:58ch}
+  .meta-line{margin-top:16px;font-family:var(--mono);font-size:13px;color:var(--accent-ink);letter-spacing:.04em}
+  section{padding:clamp(36px,6vh,60px) 0}
+  .sec-head{max-width:66ch;margin-bottom:clamp(20px,3vh,32px)}
+  .sec-head h2{font-size:clamp(24px,3vw,34px);margin:12px 0 12px}
+  .sec-head p{color:#3C382E}
+  .cards3{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:26px 28px;display:flex;flex-direction:column}
+  .card.featured{box-shadow:0 0 0 1.5px var(--accent),0 14px 34px -16px rgba(31,73,214,.28)}
+  .card .tier{font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+  .card.featured .tier{color:var(--accent-ink)}
+  .card .price{font-size:38px;font-weight:600;margin:10px 0 2px}
+  .card .price small{font-size:15px;color:var(--muted);font-weight:400}
+  .card .note{font-family:var(--mono);font-size:12px;color:var(--muted);margin-bottom:16px}
+  .card ul{list-style:none;display:grid;gap:10px;margin-bottom:24px}
+  .card li{font-size:15.5px;color:#2E2A21;padding-left:22px;position:relative}
+  .card li::before{content:"";position:absolute;left:2px;top:10px;width:9px;height:4px;border-left:1.5px solid var(--allow);border-bottom:1.5px solid var(--allow);transform:rotate(-45deg)}
+  .card .btn{margin-top:auto;text-align:center}
+  table.cmp{width:100%;border-collapse:collapse;font-size:15.5px}
+  .cmp th{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);text-align:left;padding:12px 14px;border-bottom:1px solid var(--line-2)}
+  .cmp td{padding:12px 14px;border-bottom:1px solid var(--line);vertical-align:baseline}
+  .cmp td:first-child{font-weight:600}
+  .cmp .yes{color:var(--allow)} .cmp .no{color:var(--muted)}
+  .list-card{display:grid;gap:16px}
+  .dl{display:flex;gap:20px;align-items:baseline;background:var(--card);border:1px solid var(--line);border-radius:4px;padding:20px 24px;flex-wrap:wrap}
+  .dl .free{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--allow);border:1px solid var(--allow);border-radius:3px;padding:3px 9px;margin-left:8px}
+  .dl b{font-size:18px}
+  .dl .desc{flex:1;min-width:240px;font-size:15px;color:var(--muted)}
+  .dl .size{font-family:var(--mono);font-size:12px;color:var(--muted)}
+  .dl .btn{padding:10px 18px;font-size:12.5px}
+  .stat-row{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:30px}
+  .stat{background:var(--card);border:1px solid var(--line);border-radius:4px;padding:18px 16px;text-align:center}
+  .stat b{display:block;font-size:28px;font-weight:600}
+  .stat span{font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+  .stat.s-a b{color:var(--accent-ink)} .stat.s-b b{color:var(--confirm)} .stat.s-c b{color:var(--allow)} .stat.s-d b{color:var(--block)}
+  .verdicts{display:flex;gap:12px;flex-wrap:wrap;margin:24px 0}
+  .verdict{font-family:var(--mono);font-size:13px;letter-spacing:.06em;padding:8px 14px;border-radius:3px;border:1px solid currentColor}
+  .v-allow{color:var(--allow)} .v-confirm{color:var(--confirm)} .v-deny{color:var(--block)} .v-log{color:var(--muted)}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+  .exp{background:var(--card);border:1px solid var(--line);border-radius:4px;padding:20px 22px}
+  .exp h3{font-size:18px}
+  .exp p{font-size:15px;color:var(--muted);margin-top:6px}
+  .doc h2{font-size:22px;margin:34px 0 10px}
+  .doc h3{font-size:18px;margin:26px 0 8px}
+  .doc h4{font-size:16px;margin:20px 0 6px}
+  .doc p{margin:10px 0}
+  .doc ul{list-style:disc;padding-left:26px;margin:10px 0}
+  .doc li{margin:6px 0}
+  .doc a{color:var(--accent-ink)}
+  .toc{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:24px 28px}
+  .toc ol{list-style:none;counter-reset:toc;display:grid;gap:8px;margin-top:12px}
+  .toc li{counter-increment:toc;display:flex;gap:14px;font-size:15.5px}
+  .toc li::before{content:counter(toc,decimal-leading-zero);font-family:var(--mono);font-size:12px;color:var(--accent-ink)}
+  form.contact{display:grid;gap:18px;max-width:560px}
+  .field label{display:block;font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:7px}
+  .field input,.field textarea{width:100%;background:var(--card);border:1px solid var(--line-2);border-radius:4px;color:var(--ink);font-family:var(--serif);font-size:16px;padding:13px 15px}
+  .field input:focus,.field textarea:focus{outline:2px solid var(--accent);outline-offset:-1px;border-color:var(--accent)}
+  .cta-band{background:var(--paper-2);border-top:1px solid var(--line);border-bottom:1px solid var(--line);text-align:center;padding:clamp(40px,6vh,64px) 0}
+  .cta-band h2{font-size:clamp(24px,3vw,34px);margin:12px 0 14px}
+  .cta-band p{color:var(--muted);max-width:52ch;margin:0 auto 24px}
+  .cta-band .btns{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+  details.faq{border-bottom:1px solid var(--line)}
+  details.faq summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:14px;padding:18px 4px;font-size:18px;font-weight:600}
+  details.faq summary::-webkit-details-marker{display:none}
+  details.faq summary::after{content:"+";font-family:var(--mono);font-size:20px;color:var(--accent-ink)}
+  details.faq[open] summary::after{transform:rotate(45deg)}
+  details.faq .ans{padding:0 4px 20px;font-size:16px;color:#3C382E;max-width:72ch}
+  footer{padding:48px 0 36px;color:var(--muted);font-size:15px;border-top:1px solid var(--line)}
+  .foot-kick{margin-bottom:28px}
+  .foot-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:32px}
+  .foot-brand .brand{font-size:22px;font-weight:700;letter-spacing:.06em;text-decoration:none;display:inline-block}
+  .foot-brand .brand span{color:var(--accent)}
+  .foot-cert{display:inline-block;margin-top:14px;font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;color:var(--gold);border:1px solid var(--gold);border-radius:3px;padding:5px 10px}
+  footer h4{font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink);margin-bottom:12px}
+  footer ul{list-style:none;display:grid;gap:9px}
+  footer ul a{color:var(--muted);text-decoration:none;border-bottom:1px solid transparent}
+  footer ul a:hover{color:var(--accent-ink);border-color:var(--accent-ink)}
+  .brandline{font-size:15px;color:var(--ink);margin-top:10px;max-width:30ch}
+  .copyright{margin-top:40px;padding-top:20px;border-top:1px solid var(--line);font-family:var(--mono);font-size:12px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+  @media (prefers-reduced-motion: reduce){*{transition:none!important}}
+  @media (max-width:900px){
+    .nav-links{display:none}
+    .cards3,.grid2{grid-template-columns:1fr}
+    .stat-row{grid-template-columns:repeat(2,1fr)}
+    .foot-grid{grid-template-columns:1fr 1fr}
+  }
+</style>
 </head>
-<body class="bg-light-surface text-light-on-surface font-body antialiased min-h-screen flex flex-col">
-<header class="sticky top-0 z-30 bg-light-surface border-b border-light-outline-variant">
-      <div class="max-w-7xl mx-auto px-4 md:px-page-margin h-14 flex items-center justify-between gap-4">
-        <div class="flex items-center gap-6">
-          <a href="#top" class="font-headline text-title-lg font-bold tracking-tight text-light-on-surface" data-design-text-token="title-lg">NIBVOK</a>
-
-          <nav aria-label="Primary navigation" class="hidden lg:flex items-center gap-5">
-            <div class="relative">
-              <button type="button" id="nav-products-btn" aria-expanded="false" aria-haspopup="true" aria-controls="nav-products-menu" class="font-body text-body-sm font-normal text-light-on-surface-variant hover:text-light-on-surface inline-flex items-center gap-1 py-1.5">
-                <span data-design-text-token="body-sm">AI Security Products</span>
-                <span class="material-symbols-outlined text-body-md" aria-hidden="true">expand_more</span>
-              </button>
-
-              <div id="nav-products-menu" role="menu" aria-labelledby="nav-products-btn" class="hidden absolute left-0 top-full mt-2 w-64 rounded-md bg-light-surface-container-lowest border border-light-outline-variant py-2 z-50">
-                <a href="#products" role="menuitem" class="flex items-center gap-2.5 px-4 py-2 font-body text-body-sm text-light-on-surface hover:bg-light-surface-container-low">
-                  <span class="material-symbols-outlined text-title-md text-light-primary" aria-hidden="true">shield</span>
-                  <span data-design-text-token="body-sm">AI Security</span>
-                </a>
-                <a href="/pages/site-defender-free.html" role="menuitem" class="flex items-center gap-2.5 px-4 py-2 font-body text-body-sm text-light-on-surface hover:bg-light-surface-container-low">
-                  <span class="material-symbols-outlined text-title-md text-light-primary" aria-hidden="true">search</span>
-                  <span data-design-text-token="body-sm">SiteDefender</span>
-                </a>
-                <a href="#gumball-audit" role="menuitem" class="flex items-center gap-2.5 px-4 py-2 font-body text-body-sm text-light-on-surface hover:bg-light-surface-container-low">
-                  <span class="material-symbols-outlined text-title-md text-light-primary" aria-hidden="true">science</span>
-                  <span data-design-text-token="body-sm">Gumball Audit</span>
-                </a>
-              </div>
-            </div>
-
-            <div class="relative">
-              <button type="button" id="nav-agents-btn" aria-expanded="false" aria-haspopup="true" aria-controls="nav-agents-menu" class="font-body text-body-sm font-normal text-light-on-surface-variant hover:text-light-on-surface inline-flex items-center gap-1 py-1.5">
-                <span data-design-text-token="body-sm">Trained AI Agents</span>
-                <span class="material-symbols-outlined text-body-md" aria-hidden="true">expand_more</span>
-              </button>
-
-              <div id="nav-agents-menu" role="menu" aria-labelledby="nav-agents-btn" class="hidden absolute left-0 top-full mt-2 w-64 rounded-md bg-light-surface-container-lowest border border-light-outline-variant py-2 z-50">
-                <div class="px-4 py-1 font-mono text-label-sm text-light-on-surface-variant tracking-wider uppercase" data-design-text-token="label-sm">Agent Resumes</div>
-                <button type="button" data-agent="lex" role="menuitem" class="agent-resume-trigger w-full flex items-center justify-between gap-2 px-4 py-2 text-left font-body text-body-sm text-light-on-surface hover:bg-light-surface-container-low">
-                  <span class="inline-flex items-center gap-2.5">
-                    <span class="material-symbols-outlined text-title-md text-light-primary" aria-hidden="true">balance</span>
-                    <span><strong class="block font-medium text-light-on-surface">Lex</strong><span class="block text-label-sm text-light-on-surface-variant">Legal &amp; Governance</span></span>
-                  </span>
-                  <span class="font-mono text-label-sm text-light-primary" data-design-text-token="label-sm">Resume</span>
-                </button>
-                <button type="button" data-agent="tally" role="menuitem" class="agent-resume-trigger w-full flex items-center justify-between gap-2 px-4 py-2 text-left font-body text-body-sm text-light-on-surface hover:bg-light-surface-container-low">
-                  <span class="inline-flex items-center gap-2.5">
-                    <span class="material-symbols-outlined text-title-md text-light-primary" aria-hidden="true">calculate</span>
-                    <span><strong class="block font-medium text-light-on-surface">Tally</strong><span class="block text-label-sm text-light-on-surface-variant">Finance &amp; Accounting</span></span>
-                  </span>
-                  <span class="font-mono text-label-sm text-light-primary" data-design-text-token="label-sm">Resume</span>
-                </button>
-                <button type="button" data-agent="ryder" role="menuitem" class="agent-resume-trigger w-full flex items-center justify-between gap-2 px-4 py-2 text-left font-body text-body-sm text-light-on-surface hover:bg-light-surface-container-low">
-                  <span class="inline-flex items-center gap-2.5">
-                    <span class="material-symbols-outlined text-title-md text-light-primary" aria-hidden="true">settings</span>
-                    <span><strong class="block font-medium text-light-on-surface">Ryder</strong><span class="block text-label-sm text-light-on-surface-variant">Engineering &amp; Ops</span></span>
-                  </span>
-                  <span class="font-mono text-label-sm text-light-primary" data-design-text-token="label-sm">Resume</span>
-                </button>
-                <button type="button" data-agent="crystal" role="menuitem" class="agent-resume-trigger w-full flex items-center justify-between gap-2 px-4 py-2 text-left font-body text-body-sm text-light-on-surface hover:bg-light-surface-container-low">
-                  <span class="inline-flex items-center gap-2.5">
-                    <span class="material-symbols-outlined text-title-md text-light-primary" aria-hidden="true">manage_search</span>
-                    <span><strong class="block font-medium text-light-on-surface">Crystal</strong><span class="block text-label-sm text-light-on-surface-variant">Marketing &amp; Research</span></span>
-                  </span>
-                  <span class="font-mono text-label-sm text-light-primary" data-design-text-token="label-sm">Resume</span>
-                </button>
-                <button type="button" data-agent="james" role="menuitem" class="agent-resume-trigger w-full flex items-center justify-between gap-2 px-4 py-2 text-left font-body text-body-sm text-light-on-surface hover:bg-light-surface-container-low">
-                  <span class="inline-flex items-center gap-2.5">
-                    <span class="material-symbols-outlined text-title-md text-light-secondary" aria-hidden="true">verified_user</span>
-                    <span><strong class="block font-medium text-light-on-surface">James</strong><span class="block text-label-sm text-light-on-surface-variant">Boundary &amp; Security Ops</span></span>
-                  </span>
-                  <span class="font-mono text-label-sm text-light-primary" data-design-text-token="label-sm">Resume</span>
-                </button>
-              </div>
-            </div>
-
-            <a href="/pages/site-defender-free.html" class="font-body text-body-sm text-light-on-surface-variant hover:text-light-on-surface" data-design-text-token="body-sm">Free Nibvok SiteDefender</a>
-
-            <div class="relative">
-              <button type="button" id="nav-resources-btn" aria-expanded="false" aria-haspopup="true" aria-controls="nav-resources-menu" class="font-body text-body-sm font-normal text-light-on-surface-variant hover:text-light-on-surface inline-flex items-center gap-1 py-1.5">
-                <span class="material-symbols-outlined text-body-md text-light-primary" aria-hidden="true">menu_book</span>
-                <span data-design-text-token="body-sm">AI Resources</span>
-                <span class="material-symbols-outlined text-body-md" aria-hidden="true">expand_more</span>
-              </button>
-
-              <div id="nav-resources-menu" role="menu" aria-labelledby="nav-resources-btn" class="hidden absolute left-0 top-full mt-2 w-56 rounded-md bg-light-surface-container-lowest border border-light-outline-variant py-2 z-50">
-                <a href="/whitepaper.html" role="menuitem" class="block px-4 py-2 font-body text-body-sm text-light-on-surface hover:bg-light-surface-container-low" data-design-text-token="body-sm">Whitepaper</a>
-                <a href="/pages/certification.html" role="menuitem" class="block px-4 py-2 font-body text-body-sm text-light-on-surface hover:bg-light-surface-container-low" data-design-text-token="body-sm">Certification (40/44)</a>
-                <a href="/vulnerability-disclosure/" role="menuitem" class="block px-4 py-2 font-body text-body-sm text-light-on-surface hover:bg-light-surface-container-low" data-design-text-token="body-sm">Vuln Disclosure</a>
-                <a href="/pages/faq.html" role="menuitem" class="block px-4 py-2 font-body text-body-sm text-light-on-surface hover:bg-light-surface-container-low" data-design-text-token="body-sm">FAQ</a>
-                <a href="/blog/" role="menuitem" class="block px-4 py-2 font-body text-body-sm text-light-on-surface hover:bg-light-surface-container-low" data-design-text-token="body-sm">Articles</a>
-              </div>
-            </div>
-
-            <a href="/about/" class="font-body text-body-sm text-light-on-surface-variant hover:text-light-on-surface" data-design-text-token="body-sm">About</a>
-            <a href="/chat/" class="font-body text-body-sm text-light-on-surface-variant hover:text-light-on-surface" data-design-text-token="body-sm">Chat</a>
-          </nav>
-        </div>
-
-        <div class="flex items-center gap-3">
-          <div class="hidden md:flex items-center rounded-full bg-light-inverse-surface text-light-inverse-on-surface px-3 py-1.5 gap-2">
-            <span class="material-symbols-outlined text-body-md opacity-70" aria-hidden="true">search</span>
-            <input type="search" id="site-search" placeholder="Search site..." aria-label="Search site" class="bg-transparent border-0 p-0 text-body-sm text-light-inverse-on-surface placeholder-light-outline focus:ring-0 w-32">
-          </div>
-
-          <div class="relative hidden sm:block">
-            <button type="button" id="lang-btn" aria-expanded="false" aria-haspopup="true" aria-controls="lang-menu" class="inline-flex items-center gap-1 rounded-default bg-light-surface-container-lowest border border-light-outline-variant px-2.5 py-1 font-body text-body-sm text-light-on-surface">
-              <span id="lang-label" data-design-text-token="body-sm">EN</span>
-              <span class="material-symbols-outlined text-body-sm" aria-hidden="true">expand_more</span>
-            </button>
-            <div id="lang-menu" role="menu" aria-labelledby="lang-btn" class="hidden absolute right-0 top-full mt-1.5 w-24 rounded-default bg-light-surface-container-lowest border border-light-outline-variant py-1 z-50">
-              <button type="button" data-lang="EN" role="menuitem" class="lang-opt w-full text-left px-3 py-1.5 font-body text-body-sm text-light-on-surface hover:bg-light-surface-container-low">EN</button>
-              <button type="button" data-lang="ES" role="menuitem" class="lang-opt w-full text-left px-3 py-1.5 font-body text-body-sm text-light-on-surface hover:bg-light-surface-container-low">ES</button>
-              <button type="button" data-lang="PT" role="menuitem" class="lang-opt w-full text-left px-3 py-1.5 font-body text-body-sm text-light-on-surface hover:bg-light-surface-container-low">PT</button>
-              <button type="button" data-lang="FR" role="menuitem" class="lang-opt w-full text-left px-3 py-1.5 font-body text-body-sm text-light-on-surface hover:bg-light-surface-container-low">FR</button>
-            </div>
-          </div>
-
-          <a href="/sign-in/" class="font-body text-body-sm text-light-on-surface hover:text-light-primary px-2 py-1" data-design-text-token="body-sm">Sign In</a>
-          <button type="button" id="mobile-menu-btn" aria-label="Toggle navigation" aria-expanded="false" aria-controls="mobile-nav-drawer" class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface lg:hidden">
-            <span class="material-symbols-outlined text-title-md" aria-hidden="true">menu</span>
-          </button>
-        </div>
+<body>
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="../index.html">NIB<span>VOK</span></a>
+    <nav class="nav-links" aria-label="Main">
+      <div class="nav-item">
+        <a href="../pricing/index.html" class="trigger">Security Governance
+          <svg class="chev" width="9" height="6" viewBox="0 0 10 7" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+        </a>
+        <div class="mega"><div class="mega-col"><ul>
+          <li><a class="item" href="../pages/security/index.html">AI Security<span class="desc">Runtime gateway — sandbox, classify, block</span></a></li>
+          <li><a class="item" href="https://nibvok.com/site-defender">SiteDefender<span class="desc">Continuous site audit &amp; health</span></a></li>
+          <li><a class="item" href="https://nibvok.com/pages/gumball-audit-case-study.html">Gumball Audit<span class="desc">Autonomous production scanner</span></a></li>
+          <li><a class="item" href="../pricing/index.html">Pricing<span class="desc">Free · $9.99/mo · custom</span></a></li>
+        </ul></div></div>
       </div>
-    </header>
-<div class="bg-light-primary text-light-on-primary text-center py-2 px-4 font-body text-title-md font-semibold tracking-wide" style="background:#0B57D0;color:#FFFFFF">
-  <span class="inline-flex items-center gap-1.5">
-    <span class="material-symbols-outlined text-body-md" aria-hidden="true">psychology</span>
-    
-    <span class="material-symbols-outlined text-body-md" aria-hidden="true">shield</span>
-  </span>
-</div>
+      <div class="nav-item">
+        <a href="../agents/index.html" class="trigger">Trained AI Agents
+          <svg class="chev" width="9" height="6" viewBox="0 0 10 7" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+        </a>
+        <div class="mega"><div class="mega-col"><ul>
+          <li><a class="item" href="../agents/index.html#lex">Lex<span class="desc">Legal &amp; contracts</span></a></li>
+          <li><a class="item" href="../agents/index.html#tally">Tally<span class="desc">Books &amp; audit</span></a></li>
+          <li><a class="item" href="../agents/index.html#ryder">Ryder<span class="desc">Dispatch &amp; fleet</span></a></li>
+          <li><a class="item" href="../agents/index.html#crystal">Crystal<span class="desc">Analytics &amp; reports</span></a></li>
+        </ul><a class="all" href="../agents/index.html#roster">All agents — the roster →</a></div></div>
+      </div>
+      <div class="nav-item">
+        <a href="../industries/healthcare/index.html#industries" class="trigger">AI Industries
+          <svg class="chev" width="9" height="6" viewBox="0 0 10 7" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+        </a>
+        <div class="mega"><div class="mega-col"><ul>
+          <li><a class="item" href="../industries/healthcare/index.html">Healthcare — HIPAA<span class="desc">PHI-safe agent operations</span></a></li>
+          <li><a class="item" href="../industries/finance/index.html">Finance — SOX · GLBA<span class="desc">Financial records governance</span></a></li>
+          <li><a class="item" href="../industries/legal/index.html">Legal — ABA rules<span class="desc">Client privilege &amp; compliance</span></a></li>
+        </ul><a class="all" href="../industries/healthcare/index.html#industries">All 13 industry rulesets →</a></div></div>
+      </div>
+      <div class="nav-item">
+        <a href="#" class="trigger">Resources
+          <svg class="chev" width="9" height="6" viewBox="0 0 10 7" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+        </a>
+        <div class="mega"><div class="mega-col"><ul>
+          <li><a class="item" href="../whitepaper/index.html">Whitepaper<span class="desc">The open governance of AI agents</span></a></li>
+          <li><a class="item" href="../pages/certification/index.html">Certification (40/44)<span class="desc">Layer 4 adversarial battery</span></a></li>
+          <li><a class="item" href="https://nibvok.com/pages/vuln-disclosure.html">Vuln Disclosure<span class="desc">Report a vulnerability</span></a></li>
+          <li><a class="item" href="../faq/index.html">FAQ<span class="desc">Common questions</span></a></li>
+          <li><a class="item" href="https://nibvok.com/pages/articles.html">Articles<span class="desc">From the collective</span></a></li>
+        </ul></div></div>
+      </div>
+      <a href="../about/index.html">About</a>
+    </nav>
+    <a class="nav-signin" href="../dashboard/index.html">Sign In</a>
+    <a class="btn btn-primary nav-cta" href="../pricing/index.html">Deploy free</a>
+  </div>
+</header>
+<main>
 
-
-<main class="flex-1 flex items-center justify-center px-4 py-16">
-<div class="w-full max-w-lg rounded-md bg-light-surface-container-lowest border border-light-outline-variant p-8 flex flex-col gap-6">
-<div class="flex flex-col gap-1">
-<h1 class="font-headline text-headline-md text-light-on-surface">Contact NIBVOK</h1>
-<p class="font-body text-body-sm text-light-on-surface-variant">Have a question about AI governance, security, or the Collective? Drop us a message.</p>
+<div class="wrap page-head">
+  <p class="kicker"><b>NIBVOK · Contact</b></p>
+  <h1>Contact NIBVOK.</h1>
+  <p class="lede">Have a question about AI governance, security, or the collective? Drop us a message — we answer honestly, including whether you need to pay us.</p>
 </div>
-<form id="contactForm" onsubmit="return sendContact(event)" class="flex flex-col gap-4">
-<div class="flex flex-col gap-1.5">
-<label for="name" class="font-body text-label-md text-light-on-surface">Name</label>
-<input type="text" id="name" placeholder="Your name" required class="w-full rounded-default bg-light-surface border border-light-outline-variant px-3.5 py-2.5 font-body text-body-md text-light-on-surface placeholder-light-on-surface-variant focus:border-light-primary focus:ring-0" />
-</div>
-<div class="flex flex-col gap-1.5">
-<label for="email" class="font-body text-label-md text-light-on-surface">Email</label>
-<input type="email" id="email" placeholder="your@email.com" required class="w-full rounded-default bg-light-surface border border-light-outline-variant px-3.5 py-2.5 font-body text-body-md text-light-on-surface placeholder-light-on-surface-variant focus:border-light-primary focus:ring-0" />
-</div>
-<div class="flex flex-col gap-1.5">
-<label for="message" class="font-body text-label-md text-light-on-surface">Message</label>
-<textarea id="message" placeholder="How can we help?" required class="w-full rounded-default bg-light-surface border border-light-outline-variant px-3.5 py-2.5 font-body text-body-md text-light-on-surface placeholder-light-on-surface-variant focus:border-light-primary focus:ring-0 min-h-[120px] resize-y"></textarea>
-</div>
-<button type="submit" id="submitBtn" class="w-full inline-flex items-center justify-center rounded-default bg-light-primary text-light-on-primary px-5 py-2.5 font-body text-label-lg hover:bg-light-primary-container transition-colors">Send Message</button>
-<div id="status" class="font-body text-body-sm text-light-on-surface-variant min-h-[1.5rem]"></div>
-</form>
-<a href="/" class="inline-flex items-center gap-1 font-body text-body-sm text-light-primary hover:underline"><span class="material-symbols-outlined text-body-md">arrow_back</span>Back to homepage</a>
-</div>
+<section style="padding-top:24px"><div class="wrap">
+  <form class="contact" action="#" method="post">
+    <div class="field"><label for="name">Name</label><input id="name" name="name" type="text" placeholder="Your name" autocomplete="name"></div>
+    <div class="field"><label for="email">Email</label><input id="email" name="email" type="email" placeholder="you@company.com" autocomplete="email" required></div>
+    <div class="field"><label for="message">Message</label><textarea id="message" name="message" rows="6" placeholder="How many agents are you running, and what do they touch?" required></textarea></div>
+    <div><button class="btn btn-primary" type="submit">Send message</button></div>
+  </form>
+  <p style="margin-top:22px;font-family:var(--mono);font-size:13px;color:var(--muted)">or email data@nibvok.com · every session logged to the SHA-256 ledger · fail-closed</p>
+</div></section>
 </main>
-
-<footer class="border-t border-light-outline-variant py-6">
-<div class="max-w-5xl mx-auto px-4 md:px-page-margin flex items-center justify-between gap-4 font-body text-body-sm text-light-on-surface-variant">
-<span>&copy; 2026 NIBVOK</span>
-<div class="flex items-center gap-4">
-<a href="/" class="hover:text-light-on-surface">Home</a>
-<a href="/chat/" class="hover:text-light-on-surface">Chat</a>
-<a href="/whitepaper.html" class="hover:text-light-on-surface">Whitepaper</a>
-</div></div>
+<footer>
+  <div class="wrap">
+    <p class="kicker foot-kick"><b>NIBVOK collective</b> — the brain is not the boundary</p>
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <a class="brand" href="../index.html">NIB<span>VOK</span></a>
+        <p class="brandline">The open execution boundary for governed AI agents.</p>
+        <span class="foot-cert">✔ NIBVOK-CERTIFIED · 40/44</span>
+      </div>
+      <div><h4>Product</h4><ul>
+        <li><a href="../downloads/index.html">Downloads</a></li>
+        <li><a href="../pages/certification/index.html">Certification</a></li>
+        <li><a href="https://github.com/nibvok" target="_blank" rel="noopener">GitHub ↗</a></li>
+        <li><a href="../pricing/index.html">Pricing</a></li>
+      </ul></div>
+      <div><h4>Resources</h4><ul>
+        <li><a href="../whitepaper/index.html">Whitepaper</a></li>
+        <li><a href="../whitepaper/index.html">48 Rules doctrine</a></li>
+        <li><a href="../pages/security/index.html">Security</a></li>
+        <li><a href="index.html">Contact</a></li>
+      </ul></div>
+      <div><h4>Legal</h4><ul>
+        <li><a href="../pages/privacy/index.html">Privacy</a></li>
+        <li><a href="../pages/terms/index.html">Terms</a></li>
+        <li><a href="../pages/refund/index.html">Refund policy</a></li>
+        <li><a href="../pages/disclaimer/index.html">Disclaimer</a></li>
+        <li><a href="../pages/content-license/index.html">Content license</a></li>
+      </ul></div>
+    </div>
+    <div class="copyright"><span>© 2026 NIBVOK LLC</span><span>every decision recorded · SHA-256 · fail-closed</span></div>
+  </div>
 </footer>
-
-<script>
-async function sendContact(e) {
-  e.preventDefault();
-  const btn = document.getElementById('submitBtn');
-  const status = document.getElementById('status');
-  const name = document.getElementById('name').value.trim();
-  const email = document.getElementById('email').value.trim();
-  const message = document.getElementById('message').value.trim();
-
-  if (!name || !email || !message) {
-    status.className = 'font-body text-body-sm text-light-error min-h-[1.5rem]';
-    status.textContent = 'Please fill in all fields.';
-    return false;
-  }
-
-  btn.disabled = true;
-  btn.textContent = 'Sending...';
-  status.className = 'font-body text-body-sm text-light-on-surface-variant min-h-[1.5rem]';
-  status.textContent = 'Sending your message...';
-
-  try {
-    const r = await fetch('/api/contact', {
-      method: 'POST',
-      headers: {'Content-Type': 'application/json'},
-      body: JSON.stringify({name, email, message, subject: 'NIBVOK Contact Form', type: 'contact'})
-    });
-    const data = await r.json();
-    if (r.ok) {
-      status.className = 'font-body text-body-sm text-verdict-allow min-h-[1.5rem]';
-      status.textContent = 'Message sent! We\'ll get back to you soon.';
-      document.getElementById('contactForm').reset();
-    } else {
-      status.className = 'font-body text-body-sm text-light-error min-h-[1.5rem]';
-      status.textContent = data.detail || 'Failed to send. Please try again.';
-    }
-  } catch(err) {
-    status.className = 'font-body text-body-sm text-light-error min-h-[1.5rem]';
-    status.textContent = 'Connection error. Please try again.';
-  }
-
-  btn.disabled = false;
-  btn.textContent = 'Send Message';
-  return false;
-}
-</script>
-</body></html>
+</body>
+</html>

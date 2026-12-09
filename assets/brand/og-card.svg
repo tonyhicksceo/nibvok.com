@@ -1,9 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-label="NIBVOK">
-  <rect width="1200" height="630" fill="#12071E"/>
-  <circle cx="1050" cy="90" r="230" fill="#3034F4" opacity="0.18"/>
-  <rect x="80" y="96" width="128" height="128" rx="28" fill="#3034F4"/>
-  <path fill="#FFFFFF" d="M110,196 L110,124 L120,124 L160,165 L160,124 L170,124 L170,196 L160,196 L120,155 L120,196 Z"/>
-  <text x="80" y="360" font-family="DejaVu Sans, Verdana, sans-serif" font-size="112" font-weight="bold" fill="#F6F2FB">NIBVOK</text>
-  <text x="82" y="432" font-family="DejaVu Sans, Verdana, sans-serif" font-size="44" fill="#808AFF">All-in-one creator platform</text>
-  <text x="82" y="500" font-family="DejaVu Sans, Verdana, sans-serif" font-size="34" fill="#B9B3C9">AI video · tokens · 89 products</text>
-</svg>
