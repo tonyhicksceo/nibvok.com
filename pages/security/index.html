@@ -181,15 +181,29 @@
 </div></section>
 <section><div class="wrap narrow doc">
   <p class="kicker"><b>Stated plainly</b></p>
-  <h2>What it does not do</h2>
-  <p>A guard that overstates itself is worse than none. These are the real limits.</p>
+  <h2>Deterrent, not defense</h2>
+  <p>The lexical classifier catches low-hanging fruit — accidental <code>.env</code> reads, obvious path traversals, direct <code>/proc</code> access. Against a determined attacker who knows it is there, it is a speed bump, not a wall. A guard that overstates itself is worse than none, so these limits are stated plainly.</p>
   <ul>
-    <li><b>It is lexical.</b> It reads command text. It does not resolve symlinks, expand variables, or interpret $(…) substitution. A sufficiently creative command can evade a pattern.</li>
+    <li><b>Lexical, not semantic.</b> It reads command text as a string. It does not resolve symlinks, expand environment variables, or interpret $(…) substitution. Encoding tricks, indirect paths, and kernel interfaces (/sys, debugfs, /dev/fd) are outside its pattern set.</li>
+    <li><b>No execution trace.</b> The classifier inspects the command before it runs. It cannot detect what a process does after starting — a downloaded script that later reads .env is invisible to the gate.</li>
     <li><b>Session trust is in-memory.</b> "Allow for this session" ends at restart, and covers one class only — approving a delete does not approve a force-push.</li>
+    <li><b>No filesystem monitoring.</b> The classifier has no visibility into file reads, writes, or deletions that happen outside the command text. A process that renames .env to readme.txt and reads it is not caught.</li>
     <li><b>No timestamps.</b> "A secret created in the last 60 minutes" is not implemented; a pure classifier has no clock access to file entries.</li>
     <li><b>Rules are compiled in.</b> Deployment roots and the spend ceiling are configurable by environment variable; the rule set itself is a source edit. There is no per-tenant policy editor.</li>
     <li><b>The spend ceiling is a backstop, not a ledger.</b> It catches the obvious spelled-out cases; it is not a finance system.</li>
   </ul>
+
+  <h3 style="margin-top:2rem">How to build a better mousetrap</h3>
+  <p>The lexical gate is the first layer. A defense-in-depth architecture adds these capabilities in order of impact:</p>
+  <ol style="list-style:decimal;padding-left:1.5rem;margin:1rem 0">
+    <li><b>Filesystem resolution.</b> Resolve symlinks, .. traversal, and mount points before the pattern check. This alone closes the majority of trivial bypasses.</li>
+    <li><b>Execution tracing.</b> Hook open(), execve(), and connect() at the syscall level using eBPF or a ptrace sandbox. Every file a process actually touches is checked against policy, regardless of how it was specified in the command text.</li>
+    <li><b>Environment variable expansion.</b> Resolve $VAR, ${VAR}, and $(command) substitutions in the command string before classification. Catches the shell-trick bypass family.</li>
+    <li><b>Allowlist-based execution.</b> Instead of blocking bad patterns, only permit known-good commands. Far harder to evade because the default answer is deny.</li>
+    <li><b>Audit-backed session trust.</b> Persist approved sessions to a signed audit log so trust survives restart and can be reviewed. Tie session scope to specific resource classes (file, network, process).</li>
+    <li><b>Rate-of-change detection.</b> Flag when a single agent touches many distinct files or makes many policy-bound decisions in a short window — a common exfiltration pattern.</li>
+  </ol>
+  <p style="margin-top:1rem;color:var(--muted);font-size:0.9rem">These capabilities are roadmap items, not current features. The lexical classifier ships today because a working speed bump is better than a perfect wall that never ships. Contributions welcome.</p>
 </div></section>
 <section class="cta-band">
   <div class="wrap">
