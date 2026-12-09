@@ -152,17 +152,7 @@ NAV = '''<header>
       </div>
       <a href="agents-v3.html#roster">Trained AI Agents</a>
       <a href="industries-healthcare-v3.html#industries">AI Industries</a>
-      <div class="nav-item">
-        <a href="#" class="trigger">Resources
-          <svg class="chev" width="9" height="6" viewBox="0 0 10 7" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
-        </a>
-        <div class="mega"><div class="mega-col"><ul>
-          
-          <li><a class="item" href="certification-v1.html">Certification (40/44)<span class="desc">Layer 4 adversarial battery</span></a></li>
-          <li><a class="item" href="contact-v1.html">Vuln Disclosure<span class="desc">Report a vulnerability</span></a></li>
-          <li><a class="item" href="faq-v1.html">FAQ<span class="desc">Common questions</span></a></li>
-        </ul></div></div>
-      </div>
+      <a href="faq-v1.html">Resources</a>
       <a href="about-v1.html">About</a>
     </nav>
     <a class="nav-signin" href="signin-v3.html">Sign In</a>
