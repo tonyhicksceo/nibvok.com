@@ -150,17 +150,7 @@ NAV = '''<header>
           <li><a class="item" href="pricing-v1.html">Pricing<span class="desc">Free · $9.99/mo · custom</span></a></li>
         </ul></div></div>
       </div>
-      <div class="nav-item">
-        <a href="agents-v3.html#roster" class="trigger">Trained AI Agents
-          <svg class="chev" width="9" height="6" viewBox="0 0 10 7" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
-        </a>
-        <div class="mega"><div class="mega-col"><ul>
-          <li><a class="item" href="agents-v3.html#roster">Lex<span class="desc">Legal &amp; contracts</span></a></li>
-          <li><a class="item" href="agents-v3.html#roster">Tally<span class="desc">Books &amp; audit</span></a></li>
-          <li><a class="item" href="agents-v3.html#roster">Ryder<span class="desc">Dispatch &amp; fleet</span></a></li>
-          <li><a class="item" href="agents-v3.html#roster">Crystal<span class="desc">Analytics &amp; reports</span></a></li>
-        </ul><a class="all" href="agents-v3.html#roster">All agents — the roster →</a></div></div>
-      </div>
+      <a href="agents-v3.html#roster">Trained AI Agents</a>
       <div class="nav-item">
         <a href="industries-healthcare-v3.html#industries" class="trigger">AI Industries
           <svg class="chev" width="9" height="6" viewBox="0 0 10 7" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
