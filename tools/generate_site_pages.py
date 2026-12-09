@@ -54,6 +54,7 @@ CSS = '''
   .sec-head h2{font-size:clamp(24px,3vw,34px);margin:12px 0 12px}
   .sec-head p{color:#3C382E}
   .cards3{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+  .cards4{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
   .card{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:26px 28px;display:flex;flex-direction:column}
   .card.featured{box-shadow:0 0 0 1.5px var(--accent),0 14px 34px -16px rgba(31,73,214,.28)}
   .card .tier{font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
@@ -129,7 +130,7 @@ CSS = '''
   @media (prefers-reduced-motion: reduce){*{transition:none!important}}
   @media (max-width:900px){
     .nav-links{display:none}
-    .cards3,.grid2{grid-template-columns:1fr}
+    .cards3,.cards4,.grid2{grid-template-columns:1fr}
     .stat-row{grid-template-columns:repeat(2,1fr)}
     .foot-grid{grid-template-columns:1fr 1fr}
   }
@@ -320,13 +321,13 @@ pricing = shell("Pricing — NIBVOK", f'''
 <div class="wrap page-head">
   <p class="kicker"><b>NIBVOK · Pricing</b></p>
   <h1>Pay for the boundary, not the seat.</h1>
-  <p class="lede">The gateway is open source and free forever. Paid tiers add managed enforcement, retention and support.</p>
-  <p class="meta-line">Monthly · Annual −2 months · cancel any time</p>
+  <p class="lede">The gateway is open source and free forever. Paid tiers add managed enforcement, industry rulesets, retention and support — flat per organization, unlimited agents.</p>
+  <p class="meta-line">$0 → $29.99 → $299 → custom · Monthly or annual (10 months for 12) · cancel any time</p>
 </div>
 <section style="padding-top:24px"><div class="wrap">
-  <div class="cards3">
+  <div class="cards4">
     <div class="card">
-      <p class="tier">Community</p>
+      <p class="tier">Runtime Governance</p>
       <p class="price">$0<small> forever</small></p>
       <p class="note">MIT-0 · self-hosted</p>
       <ul>
@@ -338,9 +339,9 @@ pricing = shell("Pricing — NIBVOK", f'''
       <a class="btn btn-ghost" href="downloads-v1.html">Download</a>
     </div>
     <div class="card featured">
-      <p class="tier">Runtime Governance</p>
-      <p class="price">$7.99<small>/mo</small></p>
-      <p class="note">first 3 months at intro pricing · then $9.99/mo · free for MIT/Open Source</p>
+      <p class="tier">Collaboration Access</p>
+      <p class="price">$29.99<small>/mo</small></p>
+      <p class="note">first month $7.99 · 7-day free trial · flat per org, unlimited agents</p>
       <ul>
         <li>Managed inline enforcement</li>
         <li>Unlimited environments</li>
@@ -351,9 +352,21 @@ pricing = shell("Pricing — NIBVOK", f'''
       <a class="btn btn-primary" href="signin-v3.html">Start free trial</a>
     </div>
     <div class="card">
+      <p class="tier">Managed Governance</p>
+      <p class="price">$299<small>/mo</small></p>
+      <p class="note">or $3,588/yr — 2 months free · the regulated-industry tier</p>
+      <ul>
+        <li>All 13 industry rulesets</li>
+        <li>3-lane confirm + AUTO-DENY</li>
+        <li>Compliance evidence packs</li>
+        <li>Priority support</li>
+      </ul>
+      <a class="btn btn-primary" href="contact-v1.html">Deploy the gateway</a>
+    </div>
+    <div class="card">
       <p class="tier">Enterprise</p>
       <p class="price">Custom</p>
-      <p class="note">scoped per engagement · regulated or air-gapped deployments</p>
+      <p class="note">enterprise, air-gapped · scoped per engagement</p>
       <ul>
         <li>Self-hosted or private cloud</li>
         <li>Custom rule authoring</li>
@@ -368,20 +381,22 @@ pricing = shell("Pricing — NIBVOK", f'''
 <section><div class="wrap">
   <div class="sec-head"><p class="kicker"><b>Compare</b></p><h2>What's in each tier</h2></div>
   <table class="cmp">
-    <thead><tr><th style="width:34%">Included</th><th>Community</th><th>Runtime</th><th>Enterprise</th></tr></thead>
+    <thead><tr><th style="width:26%">Included</th><th>Runtime $0</th><th>Collaboration $29.99</th><th>Managed $299</th><th>Enterprise</th></tr></thead>
     <tbody>
-      <tr><td>Deterministic classifier</td><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td></tr>
-      <tr><td>SHA-256 audit chain</td><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td></tr>
-      <tr><td>Managed enforcement</td><td class="no">—</td><td class="yes">✓</td><td class="yes">✓</td></tr>
-      <tr><td>Environments</td><td>1</td><td>3</td><td>Unlimited</td></tr>
-      <tr><td>Log retention</td><td>Local</td><td>90 days</td><td>Your policy</td></tr>
-      <tr><td>Violation ladder</td><td class="no">—</td><td class="yes">✓</td><td class="yes">✓</td></tr>
-      <tr><td>SSO / SAML</td><td class="no">—</td><td class="no">—</td><td class="yes">✓</td></tr>
-      <tr><td>Self-hosted</td><td class="yes">✓</td><td class="no">—</td><td class="yes">✓</td></tr>
-      <tr><td>Support</td><td>Community</td><td>Email</td><td>Named engineer</td></tr>
+      <tr><td>Deterministic classifier</td><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td></tr>
+      <tr><td>SHA-256 audit chain</td><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td></tr>
+      <tr><td>Managed enforcement</td><td class="no">—</td><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td></tr>
+      <tr><td>Environments</td><td>1</td><td>Unlimited</td><td>Unlimited</td><td>Unlimited</td></tr>
+      <tr><td>Industry rulesets (13)</td><td class="no">—</td><td class="no">—</td><td class="yes">✓</td><td class="yes">✓</td></tr>
+      <tr><td>3-lane confirm + AUTO-DENY</td><td class="no">—</td><td class="no">—</td><td class="yes">✓</td><td class="yes">✓</td></tr>
+      <tr><td>Log retention</td><td>Local</td><td>90 days</td><td>90 days</td><td>Your policy</td></tr>
+      <tr><td>Violation ladder</td><td class="no">—</td><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td></tr>
+      <tr><td>SSO / SAML</td><td class="no">—</td><td class="no">—</td><td class="no">—</td><td class="yes">✓</td></tr>
+      <tr><td>Self-hosted</td><td class="yes">✓</td><td class="no">—</td><td class="no">—</td><td class="yes">✓</td></tr>
+      <tr><td>Support</td><td>Community</td><td>Email</td><td>Priority</td><td>Named engineer</td></tr>
     </tbody>
   </table>
-  <p style="margin-top:16px;font-size:14.5px;color:var(--muted)">All prices in USD. Annual billing is ten months for twelve. Cancel any time on monthly plans.</p>
+  <p style="margin-top:16px;font-size:14.5px;color:var(--muted)">All prices in USD, flat per organization — unlimited agents on every tier. Annual billing is ten months for twelve. Cancel any time on monthly plans.</p>
 </div></section>
 <section class="cta-band">
   <div class="wrap">
