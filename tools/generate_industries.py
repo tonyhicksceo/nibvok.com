@@ -430,17 +430,7 @@ NAV = '''<header>
   <div class="wrap nav">
     <a class="brand" href="homepage-v13.html">NIB<span>VOK</span></a>
     <nav class="nav-links" aria-label="Main">
-      <div class="nav-item">
-        <a href="homepage-v13.html#pricing" class="trigger">Security Governance
-          <svg class="chev" width="9" height="6" viewBox="0 0 10 7" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
-        </a>
-        <div class="mega"><div class="mega-col"><ul>
-          <li><a class="item" href="#">AI Security<span class="desc">Runtime gateway — sandbox, classify, block</span></a></li>
-          <li><a class="item" href="#">SiteDefender<span class="desc">Continuous site audit &amp; health</span></a></li>
-          <li><a class="item" href="#">Gumball Audit<span class="desc">Autonomous production scanner</span></a></li>
-          <li><a class="item" href="pricing-v1.html">Pricing<span class="desc">Free · $29/mo · custom</span></a></li>
-        </ul></div></div>
-      </div>
+      <a href="security-v1.html">Security Governance</a>
       <a href="agents-v3.html#roster">Trained AI Agents</a>
       <a href="#industries">AI Industries</a>
       <a href="faq-v1.html">Resources</a>
