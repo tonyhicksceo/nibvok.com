@@ -1,1 +1,0 @@
-// NIBVOK Chat shared JS
