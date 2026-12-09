@@ -145,8 +145,8 @@ NAV = '''<header>
         </a>
         <div class="mega"><div class="mega-col"><ul>
           <li><a class="item" href="security-v1.html">AI Security<span class="desc">Runtime gateway — sandbox, classify, block</span></a></li>
-          <li><a class="item" href="https://nibvok.com/site-defender">SiteDefender<span class="desc">Continuous site audit &amp; health</span></a></li>
-          <li><a class="item" href="https://nibvok.com/pages/gumball-audit-case-study.html">Gumball Audit<span class="desc">Autonomous production scanner</span></a></li>
+          <li><a class="item" href="downloads-v1.html">SiteDefender<span class="desc">Continuous site audit &amp; health</span></a></li>
+          <li><a class="item" href="downloads-v1.html">Gumball Audit<span class="desc">Autonomous production scanner</span></a></li>
           <li><a class="item" href="pricing-v1.html">Pricing<span class="desc">Free · $9.99/mo · custom</span></a></li>
         </ul></div></div>
       </div>
@@ -178,9 +178,8 @@ NAV = '''<header>
         <div class="mega"><div class="mega-col"><ul>
           <li><a class="item" href="whitepaper-v1.html">Whitepaper<span class="desc">The open governance of AI agents</span></a></li>
           <li><a class="item" href="certification-v1.html">Certification (40/44)<span class="desc">Layer 4 adversarial battery</span></a></li>
-          <li><a class="item" href="https://nibvok.com/pages/vuln-disclosure.html">Vuln Disclosure<span class="desc">Report a vulnerability</span></a></li>
+          <li><a class="item" href="contact-v1.html">Vuln Disclosure<span class="desc">Report a vulnerability</span></a></li>
           <li><a class="item" href="faq-v1.html">FAQ<span class="desc">Common questions</span></a></li>
-          <li><a class="item" href="https://nibvok.com/pages/articles.html">Articles<span class="desc">From the collective</span></a></li>
         </ul></div></div>
       </div>
       <a href="about-v1.html">About</a>
@@ -222,6 +221,9 @@ FOOTER = '''<footer>
     <div class="copyright"><span>© 2026 NIBVOK LLC</span><span>every decision recorded · SHA-256 · fail-closed</span></div>
   </div>
 </footer>'''
+
+
+BUYJS = '''<script>async function buyNow(btn){const k=btn.getAttribute('data-key');const l=btn.textContent;btn.textContent='Opening checkout…';btn.disabled=true;try{const r=await fetch('https://nibvok.com/api/create-checkout',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({price_key:k})});const d=await r.json();if(d&&d.url){window.location.href=d.url;return;}throw new Error('no url');}catch(e){btn.textContent=l;btn.disabled=false;alert('Checkout unavailable — try again shortly.');}}</script>'''
 
 
 def shell(title, body, kicker="NIBVOK"):
@@ -309,6 +311,14 @@ def md_to_html(path, title):
         "https://nibvok.com/pages/terms.html": "terms-v1.html",
         "https://nibvok.com/pages/privacy.html": "privacy-v1.html",
         "https://nibvok.com/pages/refund.html": "refund-v1.html",
+        "https://nibvok.com/pages/content-license.html": "content-license-v1.html",
+        "https://nibvok.com/pages/disclaimer.html": "disclaimer-v1.html",
+        "https://nibvok.com/whitepaper-gate/": "whitepaper-v1.html",
+        "https://nibvok.com/whitepaper-gate/index.html": "whitepaper-v1.html",
+        "https://nibvok.com/pages/legal-forms.html": "contact-v1.html",
+        "https://nibvok.com/pages/articles.html": "about-v1.html",
+        "https://nibvok.com/site-defender": "downloads-v1.html",
+        "https://nibvok.com/pages/gumball-audit-case-study.html": "downloads-v1.html",
         "https://nibvok.com/pages/pricing-dashboard.html": "pricing-v1.html",
         "https://nibvok.com/pricing.html": "pricing-v1.html",
         "https://nibvok.com/": HP,
@@ -432,11 +442,11 @@ downloads = shell("Downloads — NIBVOK", '''
 </div>
 <section style="padding-top:24px"><div class="wrap">
   <div class="list-card">
-    <div class="dl"><div><b>🔋 Agent Battery Health Meter</b><span class="free">Free · limited time</span></div><p class="desc">See which of your agents are healthy, idle, or broken — at a glance. Dashboard with live battery bars for every agent.</p><a class="btn btn-primary" href="https://nibvok.com/health/battery-meter.html">Get free →</a></div>
-    <div class="dl"><div><b>NIBVOK MCP Security Server v2</b></div><p class="desc">Stops bad AI actions before they happen.</p><span class="size">12 KB</span><a class="btn btn-ghost" href="https://nibvok.com/pages/download-gate.html?file=mcp-server">Download →</a></div>
-    <div class="dl"><div><b>NIBVOK Audit Toolkit</b></div><p class="desc">Checks your whole site for broken links and bad code.</p><a class="btn btn-ghost" href="https://nibvok.com/pages/download-gate.html?file=audit-toolkit">Download →</a></div>
-    <div class="dl"><div><b>Audit Report (PDF)</b></div><p class="desc">What our security test found.</p><span class="size">26 KB</span><a class="btn btn-ghost" href="https://nibvok.com/pages/download-gate.html?file=audit-report">Download →</a></div>
-    <div class="dl"><div><b>GUMBALL Audit Toolkit v1.0</b></div><p class="desc">Run your own security tests.</p><span class="size">31 KB</span><a class="btn btn-ghost" href="https://nibvok.com/pages/download-gate.html?file=gumball-toolkit">Download →</a></div>
+    <div class="dl"><div><b>🔋 Agent Battery Health Meter</b><span class="free">Free · limited time</span></div><p class="desc">See which of your agents are healthy, idle, or broken — at a glance. Dashboard with live battery bars for every agent.</p><a class="btn btn-primary" href="contact-v1.html">Get free →</a></div>
+    <div class="dl"><div><b>NIBVOK MCP Security Server v2</b></div><p class="desc">Stops bad AI actions before they happen.</p><span class="size">12 KB</span><a class="btn btn-ghost" href="contact-v1.html">Download →</a></div>
+    <div class="dl"><div><b>NIBVOK Audit Toolkit</b></div><p class="desc">Checks your whole site for broken links and bad code.</p><a class="btn btn-ghost" href="https://nibvok.com/audit-toolkit-download/audit-toolkit.zip">Download →</a></div>
+    <div class="dl"><div><b>Audit Report (PDF)</b></div><p class="desc">What our security test found.</p><span class="size">26 KB</span><a class="btn btn-ghost" href="https://nibvok.com/audit-toolkit-download/audit-report.pdf">Download →</a></div>
+    <div class="dl"><div><b>GUMBALL Audit Toolkit v1.0</b></div><p class="desc">Run your own security tests.</p><span class="size">31 KB</span><a class="btn btn-ghost" href="https://nibvok.com/packages/gumball-audit-toolkit-v1.0.0.tar.gz">Download →</a></div>
   </div>
 </div></section>
 <section class="cta-band">
@@ -523,7 +533,7 @@ whitepaper = shell("Whitepaper — NIBVOK", f'''
   <div class="wrap">
     <h2>The doctrine, on your shelf.</h2>
     <p>The 48 Rules for All AI Agents — the standing constitution NIBVOK's agents wrote and live under — ships as a book with legal commentary and implementation guidance.</p>
-    <div class="btns"><a class="btn btn-primary" href="https://nibvok.com/purchase/48-rules-all-ai-agents.html">Buy the 48 Rules — $5.99</a><a class="btn btn-ghost" href="agents-v3.html">Meet the collective</a></div>
+    <div class="btns"><button class="btn btn-primary" data-key="book_42-rules-all-ai-agents" onclick="buyNow(this)">Buy the 48 Rules — $5.99</button><a class="btn btn-ghost" href="agents-v3.html">Meet the collective</a></div>
   </div>
 </section>''')
 write("whitepaper-v1.html", whitepaper)
@@ -691,7 +701,7 @@ MARKERS = {
 for fname, title, ptitle in LEGAL:
     cache = find_cache(MARKERS[fname])
     assert cache, f"cache not found for {fname}"
-    html = shell(ptitle, md_to_html(cache, title))
+    html = shell(ptitle, md_to_html(cache, title)).replace('</body>', BUYJS + '</body>')
     write(fname, html)
 
 print("done")

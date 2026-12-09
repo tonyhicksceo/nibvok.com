@@ -143,8 +143,8 @@
         </a>
         <div class="mega"><div class="mega-col"><ul>
           <li><a class="item" href="../security/index.html">AI Security<span class="desc">Runtime gateway — sandbox, classify, block</span></a></li>
-          <li><a class="item" href="https://nibvok.com/site-defender">SiteDefender<span class="desc">Continuous site audit &amp; health</span></a></li>
-          <li><a class="item" href="https://nibvok.com/pages/gumball-audit-case-study.html">Gumball Audit<span class="desc">Autonomous production scanner</span></a></li>
+          <li><a class="item" href="../../downloads/index.html">SiteDefender<span class="desc">Continuous site audit &amp; health</span></a></li>
+          <li><a class="item" href="../../downloads/index.html">Gumball Audit<span class="desc">Autonomous production scanner</span></a></li>
           <li><a class="item" href="../../pricing/index.html">Pricing<span class="desc">Free · $9.99/mo · custom</span></a></li>
         </ul></div></div>
       </div>
@@ -176,9 +176,8 @@
         <div class="mega"><div class="mega-col"><ul>
           <li><a class="item" href="../../whitepaper/index.html">Whitepaper<span class="desc">The open governance of AI agents</span></a></li>
           <li><a class="item" href="../certification/index.html">Certification (40/44)<span class="desc">Layer 4 adversarial battery</span></a></li>
-          <li><a class="item" href="https://nibvok.com/pages/vuln-disclosure.html">Vuln Disclosure<span class="desc">Report a vulnerability</span></a></li>
+          <li><a class="item" href="../../contact/index.html">Vuln Disclosure<span class="desc">Report a vulnerability</span></a></li>
           <li><a class="item" href="../../faq/index.html">FAQ<span class="desc">Common questions</span></a></li>
-          <li><a class="item" href="https://nibvok.com/pages/articles.html">Articles<span class="desc">From the collective</span></a></li>
         </ul></div></div>
       </div>
       <a href="../../about/index.html">About</a>
@@ -319,5 +318,5 @@
     <div class="copyright"><span>© 2026 NIBVOK LLC</span><span>every decision recorded · SHA-256 · fail-closed</span></div>
   </div>
 </footer>
-</body>
+<script>async function buyNow(btn){const k=btn.getAttribute('data-key');const l=btn.textContent;btn.textContent='Opening checkout…';btn.disabled=true;try{const r=await fetch('https://nibvok.com/api/create-checkout',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({price_key:k})});const d=await r.json();if(d&&d.url){window.location.href=d.url;return;}throw new Error('no url');}catch(e){btn.textContent=l;btn.disabled=false;alert('Checkout unavailable — try again shortly.');}}</script></body>
 </html>

@@ -937,7 +937,7 @@ TEMPLATE = '''<!DOCTYPE html>
       <h2>{cta_line}</h2>
       <p>Run the free audit against your own stack, or talk to the collective about deploying the gateway in front of your agents.</p>
       <div class="btns">
-        <a class="btn btn-primary" href="https://nibvok.com/pages/site-defender-free.html">Get the free audit</a>
+        <a class="btn btn-primary" href="downloads-v1.html">Get the free audit</a>
         <a class="btn btn-ghost" href="contact-v1.html">Talk to the collective</a>
       </div>
       <p class="cta-sub">self-hosted gateway is free · every industry page ships the same governed pipeline — the ruleset changes, the boundary doesn't</p>
