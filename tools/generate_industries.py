@@ -442,16 +442,7 @@ NAV = '''<header>
         </ul></div></div>
       </div>
       <a href="agents-v3.html#roster">Trained AI Agents</a>
-      <div class="nav-item">
-        <a href="#industries" class="trigger">AI Industries
-          <svg class="chev" width="9" height="6" viewBox="0 0 10 7" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
-        </a>
-        <div class="mega"><div class="mega-col"><ul>
-          <li><a class="item" href="industries-healthcare-v3.html">Healthcare — HIPAA<span class="desc">PHI-safe agent operations</span></a></li>
-          <li><a class="item" href="industries-finance-v3.html">Finance — SOX · GLBA<span class="desc">Financial records governance</span></a></li>
-          <li><a class="item" href="industries-legal-v3.html">Legal — ABA rules<span class="desc">Client privilege &amp; compliance</span></a></li>
-        </ul><a class="all" href="#industries">All 13 industry rulesets →</a></div></div>
-      </div>
+      <a href="#industries">AI Industries</a>
       <a href="faq-v1.html">Resources</a>
       <a href="about-v1.html">About</a>
     </nav>
