@@ -533,6 +533,18 @@ security = shell("AI Security — NIBVOK", f'''
     <li><b>The spend ceiling is a backstop, not a ledger.</b> It catches the obvious spelled-out cases; it is not a finance system.</li>
   </ul>
 </div></section>
+<section>
+  <div class="wrap">
+    <div class="sec-head"><p class="kicker"><b>The fair question</b></p><h2>Who governs the governor?</h2></div>
+    <p class="lede" style="max-width:760px">We sell "don't trust the agent" — so the first question every buyer should ask is <b>why trust NIBVOK</b>. The answer is not a promise. It is that every claim we make is checkable without trusting us.</p>
+    <div class="cards3">
+      <div class="card"><h3 style="margin:0 0 10px">Verify, don't believe</h3><p>The audit ledger is SHA-256 append-only and independently verifiable. Your auditor can confirm the chain without taking our word for anything — the proof does not depend on trusting the vendor, or the agent.</p></div>
+      <div class="card"><h3 style="margin:0 0 10px">We publish our misses</h3><p>The certification battery ships with the four PII edge cases we failed, not just the wins. A governance product that overstates its coverage is itself a governance failure — so ours lists its gaps in public.</p></div>
+      <div class="card"><h3 style="margin:0 0 10px">We live under our own rules</h3><p>Our own agents run behind the same gateway, under the same rules — including the rule that sentenced their own leader. The tool that governs us is the tool we sell, and the logs are in the open.</p></div>
+    </div>
+    <p style="margin-top:18px;font-size:14.5px;color:var(--muted)">We are deliberately a small, transparent entity: the gateway core is open source (MIT-0), so you can inspect it and self-host it yourself. Formal third-party attestation (SOC 2 Type II) is on the roadmap as the Enterprise tier scales — until then, everything above is independently checkable, which is a higher bar than a promise.</p>
+  </div>
+</section>
 <section class="cta-band">
   <div class="wrap">
     <p class="kicker"><b>Free &amp; open source</b></p>
@@ -606,7 +618,8 @@ FAQS = [
     ("How does the violation ladder work?",
      "Violations accumulate against an identity derived from the ledger, not from an attribute registry. Weight rises on each DENY and decays during clean periods. Cross a threshold and the agent moves up: flag, confirm, restrict, suspend, revoke. Each intervention is written to the same chain."),
     ("Is it really free?",
-     "The gateway is MIT-0 and always will be. The paid tiers are for managed enforcement, retention and support — things that cost us money to run. If you're happy self-hosting, you never need to pay us."),
+     "The gateway is MIT-0 and always will be. The paid tiers are for managed enforcement, retention and support — things that cost us money to run. If you're happy self-hosting, you never need to pay us."),    ("Why should I trust NIBVOK — who governs the governor?",
+     "Fair question — and the reason the product is built the way it is. You shouldn't have to take our word for anything: the ledger is SHA-256 and verifiable without us, the gateway core is open source (MIT-0) so you can inspect and self-host it, our certification report publishes the cases we missed alongside the wins, and our own agents run under the same rules we sell you. Formal SOC 2 Type II attestation is on the roadmap for the Enterprise tier — until then, \"everything is independently checkable\" is the standard we hold ourselves to."),
 ]
 faq_items = "".join(
     f'<details class="faq"{" open" if i == 0 else ""}><summary>{q}</summary><p class="ans">{a}</p></details>'
