@@ -151,7 +151,7 @@ NAV = '''<header>
         </ul></div></div>
       </div>
       <div class="nav-item">
-        <a href="agents-v3.html" class="trigger">Trained AI Agents
+        <a href="agents-v3.html#roster" class="trigger">Trained AI Agents
           <svg class="chev" width="9" height="6" viewBox="0 0 10 7" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
         </a>
         <div class="mega"><div class="mega-col"><ul>

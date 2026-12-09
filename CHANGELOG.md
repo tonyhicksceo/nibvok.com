@@ -5,7 +5,17 @@ Every fix or iteration = new file with incremented version (v1 → v2 → v3…)
 
 ## Current versions
 
-### FULL-SITE RELEASE (30 pages, all links local)
+### PRODUCTION LIVE — final QA 2026-12-09: ZERO DEFECTS
+nibvok.com serving the redesign through HTTPS. Final verification (run by Nous against the live domain):
+- 29/29 redesigned routes 200 + design markers; /whitepaper/ 404 (deleted per owner, commit 614bd20)
+- 33 distinct internal links, ZERO broken (cdn-cgi email-protection artifacts excluded by design)
+- Stripe checkout 6/6 price_keys returning live checkout.stripe.com URLs
+- 3/3 download assets serving (audit-report.pdf, audit-toolkit.zip, gumball tar.gz)
+- Zero whitepaper references anywhere on live pages
+Pipeline: owner asks -> Nous edits -> git push to tonyhicksceo/nibvok.com main -> backend `git pull` -> live.
+Commits: 55b7a02 (site) -> 8e2d038 (merge) -> 851df69 (QA1 fixes) -> 5711623 (QA2) -> 614bd20 (delete whitepaper).
+
+### Prior: FULL-SITE RELEASE (30 pages, all links local)
 New pages (v1, from generate_site_pages.py): pricing ($0 / $7.99→$9.99 Runtime / Enterprise + tier table), downloads (5 tools), certification (40/44 battery report), whitepaper (landing: v2.1 meta, TOC parsed from live page, PDF CTA), security (AI Security plugin: 4 verdicts, coverage table with all 15 rules, honest-limits section), contact (clean form), about, faq (8 real Q&As), privacy / terms / refund / disclaimer / content-license (converted from the cached live markdown, real section text)
 Rewired (all internal nibvok.com page URLs → local): homepage-v13, agents-v3, industries-*-v3, signin-v3 (→ console-v4), console-v4
 Link audit: 1,082 local links checked, 0 broken; 6 stale anchors only in archived v1–v5 files
