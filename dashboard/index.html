@@ -64,7 +64,8 @@
     <h1>Sign in to your console</h1>
     <p class="lede">The chat where you run the company — and the agents. Roster, projects, plugins and purchases in one governed place.</p>
 
-    <form action="console-v4.html" method="get" autocomplete="on">
+    <form action="../console/index.html" method="get" autocomplete="on" onsubmit="event.preventDefault();location.href=document.getElementById('console-dest').href">
+      <a id="console-dest" href="../console/index.html" hidden></a>
       <label for="email">Email</label>
       <input id="email" name="email" type="email" placeholder="you@company.com" autocomplete="email" required>
       <label for="password">Password</label>
