@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Faberge by NIBVOK - White Label Collection</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+        body { font-family: 'Inter', sans-serif; }
+        .product-card {
+            transition: all 0.3s ease;
+            border: 1px solid transparent;
+        }
+        .product-card:hover {
+            transform: translateY(-4px);
+            border-color: #e5e7eb;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+        .category-card {
+            transition: all 0.3s ease;
+        }
+        .category-card:hover {
+            transform: scale(1.05);
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- Navigation Header (to be injected by nav-inject.js) -->
+    <div id="nav-placeholder"></div>
+
+    <!-- Hero Section -->
+    <section class="bg-gray-900 text-white py-20 px-4">
+        <div class="max-w-7xl mx-auto text-center">
+            <span class="inline-block bg-white/10 backdrop-blur-sm px-4 py-2 rounded-full text-sm font-medium mb-4">
+                White Label Collection
+            </span>
+            <h1 class="text-5xl md:text-6xl font-bold mb-4">Faberge</h1>
+            <p class="text-xl text-gray-300 max-w-3xl mx-auto">
+                Discover our premium white-label collection, meticulously crafted for businesses seeking exceptional quality and customizable branding solutions. From apparel to beauty and accessories, we provide everything you need to elevate your product line.
+            </p>
+        </div>
+    </section>
+
+    <!-- Category Cards -->
+    <section class="py-16 px-4">
+        <div class="max-w-7xl mx-auto">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="category-card bg-white rounded-xl p-8 text-center cursor-pointer shadow-lg">
+                    <div class="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-tshirt text-2xl text-blue-600"></i>
+                    </div>
+                    <h3 class="text-2xl font-semibold mb-2">Clothing</h3>
+                    <p class="text-gray-600">Premium apparel for every season</p>
+                </div>
+                <div class="category-card bg-white rounded-xl p-8 text-center cursor-pointer shadow-lg">
+                    <div class="w-16 h-16 bg-pink-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-spa text-2xl text-pink-600"></i>
+                    </div>
+                    <h3 class="text-2xl font-semibold mb-2">Beauty</h3>
+                    <p class="text-gray-600">Luxury beauty essentials</p>
+                </div>
+                <div class="category-card bg-white rounded-xl p-8 text-center cursor-pointer shadow-lg">
+                    <div class="w-16 h-16 bg-purple-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-shopping-bag text-2xl text-purple-600"></i>
+                    </div>
+                    <h3 class="text-2xl font-semibold mb-2">Accessories</h3>
+                    <p class="text-gray-600">Stylish finishing touches</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Products Section -->
+    <section class="py-16 px-4 bg-white">
+        <div class="max-w-7xl mx-auto">
+            <!-- Clothing Products -->
+            <div class="mb-16">
+                <h2 class="text-3xl font-bold mb-8 text-gray-900">Clothing Collection</h2>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <div class="product-card bg-white rounded-lg p-6 shadow-md">
+                        <h3 class="font-semibold text-lg mb-2">Premium Cotton Tee</h3>
+                        <p class="text-gray-600 text-sm mb-4">Soft, breathable cotton perfect for everyday wear</p>
+                        <div class="text-gray-900 font-semibold mb-2">$4.50</div>
+                        <div class="text-sm text-gray-500 mb-4">MOQ: 50</div>
+                        <a href="mailto:data@nibvok.com" class="inline-block w-full bg-gray-900 text-white text-center py-2 rounded-md hover:bg-gray-800 transition">
+                            Get Wholesale Pricing →
+                        </a>
+                    </div>
+                    <div class="product-card bg-white rounded-lg p-6 shadow-md">
+                        <h3 class="font-semibold text-lg mb-2">Classic Hoodie</h3>
+                        <p class="text-gray-600 text-sm mb-4">Comfortable hoodie with modern fit and premium fabric</p>
+                        <div class="text-gray-900 font-semibold mb-2">$12.00</div>
+                        <div class="text-sm text-gray-500 mb-4">MOQ: 50</div>
+                        <a href="mailto:data@nibvok.com" class="inline-block w-full bg-gray-900 text-white text-center py-2 rounded-md hover:bg-gray-800 transition">
+                            Get Wholesale Pricing →
+                        </a>
+                    </div>
+                    <div class="product-card bg-white rounded-lg p-6 shadow-md">
+                        <h3 class="font-semibold text-lg mb-2">Structured Cap</h3>
+                        <p class="text-gray-600 text-sm mb-4">Classic baseball cap with structured crown</p>
+                        <div class="text-gray-900 font-semibold mb-2">$3.80</div>
+                        <div class="text-sm text-gray-500 mb-4">MOQ: 100</div>
+                        <a href="mailto:data@nibvok.com" class="inline-block w-full bg-gray-900 text-white text-center py-2 rounded-md hover:bg-gray-800 transition">
+                            Get Wholesale Pricing →
+                        </a>
+                    </div>
+                    <div class="product-card bg-white rounded-lg p-6 shadow-md">
+                        <h3 class="font-semibold text-lg mb-2">Performance Tee</h3>
+                        <p class="text-gray-600 text-sm mb-4">Moisture-wicking fabric for active lifestyles</p>
+                        <div class="text-gray-900 font-semibold mb-2">$6.50</div>
+                        <div class="text-sm text-gray-500 mb-4">MOQ: 50</div>
+                        <a href="mailto:data@nibvok.com" class="inline-block w-full bg-gray-900 text-white text-center py-2 rounded-md hover:bg-gray-800 transition">
+                            Get Wholesale Pricing →
+                        </a>
+                    </div>
+                    <div class="product-card bg-white rounded-lg p-6 shadow-md">
+                        <h3 class="font-semibold text-lg mb-2">Zip-Up Jacket</h3>
+                        <p class="text-gray-600 text-sm mb-4">Versatile zip-up jacket for transitional seasons</p>
+                        <div class="text-gray-900 font-semibold mb-2">$18.00</div>
+                        <div class="text-sm text-gray-500 mb-4">MOQ: 50</div>
+                        <a href="mailto:data@nibvok.com" class="inline-block w-full bg-gray-900 text-white text-center py-2 rounded-md hover:bg-gray-800 transition">
+                            Get Wholesale Pricing →
+                        </a>
+                    </div>
+                    <div class="product-card bg-white rounded-lg p-6 shadow-md">
+                        <h3 class="font-semibold text-lg mb-2">Jogger Sweatpant</h3>
+                        <p class="text-gray-600 text-sm mb-4">Comfortable joggers with elastic waistband</p>
+                        <div class="text-gray-900 font-semibold mb-2">$9.00</div>
+                        <div class="text-sm text-gray-500 mb-4">MOQ: 50</div>
+                        <a href="mailto:data@nibvok.com" class="inline-block w-full bg-gray-900 text-white text-center py-2 rounded-md hover:bg-gray-800 transition">
+                            Get Wholesale Pricing →
+                        </a>
+                    </div>
+                    <div class="product-card bg-white rounded-lg p-6 shadow-md">
+                        <h3 class="font-semibold text-lg mb-2">Tank Top</h3>
+                        <p class="text-gray-600 text-sm mb-4">Lightweight tank top for warm weather</p>
+                        <div class="text-gray-900 font-semibold mb-2">$3.50</div>
+                        <div class="text-sm text-gray-500 mb-4">MOQ: 100</div>
+                        <a href="mailto:data@nibvok.com" class="inline-block w-full bg-gray-900 text-white text-center py-2 rounded-md hover:bg-gray-800 transition">
+                            Get Wholesale Pricing →
+                        </a>
+                    </div>
+                    <div class="product-card bg-white rounded-lg p-6 shadow-md">
+                        <h3 class="font-semibold text-lg mb-2">Crewneck Sweater</h3>
+                        <p class="text-gray-600 text-sm mb-4">Cozy crewneck sweater in premium materials</p>
+                        <div class="text-gray-900 font-semibold mb-2">$14.00</div>
+                        <div class="text-sm text-gray-500 mb-4">MOQ: 50</div>
+                        <a href="mailto:data@nibvok.com" class="inline-block w-full bg-gray-900 text-white text-center py-2 rounded-md hover:bg-gray-800 transition">
+                            Get Wholesale Pricing →
+                        </a>
+                    </div>
+                    <div class="product-card bg-white rounded-lg p-6 shadow-md">
+                        <h3 class="font-semibold text-lg mb-2">Denim Jacket</h3>
+                        <p class="text-gray-600 text-sm mb-4">Classic denim jacket with modern styling</p>
+                        <div class="text-gray-900 font-semibold mb-2">$28.00</div>
+                        <div class="text-sm text-gray-500 mb-4">MOQ: 25</div>
+                        <a href="mailto:data@nibvok.com" class="inline-block w-full bg-gray-900 text-white text-center py-2 rounded-md hover:bg-gray-800 transition">
+                            Get Wholesale Pricing →
+                        </a>
+                    </div>
+                    <div class="product-card bg-white rounded-lg p-6 shadow-md">
+                        <h3 class="font-semibold text-lg mb-2">Button-Down Shirt</h3>
+                        <p class="text-gray-600 text-sm mb-4">Professional button-down shirt in cotton blend</p>
+                        <div class="text-gray-900 font-semibold mb-2">$11.00</div>
+                        <div class="text-sm text-gray-500 mb-4">MOQ: 50</div>
+                        <a href="mailto:data@nibvok.com" class="inline-block w-full bg-gray-900 text-white text-center py-2 rounded-md hover:bg-gray-800 transition">
+                            Get Wholesale Pricing →
+                        </a>
+                    </div>
+                    <div class="product-card bg-white rounded-lg p-6 shadow-md">
+                        <h3 class="font-semibold text-lg mb-2">Crop Top</h3>
+                        <p class="text-gray-600 text-sm mb-4">Stylish crop top for contemporary fashion</p>
+                        <div class="text-gray-900 font-semibold mb-2">$4.00</div>
+                        <div class="text-sm text-gray-500 mb-4">MOQ: 100</div>
+                        <a href="mailto:data@nibvok.com" class="inline-block w-full bg-gray-900 text-white text-center py-2 rounded-md hover:bg-gray-800 transition">
+                            Get Wholesale Pricing →
+                        </a>
+                    </div>
+                    <div class="product-card bg-white rounded-lg p-6 shadow-md">
+                        <h3 class="font-semibold text-lg mb-2">Windbreaker</h3>
+                        <p class="text-gray-600 text-sm mb-4">Lightweight windbreaker for outdoor activities</p>
+                        <div class="text-gray-900 font-semibold mb-2">$16.00</div>
+                        <div class="text-sm text-gray-500 mb-4">MOQ: 50</div>
+                        <a href="mailto:data@nibvok.com" class="inline-block w-full bg-gray-900 text-white text-center py-2 rounded-md hover:bg-gray-800 transition">
+                            Get Wholesale Pricing →
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Beauty Products -->
+            <div class="mb-16">
+                <h2 class="text-3xl font-bold mb-8 text-gray-900">Beauty Collection</h2>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <div class="product-card bg-white rounded-lg p-6 shadow-md">
+                        <h3 class="font-semibold text-lg mb-2">Daily Moisturizer</h3>
+                        <p class="text-gray-600 text-sm mb-4">Hydrating daily moisturizer for all skin types</p>
+                        <div class="text-gray-900 font-semibold mb-2">$6.00</div>
+                        <div class="text-sm text-gray-500 mb-4">MOQ: 100</div>
+                        <a href="mailto:data@nibvok.com" class="inline-block w-full bg-gray-900 text-white text-center py-2 rounded-md hover:bg-gray-800 transition">
+                            Get Wholesale Pricing →
+                        </a>
+                    </div>
+                    <div class="product-card bg-white rounded-lg p-6 shadow-md">
+                        <h3 class="font-semibold text-lg mb-2">Matte Lipstick</h3>
+                        <p class="text-gray-600 text-sm mb-4">Long-lasting matte lipstick in classic shades</p>
+                        <div class="text-gray-900 font-semibold mb-2">$3.20</div>
+                        <div class="text-sm text-gray-500 mb-4">MOQ: 200</div>
+                        <a href="mailto:data@nibvok.com" class="inline-block w-full bg-gray-900 text-white text-center py-2 rounded-md hover:bg-gray-800 transition">
+                            Get Wholesale Pricing →
+                        </a>
+                    </div>
+                    <div class="product-card bg-white rounded-lg p-6 shadow-md">
+                        <h3 class="font-semibold text-lg mb-2">Vitamin C Serum</h3>
+                        <p class="text-gray-600 text-sm mb-4">Brightening Vitamin C serum for radiant skin</p>
+                        <div class="text-gray-900 font-semibold mb-2">$7.50</div>
+                        <div class="text-sm text-gray-500 mb-4">MOQ: 100</div>
+                        <a href="mailto:data@nibvok.com" class="inline-block w-full bg-gray-900 text-white text-center py-2 rounded-md hover:bg-gray-800 transition">
+                            Get Wholesale Pricing →
+                        </a>
+                    </div>
+                    <div class="product-card bg-white rounded-lg p-6 shadow-md">
+                        <h3 class="font-semibold text-lg mb-2">Hair Oil Treatment</h3>
+                        <p class="text-gray-600 text-sm mb-4">Nourishing hair oil for healthy, shiny hair</p>
+                        <div class="text-gray-900 font-semibold mb-2">$5.00</div>
+                        <div class="text-sm text-gray-500 mb-4">MOQ: 100</div>
+                        <a href="mailto:data@nibvok.com" class="inline-block w-full bg-gray-900 text-white text-center py-2 rounded-md hover:bg-gray-800 transition">
+                            Get Wholesale Pricing →
+                        </a>
+                    </div>
+                    <div class="product-card bg-white rounded-lg p-6 shadow-md">
+                        <h3 class="font-semibold text-lg mb-2">Face Mask Set</h3>
+                        <p class="text-gray-600 text-sm mb-4">Set of 5 different face masks for various skin concerns</p>
+                        <div class="text-gray-900 font-semibold mb-2">$4.50</div>
+                        <div class="text-sm text-gray-500 mb-4">MOQ: 200</div>
+                        <a href="mailto:data@nibvok.com" class="inline-block w-full bg-gray-900 text-white text-center py-2 rounded-md hover:bg-gray-800 transition">
+                            Get Wholesale Pricing →
+                        </a>
+                    </div>
+                    <div class="product-card bg-white rounded-lg p-6 shadow-md">
+                        <h3 class="font-semibold text-lg mb-2">Eye Shadow Palette</h3>
+                        <p class="text-gray-600 text-sm mb-4">Professional eyeshadow palette with 12 shades</p>
+                        <div class="text-gray-900 font-semibold mb-2">$8.00</div>
+                        <div class="text-sm text-gray-500 mb-4">MOQ: 100</div>
+                        <a href="mailto:data@nibvok.com" class="inline-block w-full bg-gray-900 text-white text-center py-2 rounded-md hover:bg-gray-800 transition">
+                            Get Wholesale Pricing →
+                        </a>
+                    </div>
+                    <div class="product-card bg-white rounded-lg p-6 shadow-md">
+                        <h3 class="font-semibold text-lg mb-2">Lash & Brow Serum</h3>
+                        <p class="text-gray-600 text-sm mb-4">Growth serum for fuller lashes and brows</p>
+                        <div class="text-gray-900 font-semibold mb-2">$6.50</div>
+                        <div class="text-sm text-gray-500 mb-4">MOQ: 200</div>
+                        <a href="mailto:data@nibvok.com" class="inline-block w-full bg-gray-900 text-white text-center py-2 rounded-md hover:bg-gray-800 transition">
+                            Get Wholesale Pricing →
+                        </a>
+                    </div>
+                    <div class="product-card bg-white rounded-lg p-6 shadow-md">
+                        <h3 class="font-semibold text-lg mb-2">Body Butter</h3>
+                        <p class="text-gray-600 text-sm mb-4">Rich body butter for deep hydration</p>
+                        <div class="text-gray-900 font-semibold mb-2">$7.00</div>
+                        <div class="text-sm text-gray-500 mb-4">MOQ: 100</div>
+                        <a href="mailto:data@nibvok.com" class="inline-block w-full bg-gray-900 text-white text-center py-2 rounded-md hover:bg-gray-800 transition">
+                            Get Wholesale Pricing →
+                        </a>
+                    </div>
+                    <div class="product-card bg-white rounded-lg p-6 shadow-md">
+                        <h3 class="font-semibold text-lg mb-2">Micellar Water</h3>
+                        <p class="text-gray-600 text-sm mb-4">Gentle micellar water for makeup removal</p>
+                        <div class="text-gray-900 font-semibold mb-2">$4.00</div>
+                        <div class="text-sm text-gray-500 mb-4">MOQ: 200</div>
+                        <a href="mailto:data@nibvok.com" class="inline-block w-full bg-gray-900 text-white text-center py-2 rounded-md hover:bg-gray-800 transition">
+                            Get Wholesale Pricing →
+                        </a>
+                    </div>
+                    <div class="product-card bg-white rounded-lg p-6 shadow-md">
+                        <h3 class="font-semibold text-lg mb-2">Nail Polish Set</h3>
+                        <p class="text-gray-600 text-sm mb-4">Set of 6 trendy nail polish colors</p>
+                        <div class="text-gray-900 font-semibold mb-2">$5.50</div>
+                        <div class="text-sm text-gray-500 mb-4">MOQ: 150</div>
+                        <a href="mailto:data@nibvok.com" class="inline-block w-full bg-gray-900 text-white text-center py-2 rounded-md hover:bg-gray-800 transition">
+                            Get Wholesale Pricing →
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Accessories Products -->
+            <div class="mb-16">
+                <h2 class="text-3xl font-bold mb-8 text-gray-900">Accessories Collection</h2>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <div class="product-card bg-white rounded-lg p-6 shadow-md">
+                        <h3 class="font-semibold text-lg mb-2">Tote Bag</h3>
+                        <p class="text-gray-600 text-sm mb-4">Durable canvas tote bag with spacious interior</p>
+                        <div class="text-gray-900 font-semibold mb-2">$5.50</div>
+                        <div class="text-sm text-gray-500 mb-4">MOQ: 100</div>
+                        <a href="mailto:data@nibvok.com" class="inline-block w-full bg-gray-900 text-white text-center py-2 rounded-md hover:bg-gray-800 transition">
+                            Get Wholesale Pricing →
+                        </a>
+                    </div>
+                    <div class="product-card bg-white rounded-lg p-6 shadow-md">
+                        <h3 class="font-semibold text-lg mb-2">Minimalist Watch</h3>
+                        <p class="text-gray-600 text-sm mb-4">Sleek minimalist watch with premium movement</p>
+                        <div class="text-gray-900 font-semibold mb-2">$18.00</div>
+                        <div class="text-sm text-gray-500 mb-4">MOQ: 50</div>
+                        <a href="mailto:data@nibvok.com" class="inline-block w-full bg-gray-900 text-white text-center py-2 rounded-md hover:bg-gray-800 transition">
+                            Get Wholesale Pricing →
+                        </a>
+                    </div>
+                    <div class="product-card bg-white rounded-lg p-6 shadow-md">
+                        <h3 class="font-semibold text-lg mb-2">Leather Bracelet</h3>
+                        <p class="text-gray-600 text-sm mb-4">Genuine leather bracelet with adjustable clasp</p>
+                        <div class="text-gray-900 font-semibold mb-2">$4.00</div>
+                        <div class="text-sm text-gray-500 mb-4">MOQ: 200</div>
+                        <a href="mailto:data@nibvok.com" class="inline-block w-full bg-gray-900 text-white text-center py-2 rounded-md hover:bg-gray-800 transition">
+                            Get Wholesale Pricing →
+                        </a>
+                    </div>
+                    <div class="product-card bg-white rounded-lg p-6 shadow-md">
+                        <h3 class="font-semibold text-lg mb-2">UV Sunglasses</h3>
+                        <p class="text-gray-600 text-sm mb-4">Stylish sunglasses with UV protection</p>
+                        <div class="text-gray-900 font-semibold mb-2">$6.50</div>
+                        <div class="text-sm text-gray-500 mb-4">MOQ: 100</div>
+                        <a href="mailto:data@nibvok.com" class="inline-block w-full bg-gray-900 text-white text-center py-2 rounded-md hover:bg-gray-800 transition">
+                            Get Wholesale Pricing →
+                        </a>
+                    </div>
+                    <div class="product-card bg-white rounded-lg p-6 shadow-md">
+                        <h3 class="font-semibold text-lg mb-2">Beanie Hat</h3>
+                        <p class="text-gray-600 text-sm mb-4">Warm beanie hat in premium knit fabric</p>
+                        <div class="text-gray-900 font-semibold mb-2">$3.50</div>
+                        <div class="text-sm text-gray-500 mb-4">MOQ: 100</div>
+                        <a href="mailto:data@nibvok.com" class="inline-block w-full bg-gray-900 text-white text-center py-2 rounded-md hover:bg-gray-800 transition">
+                            Get Wholesale Pricing →
+                        </a>
+                    </div>
+                    <div class="product-card bg-white rounded-lg p-6 shadow-md">
+                        <h3 class="font-semibold text-lg mb-2">Phone Grip</h3>
+                        <p class="text-gray-600 text-sm mb-4">Ergonomic phone grip with adhesive backing</p>
+                        <div class="text-gray-900 font-semibold mb-2">$2.00</div>
+                        <div class="text-sm text-gray-500 mb-4">MOQ: 250</div>
+                        <a href="mailto:data@nibvok.com" class="inline-block w-full bg-gray-900 text-white text-center py-2 rounded-md hover:bg-gray-800 transition">
+                            Get Wholesale Pricing →
+                        </a>
+                    </div>
+                    <div class="product-card bg-white rounded-lg p-6 shadow-md">
+                        <h3 class="font-semibold text-lg mb-2">Scarf</h3>
+                        <p class="text-gray-600 text-sm mb-4">Soft and cozy scarf in versatile colors</p>
+                        <div class="text-gray-900 font-semibold mb-2">$6.00</div>
+                        <div class="text-sm text-gray-500 mb-4">MOQ: 100</div>
+                        <a href="mailto:data@nibvok.com" class="inline-block w-full bg-gray-900 text-white text-center py-2 rounded-md hover:bg-gray-800 transition">
+                            Get Wholesale Pricing →
+                        </a>
+                    </div>
+                    <div class="product-card bg-white rounded-lg p-6 shadow-md">
+                        <h3 class="font-semibold text-lg mb-2">Crossbody Bag</h3>
+                        <p class="text-gray-600 text-sm mb-4">Compact crossbody bag with adjustable strap</p>
+                        <div class="text-gray-900 font-semibold mb-2">$14.00</div>
+                        <div class="text-sm text-gray-500 mb-4">MOQ: 50</div>
+                        <a href="mailto:data@nibvok.com" class="inline-block w-full bg-gray-900 text-white text-center py-2 rounded-md hover:bg-gray-800 transition">
+                            Get Wholesale Pricing →
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-12 px-4">
+        <div class="max-w-7xl mx-auto text-center">
+            <h3 class="text-2xl font-semibold mb-4">Faberge by NIBVOK</h3>
+            <p class="text-gray-400 mb-6">Premium white-label solutions for your business</p>
+            <p class="text-sm text-gray-500">© 2024 NIBVOK. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Placeholder for nav-inject.js functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            // This would normally be replaced by the actual nav-inject.js content
+            const navPlaceholder = document.getElementById('nav-placeholder');
+            navPlaceholder.innerHTML = `
+                <nav class="bg-white shadow-md sticky top-0 z-50">
+                    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                        <div class="flex justify-between h-16">
+                            <div class="flex items-center">
+                                <span class="font-bold text-xl">NIBVOK</span>
+                            </div>
+                            <div class="flex items-center space-x-8">
+                                <a href="#" class="text-gray-700 hover:text-gray-900">Home</a>
+                                <a href="/faberge/" class="text-gray-900 font-semibold">Faberge</a>
+                                <a href="#" class="text-gray-700 hover:text-gray-900">About</a>
+                                <a href="#" class="text-gray-700 hover:text-gray-900">Contact</a>
+                            </div>
+                        </div>
+                    </div>
+                </nav>
+            `;
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NIBVOK Site Defender — Free Access</title>
+<link rel="canonical" href="https://nibvok.com/pages/site-defender-free.html" />
+<meta name="description" content="Get free access to NIBVOK Site Defender — Site Audit, GUMBALL AUDIT scans, and basic agent health checks." />
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Inter',system-ui,-apple-system,sans-serif;background:#faf6ee;color:#000000;display:flex;align-items:center;justify-content:center;min-height:100vh;padding:1rem}
+.card{background:#e8e4d8;padding:3rem;border-radius:16px;max-width:520px;width:100%;border:1px solid #1e293b;text-align:center}
+h1{font-size:1.5rem;margin-bottom:.5rem;color:#000000}
+.price{font-size:2rem;font-weight:800;color:#22c55e;margin:1rem 0}
+.desc{color:#000000;font-size:.9rem;line-height:1.5;margin-bottom:1.5rem}
+.badge{display:inline-block;background:#e0dccd;color:#22c55e;padding:5px 14px;border-radius:8px;font-size:.8rem;margin-bottom:12px;border:1px solid #22c55e33}
+.features{text-align:left;color:#000000;font-size:.85rem;line-height:1.8;margin-bottom:1.5rem;padding:0 0 0 1rem}
+.input{width:100%;padding:14px;border-radius:10px;border:1px solid #334155;background:#e8e4d8;color:#000000;font-size:1rem;margin-bottom:12px;outline:none}
+.input:focus{border-color:#2563eb}
+.btn{width:100%;padding:14px;border-radius:10px;border:none;background:#16a34a;color:#fff;font-size:1rem;font-weight:600;cursor:pointer;transition:background .2s}
+.btn:hover{background:#15803d}
+.status{color:#000000;font-size:.85rem;margin-top:1rem}
+.back{display:inline-block;margin-top:1.5rem;color:#000000;font-size:.85rem;text-decoration:none}
+</style>
+<script>
+(function(){var p=window.location.pathname;var m={"/downloads/":"nibvok-gateway","/download-ai-security.html":"ai-security-proxy","/pages/site-defender-free.html":"site-defender","/pages/gumball-audit-case-study.html":"gumball-audit","/kids-chat/":"kids-chat","/whitepaper.html":"whitepaper","/free-products/":"free-products"};for(var k in m){if(p===k||p.startsWith(k)){fetch("/api/track/download?product="+m[k]+"&action=visit&referrer="+encodeURIComponent(document.referrer||""));break}}})();
+</script>
+</head>
+<body>
+<div class="card">
+<span class="badge">🔒 Free — No Credit Card</span>
+<h1>🛡️ NIBVOK Site Defender — Free</h1>
+<p class="desc">Site Audit (30 min scans) + GUMBALL AUDIT quick scans + Basic agent health checks. Deploys in 30 minutes. No credit card needed.</p>
+<div class="price">$0 <small style="color:#000000">forever</small></div>
+<p style="color:#000000;font-size:.85rem;text-align:left;margin-bottom:12px">Enter your email to get your free download link and setup guide:</p>
+<input class="input" id="emailInput" type="email" placeholder="your@email.com" autocomplete="email" />
+<button class="btn" id="getBtn" onclick="getFree()">⬇ Get Free Access →</button>
+<div class="status" id="status"></div>
+<a href="/pages/site-defender-bundle.html" class="back">← Back to bundle overview</a>
+</div>
+<script>
+async function getFree() {
+  const btn = document.getElementById('getBtn');
+  const status = document.getElementById('status');
+  const email = document.getElementById('emailInput').value.trim();
+  if (!email || !email.includes('@')) {
+    status.textContent = 'Please enter a valid email address.'; return;
+  }
+  btn.disabled = true;
+  btn.textContent = 'Sending...';
+  status.textContent = 'Getting your free access...';
+  try {
+    const r = await fetch('/api/counter/gate', {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({email: email, resource: 'site-defender-free'})
+    });
+    const d = await r.json();
+    if (d.ok) {
+      window.location.href = '/downloads/';
+    } else {
+      status.textContent = d.error || 'Something went wrong. Try again.';
+      btn.disabled = false;
+      btn.textContent = '⬇ Get Free Access →';
+    }
+  } catch(e) {
+    status.textContent = 'Connection error. Try again.';
+    btn.disabled = false;
+    btn.textContent = '⬇ Get Free Access →';
+  }
+}
+</script>
+</div>
+<script src="/js/nav-inject.js" defer></script>
+</body>
+</html>

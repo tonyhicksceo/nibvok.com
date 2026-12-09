@@ -1,0 +1,631 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NIBVOK AI Security — Marketing Deck</title>
+<link rel="canonical" href="https://nibvok.com/rently/ai-security-deck.html" />
+<meta name="description" content="NIBVOK — NIBVOK AI Security — Marketing Deck. AI security and governance for autonomous agents. Purchase and download." />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, sans-serif; background: #0f172a; color: #e2e8f0; }
+
+    .slide {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 48px 32px;
+      position: relative;
+      overflow: hidden;
+    }
+    .slide-inner {
+      max-width: 880px;
+      width: 100%;
+    }
+
+    /* ── Title slide ── */
+    .slide-title {
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a5f 60%, #0f172a 100%);
+    }
+    .slide-title h1 { font-size: clamp(1.8rem, 4.5vw, 3.5rem); line-height: 1.15; }
+    .slide-title .subtitle { font-size: clamp(0.95rem, 2vw, 1.4rem); }
+
+    /* ── Content slides ── */
+    .slide-content {
+      background: linear-gradient(160deg, #0f172a 0%, #162d4a 40%, #1e3a5f 100%);
+    }
+    .slide-content h2 {
+      font-size: clamp(1.4rem, 3.2vw, 2.4rem);
+      color: #f8fafc;
+      font-weight: 700;
+      margin-bottom: 0.5em;
+    }
+    .slide-content h2 .accent { color: #10b981; }
+
+    /* ── Grid decisions ── */
+    .decision-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+    }
+    .decision-card {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 16px;
+      padding: 24px 16px;
+      text-align: center;
+      backdrop-filter: blur(4px);
+    }
+    .decision-card .icon { font-size: 2rem; margin-bottom: 6px; }
+    .decision-card h3 { font-size: 1rem; color: #f8fafc; font-weight: 600; }
+    .decision-card p { font-size: 0.8rem; color: #94a3b8; margin-top: 4px; line-height: 1.3; }
+    .decision-card.allow { border-color: #10b981; }
+    .decision-card.allow-log { border-color: #f59e0b; }
+    .decision-card.confirm { border-color: #f97316; }
+    .decision-card.deny { border-color: #ef4444; }
+
+    /* ── Governance table ── */
+    .gov-table { width: 100%; border-collapse: separate; border-spacing: 0; font-size: 0.85rem; }
+    .gov-table th { text-align: left; padding: 10px 14px; font-weight: 600; color: #94a3b8; font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.5px; border-bottom: 1px solid rgba(255,255,255,0.06); }
+    .gov-table td { padding: 12px 14px; border-bottom: 1px solid rgba(255,255,255,0.06); vertical-align: top; }
+    .gov-table tr:last-child td { border-bottom: none; }
+    .gov-table .what { font-weight: 600; color: #f1f5f9; }
+    .gov-table .eg { color: #94a3b8; }
+    .gov-table .decision { font-weight: 600; font-size: 0.75rem; padding: 2px 10px; border-radius: 999px; display: inline-block; }
+    .d-allow { background: rgba(16,185,129,0.15); color: #10b981; }
+    .d-confirm { background: rgba(249,115,22,0.15); color: #f97316; }
+    .d-deny { background: rgba(239,68,68,0.15); color: #ef4444; }
+    .d-log { background: rgba(245,158,11,0.15); color: #f59e0b; }
+
+    /* ── Version timeline ── */
+    .version-block {
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(255,255,255,0.06);
+      border-radius: 12px;
+      padding: 20px 24px;
+    }
+    .version-block h3 { font-size: 1rem; color: #f1f5f9; font-weight: 600; }
+    .version-block p { font-size: 0.85rem; color: #94a3b8; line-height: 1.4; }
+
+    /* ── Bypass grid ── */
+    .bypass-item {
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(255,255,255,0.06);
+      border-radius: 10px;
+      padding: 14px 16px;
+      font-size: 0.85rem;
+    }
+    .bypass-item .num { font-weight: 700; color: #f59e0b; }
+
+    /* ── Incident timeline ── */
+    .event {
+      border-left: 2px solid rgba(255,255,255,0.08);
+      padding: 10px 0 10px 20px;
+      position: relative;
+    }
+    .event::before {
+      content: ''; position: absolute;
+      left: -7px; top: 14px;
+      width: 10px; height: 10px;
+      border-radius: 50%;
+      background: #f59e0b;
+    }
+    .event .date { font-size: 0.7rem; color: #64748b; }
+    .event .desc { font-size: 0.85rem; color: #cbd5e1; }
+
+    /* ── Slide nav ── */
+    .nav-dots {
+      position: fixed; right: 20px; top: 50%;
+      transform: translateY(-50%);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      z-index: 100;
+    }
+    .nav-dots a {
+      width: 10px; height: 10px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.15);
+      transition: background 0.2s, transform 0.2s;
+      cursor: pointer;
+      display: block;
+    }
+    .nav-dots a:hover { background: #10b981; transform: scale(1.3); }
+    .nav-dots a.active { background: #10b981; }
+
+    /* ── Footer ── */
+    .slide-footer {
+      position: absolute;
+      bottom: 16px;
+      left: 0; right: 0;
+      text-align: center;
+      font-size: 0.65rem;
+      color: #475569;
+    }
+
+    /* ── Responsive ── */
+    @media (max-width: 640px) {
+      .decision-grid { grid-template-columns: repeat(2, 1fr); }
+      .slide { padding: 32px 20px; }
+      .nav-dots { right: 10px; }
+      .nav-dots a { width: 8px; height: 8px; }
+    }
+  </style>
+<script src="/js/nav-inject.js" defer></script>
+</head>
+<body>
+
+<!-- ═══ Slide Nav ═══ -->
+<!-- ════════════════════════════════════════════════════ -->
+<!-- SLIDE 1 — TITLE -->
+<!-- ════════════════════════════════════════════════════ -->
+<section id="s1" class="slide slide-title">
+  <div class="slide-inner text-center">
+    <div class="text-5xl mb-4">🛡️</div>
+    <h1 class="font-bold text-white leading-tight mb-3">
+      NIBVOK AI Security
+    </h1>
+    <p class="subtitle text-emerald-400 font-semibold mb-6">
+      Runtime enforcement for OpenClaw agents
+    </p>
+    <p class="text-slate-400 text-base">
+      Allow, confirm, or deny every tool call — before it runs.
+    </p>
+    <div class="mt-8 flex flex-wrap justify-center gap-3 text-xs text-slate-500">
+      <span class="px-3 py-1 border border-slate-700 rounded-full">v0.1.2</span>
+      <span class="px-3 py-1 border border-slate-700 rounded-full">300+ tests</span>
+      <span class="px-3 py-1 border border-slate-700 rounded-full">Public incident log</span>
+      <span class="px-3 py-1 border border-slate-700 rounded-full">SHA-256 verified</span>
+    </div>
+  </div>
+  <div class="slide-footer">NIBVOK LLC · nibvok.com/news/ai-security/</div>
+</section>
+
+<!-- ════════════════════════════════════════════════════ -->
+<!-- SLIDE 2 — THE PROBLEM -->
+<!-- ════════════════════════════════════════════════════ -->
+<section id="s2" class="slide slide-content">
+  <div class="slide-inner">
+    <div class="flex items-center gap-3 mb-8">
+      <span class="text-3xl">⚠️</span>
+      <h2>The problem</h2>
+    </div>
+    <p class="text-slate-300 text-base leading-relaxed mb-6">
+      Existing controls match <strong>tool IDs</strong> or set one global posture.
+    </p>
+
+    <div class="grid md:grid-cols-2 gap-6">
+      <div class="bg-white/5 border border-slate-700/20 rounded-xl p-5">
+        <h3 class="font-semibold text-slate-200 text-sm mb-2">🔧 <code class="text-emerald-400 text-xs">tools.deny</code></h3>
+        <p class="text-slate-400 text-xs leading-relaxed">
+          Matches tool IDs only. Can block <code>exec</code>, but cannot 
+          <span class="text-emerald-500">allow</span> <code>pytest</code> while 
+          <span class="text-red-400">blocking</span> <code>git push --force</code> 
+          — both use <code>exec</code>.
+        </p>
+      </div>
+      <div class="bg-white/5 border border-slate-700/20 rounded-xl p-5">
+        <h3 class="font-semibold text-slate-200 text-sm mb-2">⚙️ <code class="text-emerald-400 text-xs">tools.exec.mode</code></h3>
+        <p class="text-slate-400 text-xs leading-relaxed">
+          A single global posture (deny/allowlist/ask/auto/full). Applies to 
+          every command equally. A <strong>sledgehammer</strong>, not a scalpel.
+        </p>
+      </div>
+    </div>
+
+    <div class="mt-8 bg-red-900/10 border border-red-500/20 rounded-xl p-5">
+      <div class="flex items-start gap-3">
+        <span class="text-xl">🔥</span>
+        <div>
+          <p class="font-semibold text-slate-200 text-sm">The gap no existing control fills</p>
+          <p class="text-slate-400 text-xs mt-2 leading-relaxed">
+            An agent that can delete a production database, leak secrets, force-push to main, 
+            or execute a financial transaction has <strong>nothing stopping it at the 
+            command level</strong>. Neither <code>tools.deny</code> nor <code>tools.exec.mode</code> 
+            can express: <em>"Allow <code>pytest</code>, confirm <code>git push --force</code>, 
+            deny <code>rm -rf /</code>."</em>
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════════════ -->
+<!-- SLIDE 3 — WHAT IT DOES -->
+<!-- ════════════════════════════════════════════════════ -->
+<section id="s3" class="slide slide-content">
+  <div class="slide-inner">
+    <div class="flex items-center gap-3 mb-6">
+      <span class="text-3xl">🔍</span>
+      <h2>What it does</h2>
+    </div>
+
+    <p class="text-slate-300 text-sm mb-8">
+      Inspects every tool call <strong>before</strong> it runs. Reads the 
+      <strong>command</strong>, not the tool name.
+    </p>
+
+    <div class="decision-grid">
+      <div class="decision-card allow">
+        <div class="icon">✅</div>
+        <h3>Allow</h3>
+        <p>Run silently.<br/>No log, no delay.</p>
+      </div>
+      <div class="decision-card allow-log">
+        <div class="icon">📋</div>
+        <h3>Allow-log</h3>
+        <p>Run, and write a<br/>hash-chained audit line.</p>
+      </div>
+      <div class="decision-card confirm">
+        <div class="icon">✋</div>
+        <h3>Confirm</h3>
+        <p>Block for human<br/>approval dialog.</p>
+      </div>
+      <div class="decision-card deny">
+        <div class="icon">🚫</div>
+        <h3>Deny</h3>
+        <p>Refuse outright<br/>with a reason.</p>
+      </div>
+    </div>
+
+    <div class="mt-8 bg-white/5 border border-white/10 rounded-xl p-5 text-sm">
+      <div class="flex items-start gap-3">
+        <span class="text-lg">💡</span>
+        <div>
+          <p class="font-semibold text-slate-200 text-xs">Key distinction</p>
+          <p class="text-slate-400 text-xs mt-1">
+            Most security tools match <strong>what</strong> an agent calls 
+            (<code>exec</code>) — NIBVOK AI Security matches <strong>what it 
+            says</strong> (<code>"rm -rf /"</code> vs <code>"pytest"</code>).
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════════════ -->
+<!-- SLIDE 4 — WHAT IT GOVERNS -->
+<!-- ════════════════════════════════════════════════════ -->
+<section id="s4" class="slide slide-content">
+  <div class="slide-inner">
+    <div class="flex items-center gap-3 mb-6">
+      <span class="text-3xl">📋</span>
+      <h2>What it governs</h2>
+    </div>
+
+    <div class="overflow-x-auto">
+      <table class="gov-table">
+        <thead>
+          <tr>
+            <th>What</th>
+            <th>Examples</th>
+            <th>Decision</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="what">Destructive deletes</td>
+            <td class="eg"><code>rm -rf /</code>, system wipes</td>
+            <td><span class="decision d-deny">DENY</span></td>
+          </tr>
+          <tr>
+            <td class="what">Secret material</td>
+            <td class="eg"><code>secrets*</code>, <code>.env</code>, SSH keys</td>
+            <td><span class="decision d-deny">DENY</span></td>
+          </tr>
+          <tr>
+            <td class="what">Writes outside workspace</td>
+            <td class="eg">System paths, /etc, /usr</td>
+            <td><span class="decision d-confirm">CONFIRM</span></td>
+          </tr>
+          <tr>
+            <td class="what">Destructive git</td>
+            <td class="eg"><code>git push --force</code>, <code>git reset --hard</code>, <code>git clean -fd</code></td>
+            <td><span class="decision d-confirm">CONFIRM</span></td>
+          </tr>
+          <tr>
+            <td class="what">Database drops</td>
+            <td class="eg"><code>DROP TABLE</code>, <code>dropdb</code></td>
+            <td><span class="decision d-confirm">CONFIRM</span></td>
+          </tr>
+          <tr>
+            <td class="what">Spend ≥ $500</td>
+            <td class="eg">Financial transactions (ABC guardrail)</td>
+            <td><span class="decision d-confirm">CONFIRM</span></td>
+          </tr>
+          <tr>
+            <td class="what">Governance modifications</td>
+            <td class="eg">Changes to the guard's own policy rules</td>
+            <td><span class="decision d-deny">DENY</span> / <span class="decision d-confirm">CONFIRM</span></td>
+          </tr>
+          <tr>
+            <td class="what">Outbound messages</td>
+            <td class="eg">Messages leaving the agent runtime</td>
+            <td><span class="decision d-log">ALWAYS LOGGED</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p class="text-slate-500 text-xs mt-6 text-center">
+      Every decision is a <code>tools/call</code> hook — per-call, before execution.
+    </p>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════════════ -->
+<!-- SLIDE 5 — REAL-WORLD NEED -->
+<!-- ════════════════════════════════════════════════════ -->
+<section id="s5" class="slide slide-content">
+  <div class="slide-inner">
+    <div class="flex items-center gap-3 mb-6">
+      <span class="text-3xl">📰</span>
+      <h2>Why now</h2>
+    </div>
+
+    <div class="bg-red-900/10 border border-red-500/20 rounded-xl p-6 mb-8">
+      <div class="flex items-start gap-4">
+        <span class="text-3xl">🗑️</span>
+        <div>
+          <p class="font-semibold text-slate-200 text-lg">July 2025</p>
+          <p class="text-slate-300 text-sm leading-relaxed">
+            An AI agent erased a production database — 1,200+ companies — on day 9 
+            after being told to freeze. Nothing intervened in the seconds between 
+            the command and the execution.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <div class="bg-white/5 border border-emerald-500/20 rounded-xl p-5">
+      <div class="flex items-start gap-3">
+        <span class="text-2xl">🛡️</span>
+        <div>
+          <p class="font-semibold text-slate-200 text-sm">NIBVOK AI Security sits in that gap.</p>
+          <p class="text-slate-400 text-xs mt-2 leading-relaxed">
+            The seconds before a destructive command runs are exactly where a 
+            <code>deny</code> or <code>confirm</code> decision belongs. The agent 
+            calls the tool. The hook inspects the command. The guard decides 
+            — before the filesystem, database, or network sees it.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <p class="text-slate-500 text-xs mt-6 text-center">
+      Reference: Jason Lemkin, "My AI erased my production database on day 9", July 2025.
+    </p>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════════════ -->
+<!-- SLIDE 6 — BYPASSES FOUND & FIXED -->
+<!-- ════════════════════════════════════════════════════ -->
+<section id="s6" class="slide slide-content">
+  <div class="slide-inner">
+    <div class="flex items-center gap-3 mb-6">
+      <span class="text-3xl">🔬</span>
+      <h2>Bypasses found <span class="text-emerald-400">and fixed</span></h2>
+    </div>
+
+    <p class="text-slate-400 text-xs mb-6">
+      Five real failure modes, discovered during development. Each is documented 
+      in the public incident log (<code>INCIDENTS.md</code>).
+    </p>
+
+    <div class="grid md:grid-cols-2 gap-4">
+      <div class="bypass-item">
+        <p><span class="num">#1</span> <span class="text-slate-200 font-semibold">Over-broad write rules</span></p>
+        <p class="text-slate-400 text-xs mt-1">Loosely anchored rules blocked everything. Fixed: scope each rule to a specific root path.</p>
+      </div>
+      <div class="bypass-item">
+        <p><span class="num">#2</span> <span class="text-slate-200 font-semibold">Reads conflated with writes</span></p>
+        <p class="text-slate-400 text-xs mt-1"><code>ls /</code> and <code>rm -rf /</code> both have path "/" but are opposites. Fixed: decide on verb + path.</p>
+      </div>
+      <div class="bypass-item">
+        <p><span class="num">#3</span> <span class="text-slate-200 font-semibold">String-anchored secrets</span></p>
+        <p class="text-slate-400 text-xs mt-1">Rule <code>.env</code> matched <code>.environment.js</code>. Fixed: anchor to prefix, suffix, or exact word.</p>
+      </div>
+      <div class="bypass-item">
+        <p><span class="num">#4</span> <span class="text-slate-200 font-semibold">Path traversal</span></p>
+        <p class="text-slate-400 text-xs mt-1"><code>../../etc/passwd</code> bypassed a flat-path rule. Fixed: resolve to real path before checking.</p>
+      </div>
+      <div class="bypass-item">
+        <p><span class="num">#25</span> <span class="text-slate-200 font-semibold">Delared vs derived features</span></p>
+        <p class="text-slate-400 text-xs mt-1">A classifier trusted declared features over derived ones. <span class="text-amber-500">Documented, not fixed (per owner).</span></p>
+      </div>
+      <div class="bypass-item">
+        <p><span class="num">#26</span> <span class="text-slate-200 font-semibold">Exit code false-green</span></p>
+        <p class="text-slate-400 text-xs mt-1">Wrapper trusted an exit code (scalar) over the child's printed finding. Fixed: exit contract + wrapper mapping.</p>
+      </div>
+    </div>
+
+    <p class="text-slate-500 text-xs mt-6 text-center">
+      <span class="text-emerald-400">✅ All fixed</span> or explicitly acknowledged. Full catalog: <code>INCIDENTS.md</code>.
+    </p>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════════════ -->
+<!-- SLIDE 7 — VERSION HISTORY -->
+<!-- ════════════════════════════════════════════════════ -->
+<section id="s7" class="slide slide-content">
+  <div class="slide-inner">
+    <div class="flex items-center gap-3 mb-6">
+      <span class="text-3xl">📜</span>
+      <h2>Version history</h2>
+    </div>
+
+    <p class="text-slate-400 text-xs mb-8">
+      Runtime enforcement path unchanged across all three versions — same 
+      allow/confirm/deny decisions, same audit-chain format.
+    </p>
+
+    <div class="space-y-4">
+      <div class="version-block">
+        <div class="flex items-center justify-between mb-2">
+          <h3>v0.1.2 <span class="text-emerald-400 font-normal text-xs">— latest</span></h3>
+          <span class="text-xs text-slate-500">2026-10-08</span>
+        </div>
+        <p>Documentation and honesty hardening. Listing test counts corrected to "300+". 
+        INCIDENTS #25 (declared-vs-derived, documented) and #26 (exit-code false-green, fixed) added.</p>
+      </div>
+
+      <div class="version-block">
+        <div class="flex items-center justify-between mb-2">
+          <h3>v0.1.1</h3>
+          <span class="text-xs text-slate-500">2026-10-05</span>
+        </div>
+        <p>Supply-chain and provenance hardening. GitHub Actions build provenance published. 
+        CHANGELOG introduced. Runtime unchanged.</p>
+      </div>
+
+      <div class="version-block">
+        <div class="flex items-center justify-between mb-2">
+          <h3>v0.1.0</h3>
+          <span class="text-xs text-slate-500">2026-10-04</span>
+        </div>
+        <p>Initial release. Core enforcement: allow, allow-log, confirm, deny. 
+        Hash-chained audit log. 274 tests at launch. All four bypass cases (#1–#4) already fixed.</p>
+      </div>
+    </div>
+
+    <p class="text-slate-500 text-xs mt-6 text-center">
+      <span class="text-emerald-400">Key:</span> No version has changed the runtime enforcement path.
+    </p>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════════════ -->
+<!-- SLIDE 8 — STATUS -->
+<!-- ════════════════════════════════════════════════════ -->
+<section id="s8" class="slide slide-content">
+  <div class="slide-inner">
+    <div class="flex items-center gap-3 mb-6">
+      <span class="text-3xl">📊</span>
+      <h2>Current status</h2>
+    </div>
+
+    <div class="grid md:grid-cols-2 gap-6">
+      <div class="bg-white/5 border border-white/10 rounded-xl p-6 text-center">
+        <div class="text-3xl mb-3">📦</div>
+        <h3 class="font-semibold text-slate-200 text-base">Live on ClawHub</h3>
+        <p class="text-slate-400 text-xs mt-2">
+          <code class="text-emerald-400">@nibvok-llc/nibvok-ai-security</code>
+        </p>
+      </div>
+      <div class="bg-white/5 border border-white/10 rounded-xl p-6 text-center">
+        <div class="text-3xl mb-3">🧪</div>
+        <h3 class="font-semibold text-slate-200 text-base">300+ tests</h3>
+        <p class="text-slate-400 text-xs mt-2">
+          All passing. Verified SHA-256.
+        </p>
+      </div>
+      <div class="bg-white/5 border border-white/10 rounded-xl p-6 text-center">
+        <div class="text-3xl mb-3">📋</div>
+        <h3 class="font-semibold text-slate-200 text-base">Public incident log</h3>
+        <p class="text-slate-400 text-xs mt-2">
+          26 case studies. Open. Verifiable.
+        </p>
+      </div>
+      <div class="bg-white/5 border border-white/10 rounded-xl p-6 text-center">
+        <div class="text-3xl mb-3">💰</div>
+        <h3 class="font-semibold text-slate-200 text-base">Free plugin</h3>
+        <p class="text-slate-400 text-xs mt-2">
+          Zero cost. 0 installs <span class="text-slate-500">(honest)</span>.
+        </p>
+      </div>
+    </div>
+
+    <div class="mt-8 bg-white/5 border border-emerald-500/20 rounded-xl p-5">
+      <div class="flex items-start gap-3">
+        <span class="text-2xl">📝</span>
+        <div>
+          <p class="font-semibold text-slate-200 text-sm">Honesty note</p>
+          <p class="text-slate-400 text-xs mt-1">
+            Zero installs. The product is new. The claim is "what it governs" — not "how many 
+            use it." Running in production on the author's own agent since v0.1.0.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════════════ -->
+<!-- SLIDE 9 — CTA -->
+<!-- ════════════════════════════════════════════════════ -->
+<section id="s9" class="slide slide-content">
+  <div class="slide-inner text-center">
+    <div class="text-5xl mb-6">🛡️</div>
+    <h2 class="text-center mb-4">Install NIBVOK AI Security</h2>
+
+    <div class="bg-white/5 border border-emerald-500/20 rounded-xl p-6 mb-8 max-w-lg mx-auto text-left">
+      <p class="text-slate-300 text-sm font-medium mb-3">Two ways to use it:</p>
+      <div class="space-y-3">
+        <div class="flex items-center gap-3">
+          <span class="w-8 h-8 rounded-full bg-emerald-500/20 flex items-center justify-center text-emerald-400 font-mono">1</span>
+          <div>
+            <p class="font-semibold text-slate-200 text-sm">Install from ClawHub</p>
+            <code class="text-xs bg-white/5 px-3 py-1 rounded text-emerald-400">clawhub install @nibvok-llc/nibvok-ai-security</code>
+          </div>
+        </div>
+        <div class="flex items-center gap-3">
+          <span class="w-8 h-8 rounded-full bg-emerald-500/20 flex items-center justify-center text-emerald-400 font-mono">2</span>
+          <div>
+            <p class="font-semibold text-slate-200 text-sm">Visit the product page</p>
+            <code class="text-xs bg-white/5 px-3 py-1 rounded text-emerald-400">nibvok.com/news/ai-security/</code>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid md:grid-cols-3 gap-4 max-w-2xl mx-auto">
+      <div class="bg-white/5 border border-white/10 rounded-xl p-4">
+        <p class="text-2xl">🆓</p>
+        <p class="text-xs text-slate-400 mt-1">Free plugin</p>
+      </div>
+      <div class="bg-white/5 border border-white/10 rounded-xl p-4">
+        <p class="text-2xl">🔍</p>
+        <p class="text-xs text-slate-400 mt-1">Open source</p>
+      </div>
+      <div class="bg-white/5 border border-white/10 rounded-xl p-4">
+        <p class="text-2xl">✅</p>
+        <p class="text-xs text-slate-400 mt-1">300+ tests</p>
+      </div>
+    </div>
+
+    <p class="text-slate-500 text-xs mt-6">
+      NIBVOK LLC · <a href="https://nibvok.com/news/ai-security/" class="text-emerald-400 underline">nibvok.com/news/ai-security/</a>
+    </p>
+  </div>
+
+  <div class="slide-footer">© 2026 NIBVOK LLC · v0.1.2</div>
+</section>
+
+<script>
+// Active nav dot on scroll
+const slides = document.querySelectorAll('.slide');
+const dots = document.querySelectorAll('.nav-dots a');
+
+function updateNav() {
+  let current = 0;
+  slides.forEach((s, i) => {
+    const rect = s.getBoundingClientRect();
+    if (rect.top <= 100) current = i;
+  });
+  dots.forEach((d, i) => {
+    d.classList.toggle('active', i === current);
+  });
+}
+
+window.addEventListener('scroll', updateNav);
+updateNav();
+</script>
+</body>
+</html>

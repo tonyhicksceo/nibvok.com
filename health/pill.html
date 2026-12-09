@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Agent Battery</title>
+<link rel="canonical" href="https://nibvok.com/health/pill.html" />
+<meta name="description" content="NIBVOK — Agent Battery. AI governance, security, and creator tools." />
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background: transparent;
+    color: #e2e8f0;
+    padding: 4px;
+  }
+  .pill {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: #1e293b;
+    border-radius: 30px;
+    padding: 8px 18px 8px 12px;
+    border: 1px solid #334155;
+    width: fit-content;
+  }
+  .battery-icon { font-size: 1.2rem; }
+  .agent-name { font-weight: 700; font-size: 0.95rem; }
+  .status-dot {
+    width: 10px; height: 10px;
+    border-radius: 50%;
+    display: inline-block;
+  }
+  .dot-full { background: #16a34a; }
+  .dot-threeq { background: #22c55e; }
+  .dot-half { background: #eab308; }
+  .dot-low { background: #ef4444; }
+  .dot-dead { background: #6b7280; }
+  .mini-bar {
+    width: 60px; height: 10px;
+    background: #334155;
+    border-radius: 5px;
+    overflow: hidden;
+    display: inline-block;
+    vertical-align: middle;
+  }
+  .mini-fill {
+    height: 100%;
+    border-radius: 5px;
+    transition: width 0.3s;
+  }
+  .label {
+    font-size: 0.7rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+  .ts {
+    font-size: 0.6rem;
+    color: #475569;
+    margin-left: auto;
+  }
+  .error {
+    color: #ef4444;
+    font-size: 0.8rem;
+    padding: 8px;
+  }
+  .loading {
+    color: #94a3b8;
+    font-size: 0.8rem;
+    padding: 8px;
+  }
+</style>
+<script src="/js/nav-inject.js" defer></script>
+</head>
+<body>
+<div id="app" class="loading">Loading battery…</div>
+<script>
+// Load battery data from the JSON snapshot (or generate inline)
+async function loadBattery() {
+  const params = new URLSearchParams(window.location.search);
+  const agent = params.get('agent') || 'unknown';
+  
+  try {
+    // Try to load the full battery data
+    const resp = await fetch('/health/battery-meter.html');
+    const html = await resp.text();
+    
+    // Parse agent info from the HTML
+    const parser = new DOMParser();
+    const doc = parser.parseFromString(html, 'text/html');
+    
+    // Find the agent's row
+    const rows = doc.querySelectorAll('.agent-row');
+    let found = null;
+    
+    for (const row of rows) {
+      const nameEl = row.querySelector('.agent-label');
+      if (nameEl && nameEl.textContent.trim() === agent) {
+        found = row;
+        break;
+      }
+    }
+    
+    if (!found) {
+      // Agent not found - show minimal view
+      document.getElementById('app').innerHTML = `
+        <div class="pill" style="border-left: 6px solid #6b7280">
+          <span class="battery-icon">⚫</span>
+          <span class="agent-name">${agent}</span>
+          <span class="label" style="color:#000000">UNKNOWN</span>
+          <span class="ts">no data</span>
+        </div>`;
+      return;
+    }
+    
+    // Extract battery info
+    const iconEl = found.querySelector('.battery-icon');
+    const labelEl = found.querySelector('.battery-label');
+    const dotEl = found.querySelector('.dot');
+    const statusText = found.querySelector('.quick-status')?.textContent?.trim() || '';
+    const barEl = found.querySelector('.battery-bar');
+    const barContainer = found.querySelector('.battery-bar-container');
+    
+    const icon = iconEl?.textContent || '⚫';
+    const label = labelEl?.textContent || 'UNKNOWN';
+    const fill = barEl?.style?.width || '0%';
+    const color = barEl?.style?.background || '#6b7280';
+    const status = statusText.split(/\s+/)[0] || 'DORMANT';
+    const title = barContainer?.getAttribute('title') || '0%';
+    
+    // Determine dot class
+    let dotClass = 'dot-dead';
+    if (label === 'FULL') dotClass = 'dot-full';
+    else if (label === 'THREE-QUARTERS') dotClass = 'dot-threeq';
+    else if (label === 'HALF') dotClass = 'dot-half';
+    else if (label === 'LOW') dotClass = 'dot-low';
+    
+    document.getElementById('app').innerHTML = `
+      <div class="pill" style="border-left: 6px solid ${color}">
+        <span class="battery-icon">${icon}</span>
+        <span class="status-dot ${dotClass}"></span>
+        <span class="agent-name">${agent}</span>
+        <div class="mini-bar">
+          <div class="mini-fill" style="width:${fill};background:${color}"></div>
+        </div>
+        <span class="label" style="color:${color}">${label}</span>
+        <span class="ts" title="${title}">${new Date().toLocaleTimeString()}</span>
+      </div>`;
+      
+  } catch (e) {
+    document.getElementById('app').innerHTML = `
+      <div class="pill" style="border-left: 6px solid #ef4444">
+        <span class="battery-icon">⚠️</span>
+        <span class="agent-name">${agent}</span>
+        <span class="label" style="color:#ef4444">ERROR</span>
+      </div>`;
+  }
+}
+
+loadBattery();
+// Auto-refresh every 5 minutes
+setInterval(loadBattery, 300000);
+</script>
+</body>
+</html>

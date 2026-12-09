@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<script src="/js/load-nav.js"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Payment received — NIBVOK</title>
+<link rel="canonical" href="https://nibvok.com/pages/checkout-success.html" />
+  <meta name="description" content="Payment successful. Your NIBVOK plan is active — start creating and growing today." />
+<link rel="icon" href="../favicon.ico" sizes="any" />
+<link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+<link rel="apple-touch-icon" href="../apple-touch-icon.png" />
+<link rel="stylesheet" href="../css/nibvok-theme.css" />
+<style>
+  body{font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;
+       background:var(--nv-surface);color:var(--nv-text);line-height:1.6;margin:0;
+       -webkit-font-smoothing:antialiased}
+  .wrap{max-width:620px;margin:0 auto;padding:72px 24px}
+  .badge{width:64px;height:64px;border-radius:0;background:var(--nv-success-soft);color:var(--nv-success);
+         display:flex;align-items:center;justify-content:center;font-size:2rem;font-weight:900;margin-bottom:24px}
+  .badge.pending{background:var(--nv-accent-soft);color:var(--nv-accent)}
+  .badge.problem{background:#fdeceb;color:#b3261e}
+  h1{font-size:clamp(1.7rem,4vw,2.3rem);font-weight:800;letter-spacing:-.02em;margin:0 0 12px}
+  p.lead{color:var(--nv-body);margin:0 0 28px}
+  .panel{border:1px solid var(--nv-line);background:var(--nv-surface);padding:24px;margin-bottom:24px}
+  .panel h2{font-family:var(--nv-font-mono);font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;
+            color:var(--nv-accent);margin:0 0 16px;font-weight:700}
+  table{width:100%;border-collapse:collapse;font-size:.94rem}
+  th,td{text-align:left;padding:8px 0;vertical-align:top;border-bottom:1px solid var(--nv-line)}
+  th{color:var(--nv-body);font-weight:500;width:42%;padding-right:16px}
+  tr:last-child th,tr:last-child td{border-bottom:none}
+  .mono{font-family:var(--nv-font-mono);font-size:.86rem;word-break:break-all}
+  .actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:8px}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:14px 26px;
+       font-family:var(--nv-font-mono);font-weight:700;font-size:.92rem;letter-spacing:.02em;
+       text-transform:uppercase;text-decoration:none;cursor:pointer;border:1px solid transparent}
+  .btn-primary{background:var(--nv-accent);color:#fff}
+  .btn-secondary{background:transparent;color:var(--nv-text);border-color:var(--nv-line)}
+  .muted{color:var(--nv-body);font-size:.9rem}
+  .hide{display:none}
+  ul.items{margin:0;padding-left:18px}
+  /* Upsell panel */
+  .upsell-card{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 20px;
+    border:1px solid var(--nv-line);border-radius:8px;margin-bottom:12px;
+    transition:border-color .15s,box-shadow .15s}
+  .upsell-card:hover{border-color:var(--nv-accent);box-shadow:0 2px 12px rgba(48,52,244,.08)}
+  .upsell-card .info{flex:1}
+  .upsell-card .name{font-weight:700;font-size:1.1rem;margin:0 0 2px}
+  .upsell-card .pitch{color:var(--nv-body);font-size:.88rem;margin:0}
+  .upsell-card .price{font-weight:800;font-size:1.2rem;white-space:nowrap}
+  .upsell-card .price small{font-weight:400;font-size:.78rem;color:var(--nv-body)}
+  .upsell-card .btn{flex-shrink:0}
+</style>
+  <meta name="robots" content="noindex, nofollow" />
+<link rel="stylesheet" href="../css/nibvok-topbar.css" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="NIBVOK" />
+  <meta property="og:title" content="Payment received — NIBVOK" />
+  <meta property="og:description" content="Payment successful. Your NIBVOK plan is active — start creating and growing today." />
+  <meta property="og:url" content="https://nibvok.com/pages/checkout-success.html" />
+  <meta property="og:image" content="https://nibvok.com/assets/brand/og-card.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="NIBVOK" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Payment received — NIBVOK" />
+  <meta name="twitter:description" content="Payment successful. Your NIBVOK plan is active — start creating and growing today." />
+  <meta name="twitter:image" content="https://nibvok.com/assets/brand/og-card.png" />
+  <link rel="manifest" href="../site.webmanifest" />
+  <link src="https://cdn.tailwindcss.com?plugins=forms,typography" />
+<link rel="stylesheet" href="../assets/css/styles.css" />
+<style>
+.nav-header{background:#ffffff;border-bottom:1px solid #e2e8f0}
+.nav-link{color:#4f46e5!important}
+.nav-link:hover{color:#3730a3!important;background:rgba(79,70,229,.08)}
+.nav-link-home{background:#4f46e5;color:#ffffff!important}
+.nav-link-home:hover{background:#3730a3}
+.btn-nav-ghost{color:#000000!important;border:1px solid #e2e8f0}
+.btn-nav-ghost:hover{color:#4f46e5!important;border-color:#4f46e5}
+.product-dd-wrap{position:relative}
+.nav-dd-panel{display:none;position:absolute;top:calc(100% + 10px);left:50%;transform:translateX(-50%);min-width:580px;background:#ffffff;border:1px solid #e2e8f0;border-radius:16px;padding:14px 16px;box-shadow:0 8px 30px rgba(0,0,0,.12);z-index:999}
+.nav-dd-panel.is-open{display:grid;grid-template-columns:1fr 1fr;gap:10px 16px}
+.nav-dd-panel.show{display:grid;grid-template-columns:1fr 1fr;gap:10px 16px}
+.product-dd-panel{color:#000000!important;font-size:14px!important}
+.product-dd-panel.show{display:grid;grid-template-columns:1fr 1fr;gap:10px 16px}
+.dd-grid{display:flex;gap:10px 16px;flex-direction:row}
+.dd-col{flex:1}
+.product-dd-panel .nav-dd-item{color:#4f46e5!important;font-size:14px!important;font-weight:400!important;line-height:1.5;padding:7px 12px;white-space:nowrap}
+.product-dd-panel .nav-dd-item:hover{color:#4f46e5!important;background:rgba(79,70,229,.06)}
+.product-dd-panel .nav-dd-num{background:rgba(79,70,229,.08);color:#818cf8;font-size:12px!important}
+.product-dd-panel .nav-dd-item:hover .nav-dd-num{background:#4f46e5;color:#ffffff!important}
+.product-dd-overlay{display:none;position:fixed;inset:0;z-index:998}
+.product-dd-overlay.show{display:block}
+</style><script src="/js/nav-inject.js" defer></script>
+</head>
+<body style="padding-top:120px">
+<div class="announce">
+    <!-- removed -->
+  </div>
+
+  <header class="nav">
+    <a class="brand" href="#top">
+      <span class="mark" aria-hidden="true"></span>
+      NIBVOK
+    </a>
+    <div class="nav-cta">
+      <a class="btn light" href="#install">Free install</a>
+      <a class="btn dark" href="#demo">Get a demo</a>
+    </div>
+    <button class="burger" id="burger" aria-label="Open menu">Menu</button>
+  </header>
+
+<div class="wrap">
+  <div class="badge pending" id="badge">…</div>
+  <h1 id="heading">Confirming your payment…</h1>
+  <p class="lead" id="lead">One moment while we check your order with the payment provider.</p>
+
+  <div class="panel hide" id="panel">
+    <h2>Your order</h2>
+    <table>
+      <tbody id="rows"></tbody>
+    </table>
+    <ul class="items" id="items"></ul>
+  </div>
+
+  <div class="panel hide" id="problemPanel">
+    <h2>What to do next</h2>
+    <p class="muted" id="problemText"></p>
+  </div>
+
+  <!-- Upsell panel (shown after successful payment) -->
+  <div class="panel hide" id="upsellPanel">
+    <h2>You may also like</h2>
+    <div id="upsellCards"></div>
+  </div>
+
+  <div class="actions">
+    <a class="btn btn-primary" href="/my.html">View my downloads</a>
+    <a class="btn btn-secondary" href="/pages/ai-store.html">Back to the store</a>
+    <a class="btn btn-secondary" href="/pages/contact.html">Contact support</a>
+  </div>
+  <p class="muted" style="margin-top:24px" id="supportNote">
+    Keep this page or your Stripe receipt as proof of purchase. If anything looks wrong,
+    contact support with the session reference below.
+  </p>
+  <p class="muted mono hide" id="sessionRef"></p>
+</div>
+
+<script>
+/* This page is reachable by anyone holding the (unguessable) Stripe session id,
+   so it only ever asks the API about the ONE session in the URL — it cannot be
+   used to enumerate other orders. */
+(function(){
+  var params = new URLSearchParams(window.location.search);
+  var sessionId = params.get("session_id") || "";
+  var badge = document.getElementById("badge");
+  var heading = document.getElementById("heading");
+  var lead = document.getElementById("lead");
+  var panel = document.getElementById("panel");
+  var problemPanel = document.getElementById("problemPanel");
+  var problemText = document.getElementById("problemText");
+  var upsellPanel = document.getElementById("upsellPanel");
+  var upsellCards = document.getElementById("upsellCards");
+  var sessionRef = document.getElementById("sessionRef");
+  if(sessionId){ sessionRef.textContent = "Session reference: " + sessionId; sessionRef.classList.remove("hide"); }
+
+  function esc(s){ return String(s == null ? "" : s).replace(/[&<>"']/g, function(c){
+    return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
+
+  function paid(){
+    badge.className = "badge";
+    badge.textContent = "✓";
+    heading.textContent = "Thank you — your payment is confirmed.";
+    lead.textContent = "Your order went through. Your download link and receipt are on the way to your inbox.";
+  }
+
+  function renderUpsells(upsells){
+    if(!upsells || !upsells.length) return;
+    upsellCards.innerHTML = upsells.map(function(u){
+      return '<div class="upsell-card">' +
+        '<div class="info">' +
+          '<div class="name">' + esc(u.name) + '</div>' +
+          '<p class="pitch">' + esc(u.pitch) + '</p>' +
+        '</div>' +
+        '<div class="price">$' + esc(u.price) + '<small>' + esc(u.frequency || "") + '</small></div>' +
+        '<a class="btn btn-primary" href="' + esc(u.url) + '">Upgrade</a>' +
+      '</div>';
+    }).join("");
+    upsellPanel.classList.remove("hide");
+  }
+
+  function pendingOpen(){
+    badge.className = "badge pending";
+    badge.textContent = "…";
+    heading.textContent = "Your checkout is not finished yet.";
+    lead.textContent = "This session is still open — no payment has been taken yet. " +
+                       "If you meant to buy this, you can start again from the store.";
+  }
+
+  function showProblem(msg){
+    badge.className = "badge problem";
+    badge.textContent = "!";
+    heading.textContent = "We could not confirm this payment yet.";
+    lead.textContent = "Your browser may have landed here before the payment fully settled.";
+    problemPanel.classList.remove("hide");
+    problemText.textContent = msg || "If you were charged, nothing is lost — contact support with the session reference below and we will sort it out.";
+  }
+
+  /* Order details only. The heading/badge stay whatever the caller set, so an
+     UNPAID session can never render under a "payment confirmed" heading. */
+  function renderOrder(d){
+    var rows = [];
+    if(d.email) rows.push(["Email", esc(d.email)]);
+    if(d.amount_display) rows.push(["Amount", esc(d.amount_display)]);
+    if(d.items && d.items.length){
+      rows.push(["Items", d.items.map(function(i){
+        return esc(i.description || d.price_key || "Order item") + (i.quantity > 1 ? " × " + esc(i.quantity) : "");
+      }).join("<br>")]);
+    } else if(d.price_key){
+      rows.push(["Items", esc(d.price_key)]);
+    }
+    rows.push(["Payment status", esc(d.payment_status || "unknown")]);
+    document.getElementById("rows").innerHTML = rows.map(function(r){
+      return "<tr><th>" + r[0] + "</th><td>" + r[1] + "</td></tr>";
+    }).join("");
+    panel.classList.remove("hide");
+  }
+
+  if(!sessionId){
+    badge.className = "badge pending";
+    badge.textContent = "?";
+    heading.textContent = "Payment received — check your email.";
+    lead.textContent = "This page arrived without an order reference, so we cannot show the details here. " +
+                       "Your Stripe receipt is the record of your purchase.";
+    return;
+  }
+
+  fetch("/api/payments/session/" + encodeURIComponent(sessionId), {headers:{"Accept":"application/json"}})
+    .then(function(r){ return r.json().then(function(j){ return {ok:r.ok, body:j}; }) .catch(function(){ return {ok:r.ok, body:null}; }); })
+    .then(function(res){
+      var d = res.body || {};
+      if(!res.ok || !d.session_id){
+        showProblem(d.detail || d.error || "The payment provider could not confirm this session.");
+        return;
+      }
+      if(d.payment_status === "paid" || d.payment_status === "no_payment_required"){
+        paid();
+        renderOrder(d);
+        renderUpsells(d.upsells);
+      } else if(d.status === "open"){
+        pendingOpen();
+        renderOrder(d);
+      } else {
+        showProblem("This session has status \"" + (d.status || "unknown") + "\".");
+      }
+    })
+    .catch(function(){ showProblem("We could not reach the payment service from your browser."); });
+})();
+</script>
+<script src="../js/nibvok-topbar.js" defer></script>
+
+<script>
+(function(){ if(document.querySelector(".product-dd-wrap")){
+  var dd=document.querySelectorAll(".product-dd-wrap");
+  dd.forEach(function(w){
+    var label=w.querySelector(".dd-label"), panel=w.querySelector(".product-dd-panel"), overlay=w.querySelector(".product-dd-overlay");
+    if(!label||!panel) return;
+    function show(){ panel.classList.add("show"); if(overlay) overlay.classList.add("show"); }
+    function hide(){ panel.classList.remove("show"); if(overlay) overlay.classList.remove("show"); }
+    label.addEventListener("click",function(e){ e.preventDefault();
+      if(panel.classList.contains("show")){ hide(); }else{ show(); }
+    });
+        w.addEventListener("mouseleave",function(e){ setTimeout(function(){
+      var hover=w.matches(":hover"); if(!hover) hide();
+    },150); });
+    if(overlay) overlay.addEventListener("click",hide);
+  });
+  document.addEventListener("click",function(e){
+    var t=e.target; var inDropdown=false;
+    dd.forEach(function(w){ if(w.contains(t)) inDropdown=true; });
+    if(!inDropdown) dd.forEach(function(w){
+      var p=w.querySelector(".product-dd-panel");
+      if(p) p.classList.remove("show");
+      var o=w.querySelector(".product-dd-overlay");
+      if(o) o.classList.remove("show");
+    });
+  });
+}}());
+
+
+<script>
+document.querySelectorAll(".drop > button").forEach(function(btn) {
+  btn.addEventListener("pointerdown", function(e) {
+    var menu = this.parentElement.querySelector(".menu");
+    if (!menu) return;
+    document.querySelectorAll(".drop .menu").forEach(function(m) {
+      if (m !== menu && m.style.display === "grid") m.style.display = "";
+    });
+    menu.style.display = (menu.style.display === "grid") ? "" : "grid";
+    e.preventDefault();
+  });
+});
+document.addEventListener("pointerdown", function(e) {
+  if (!e.target.closest(".drop")) {
+    document.querySelectorAll(".drop .menu").forEach(function(m) {
+      m.style.display = "";
+    });
+  }
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1"><title>Zero to Getting Paid in 30 Days — Purchase</title>
+<link rel="canonical" href="https://nibvok.com/purchase/zero-to-getting-paid.html" />
+<meta name="description" content="NIBVOK — Zero to Getting Paid in 30 Days — Purchase. AI security and governance for autonomous agents. Purchase and download." />
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,sans-serif;background:#faf6ee;color:#000000;margin:0;padding:0 1rem 2rem}
+.card{background:#e8e4d8;padding:3rem;border-radius:12px;max-width:520px;width:100%;margin:0 auto;border:1px solid #1e293b;text-align:center}
+h1{font-size:1.4rem;margin-bottom:.5rem;color:#000000}
+.price{font-size:2rem;font-weight:700;color:#2563eb;margin:1rem 0}
+.desc{color:#000000;font-size:.9rem;line-height:1.5;margin-bottom:1.5rem}
+.btn{width:100%;padding:.85rem;border-radius:8px;border:none;background:#2563eb;color:#fff;font-size:1rem;font-weight:600;cursor:pointer;transition:background .2s}
+.btn:hover{background:#3b82f6}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.status{color:#000000;font-size:.85rem;margin-top:1rem;min-height:1.5rem}
+.back{display:inline-block;margin-top:1.5rem;color:#000000;font-size:.85rem;text-decoration:none}
+.back:hover{color:#000000}
+</style><script src="/js/nav-inject.js" defer></script>
+</head>
+<body>
+<div class="card">
+<h1>Zero to Getting Paid in 30 Days</h1>
+<p class="desc">A surgical 3-phase execution engine for digital operators</p>
+<div class="price">$5.99</div>
+<p class="desc" style="font-size:.8rem;color:#000000">Secure payment via Stripe. PDF delivered immediately after purchase.</p>
+<div style="font-size:.7rem;color:#000000;margin-top:.75rem;text-align:center;line-height:1.6">
+  By purchasing you agree to the <a href="/pages/terms.html" style="color:#60a5fa">Terms of Service</a>
+  and <a href="/pages/privacy.html" style="color:#60a5fa">Privacy Policy</a>.
+  See <a href="/pages/refund.html" style="color:#60a5fa">Refund Policy</a>.
+</div>
+<button class="btn" id="buyBtn" onclick="buy()">Buy Now — $5.99</button>
+<div class="status" id="status"></div>
+<a href="/" class="back">← Back to homepage</a>
+</div>
+<script>
+function buy() {
+  const btn = document.getElementById('buyBtn');
+  const status = document.getElementById('status');
+  btn.disabled = true;
+  btn.textContent = 'Redirecting to Stripe...';
+  status.textContent = 'Creating checkout session...';
+  fetch('/api/create-checkout', {
+    method: 'POST',
+    headers: {'Content-Type': 'application/json'},
+    body: JSON.stringify({product_id: 'book_zero-to-getting-paid', price_key: 'book_zero-to-getting-paid'})
+  })
+  .then(r => r.json())
+  .then(d => {
+    if (d.url) { window.location.href = d.url; }
+    else { status.textContent = d.error || 'Checkout failed'; btn.disabled = false; btn.textContent = 'Try Again'; }
+  })
+  .catch(() => { status.textContent = 'Connection error'; btn.disabled = false; btn.textContent = 'Try Again'; });
+}
+</script>
+<script src="/js/nav-inject.js"></script>
+
+<!-- Product Disclaimer -->
+<div class="rounded-md bg-amber-50 border border-amber-200 p-3 mt-6"><p class="text-xs leading-relaxed text-amber-800"><strong>⚠️ Disclaimer:</strong> NIBVOK reduces the risk of agent errors. No security system is 100% effective. Deployers are responsible for supervision and compliance.</p></div>
+
+</body>
+</html>

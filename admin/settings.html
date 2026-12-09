@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>NIBVOK – Admin Settings</title>
+<link rel="canonical" href="https://nibvok.com/admin/settings.html" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="css/admin.css" />
+    <link rel="stylesheet" href="css/settings.css" />
+    <script>
+      document.documentElement.classList.toggle(
+        'dark',
+        window.matchMedia('(prefers-color-scheme: dark)').matches
+      );
+    </script>
+    <link rel="icon" href="../favicon.ico" sizes="any" />
+    <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+    <link rel="apple-touch-icon" href="../apple-touch-icon.png" />
+<link rel="stylesheet" href="../css/nibvok-theme.css" />
+<script src="/js/nav-inject.js" defer></script>
+</head>
+<body>
+
+    <!-- ============================================================
+    SIDEBAR
+    ============================================================ -->
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-brand">
+            <span class="ox">NIB</span><span class="eightyeight">VOK</span>
+            <span class="badge">ADMIN</span>
+        </div>
+
+        <ul class="sidebar-nav">
+            <li data-page="dashboard" onclick="window.location.href='index.html'">
+                <i class="fas fa-th-large"></i> Dashboard
+            </li>
+            <li data-page="testing" onclick="window.location.href='index.html#testing'">
+                <i class="fas fa-flask"></i> Testing Panel
+            </li>
+            <li data-page="users" onclick="window.location.href='users.html'">
+                <i class="fas fa-users"></i> Users
+            </li>
+            <li class="divider"></li>
+            <li data-page="products" onclick="window.location.href='products.html'">
+                <i class="fas fa-box"></i> Products
+            </li>
+            <li data-page="subscriptions" onclick="window.location.href='subscriptions.html'">
+                <i class="fas fa-credit-card"></i> Subscriptions
+            </li>
+            <li data-page="payments" onclick="window.location.href='payments.html'">
+                <i class="fas fa-dollar-sign"></i> Payments
+            </li>
+            <li class="divider"></li>
+            <li data-page="analytics" onclick="window.location.href='analytics.html'">
+                <i class="fas fa-chart-line"></i> Analytics
+            </li>
+            <li class="active" data-page="settings" onclick="window.location.href='settings.html'">
+                <i class="fas fa-cog"></i> Settings
+            </li>
+        </ul>
+
+        <div class="sidebar-footer">
+            <div class="user-card">
+                <div class="avatar">A</div>
+                <div>
+                    <span class="name">Alex Johnson</span>
+                    <span class="role">Super Admin</span>
+                </div>
+            </div>
+            <button class="logout-btn" onclick="confirmLogout()">
+                <i class="fas fa-sign-out-alt"></i> Logout
+            </button>
+        </div>
+    </aside>
+
+    <!-- ============================================================
+    MAIN CONTENT
+    ============================================================ -->
+    <main class="main-content">
+
+        <!-- TOP HEADER -->
+        <div class="top-header">
+            <div class="breadcrumb">
+                <i class="fas fa-cog"></i>
+                <span>/</span>
+                <span class="active">Settings</span>
+            </div>
+            <div class="header-actions">
+                <button onclick="window.location.reload()"><i class="fas fa-sync-alt"></i></button>
+                <button onclick="window.location.href='index.html'"><i class="fas fa-arrow-left"></i> Back</button>
+            </div>
+        </div>
+
+        <!-- ============================================================
+        GENERAL SETTINGS
+        ============================================================ -->
+        <div class="settings-section">
+            <div class="section-header">
+                <h2><i class="fas fa-globe"></i> General Settings</h2>
+                <span class="status active">● Live</span>
+            </div>
+
+            <div class="form-group">
+                <label>Site Name</label>
+                <input type="text" value="NIBVOK" />
+                <div class="help-text">This name appears in the browser tab and header</div>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Admin Email</label>
+                    <input type="email" value="admin@nibvok.com" />
+                </div>
+                <div class="form-group">
+                    <label>Support Email</label>
+                    <input type="email" value="data@nibvok.com" />
+                </div>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Site URL</label>
+                    <input type="url" value="https://nibvok.com" />
+                </div>
+                <div class="form-group">
+                    <label>Timezone</label>
+                    <select>
+                        <option>UTC-8:00 (Pacific Time)</option>
+                        <option selected>UTC-5:00 (Eastern Time)</option>
+                        <option>UTC+0:00 (GMT)</option>
+                        <option>UTC+1:00 (CET)</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>Maintenance Mode</label>
+                <div class="toggle-label">
+                    <div class="toggle-switch" id="maintenanceToggle" onclick="toggleSwitch('maintenanceToggle')">
+                        <div class="slider"></div>
+                    </div>
+                    <span>Enable maintenance mode (only admins can access)</span>
+                </div>
+            </div>
+
+            <button class="btn-save" onclick="saveSettings()"><i class="fas fa-save"></i> Save General Settings</button>
+        </div>
+
+        <!-- ============================================================
+        PRICING SETTINGS
+        ============================================================ -->
+        <div class="settings-section">
+            <div class="section-header">
+                <h2><i class="fas fa-tags"></i> Pricing Settings</h2>
+                <span class="status active">● Active</span>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Growth Plan ($/mo)</label>
+                    <input type="number" value="49" step="1" />
+                </div>
+                <div class="form-group">
+                    <label>Growth Plan Tokens</label>
+                    <input type="number" value="200" />
+                </div>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Scale Plan ($/mo)</label>
+                    <input type="number" value="97" step="1" />
+                </div>
+                <div class="form-group">
+                    <label>Scale Plan Tokens</label>
+                    <input type="number" value="500" />
+                </div>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Pro Plan ($/mo)</label>
+                    <input type="number" value="199" step="1" />
+                </div>
+                <div class="form-group">
+                    <label>Pro Plan Tokens</label>
+                    <input type="number" value="1500" />
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>Book Price ($)</label>
+                <input type="number" value="5.99" step="0.01" />
+            </div>
+
+            <button class="btn-save" onclick="saveSettings()"><i class="fas fa-save"></i> Save Pricing Settings</button>
+        </div>
+
+        <!-- ============================================================
+        API SETTINGS
+        ============================================================ -->
+        <div class="settings-section">
+            <div class="section-header">
+                <h2><i class="fas fa-key"></i> API Keys</h2>
+                <span class="status inactive">● Not Configured</span>
+            </div>
+
+            <div class="form-group">
+                <label>Stripe Secret Key</label>
+                <input type="password" value="" />
+                <div class="help-text">Get from <a href="https://dashboard.stripe.com/apikeys" target="_blank">Stripe Dashboard</a></div>
+            </div>
+
+            <div class="form-group">
+                <label>fal.ai API Key</label>
+                <input type="password" value="" />
+                <div class="help-text">Get from <a href="https://fal.ai/dashboard" target="_blank">fal.ai Dashboard</a></div>
+            </div>
+
+            <div class="form-group">
+                <label>Apify API Token</label>
+                <input type="password" value="" />
+                <div class="help-text">Get from <a href="https://console.apify.com/settings/integrations" target="_blank">Apify Console</a></div>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label>TikTok Client Key</label>
+                    <input type="password" value="" />
+                </div>
+                <div class="form-group">
+                    <label>TikTok Client Secret</label>
+                    <input type="password" value="" />
+                </div>
+            </div>
+
+            <button class="btn-save" onclick="saveSettings()"><i class="fas fa-save"></i> Save API Keys</button>
+        </div>
+
+        <!-- ============================================================
+        DANGER ZONE
+        ============================================================ -->
+        <div class="settings-section" style="border:2px solid var(--danger);">
+            <div class="section-header">
+                <h2><i class="fas fa-exclamation-triangle" style="color:var(--danger);"></i> Danger Zone</h2>
+                <span class="status inactive">● Requires Confirmation</span>
+            </div>
+
+            <p style="color:var(--gray); margin-bottom:16px;">These actions are irreversible. Please proceed with caution.</p>
+
+            <div style="display:flex; gap:12px; flex-wrap:wrap;">
+                <button class="btn-danger" onclick="confirmAction('Reset all user data')"><i class="fas fa-trash"></i> Reset All User Data</button>
+                <button class="btn-danger" onclick="confirmAction('Delete all test data')"><i class="fas fa-flask"></i> Clear Test Data</button>
+                <button class="btn-danger" onclick="confirmAction('Delete the entire platform')"><i class="fas fa-database"></i> Full System Reset</button>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- ============================================================
+    JAVASCRIPT
+    ============================================================ -->
+        <script src="js/admin.js"></script>
+    <script src="js/settings.js"></script>
+</body>
+</html>

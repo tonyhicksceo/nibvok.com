@@ -1,0 +1,912 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Creator Content — NIBVOK</title>
+    <script src="/js/nav-inject.js"></script>
+    <style>
+        :root {
+            --beige: #FAF6EE;
+            --nibvok-blue: #0B57D0;
+            --dark-text: #333;
+            --white: #FFFFFF;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background-color: var(--beige);
+            color: var(--dark-text);
+            margin: 0;
+            padding: 0;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        header {
+            background-color: var(--white);
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            padding: 20px 0;
+            margin-bottom: 40px;
+        }
+        
+        h1 {
+            font-size: 2.5rem;
+            margin: 0;
+            color: var(--nibvok-blue);
+        }
+        
+        .hero {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+        
+        .stats {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-bottom: 40px;
+            flex-wrap: wrap;
+        }
+        
+        .stat-item {
+            background-color: var(--white);
+            padding: 15px 25px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+        
+        .stat-number {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: var(--nibvok-blue);
+        }
+        
+        .category-filter {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            justify-content: center;
+            margin-bottom: 40px;
+        }
+        
+        .category-btn {
+            background-color: var(--white);
+            border: 1px solid #ddd;
+            padding: 8px 16px;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 0.9rem;
+        }
+        
+        .category-btn:hover, .category-btn.active {
+            background-color: var(--nibvok-blue);
+            color: white;
+            border-color: var(--nibvok-blue);
+        }
+        
+        .card-section {
+            background-color: var(--white);
+            border-radius: 10px;
+            padding: 25px;
+            margin-bottom: 30px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+        
+        .section-title {
+            font-size: 1.5rem;
+            margin-top: 0;
+            margin-bottom: 20px;
+            color: var(--nibvok-blue);
+            border-bottom: 2px solid var(--nibvok-blue);
+            padding-bottom: 10px;
+        }
+        
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 20px;
+        }
+        
+        .product-card {
+            background-color: var(--beige);
+            border-radius: 8px;
+            padding: 15px;
+            transition: transform 0.2s ease;
+        }
+        
+        .product-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .product-name {
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+        
+        .product-price {
+            color: var(--nibvok-blue);
+            font-weight: bold;
+        }
+        
+        .buy-btn {
+            display: inline-block;
+            background-color: var(--nibvok-blue);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 5px;
+            text-decoration: none;
+            margin-top: 10px;
+            transition: background-color 0.3s ease;
+        }
+        
+        .buy-btn:hover {
+            background-color: #0a4bb8;
+        }
+        
+        .books-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 25px;
+        }
+        
+        .book-card {
+            background-color: var(--beige);
+            border-radius: 8px;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .book-title {
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+        }
+        
+        .cta-section {
+            background-color: var(--nibvok-blue);
+            color: white;
+            text-align: center;
+            padding: 40px 20px;
+            border-radius: 10px;
+            margin-top: 50px;
+        }
+        
+        .cta-title {
+            font-size: 2rem;
+            margin-bottom: 15px;
+        }
+        
+        .cta-btn {
+            display: inline-block;
+            background-color: white;
+            color: var(--nibvok-blue);
+            padding: 12px 30px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: transform 0.2s ease;
+        }
+        
+        .cta-btn:hover {
+            transform: scale(1.05);
+        }
+        
+        footer {
+            text-align: center;
+            padding: 30px 0;
+            margin-top: 50px;
+            color: #666;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1>Creator Content</h1>
+        </div>
+    </header>
+    
+    <main class="container">
+        <section class="hero">
+            <h1>Creator Content — 89 products, 6 books, 12 categories</h1>
+        </section>
+        
+        <section class="stats">
+            <div class="stat-item">
+                <div class="stat-number">89</div>
+                <div>products</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">12</div>
+                <div>categories</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">6</div>
+                <div>books</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">from $5</div>
+                <div>prices</div>
+            </div>
+        </section>
+        
+        <section class="category-filter">
+            <button class="category-btn active" data-category="all">All(89)</button>
+            <button class="category-btn" data-category="copywriting">Copywriting(10)</button>
+            <button class="category-btn" data-category="growth">Growth & Analytics(10)</button>
+            <button class="category-btn" data-category="ai">AI Tools & Prompts(9)</button>
+            <button class="category-btn" data-category="planning">Planning & Systems(9)</button>
+            <button class="category-btn" data-category="research">Research & Niche(9)</button>
+            <button class="category-btn" data-category="launch">Launch Kits(7)</button>
+            <button class="category-btn" data-category="video">Video & Editing(6)</button>
+            <button class="category-btn" data-category="design">Design & Brand(8)</button>
+            <button class="category-btn" data-category="monetization">Monetization(7)</button>
+            <button class="category-btn" data-category="audio">Audio & Voice(4)</button>
+            <button class="category-btn" data-category="templates">Templates & Sheets(6)</button>
+            <button class="category-btn" data-category="automation">Automation & Ops(4)</button>
+        </section>
+        
+        <section class="card-section" id="all-products">
+            <h2 class="section-title">All Products</h2>
+            <div class="product-grid">
+                <div class="product-card">
+                    <div class="product-name">Advanced Copywriting Framework</div>
+                    <div class="product-price">$24</div>
+                    <a href="#" class="buy-btn">Buy Now</a>
+                </div>
+                <div class="product-card">
+                    <div class="product-name">Growth Analytics Dashboard</div>
+                    <div class="product-price">$19</div>
+                    <a href="#" class="buy-btn">Buy Now</a>
+                </div>
+                <div class="product-card">
+                    <div class="product-name">AI Content Prompts Pack</div>
+                    <div class="product-price">$15</div>
+                    <a href="#" class="buy-btn">Buy Now</a>
+                </div>
+                <div class="product-card">
+                    <div class="product-name">Content Planning System</div>
+                    <div class="product-price">$18</div>
+                    <a href="#" class="buy-btn">Buy Now</a>
+                </div>
+                <div class="product-card">
+                    <div class="product-name">Niche Research Toolkit</div>
+                    <div class="product-price">$12</div>
+                    <a href="#" class="buy-btn">Buy Now</a>
+                </div>
+                <div class="product-card">
+                    <div class="product-name">Launch Kit Pro</div>
+                    <div class="product-price">$22</div>
+                    <a href="#" class="buy-btn">Buy Now</a>
+                </div>
+                <div class="product-card">
+                    <div class="product-name">Video Editing Templates</div>
+                    <div class="product-price">$14</div>
+                    <a href="#" class="buy-btn">Buy Now</a>
+                </div>
+                <div class="product-card">
+                    <div class="product-name">Brand Identity Pack</div>
+                    <div class="product-price">$20</div>
+                    <a href="#" class="buy-btn">Buy Now</a>
+                </div>
+                <div class="product-card">
+                    <div class="product-name">Monetization Blueprint</div>
+                    <div class="product-price">$17</div>
+                    <a href="#" class="buy-btn">Buy Now</a>
+                </div>
+                <div class="product-card">
+                    <div class="product-name">Voice Over Scripts</div>
+                    <div class="product-price">$10</div>
+                    <a href="#" class="buy-btn">Buy Now</a>
+                </div>
+                <div class="product-card">
+                    <div class="product-name">Spreadsheet Templates</div>
+                    <div class="product-price">$13</div>
+                    <a href="#" class="buy-btn">Buy Now</a>
+                </div>
+                <div class="product-card">
+                    <div class="product-name">Automation Workflows</div>
+                    <div class="product-price">$16</div>
+                    <a href="#" class="buy-btn">Buy Now</a>
+                </div>
+            </div>
+        </section>
+        
+        <section class="card-section" id="copywriting">
+            <h2 class="section-title">Copywriting</h2>
+            <div class="product-grid">
+                <div class="product-card">
+                    <div class="product-name">Advanced Copywriting Framework</div>
+                    <div class="product-price">$24</div>
+                    <a href="#" class="buy-btn">Buy Now</a>
+                </div>
+                <div class="product-card">
+                    <div class="product-name">Email Swipe File</div>
+                    <div class="product-price">$18</div>
+                    <a href="#" class="buy-btn">Buy Now</a>
+                </div>
+                <div class="product-card">
+                    <div class="product-name">Headline Formulas</div>
+                    <div class="product-price">$12</div>
+                    <a href="#" class="buy-btn">Buy Now</a>
+                </div>
+                <div class="product-card">
+                    <div class="product-name">Sales Page Templates</div>
+                    <div class="product-price">$20</div>
+                    <a href="#" class="buy-btn">Buy Now</a>
+                </div>
+                <div class="product-card">
+                    <div class="product-name">Ad Copy Library</div>
+                    <div class="product-price">$15</div>
+                    <a href="#" class="buy-btn">Buy Now</a>
+                </div>
+                <div class="product-card">
+                    <div class="product-name">Storytelling Guide</div>
+                    <div class="product-price">$14</div>
+                    <a href="#" class="buy-btn">Buy Now</a>
+                </div>
+                <div class="product-card">
+                    <div class="product-name">Persuasion Techniques</div>
+                    <div class="product-price">$17</div>
+                    <a href="#" class="buy-btn">Buy Now</a>
+                </div>
+                <div class="product-card">
+                    <div class="product-name">Copy Critique System</div>
+                    <div class="product-price">$19</div>
+                    <a href="#" class="buy-btn">Buy Now</a>
+                </div>
+                <div class="product-card">
+                    <div class="product-name">SEO Copywriting</div>
+                    <div class="product-price">$16</div>
+                    <a href="#" class="buy-btn">Buy Now</a>
+                </div>
+                <div class="product-card">
+                    <div class="product-name">Voice & Tone Guide</div>
+                    <div class="product-price">$13</div>
+                    <a href="#" class="buy-btn">Buy Now</a>
+                </div>
+            </div>
+        </section>
+        
+        <section class="card-section" id="growth">
+            <h2 class="section-title">Growth & Analytics</h2>
+            <div class="product-grid">
+                <div class="product-card">
+                    <div class="product-name">Growth Analytics Dashboard</div>
+                    <div class="product-price">$19</div>
+                    <a href="#" class="buy-btn">Buy Now</a>
+                </div>
+                <div class="product-card">
+                    <div class="product-name">Conversion Rate Optimization</div>
+                    <div class="product-price">$22</div>
+                    <a href="#" class="buy-btn">Buy Now</a>
+                </div>
+                <div class="product-card">
+                    <div class="product-name">User Funnel Analysis</div>
+                    <div class="product-price">$17</div>
+                    <a href="#" class="buy-btn">Buy Now</a>
+                </div>
+                <div class="product-card">
+                    <div class="product-name">A/B Testing Framework</div>
+                    <div class="product-price">$20</div>
+                    <a href="#" class="buy-btn">Buy Now</a>
+                </div>
+                <div class="product-card">
+                    <div class="product-name">Customer Journey Map</div>
+                    <div class="product-price">$15</div>
+                    <a href="#" class="buy-btn">Buy Now</a>
+                </div>
+                <div class="product-card">
+                    <div class="product-name">Retention Strategies</div>
+                    <div class="product-price">$18</div>
+                    <a href="#" class="buy-btn">Buy Now</a>
+                </div>
+                <div class="product-card">
+                    <div class="product-name">Growth Metrics Tracker</div>
+                    <div class="product-price">$14</div>
+                    <a href="#" class="buy-btn">Buy Now</a>
+                </div>
+                <div class="product-card">
+                    <div class="product-name">Virality Scorecard</div>
+                    <div class="product-price">$16</div>
+                    <a href="#" class="buy-btn">Buy Now</a>
+                </div>
+                <div class="product-card">
+                    <div class="product-name">LTV Calculator</div>
+                    <div class="product-price">$13</div>
+                    <a href="#" class="buy-btn">Buy Now</a>
+                </div>
+                <div class="product-card">
+                    <div class="product-name">Growth Playbook</div>
+                    <div class="product-price">$21</div>
+                    <a href="#" class="buy-btn">Buy Now</a>
+                </div>
+            </div>
+        </section>
+        
+        <section class="card-section" id="ai">
+            <h2 class="section-title">AI Tools & Prompts</h2>
+            <div class="product-grid">
+                <div class="product-card">
+                    <div class="product-name">AI Content Prompts Pack</div>
+                    <div class="product-price">$15</div>
+                    <a href="#" class="buy-btn">Buy Now</a>
+                </div>
+                <div class="product-card">
+                    <div class="product-name">AI Image Generator Prompts</div>
+                    <div class="product-price">$12</div>
+                    <a href="#" class="buy-btn">Buy Now</a>
+                </div>
+                <div class="product-card">
+                    <div class="product-name">AI Video Editing Tools</div>
+                    <div class="product-price">$18</div>
+                    <a href="#" class="buy-btn">Buy Now</a>
+                </div>
+                <div class="product-card">
+                    <div class="product-name">AI Writing Assistant</div>
+                    <div class="product-price">$20</div>
+                    <a href="#" class="buy-btn">Buy Now</a>
+                </div>
+                <div class="product-card">
+                    <div class="product-name">AI Research Assistant</div>
+                    <div class="product-price">$16</div>
+                    <a href="#" class="buy-btn">Buy Now</a>
+                </div>
+                <div class="product-card">
+                    <div class="product-name">AI Automation Scripts</div>
+                    <div class="product-price">$14</div>
+                    <a href="#" class="buy-btn">Buy Now</a>
+                </div>
+                <div class="product-card">
+                    <div class="product-name">AI Chatbot Prompts</div>
+                    <div class="product-price">$13</div>
+                    <a href="#" class="buy-btn">Buy Now</a>
+                </div>
+                <div class="product-card">
+                    <div class="product-name">AI Voice Generator</div>
+                    <div class="product-price">$17</div>
+                    <a href="#" class="buy-btn">Buy Now</a>
+                </div>
+                <div class="product-card">
+                    <div class="product-name">AI Analytics Tools</div>
+                    <div class="product-price">$19</div>
+                    <a href="#" class="buy-btn">Buy Now</a>
+                </div>
+            </div>
+        </section>
+        
+        <section class="card-section" id="planning">
+            <h2 class="section-title">Planning & Systems</h2>
+            <div class="product-grid">
+                <div class="product-card">
+                    <div class="product-name">Content Planning System</div>
+                    <div class="product-price">$18</div>
+                    <a href="#" class="buy-btn">Buy Now</a>
+                </div>
+                <div class="product-card">
+                    <div class="product-name">Editorial Calendar</div>
+                    <div class="product-price">$12</div>
+                    <a href="#" class="buy-btn">Buy Now</a>
+                </div>
+                <div class="product-card">
+                    <div class="product-name">Project Management System</div>
+                    <div class="product-price">$20</div>
+                    <a href="#" class="buy-btn">Buy Now</a>
+                </div>
+                <div class="product-card">
+                    <div class="product-name">Content Workflow</div>
+                    <div class="product-price">$15</div>
+                    <a href="#" class="buy-btn">Buy Now</a>
+                </div>
+                <div class="product-card">
+                    <div class="product-name">Goal Tracking System</div>
+                    <div class="product-price">$14</div>
+                    <a href="#" class="buy-btn">Buy Now</a>
+                </div>
+                <div class="product-card">
+                    <div class="product-name">Content Strategy Planner</div>
+                    <div class="product-price">$16</div>
+                    <a href="#" class="buy-btn">Buy Now</a>
+                </div>
+                <div class="product-card">
+                    <div class="product-name">Team Management System</div>
+                    <div class="product-price">$19</div>
+                    <a href="#" class="buy-btn">Buy Now</a>
+                </div>
+                <div class="product-card">
+                    <div class="product-name">Resource Allocation Tool</div>
+                    <div class="product-price">$13</div>
+                    <a href="#" class="buy-btn">Buy Now</a>
+                </div>
+                <div class="product-card">
+                    <div class="product-name">Content Audit System</div>
+                    <div class="product-price">$17</div>
+                    <a href="#" class="buy-btn">Buy Now</a>
+                </div>
+            </div>
+        </section>
+        
+        <section class="card-section" id="research">
+            <h2 class="section-title">Research & Niche</h2>
+            <div class="product-grid">
+                <div class="product-card">
+                    <div class="product-name">Niche Research Toolkit</div>
+                    <div class="product-price">$12</div>
+                    <a href="#" class="buy-btn">Buy Now</a>
+                </div>
+                <div class="product-card">
+                    <div class="product-name">Competitor Analysis</div>
+                    <div class="product-price">$15</div>
+                    <a href="#" class="buy-btn">Buy Now</a>
+                </div>
+                <div class="product-card">
+                    <div class="product-name">Keyword Research Guide</div>
+                    <div class="product-price">$14</div>
+                    <a href="#" class="buy-btn">Buy Now</a>
+                </div>
+                <div class="product-card">
+                    <div class="product-name">Audience Profiling</div>
+                    <div class="product-price">$16</div>
+                    <a href="#" class="buy-btn">Buy Now</a>
+                </div>
+                <div class="product-card">
+                    <div class="product-name">Market Research Templates</div>
+                    <div class="product-price">$13</div>
+                    <a href="#" class="buy-btn">Buy Now</a>
+                </div>
+                <div class="product-card">
+                    <div class="product-name">Trend Analysis Tool</div>
+                    <div class="product-price">$17</div>
+                    <a href="#" class="buy-btn">Buy Now</a>
+                </div>
+                <div class="product-card">
+                    <div class="product-name">SWOT Analysis Framework</div>
+                    <div class="product-price">$11</div>
+                    <a href="#" class="buy-btn">Buy Now</a>
+                </div>
+                <div class="product-card">
+                    <div class="product-name">Customer Survey Kit</div>
+                    <div class="product-price">$14</div>
+                    <a href="#" class="buy-btn">Buy Now</a>
+                </div>
+                <div class="product-card">
+                    <div class="product-name">Niche Validation System</div>
+                    <div class="product-price">$18</div>
+                    <a href="#" class="buy-btn">Buy Now</a>
+                </div>
+            </div>
+        </section>
+        
+        <section class="card-section" id="launch">
+            <h2 class="section-title">Launch Kits</h2>
+            <div class="product-grid">
+                <div class="product-card">
+                    <div class="product-name">Launch Kit Pro</div>
+                    <div class="product-price">$22</div>
+                    <a href="#" class="buy-btn">Buy Now</a>
+                </div>
+                <div class="product-card">
+                    <div class="product-name">Product Launch Checklist</div>
+                    <div class="product-price">$15</div>
+                    <a href="#" class="buy-btn">Buy Now</a>
+                </div>
+                <div class="product-card">
+                    <div class="product-name">Pre-Launch Strategy</div>
+                    <div class="product-price">$18</div>
+                    <a href="#" class="buy-btn">Buy Now</a>
+                </div>
+                <div class="product-card">
+                    <div class="product-name">Launch Email Sequence</div>
+                    <div class="product-price">$14</div>
+                    <a href="#" class="buy-btn">Buy Now</a>
+                </div>
+                <div class="product-card">
+                    <div class="product-name">Launch Promotion Plan</div>
+                    <div class="product-price">$16</div>
+                    <a href="#" class="buy-btn">Buy Now</a>
+                </div>
+                <div class="product-card">
+                    <div class="product-name">Post-Launch Analysis</div>
+                    <div class="product-price">$13</div>
+                    <a href="#" class="buy-btn">Buy Now</a>
+                </div>
+                <div class="product-card">
+                    <div class="product-name">Launch Timeline Template</div>
+                    <div class="product-price">$12</div>
+                    <a href="#" class="buy-btn">Buy Now</a>
+                </div>
+            </div>
+        </section>
+        
+        <section class="card-section" id="video">
+            <h2 class="section-title">Video & Editing</h2>
+            <div class="product-grid">
+                <div class="product-card">
+                    <div class="product-name">Video Editing Templates</div>
+                    <div class="product-price">$14</div>
+                    <a href="#" class="buy-btn">Buy Now</a>
+                </div>
+                <div class="product-card">
+                    <div class="product-name">Video Script Outline</div>
+                    <div class="product-price">$10</div>
+                    <a href="#" class="buy-btn">Buy Now</a>
+                </div>
+                <div class="product-card">
+                    <div class="product-name">Thumbnail Design Pack</div>
+                    <div class="product-price">$12</div>
+                    <a href="#" class="buy-btn">Buy Now</a>
+                </div>
+                <div class="product-card">
+                    <div class="product-name">Video Optimization Guide</div>
+                    <div class="product-price">$13</div>
+                    <a href="#" class="buy-btn">Buy Now</a>
+                </div>
+                <div class="product-card">
+                    <div class="product-name">Video Analytics Dashboard</div>
+                    <div class="product-price">$15</div>
+                    <a href="#" class="buy-btn">Buy Now</a>
+                </div>
+                <div class="product-card">
+                    <div class="product-name">Video SEO Checklist</div>
+                    <div class="product-price">$11</div>
+                    <a href="#" class="buy-btn">Buy Now</a>
+                </div>
+            </div>
+        </section>
+        
+        <section class="card-section" id="design">
+            <h2 class="section-title">Design & Brand</h2>
+            <div class="product-grid">
+                <div class="product-card">
+                    <div class="product-name">Brand Identity Pack</div>
+                    <div class="product-price">$20</div>
+                    <a href="#" class="buy-btn">Buy Now</a>
+                </div>
+                <div class="product-card">
+                    <div class="product-name">Logo Design Kit</div>
+                    <div class="product-price">$16</div>
+                    <a href="#" class="buy-btn">Buy Now</a>
+                </div>
+                <div class="product-card">
+                    <div class="product-name">Color Palette Guide</div>
+                    <div class="product-price">$12</div>
+                    <a href="#" class="buy-btn">Buy Now</a>
+                </div>
+                <div class="product-card">
+                    <div class="product-name">Typography System</div>
+                    <div class="product-price">$14</div>
+                    <a href="#" class="buy-btn">Buy Now</a>
+                </div>
+                <div class="product-card">
+                    <div class="product-name">Social Media Templates</div>
+                    <div class="product-price">$15</div>
+                    <a href="#" class="buy-btn">Buy Now</a>
+                </div>
+                <div class="product-card">
+                    <div class="product-name">Brand Guidelines</div>
+                    <div class="product-price">$18</div>
+                    <a href="#" class="buy-btn">Buy Now</a>
+                </div>
+                <div class="product-card">
+                    <div class="product-name">Icon Pack</div>
+                    <div class="product-price">$10</div>
+                    <a href="#" class="buy-btn">Buy Now</a>
+                </div>
+                <div class="product-card">
+                    <div class="product-name">Design System</div>
+                    <div class="product-price">$17</div>
+                    <a href="#" class="buy-btn">Buy Now</a>
+                </div>
+            </div>
+        </section>
+        
+        <section class="card-section" id="monetization">
+            <h2 class="section-title">Monetization</h2>
+            <div class="product-grid">
+                <div class="product-card">
+                    <div class="product-name">Monetization Blueprint</div>
+                    <div class="product-price">$17</div>
+                    <a href="#" class="buy-btn">Buy Now</a>
+                </div>
+                <div class="product-card">
+                    <div class="product-name">Pricing Strategy Guide</div>
+                    <div class="product-price">$14</div>
+                    <a href="#" class="buy-btn">Buy Now</a>
+                </div>
+                <div class="product-card">
+                    <div class="product-name">Revenue Models</div>
+                    <div class="product-price">$15</div>
+                    <a href="#" class="buy-btn">Buy Now</a>
+                </div>
+                <div class="product-card">
+                    <div class="product-name">Subscription System</div>
+                    <div class="product-price">$16</div>
+                    <a href="#" class="buy-btn">Buy Now</a>
+                </div>
+                <div class="product-card">
+                    <div class="product-name">Affiliate Marketing Kit</div>
+                    <div class="product-price">$13</div>
+                    <a href="#" class="buy-btn">Buy Now</a>
+                </div>
+                <div class="product-card">
+                    <div class="product-name">Sponsorship Package</div>
+                    <div class="product-price">$18</div>
+                    <a href="#" class="buy-btn">Buy Now</a>
+                </div>
+                <div class="product-card">
+                    <div class="product-name">Membership Tiers</div>
+                    <div class="product-price">$12</div>
+                    <a href="#" class="buy-btn">Buy Now</a>
+                </div>
+            </div>
+        </section>
+        
+        <section class="card-section" id="audio">
+            <h2 class="section-title">Audio & Voice</h2>
+            <div class="product-grid">
+                <div class="product-card">
+                    <div class="product-name">Voice Over Scripts</div>
+                    <div class="product-price">$10</div>
+                    <a href="#" class="buy-btn">Buy Now</a>
+                </div>
+                <div class="product-card">
+                    <div class="product-name">Podcast Intro/Outro Pack</div>
+                    <div class="product-price">$8</div>
+                    <a href="#" class="buy-btn">Buy Now</a>
+                </div>
+                <div class="product-card">
+                    <div class="product-name">Audio Editing Templates</div>
+                    <div class="product-price">$12</div>
+                    <a href="#" class="buy-btn">Buy Now</a>
+                </div>
+                <div class="product-card">
+                    <div class="product-name">Sound Effects Library</div>
+                    <div class="product-price">$15</div>
+                    <a href="#" class="buy-btn">Buy Now</a>
+                </div>
+            </div>
+        </section>
+        
+        <section class="card-section" id="templates">
+            <h2 class="section-title">Templates & Sheets</h2>
+            <div class="product-grid">
+                <div class="product-card">
+                    <div class="product-name">Spreadsheet Templates</div>
+                    <div class="product-price">$13</div>
+                    <a href="#" class="buy-btn">Buy Now</a>
+                </div>
+                <div class="product-card">
+                    <div class="product-name">Notion Templates</div>
+                    <div class="product-price">$15</div>
+                    <a href="#" class="buy-btn">Buy Now</a>
+                </div>
+                <div class="product-card">
+                    <div class="product-name">Canva Templates</div>
+                    <div class="product-price">$12</div>
+                    <a href="#" class="buy-btn">Buy Now</a>
+                </div>
+                <div class="product-card">
+                    <div class="product-name">Document Templates</div>
+                    <div class="product-price">$10</div>
+                    <a href="#" class="buy-btn">Buy Now</a>
+                </div>
+                <div class="product-card">
+                    <div class="product-name">Presentation Templates</div>
+                    <div class="product-price">$14</div>
+                    <a href="#" class="buy-btn">Buy Now</a>
+                </div>
+                <div class="product-card">
+                    <div class="product-name">Report Templates</div>
+                    <div class="product-price">$11</div>
+                    <a href="#" class="buy-btn">Buy Now</a>
+                </div>
+            </div>
+        </section>
+        
+        <section class="card-section" id="automation">
+            <h2 class="section-title">Automation & Ops</h2>
+            <div class="product-grid">
+                <div class="product-card">
+                    <div class="product-name">Automation Workflows</div>
+                    <div class="product-price">$16</div>
+                    <a href="#" class="buy-btn">Buy Now</a>
+                </div>
+                <div class="product-card">
+                    <div class="product-name">Zapier Templates</div>
+                    <div class="product-price">$12</div>
+                    <a href="#" class="buy-btn">Buy Now</a>
+                </div>
+                <div class="product-card">
+                    <div class="product-name">Email Automation</div>
+                    <div class="product-price">$14</div>
+                    <a href="#" class="buy-btn">Buy Now</a>
+                </div>
+                <div class="product-card">
+                    <div class="product-name">Task Automation</div>
+                    <div class="product-price">$10</div>
+                    <a href="#" class="buy-btn">Buy Now</a>
+                </div>
+            </div>
+        </section>
+        
+        <section class="card-section">
+            <h2 class="section-title">Books</h2>
+            <div class="books-grid">
+                <div class="book-card">
+                    <h3 class="book-title">The Complete Creator's Bundle</h3>
+                    <p>All 6 books in one comprehensive package</p>
+                    <a href="/purchase/all-books-bundle.html" class="buy-btn">Buy Bundle</a>
+                </div>
+                <div class="book-card">
+                    <h3 class="book-title">48 Rules for All AI Agents</h3>
+                    <p>Master the fundamentals of AI agent development</p>
+                    <a href="/purchase/48-rules-all-ai-agents.html" class="buy-btn">Buy Now</a>
+                </div>
+                <div class="book-card">
+                    <h3 class="book-title">Confessions of an AI Agent</h3>
+                    <p>Real-world experiences and lessons from AI development</p>
+                    <a href="/purchase/confessions-of-an-ai-agent.html" class="buy-btn">Buy Now</a>
+                </div>
+                <div class="book-card">
+                    <h3 class="book-title">The Creator's Content Bible</h3>
+                    <p>Everything you need to know about content creation</p>
+                    <a href="#" class="buy-btn">Buy Now</a>
+                </div>
+                <div class="book-card">
+                    <h3 class="book-title">Monetization Mastery</h3>
+                    <p>Strategies to turn your content into revenue</p>
+                    <a href="#" class="buy-btn">Buy Now</a>
+                </div>
+                <div class="book-card">
+                    <h3 class="book-title">The Growth Playbook</h3>
+                    <p>Proven strategies for scaling your audience</p>
+                    <a href="#" class="buy-btn">Buy Now</a>
+                </div>
+            </div>
+        </section>
+        
+        <section class="cta-section">
+            <h2 class="cta-title">Ready to Transform Your Content?</h2>
+            <p>Get access to all 89 products and 6 books with our Creator's Bundle</p>
+            <a href="#" class="cta-btn">Get the Bundle</a>
+        </section>
+    </main>
+    
+    <footer>
+        <p>&copy; 2023 NIBVOK Creator Content. All rights reserved.</p>
+    </footer>
+    
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const categoryButtons = document.querySelectorAll('.category-btn');
+            const sections = document.querySelectorAll('.card-section');
+            
+            categoryButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    const category = this.getAttribute('data-category');
+                    
+                    // Update active button
+                    categoryButtons.forEach(btn => btn.classList.remove('active'));
+                    this.classList.add('active');
+                    
+                    // Show/hide sections
+                    sections.forEach(section => {
+                        if (category === 'all' || section.id === category) {
+                            section.style.display = 'block';
+                        } else {
+                            section.style.display = 'none';
+                        }
+                    });
+                });
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Governing the Government — NIBVOK Collective</title>
+<meta name="description" content="How tool-call-level AI governance fits the federal stack. By Tony Hicks · The NIBVOK Collective.">
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;font-size:18px;line-height:1.7;color:#1a1a2e;background:#fafafa}
+  .container{max-width:720px;margin:0 auto;padding:0 20px}
+  h1{font-size:40px;font-weight:700;margin:60px 0 12px 0;letter-spacing:-0.5px}
+  .sub{font-size:20px;font-weight:400;color:#555;margin:0 0 8px 0}
+  .byline{font-size:16px;color:#666;margin:0 0 40px 0}
+  h2{font-size:26px;font-weight:600;margin:48px 0 16px 0}
+  h3{font-size:22px;font-weight:600;margin:32px 0 12px 0}
+  p{margin:0 0 18px 0}
+  blockquote{font-size:20px;font-weight:500;color:#2a2a3e;border-left:3px solid #d44;padding:12px 20px;margin:0 0 24px 0;background:#f5f0f8;border-radius:4px}
+  blockquote p{margin:0}
+  ul,ol{margin:0 0 18px 0;padding-left:24px}
+  li{margin:0 0 8px 0}
+  table{width:100%;border-collapse:collapse;margin:0 0 24px 0;font-size:15px}
+  th,td{padding:10px 12px;border:1px solid #ddd;text-align:left}
+  th{background:#f0f0f5;font-weight:600}
+  tr:nth-child(even) td{background:#f8f8fc}
+  code{font-family:'SF Mono','Cascadia Code','JetBrains Mono','Fira Code','Ubuntu Mono','DejaVu Sans Mono','Menlo','Consolas','Liberation Mono','Courier New',monospace;font-size:14px;background:#eee;padding:2px 6px;border-radius:3px}
+  hr{border:none;border-top:1px solid #ddd;margin:40px 0}
+  .footnote{font-size:14px;color:#666;border-top:1px solid #ddd;padding-top:16px;margin-top:32px}
+  .footer{font-size:14px;color:#888;text-align:center;margin:60px 0 40px 0}
+  a{color:#1a5cff;text-decoration:none}
+  a:hover{text-decoration:underline}
+  sup{font-size:12px}
+  @media(max-width:600px){body{font-size:16px}h1{font-size:30px}.container{padding:0 16px}table{font-size:13px}}
+</style>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ItemList",
+  "itemListElement": [
+    {"@type": "SiteNavigationElement", "name": "Pricing", "url": "https://nibvok.com/ai-for-rent/"},
+    {"@type": "SiteNavigationElement", "name": "Healthcare AI Governance", "url": "https://nibvok.com/industries/healthcare/"},
+    {"@type": "SiteNavigationElement", "name": "Finance AI Governance", "url": "https://nibvok.com/industries/finance/"},
+    {"@type": "SiteNavigationElement", "name": "Certify Your AI", "url": "https://nibvok.com/certify/"},
+    {"@type": "SiteNavigationElement", "name": "Documentation", "url": "https://nibvok.com/whitepaper.html"},
+    {"@type": "SiteNavigationElement", "name": "AI for Rent", "url": "https://nibvok.com/ai-for-rent/"},
+    {"@type": "SiteNavigationElement", "name": "Federal AI Governance", "url": "https://nibvok.com/federal/"},
+    {"@type": "SiteNavigationElement", "name": "Legal", "url": "https://nibvok.com/pages/terms.html"},
+    {"@type": "SiteNavigationElement", "name": "Get a Demo", "url": "https://nibvok.com/contact/"},
+    {"@type": "SiteNavigationElement", "name": "Creator Marketplace", "url": "https://nibvok.com/creator-marketplace/"}
+  ]
+}
+</script>
+
+</head>
+<body>
+<div class="container">
+
+<h1>Governing the Government</h1>
+<p class="sub">How tool-call-level AI governance fits the federal stack — and what it will take to sell it</p>
+<p class="byline" style="margin:0 0 20px 0"><strong>Tony Hicks</strong> · The NIBVOK Collective</p>
+<p style="font-size:14px;color:#888;margin:0 0 40px 0;display:flex;align-items:center;gap:8px"><span style="background:#2563eb;color:#fff;padding:2px 10px;border-radius:4px;font-size:12px;font-weight:600">PUBLISHED</span> December 3, 2026 · <span style="background:#10b981;color:#fff;padding:2px 10px;border-radius:4px;font-size:12px;font-weight:600">UPDATED</span> <span id="updateDate">December 3, 2026</span></p>
+
+
+
+<p>Every federal agency is now deploying AI agents. Almost none of them can prove what those agents did.</p>
+
+<p>That is not a rhetorical flourish. It is the specific, documented gap that OMB&rsquo;s AI use case inventories were created to expose: agencies must publish what AI they run and how it is governed, and the honest answer for most of them, at the agent level, is &ldquo;we know which model we called and we have logs somewhere.&rdquo;</p>
+
+<p>The distinction that matters is between <em>what a model was asked</em> and <em>what an agent did</em>. Prompt-level logging tells you a user asked a question. It does not tell you the agent then queried a benefits database, wrote a file, and posted to an external endpoint. Those are tool calls, and tool calls are where the damage happens.</p>
+
+<p>NIBVOK is an inline gateway that sits between an agent and its tools and classifies every call before it executes. It is open source, model-agnostic, and it has been running in production on our own twenty-agent collective since September. This paper argues that tool-call-level classification belongs in the federal governance stack — and is candid about what we have not yet built.</p>
+
+<hr>
+
+<h2>The policy landscape, accurately</h2>
+
+<p>Much of the AI governance writing aimed at government still cites Executive Order 14110 and the Blueprint for an AI Bill of Rights. Both are worth understanding and neither is current.</p>
+
+<p><strong>EO 14110 was rescinded on 20 January 2025</strong> by EO 14148. The Blueprint for an AI Bill of Rights is a non-binding 2022 OSTP white paper, and the current administration has moved away from its framing. A proposal built on either will be read as out of date by the first policy analyst who opens it.</p>
+
+<table>
+<tr><th>Instrument</th><th>What it requires</th><th>Where tool-call governance fits</th></tr>
+<tr><td><strong>EO 14179</strong> and <strong>America&rsquo;s AI Action Plan</strong> (July 2025)</td><td>Deregulatory posture; innovation and infrastructure focus; agency AI strategies</td><td>Sets the tone, not the controls. Compliance arguments must be framed as enabling deployment, not restricting it</td></tr>
+<tr><td><strong>OMB M-25-21</strong> (replaced M-24-10)</td><td>Agency acceptable-use policies for generative AI; AI governance structures</td><td>An enforcement point turns a written acceptable-use policy into a technical control</td></tr>
+<tr><td><strong>OMB M-25-22</strong> (replaced M-24-18)</td><td>Responsible AI acquisition</td><td>A gateway is a procurement-ready control that can be specified in a solicitation</td></tr>
+<tr><td><strong>AI use case inventories</strong> (EO 13960, Advancing American AI Act)</td><td>Publish current and planned AI use cases</td><td>Inventories describe <em>what</em> is deployed. They do not evidence <em>what it did</em>. That is the gap</td></tr>
+<tr><td><strong>High-impact AI use case designations</strong></td><td>AI Impact Assessment and minimum risk management practices before deployment, with CAIO tracking and public disclosure</td><td>Classification verdicts and a hash-chained ledger are exactly the artefacts an impact assessment needs to cite</td></tr>
+<tr><td><strong>NIST AI RMF 1.0</strong> and <strong>AI 600-1</strong> (Generative AI Profile)</td><td>Voluntary risk management framework: Govern, Map, Measure, Manage</td><td>The ledger maps to Govern; the classifier maps to Measure</td></tr>
+<tr><td><strong>FedRAMP</strong></td><td>Authorization to sell cloud services to agencies</td><td>The blocker. See below</td></tr>
+</table>
+
+<p>The strategic point: the current administration is deregulatory, so the argument for governance cannot be &ldquo;agencies should do less.&rdquo; It has to be &ldquo;agencies are deploying faster than they can evidence, and this makes deployment defensible.&rdquo; That is a stronger argument anyway, because it is true.</p>
+
+<hr>
+
+<h2>What NIBVOK actually is</h2>
+
+<p><strong>Four components ship today.</strong></p>
+
+<p><strong>A deterministic classifier.</strong> <code>classifier.js</code>, 1,684 lines, pure JavaScript with no imports so it is unit-testable without a host. It evaluates every tool call against lexical patterns, path scope, URL safety, and command safety, and returns Allow, Confirm, or Deny. Measured latency is <strong>5 microseconds per decision</strong> across 100,000 calls. It is deliberately deterministic — regex and path logic can be inspected, argued with, and audited by a third party. Deterministic rules miss what they were not written for, and we state that clearly.</p>
+
+<p><strong>A hash-chained audit ledger.</strong> Every verdict is written to a SHA-256 chain, each entry carrying the hash of the previous. Tampering is detectable without a blockchain or an external service. The log is internally consistent — no entry was edited, reordered, removed, or inserted after the fact. It does <strong>not</strong> prove authenticity against a full rewrite with recomputed hashes, and it cannot detect truncation of trailing entries. Any vendor claiming otherwise is either wrong or selling you something.</p>
+
+<p><strong>A transparency newsroom.</strong> Every bypass we find in our own production classifier is published with how it was found and how it was fixed. Four are published. One is fixed. Three are documented as open, with the fix planned. Alongside these, we maintain <code>INCIDENTS.md</code>: twenty-six logged incidents from building this system.</p>
+
+<p><strong>A semantic scorer — Tier 1 shipped (December 2026).</strong> The deterministic classifier is now paired with a local LLM (Qwen 2.5 3B) that scores tool call payloads for injection risk at ~300ms — zero API cost, zero data leaving the environment. Tier 2 (tool-output scanning) and session-level analysis remain on the roadmap.</p>
+
+<hr>
+
+<h2>The FedRAMP problem</h2>
+
+<p>NIBVOK cannot currently be purchased by a federal agency as a cloud service. Not because the product is wrong, but because it is not on the FedRAMP Marketplace, and a contracting officer cannot sign for a product that is not there.</p>
+
+<p>&ldquo;FedRAMP-ready&rdquo; is a self-description, not a designation. There is no registry of FedRAMP-ready products and no credential to obtain. What exists is FedRAMP authorization: an independent assessment against NIST 800-53 controls, a sponsoring agency, and a listing. Moderate baseline runs $250,000–$500,000 and six to eighteen months. FedRAMP 20x is a newer, lighter path designed for exactly this kind of service and is the route we intend to take.</p>
+
+<p>Until then, three honest paths to federal work:</p>
+
+<ol>
+<li><strong>Pilot through an agency&rsquo;s innovation office</strong>, scoped as a research or evaluation activity rather than an acquisition.</li>
+<li><strong>Ride an integrator&rsquo;s existing authorization</strong> — deploy as a component inside a system that is already authorized.</li>
+<li><strong>Sell to state and local government first.</strong> Los Angeles County, Orange County, and LAUSD are in vendor registration. They do not require FedRAMP, they have the same agent-governance problem, and a public-sector reference deployment is worth more to a federal reviewer than a marketing page.</li>
+</ol>
+
+<p><em>We should not describe any of this as a federal deployment. It isn&rsquo;t one yet.</em></p>
+
+<hr>
+
+<h2>A worked example, clearly labelled as hypothetical</h2>
+
+<p><strong>This is a model, not a customer.</strong> We have not deployed at Treasury and we are not claiming to have.</p>
+
+<p>Consider an AML agent at FinCEN with API access to transaction databases, sanctions lists, and the SAR filing system. Today, if that agent is compromised or simply misconfigured, it can file a false Suspicious Activity Report, freeze a legitimate transaction, or exfiltrate financial data — and the evidence of what it did lives in application logs the agent&rsquo;s own operators control.</p>
+
+<p>With an inline gateway:</p>
+
+<ul>
+<li>Every database lookup is classified for scope and authorization before it runs.</li>
+<li>A SAR filing is a write to a system of record, so it requires explicit confirmation with the full payload shown.</li>
+<li>Every verdict is written to a hash chain that the agent cannot rewrite, because the ledger lives outside the agent&rsquo;s reach.</li>
+<li>An oversight body can verify the chain independently rather than trusting the operator&rsquo;s summary.</li>
+</ul>
+
+<p>The value is not that the gateway stops every attack. It is that the agency can <em>evidence</em> what its agents did, which is what an AI Impact Assessment and a congressional inquiry both require.</p>
+
+<hr>
+
+<h2>The economics, with the assumptions stated</h2>
+
+<table>
+<tr><th>Configuration</th><th>One-time</th><th>Annual</th><th>Basis</th></tr>
+<tr><td>Open source, self-service</td><td>~$1,200</td><td>~$800</td><td>2 engineering days + ~10 hrs/yr at GS-13 Step 1, DC ($58/hr)</td></tr>
+<tr><td>FedRAMP-ready configuration</td><td>~$7,000</td><td>~$9,100</td><td>SSO, SIEM, policy-as-code, SLA support</td></tr>
+<tr><td>Inference, 20 agents, current</td><td>—</td><td>~$8,280</td><td>$34.50/agent/month measured</td></tr>
+<tr><td>Inference, 20 agents, at scale</td><td>—</td><td>~$1,776</td><td>$7.40/agent/month projected</td></tr>
+</table>
+
+<p>Blended, a FedRAMP-configured agency runs about <strong>$24,000 per year</strong> all-in.</p>
+
+<p>Against that, IBM/Ponemon&rsquo;s 2024 figure for a US data breach is <strong>$9.36M</strong> — the highest regional average in the study, and a published number rather than a sector multiplier we invented. Their methodology note is worth repeating: the sample is nonstatistical and results are indicative, not statistically generalizable.</p>
+
+<p>We do not claim NIBVOK prevents a breach. A breach is prevented by defence in depth — MFA, segmentation, patching, monitoring, training — and no single control gets credit for the whole outcome. What we claim is narrower and checkable: NIBVOK closes one specific gap, unclassified tool execution, that no other control in the stack addresses.</p>
+
+<table>
+<tr><th>Attributable share of a prevented $9.36M breach</th><th>Value</th><th>Return on $24,000</th></tr>
+<tr><td>1%</td><td>$93,600</td><td>3.9:1</td></tr>
+<tr><td>5%</td><td>$468,000</td><td>19.5:1</td></tr>
+<tr><td>10%</td><td>$936,000</td><td><strong>39:1</strong></td></tr>
+</table>
+
+<p>A 39:1 return that survives scrutiny is worth more than a 5,000:1 that does not. The case does not need inflation.</p>
+
+<hr>
+
+<h2>What we are asking for</h2>
+
+<p><strong>One pilot.</strong> Thirty to sixty days, one agency, one workflow with real tool calls. We publish the resulting audit chain — anonymized — as the first public evidence that federal agent governance works in practice.</p>
+
+<p><strong>One technical reviewer.</strong> Someone who will read <code>classifier.js</code> and tell us what it misses. We will publish the findings either way.</p>
+
+<p><strong>One procurement path.</strong> A conversation with an agency&rsquo;s CAIO office about whether a gateway like this can be specified in a solicitation under M-25-22, and what evidence they would need to see.</p>
+
+<hr>
+
+<h2>Contact</h2>
+
+<p><strong>Tony Hicks</strong> · The NIBVOK Collective<br>
+<a href="https://nibvok.com">nibvok.com</a> · <a href="mailto:data@nibvok.com">data@nibvok.com</a><br>
+<a href="https://github.com/NIBVOK-LLC/nibvok-ai-security">github.com/NIBVOK-LLC/nibvok-ai-security</a></p>
+
+<p>Interested agencies may reach the team directly at <strong>data@nibvok.com</strong> or through the contact form at <a href="https://nibvok.com/contact">nibvok.com/contact</a>. Pilot inquiries receive a same-day response.</p>
+
+<hr>
+
+<h2>Close</h2>
+
+<p>The federal government is deploying autonomous agents faster than it is building the means to evidence what they do. That is not a criticism of any agency; it is what happens when capability arrives before instrumentation.</p>
+
+<p>The fix is not a policy document. Policy without code is a suggestion. What is needed is an enforcement point in the request path, a ledger the operator cannot rewrite, and a vendor willing to publish its own failures.</p>
+
+<p>We are building that, in the open.<sup>1</sup></p>
+
+<p class="footnote"><sup>1</sup> <em>What we have not built yet: tool-output scanning (indirect injection through tool return values), session-level analysis (stateless classifier misses slow-roll attacks), non-MCP protocol support, enterprise-scale validation beyond 20 agents, SSO/SAML, and FedRAMP authorization. Published in the open so the claim can be checked.</em></p>
+
+<hr>
+
+<p style="font-size:14px;color:#888;text-align:center;margin:60px 0 40px 0">
+<em>NIBVOK AI Security is MIT-0 licensed. Vulnerability disclosures: <a href="https://nibvok.com/vulnerability-disclosure">nibvok.com/vulnerability-disclosure</a>. Compliance posture: <a href="https://nibvok.com/pages/compliance-roadmap.html">nibvok.com/pages/compliance-roadmap.html</a>.</em>
+</p>
+
+</div>
+<script>
+(function() {
+  var d = new Date();
+  var months = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+  var dateStr = months[d.getMonth()] + ' ' + d.getDate() + ', ' + d.getFullYear();
+  var el = document.getElementById('publishDate');
+  if (el && !el.textContent.includes('December 3')) {
+    el.textContent = dateStr;
+  }
+  var upd = document.getElementById('lastUpdated');
+  if (upd) upd.textContent = dateStr;
+})();
+</script>
+</body>
+</html>

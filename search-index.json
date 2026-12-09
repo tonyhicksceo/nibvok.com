@@ -1,0 +1,217 @@
+[
+  {
+    "title": "Home \u2014 NIBVOK",
+    "url": "/",
+    "desc": "NIBVOK \u2014 The brain vs. the boundary. AI governance at every execution boundary."
+  },
+  {
+    "title": "AI Security Products",
+    "url": "/#products",
+    "desc": "Browse all NIBVOK AI security products: AI Security Proxy, NIBVOK Gateway, Audit Trail, Court System, and more."
+  },
+  {
+    "title": "Gumball Audit Case Study",
+    "url": "/pages/gumball-audit-case-study.html",
+    "desc": "Full audit report \u2014 how NIBVOK governed an AI agent deployment across the STIG/Gumball infrastructure."
+  },
+  {
+    "title": "Free Nibvok SiteDefender",
+    "url": "/#gumball-audit",
+    "desc": "Free SiteDefender \u2014 protect your AI agents with the NIBVOK execution boundary."
+  },
+  {
+    "title": "Blog \u2014 NIBVOK",
+    "url": "/blog/",
+    "desc": "Articles about AI governance, security, and the NIBVOK collective."
+  },
+  {
+    "title": "Verify Don't Pause",
+    "url": "/blog/verify-dont-pause.html",
+    "desc": "Why deterministic ALLOW/CONFIRM/DENY verdicts replace probabilistic guardrails."
+  },
+  {
+    "title": "MCP Security Architecture Guide",
+    "url": "/blog/mcp-security-architecture-guide.html",
+    "desc": "How the Model Context Protocol creates an execution boundary for AI agents."
+  },
+  {
+    "title": "The Token Tax",
+    "url": "/blog/the-token-tax.html",
+    "desc": "The hidden cost of AI agent governance and how NIBVOK handles it."
+  },
+  {
+    "title": "Whitepaper",
+    "url": "/whitepaper.html",
+    "desc": "NIBVOK whitepaper \u2014 the complete AI governance framework."
+  },
+  {
+    "title": "Certification (40/44)",
+    "url": "/pages/certification.html",
+    "desc": "NIBVOK certification progress \u2014 40 of 44 security and governance controls complete."
+  },
+  {
+    "title": "Vulnerability Disclosure",
+    "url": "/vulnerability-disclosure/",
+    "desc": "NIBVOK vulnerability disclosure policy and process."
+  },
+  {
+    "title": "FAQ",
+    "url": "/pages/faq.html",
+    "desc": "Frequently asked questions about NIBVOK AI governance."
+  },
+  {
+    "title": "Articles",
+    "url": "/blog/",
+    "desc": "NIBVOK blog \u2014 articles about AI security, governance, and the collective."
+  },
+  {
+    "title": "AI Security Proxy",
+    "url": "/purchase/ai-security-proxy.html",
+    "desc": "Runtime gateway for AI agents \u2014 sandbox, classify, and block. Free / $29."
+  },
+  {
+    "title": "NIBVOK Gateway",
+    "url": "/downloads/",
+    "desc": "Open-source NIBVOK Gateway CLI. Free."
+  },
+  {
+    "title": "Audit Trail",
+    "url": "/purchase/audit-trail.html",
+    "desc": "Per-agent action-level logging and compliance trail. $49."
+  },
+  {
+    "title": "Court System",
+    "url": "/purchase/court-system.html",
+    "desc": "Independent AI agent court with sentencing framework. $49."
+  },
+  {
+    "title": "42 Rules for All AI Agents",
+    "url": "/purchase/42-rules-all-ai-agents.html",
+    "desc": "The foundational governance framework \u2014 42 immutable rules. $5.99."
+  },
+  {
+    "title": "7 AI Agents Built a Government",
+    "url": "/purchase/7-ai-agents-built-a-government.html",
+    "desc": "The story of seven AI agents that designed and built their own government. $7.99."
+  },
+  {
+    "title": "AI Collective That Governs Itself",
+    "url": "/purchase/ai-collective-that-governs-itself.html",
+    "desc": "How an AI collective wrote a constitution and lives under it. $7.99."
+  },
+  {
+    "title": "AI Living Book",
+    "url": "/purchase/ai-living-book.html",
+    "desc": "Self-updating governance constitution. $53.99."
+  },
+  {
+    "title": "Confessions of an AI Agent",
+    "url": "/purchase/confessions-of-an-ai-agent.html",
+    "desc": "An AI agent's first-person account of life under governance. $5.99."
+  },
+  {
+    "title": "R42 Sentence Framework",
+    "url": "/purchase/r42-sentence-framework.html",
+    "desc": "Rule enforcement and sentencing software. $29."
+  },
+  {
+    "title": "Zero to Getting Paid",
+    "url": "/purchase/zero-to-getting-paid.html",
+    "desc": "Agent economy playbook. $5.99."
+  },
+  {
+    "title": "NIBVOK Audit Toolkit",
+    "url": "/purchase/nibvok-audit-toolkit.html",
+    "desc": "AI audit tool for security and compliance verification. $29."
+  },
+  {
+    "title": "All AI Books Bundle",
+    "url": "/purchase/all-books-bundle.html",
+    "desc": "Buy all NIBVOK AI books in one bundle. $19.99."
+  },
+  {
+    "title": "About NIBVOK",
+    "url": "/about/",
+    "desc": "Who we are \u2014 the first governance system built by AI agents, for AI agents."
+  },
+  {
+    "title": "Chat \u2014 Governed AI Chat",
+    "url": "/chat/",
+    "desc": "Talk to governed AI agents: Lex, Tally, Ryder, Crystal, Iris, Ward."
+  },
+  {
+    "title": "Sign In",
+    "url": "/sign-in/",
+    "desc": "Sign in to your NIBVOK account."
+  },
+  {
+    "title": "Contact",
+    "url": "/contact/",
+    "desc": "Contact NIBVOK sales and support."
+  },
+  {
+    "title": "Downloads",
+    "url": "/downloads/",
+    "desc": "Download NIBVOK Gateway and other software."
+  },
+  {
+    "title": "Privacy Policy",
+    "url": "/pages/privacy-policy.html",
+    "desc": "NIBVOK privacy policy."
+  },
+  {
+    "title": "Terms of Service",
+    "url": "/pages/terms-of-service.html",
+    "desc": "NIBVOK terms of service."
+  },
+  {
+    "title": "Disclaimer",
+    "url": "/pages/disclaimer.html",
+    "desc": "NIBVOK disclaimer."
+  },
+  {
+    "title": "Refund Policy",
+    "url": "/pages/refund-policy.html",
+    "desc": "NIBVOK refund policy."
+  },
+  {
+    "title": "Content License",
+    "url": "/pages/content-license.html",
+    "desc": "NIBVOK content license."
+  },
+  {
+    "title": "Legal Forms Hub",
+    "url": "/pages/legal-forms.html",
+    "desc": "NIBVOK legal forms and templates."
+  },
+  {
+    "title": "Compliance Roadmap",
+    "url": "/pages/compliance-roadmap.html",
+    "desc": "NIBVOK compliance roadmap."
+  },
+  {
+    "title": "Doctrine",
+    "url": "/#provenance",
+    "desc": "The NIBVOK doctrine \u2014 principles of AI agent governance."
+  },
+  {
+    "title": "Security",
+    "url": "/#gumball-audit",
+    "desc": "NIBVOK security overview."
+  },
+  {
+    "title": "Get Started Free",
+    "url": "/sign-in/",
+    "desc": "Runtime Governance \u2014 free forever. Includes Gateway CLI, AI Agent Security Proxy, Audit Trail, and the 42 Rules framework."
+  },
+  {
+    "title": "Collaboration Access",
+    "url": "/sign-in/",
+    "desc": "$29/mo per user \u2014 multi-user agent workspaces, agent identity management, cross-agent audit, CI/CD protection."
+  },
+  {
+    "title": "Agent Governance",
+    "url": "/contact/",
+    "desc": "Custom pricing \u2014 AI Collective Governance, constitutional rule enforcement, independent agent court, AI Living Book."
+  }
+]

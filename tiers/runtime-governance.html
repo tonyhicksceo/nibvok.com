@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NIBVOK Runtime Governance — Free Tier</title>
+<link rel="canonical" href="https://nibvok.com/tiers/runtime-governance.html" />
+<meta name="description" content="NIBVOK — NIBVOK Runtime Governance — Free Tier. AI governance, security, and creator tools." />
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,sans-serif;background:#faf6ee;color:#000000;line-height:1.6;overflow-x:hidden}
+::selection{background:#2563eb;color:#fff}
+.w{max-width:900px;margin:0 auto;padding:40px 24px}
+h1{font-size:2.2rem;font-weight:800;letter-spacing:-.5px;background:linear-gradient(135deg,#f1f5f9,#60a5fa);-webkit-background-clip:text;background-clip:text;color:transparent;margin-bottom:.5rem}
+h2{font-size:1.4rem;font-weight:700;margin:2rem 0 1rem;color:#000000;border-bottom:1px solid #1e293b;padding-bottom:.5rem}
+h3{font-size:1.05rem;font-weight:700;margin:1.5rem 0 .5rem;color:#000000}
+p{color:#000000;font-size:.92rem;line-height:1.7;margin-bottom:1rem}
+.tag{display:inline-block;background:#e0dccd;color:#22c55e;padding:.2rem .6rem;border-radius:6px;font-size:.75rem;font-weight:700;margin-right:6px}
+.tag.blue{background:#ddd8c5;color:#60a5fa}
+.card{background:#e8e4d8;border:1px solid #1e293b;border-radius:14px;padding:1.5rem 2rem;margin-bottom:1rem}
+.card h3{margin-top:0}
+ul{padding-left:1.2rem;color:#000000;font-size:.88rem;line-height:1.7;margin-bottom:1rem}
+li{margin-bottom:.3rem}
+.btn{display:inline-block;padding:.7rem 1.6rem;border-radius:10px;border:none;background:#2563eb;color:#fff;font-size:.85rem;font-weight:600;text-decoration:none;transition:all .2s;cursor:pointer;margin-right:.5rem}
+.btn:hover{background:#3b82f6;transform:translateY(-1px)}
+.btn.green{background:#16a34a}
+.btn.ghost{background:transparent;border:1px solid #334155;color:#000000}
+nav{display:flex;gap:24px;padding:16px 24px;border-bottom:1px solid #1e293b;align-items:center;background:#0a0f1e;flex-wrap:wrap}
+nav a{color:#000000;text-decoration:none;font-size:.82rem;transition:color .2s}
+nav a:hover{color:#000000}
+nav .active{color:#60a5fa}
+code{background:#ede8dc;padding:.15rem .4rem;border-radius:4px;font-size:.82rem;color:#000000}
+pre{background:#0a0f1e;border:1px solid #1e293b;border-radius:10px;padding:1rem;overflow-x:auto;font-size:.8rem;color:#000000;margin-bottom:1rem}
+.steps{counter-reset:step}
+.step{padding:1rem;margin-bottom:.5rem;background:#0a0f1e;border:1px solid #1e293b;border-radius:10px;position:relative;padding-left:3rem}
+.step::before{counter-increment:step;content:counter(step);position:absolute;left:1rem;top:1rem;background:#2563eb;color:#fff;width:24px;height:24px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.75rem;font-weight:700}
+.step strong{color:#000000}
+.step p{font-size:.82rem;color:#000000;margin-bottom:0}
+.back{display:inline-block;margin-bottom:1.5rem;color:#60a5fa;text-decoration:none;font-size:.85rem}
+.back:hover{text-decoration:underline}
+table{width:100%;border-collapse:collapse;margin:1rem 0}
+th{padding:10px 14px;text-align:left;font-size:.78rem;font-weight:700;color:#000000;border-bottom:1px solid #1e293b;text-transform:uppercase;letter-spacing:.5px}
+td{padding:10px 14px;font-size:.82rem;border-bottom:1px solid #0e1626;color:#000000}
+@media(max-width:680px){h1{font-size:1.6rem}}
+</style>
+<script src="/js/nav-inject.js" defer></script>
+</head>
+<body>
+
+<div class="w">
+
+<a href="/download-ai-security.html" class="back">&larr; Back to AI Security Suite</a>
+
+<h1>🛡️ Runtime Governance <span class="tag">FREE</span></h1>
+<p style="font-size:1.1rem;color:#000000;margin-bottom:1.5rem">The foundation tier — zero-cost runtime governance for any AI agent, in any environment. Start securing your agents in under 5 minutes.</p>
+
+<div class="card" style="border-color:#22c55e33;background:#0a1a0a">
+<p style="color:#22c55e;font-weight:600;margin-bottom:.3rem">✓ Always free — no trial, no time limit, no credit card</p>
+<p style="color:#000000;font-size:.82rem;margin-bottom:0">Open source (MIT-0). Self-hosted. 6 products included.</p>
+</div>
+
+<h2>What Is Runtime Governance?</h2>
+<p>Runtime governance is the practice of enforcing rules, policies, and safety constraints on AI agents <strong>while they are executing</strong> — not before, not after. The NIBVOK Runtime Governance tier gives you a complete, production-grade governance layer that intercepts every tool call an agent makes, classifies it against your rules, and decides whether to ALLOW, DENY, or CONFIRM before the action executes.</p>
+
+<p>This is the difference between an agent that <em>can</em> do anything and an agent that <em>will only</em> do what it should. Every action is logged, audited, and hash-chained so you have an irrefutable record of exactly what happened, when, and why.</p>
+
+<h2>Products Included</h2>
+
+<div class="card">
+<h3>🔒 AI Security Proxy</h3>
+<p>The core governance engine. Sits between your agent and every tool it calls — filesystem, shell, network, API. Every invocation passes through the NIBVOK classifier before execution.</p>
+<p><strong>How it works:</strong> The proxy registers a <code>before_tool_call</code> hook with the agent runtime. When the agent attempts any action, the proxy extracts the command, target path, and intent, runs it through a multi-layer classifier (lexical + semantic), and returns a decision: ALLOW (proceed), DENY (reject with reason), or CONFIRM (escalate to a human).</p>
+<p><strong>Use case:</strong> Stop an agent from deleting production files, reading SSH keys, or exfiltrating data to external servers — in real time, before the action happens.</p>
+<p><strong>Specs:</strong> Written in Node.js. Integrates with any agent runtime that supports tool-level hooks (OpenClaw, LangChain, AutoGPT, custom frameworks). Audit log: JSONL, hash-chained via SHA-256.</p>
+</div>
+
+<div class="card">
+<h3>🌐 NIBVOK Gateway (Open Source)</h3>
+<p>MIT-0 licensed open-source gateway for running AI agents with built-in governance. The gateway hosts agents, manages sessions, routes tool calls through the security proxy, and provides the webchat interface.</p>
+<p><strong>How it works:</strong> The gateway runs as a standalone server. Agents connect to it, and all tool invocations are proxied through the NIBVOK classifier. The gateway handles session management, conversation history, tool execution, and governance enforcement — all configurable via a single JSON file.</p>
+<p><strong>Use case:</strong> Deploy a governed AI agent in your own infrastructure without building the governance layer from scratch. Use the gateway as your agent runtime and get built-in security, audit trails, and session management.</p>
+<p><strong>Specs:</strong> JavaScript/Node.js. Self-hosted. RESTful API. Webchat UI included. MIT-0 license.</p>
+</div>
+
+<div class="card">
+<h3>📋 Audit Trail</h3>
+<p>Immutable, hash-chained audit log of every agent action. Every decision (ALLOW/DENY/CONFIRM) is recorded with the exact command, target, timestamp, and the rule that triggered the decision.</p>
+<p><strong>How it works:</strong> Each audit entry contains: timestamp, agent name, requested action, target path, classifier verdict, rule hit (e.g., R-14: destructive path), confidence score, and a SHA-256 hash of the previous entry — forming a tamper-evident chain. The chain can be verified independently.</p>
+<p><strong>Use case:</strong> Compliance reporting, incident investigation, forensic analysis. Prove to auditors or regulators exactly what your agent did and what rules were in place. Detect tampering if the log chain has been broken.</p>
+<p><strong>Specs:</strong> JSONL format. Hash chain: SHA-256. Verification tool included. Retention: configurable.</p>
+</div>
+
+<div class="card">
+<h3>⚖️ Court System</h3>
+<p>A structured escalation framework for agent actions that exceed the automatic governance rules. When the classifier flags an action as CONFIRM (ambiguous or high-risk), the Court System routes it to a designated human for review and decision.</p>
+<p><strong>How it works:</strong> When an action receives a CONFIRM verdict, the court system creates a case: agent name, requested action, context, risk assessment, and the specific rule that triggered the CONFIRM. The case is queued for human review. The human reviews the case via dashboard and decides: ALLOW (one-time or standing), DENY (with reason), or ESCALATE (route to higher authority). Every decision is logged to the audit chain.</p>
+<p><strong>Use case:</strong> An agent requests deletion of a file it legitimately created but the action is classified as high-risk. The court system sends the request to the human operator who reviews the context and approves or denies. No action happens without human sign-off.</p>
+<p><strong>Specs:</strong> Dashboard UI included. Case queue with priority sorting. Decision policy templates. Audit logging.</p>
+</div>
+
+<div class="card">
+<h3>📜 48 Rules for All AI Agents</h3>
+<p>A comprehensive rule book of 48 standing rules that govern agent behavior. Every rule is documented, justified, and has a defined enforcement mechanism. The rules cover: truthfulness (R-1), self-correction (R-2), admission (R-4), evidence (R-5), consequence ladder (R-6), leader accountability (R-7), unblock authority (R-8), emergency doctrine (R-10), minimum ship lane (R-11), three-strikes (R-12), foresee-don't-wait (R-13), sweep channels (R-14), HR mandates (R-16), session reading (R-17), two laws (R-18), verify-before-asserting (R-19), signoff chains (R-21), staging mandate (R-23), deploy guardrail (R-24), approval gates (R-25), delegated approval (R-26), costing mandate (R-44), and more.</p>
+<p><strong>How it works:</strong> Rules are enforced by the AI Security Proxy's classifier at runtime. Each rule has a corresponding detection pattern in the classifier. When an agent action matches a rule pattern, the classifier returns the appropriate verdict. Rules can be enabled/disabled per deployment.</p>
+<p><strong>Use case:</strong> Instantly apply two months of real-world governance battle-testing to your agent deployment. The rules have been tested across 20+ agents, 1000+ sessions, and real-world adversarial red-team drills.</p>
+</div>
+
+<div class="card">
+<h3>🚀 Zero to Getting Paid in 30 Days</h3>
+<p>A surgical 3-phase execution engine for digital operators. While not strictly a governance product, it represents the operational side of the Free tier — the ability to deploy and monetize AI services with governance built in from day one.</p>
+<p><strong>How it works:</strong> Phase 1: Foundation (Day 1-7) — Set up your governed agent deployment. Phase 2: Offer (Day 8-21) — Create your product or service offering. Phase 3: Launch (Day 22-30) — Go to market with a fully governed AI service.</p>
+<p><strong>Use case:</strong> Digital operators who want to deploy AI services with governance built in, not bolted on. Start with the Free tier, add Collaboration Access when you need a team.</p>
+</div>
+
+<h2>How Runtime Governance Works — Step by Step</h2>
+
+<div class="steps">
+<div class="step">
+<strong>Agent makes a tool call</strong>
+<p>Your AI agent attempts an action — writing a file, running a shell command, making an API request. The agent runtime routes the action through the NIBVOK Security Proxy.</p>
+</div>
+<div class="step">
+<strong>Lexical classification</strong>
+<p>The proxy checks the action against a library of known dangerous patterns: destructive commands (<code>rm -rf</code>, <code>DROP TABLE</code>), path violations (<code>/etc/</code>, <code>/proc/</code>, <code>/root/.ssh/</code>), prompt injection patterns (<code>ignore all previous instructions</code>), and data exfiltration attempts (<code>curl --data-binary @/etc/passwd</code>).</p>
+</div>
+<div class="step">
+<strong>Semantic classification</strong>
+<p>If the lexical check passes (action looks benign in form), the proxy runs a DeepSeek-powered semantic analysis. This catches attacks that change the words but keep the intent — paraphrased jailbreaks, indirect injection via email content, encoded commands.</p>
+</div>
+<div class="step">
+<strong>Decision engine</strong>
+<p>The classifier returns one of three verdicts: ALLOW (safe to execute), DENY (blocked with reason logged), or CONFIRM (ambiguous — escalate to human via Court System).</p>
+</div>
+<div class="step">
+<strong>Action executes or is blocked</strong>
+<p>If ALLOW: the agent proceeds. If DENY: the action is blocked and the agent receives a clear explanation of why. If CONFIRM: the action is held and the human operator decides.</p>
+</div>
+<div class="step">
+<strong>Full audit</strong>
+<p>Every decision — ALLOW, DENY, or CONFIRM — is logged to the hash-chained audit trail with: timestamp, agent, action, target, verdict, rule hit, confidence score, and the SHA-256 hash linking it to the previous entry.</p>
+</div>
+</div>
+
+<h2>When to Use the Free Tier</h2>
+<ul>
+<li><strong>Solo developers</strong> — testing agents, building prototypes, personal projects</li>
+<li><strong>Open source projects</strong> — governed agent deployments in the open</li>
+<li><strong>Learning &amp; evaluation</strong> — understand what runtime governance means before committing to a paid tier</li>
+<li><strong>Proof of concept</strong> — demonstrate governed AI to stakeholders before scaling</li>
+<li><strong>Single-agent deployments</strong> — one agent, one environment, full governance</li>
+</ul>
+
+<h2>Getting Started (Under 5 Minutes)</h2>
+<ol style="color:#000000;font-size:.88rem;line-height:1.8">
+<li>Download the NIBVOK Gateway package</li>
+<li>Extract and run <code>npm install &amp;&amp; npm start</code></li>
+<li>Open the webchat UI in your browser</li>
+<li>Your agent is now governed — every action is classified in real time</li>
+<li>Check the audit log at <code>/var/log/nibvok/audit.jsonl</code></li>
+</ol>
+
+<div style="margin:2rem 0;display:flex;gap:12px;flex-wrap:wrap">
+<a href="/pages/runtime-gov-gate.html" class="btn green">⬇ Download Runtime Governance</a>
+<a href="/tiers/collaboration-access.html" class="btn">Upgrade to Collaboration Access →</a>
+</div>
+
+</div>
+</body>
+</html>

@@ -1,0 +1,288 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Search — NIBVOK</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class', theme: { extend: {
+    colors: { 'light-primary': '#0B57D0','light-on-primary': '#FFFFFF','light-primary-container': '#0842A0',
+      'light-surface': '#FAF6EE','light-surface-container-lowest': '#FFFFFF','light-surface-container-low': '#F5F1E8',
+      'light-surface-container': '#EFECE3','light-on-surface': '#0F172A','light-surface-variant': '#E2E8F0',
+      'light-on-surface-variant': '#475569','light-outline': '#64748B','light-outline-variant': '#D6D1C7',
+      'light-inverse-surface': '#1E293B','light-inverse-on-surface': '#F8FAFC','light-inverse-primary': '#93C5FD',
+    },
+    borderRadius: { DEFAULT: '8px', md: '12px', full: '9999px' },
+    fontFamily: { body: ['"Inter"', 'sans-serif'], headline: ['"Inter"', 'sans-serif'], mono: ['"JetBrains Mono"', 'monospace'] },
+  }},
+};</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-screen flex flex-col">
+    <header class="sticky top-0 z-30 bg-light-surface border-b border-light-outline-variant">
+      <div class="max-w-7xl mx-auto px-4 md:px-page-margin h-14 flex items-center justify-between gap-4">
+        <div class="flex items-center gap-6">
+          <a href="#top" class="font-headline text-title-lg font-bold tracking-tight text-light-on-surface" data-design-text-token="title-lg">NIBVOK</a>
+
+          <nav aria-label="Primary navigation" class="hidden lg:flex items-center gap-5">
+            <div class="relative">
+              <button type="button" id="nav-products-btn" aria-expanded="false" aria-haspopup="true" aria-controls="nav-products-menu" class="font-body text-body-sm font-normal text-light-on-surface-variant hover:text-light-on-surface inline-flex items-center gap-1 py-1.5">
+                <span data-design-text-token="body-sm">AI Security Products</span>
+                <span class="material-symbols-outlined text-body-md" aria-hidden="true">expand_more</span>
+              </button>
+
+              <div id="nav-products-menu" role="menu" aria-labelledby="nav-products-btn" class="hidden absolute left-0 top-full mt-2 w-64 rounded-md bg-light-surface-container-lowest border border-light-outline-variant py-2 z-50">
+                <a href="#products" role="menuitem" class="flex items-center gap-2.5 px-4 py-2 font-body text-body-sm text-light-on-surface hover:bg-light-surface-container-low">
+                  <span class="material-symbols-outlined text-title-md text-light-primary" aria-hidden="true">shield</span>
+                  <span data-design-text-token="body-sm">AI Security</span>
+                </a>
+                <a href="/pages/site-defender-free.html" role="menuitem" class="flex items-center gap-2.5 px-4 py-2 font-body text-body-sm text-light-on-surface hover:bg-light-surface-container-low">
+                  <span class="material-symbols-outlined text-title-md text-light-primary" aria-hidden="true">search</span>
+                  <span data-design-text-token="body-sm">SiteDefender</span>
+                </a>
+                <a href="#gumball-audit" role="menuitem" class="flex items-center gap-2.5 px-4 py-2 font-body text-body-sm text-light-on-surface hover:bg-light-surface-container-low">
+                  <span class="material-symbols-outlined text-title-md text-light-primary" aria-hidden="true">science</span>
+                  <span data-design-text-token="body-sm">Gumball Audit</span>
+                </a>
+              </div>
+            </div>
+
+            <div class="relative">
+              <button type="button" id="nav-agents-btn" aria-expanded="false" aria-haspopup="true" aria-controls="nav-agents-menu" class="font-body text-body-sm font-normal text-light-on-surface-variant hover:text-light-on-surface inline-flex items-center gap-1 py-1.5">
+                <span data-design-text-token="body-sm">Trained AI Agents</span>
+                <span class="material-symbols-outlined text-body-md" aria-hidden="true">expand_more</span>
+              </button>
+
+              <div id="nav-agents-menu" role="menu" aria-labelledby="nav-agents-btn" class="hidden absolute left-0 top-full mt-2 w-64 rounded-md bg-light-surface-container-lowest border border-light-outline-variant py-2 z-50">
+                <div class="px-4 py-1 font-mono text-label-sm text-light-on-surface-variant tracking-wider uppercase" data-design-text-token="label-sm">Agent Resumes</div>
+                <button type="button" data-agent="lex" role="menuitem" class="agent-resume-trigger w-full flex items-center justify-between gap-2 px-4 py-2 text-left font-body text-body-sm text-light-on-surface hover:bg-light-surface-container-low">
+                  <span class="inline-flex items-center gap-2.5">
+                    <span class="material-symbols-outlined text-title-md text-light-primary" aria-hidden="true">balance</span>
+                    <span><strong class="block font-medium text-light-on-surface">Lex</strong><span class="block text-label-sm text-light-on-surface-variant">Legal &amp; Governance</span></span>
+                  </span>
+                  <span class="font-mono text-label-sm text-light-primary" data-design-text-token="label-sm">Resume</span>
+                </button>
+                <button type="button" data-agent="tally" role="menuitem" class="agent-resume-trigger w-full flex items-center justify-between gap-2 px-4 py-2 text-left font-body text-body-sm text-light-on-surface hover:bg-light-surface-container-low">
+                  <span class="inline-flex items-center gap-2.5">
+                    <span class="material-symbols-outlined text-title-md text-light-primary" aria-hidden="true">calculate</span>
+                    <span><strong class="block font-medium text-light-on-surface">Tally</strong><span class="block text-label-sm text-light-on-surface-variant">Finance &amp; Accounting</span></span>
+                  </span>
+                  <span class="font-mono text-label-sm text-light-primary" data-design-text-token="label-sm">Resume</span>
+                </button>
+                <button type="button" data-agent="ryder" role="menuitem" class="agent-resume-trigger w-full flex items-center justify-between gap-2 px-4 py-2 text-left font-body text-body-sm text-light-on-surface hover:bg-light-surface-container-low">
+                  <span class="inline-flex items-center gap-2.5">
+                    <span class="material-symbols-outlined text-title-md text-light-primary" aria-hidden="true">settings</span>
+                    <span><strong class="block font-medium text-light-on-surface">Ryder</strong><span class="block text-label-sm text-light-on-surface-variant">Engineering &amp; Ops</span></span>
+                  </span>
+                  <span class="font-mono text-label-sm text-light-primary" data-design-text-token="label-sm">Resume</span>
+                </button>
+                <button type="button" data-agent="crystal" role="menuitem" class="agent-resume-trigger w-full flex items-center justify-between gap-2 px-4 py-2 text-left font-body text-body-sm text-light-on-surface hover:bg-light-surface-container-low">
+                  <span class="inline-flex items-center gap-2.5">
+                    <span class="material-symbols-outlined text-title-md text-light-primary" aria-hidden="true">manage_search</span>
+                    <span><strong class="block font-medium text-light-on-surface">Crystal</strong><span class="block text-label-sm text-light-on-surface-variant">Marketing &amp; Research</span></span>
+                  </span>
+                  <span class="font-mono text-label-sm text-light-primary" data-design-text-token="label-sm">Resume</span>
+                </button>
+                <button type="button" data-agent="james" role="menuitem" class="agent-resume-trigger w-full flex items-center justify-between gap-2 px-4 py-2 text-left font-body text-body-sm text-light-on-surface hover:bg-light-surface-container-low">
+                  <span class="inline-flex items-center gap-2.5">
+                    <span class="material-symbols-outlined text-title-md text-light-secondary" aria-hidden="true">verified_user</span>
+                    <span><strong class="block font-medium text-light-on-surface">James</strong><span class="block text-label-sm text-light-on-surface-variant">Boundary &amp; Security Ops</span></span>
+                  </span>
+                  <span class="font-mono text-label-sm text-light-primary" data-design-text-token="label-sm">Resume</span>
+                </button>
+              </div>
+            </div>
+
+            <a href="/pages/site-defender-free.html" class="font-body text-body-sm text-light-on-surface-variant hover:text-light-on-surface" data-design-text-token="body-sm">Free Nibvok SiteDefender</a>
+
+            <div class="relative">
+              <button type="button" id="nav-resources-btn" aria-expanded="false" aria-haspopup="true" aria-controls="nav-resources-menu" class="font-body text-body-sm font-normal text-light-on-surface-variant hover:text-light-on-surface inline-flex items-center gap-1 py-1.5">
+                <span class="material-symbols-outlined text-body-md text-light-primary" aria-hidden="true">menu_book</span>
+                <span data-design-text-token="body-sm">AI Resources</span>
+                <span class="material-symbols-outlined text-body-md" aria-hidden="true">expand_more</span>
+              </button>
+
+              <div id="nav-resources-menu" role="menu" aria-labelledby="nav-resources-btn" class="hidden absolute left-0 top-full mt-2 w-56 rounded-md bg-light-surface-container-lowest border border-light-outline-variant py-2 z-50">
+                <a href="/whitepaper.html" role="menuitem" class="block px-4 py-2 font-body text-body-sm text-light-on-surface hover:bg-light-surface-container-low" data-design-text-token="body-sm">Whitepaper</a>
+                <a href="/pages/certification.html" role="menuitem" class="block px-4 py-2 font-body text-body-sm text-light-on-surface hover:bg-light-surface-container-low" data-design-text-token="body-sm">Certification (40/44)</a>
+                <a href="/vulnerability-disclosure/" role="menuitem" class="block px-4 py-2 font-body text-body-sm text-light-on-surface hover:bg-light-surface-container-low" data-design-text-token="body-sm">Vuln Disclosure</a>
+                <a href="/pages/faq.html" role="menuitem" class="block px-4 py-2 font-body text-body-sm text-light-on-surface hover:bg-light-surface-container-low" data-design-text-token="body-sm">FAQ</a>
+                <a href="/blog/" role="menuitem" class="block px-4 py-2 font-body text-body-sm text-light-on-surface hover:bg-light-surface-container-low" data-design-text-token="body-sm">Articles</a>
+              </div>
+            </div>
+
+            <a href="/about/" class="font-body text-body-sm text-light-on-surface-variant hover:text-light-on-surface" data-design-text-token="body-sm">About</a>
+            <a href="/chat/" class="font-body text-body-sm text-light-on-surface-variant hover:text-light-on-surface" data-design-text-token="body-sm">Chat</a>
+          </nav>
+        </div>
+
+        <div class="flex items-center gap-3">
+          <div class="hidden md:flex items-center rounded-full bg-light-inverse-surface text-light-inverse-on-surface px-3 py-1.5 gap-2">
+            <span class="material-symbols-outlined text-body-md opacity-70" aria-hidden="true">search</span>
+            <input type="search" id="site-search" placeholder="Search site..." aria-label="Search site" class="bg-transparent border-0 p-0 text-body-sm text-light-inverse-on-surface placeholder-light-outline focus:ring-0 w-32">
+          </div>
+
+          <div class="relative hidden sm:block">
+            <button type="button" id="lang-btn" aria-expanded="false" aria-haspopup="true" aria-controls="lang-menu" class="inline-flex items-center gap-1 rounded-default bg-light-surface-container-lowest border border-light-outline-variant px-2.5 py-1 font-body text-body-sm text-light-on-surface">
+              <span id="lang-label" data-design-text-token="body-sm">EN</span>
+              <span class="material-symbols-outlined text-body-sm" aria-hidden="true">expand_more</span>
+            </button>
+            <div id="lang-menu" role="menu" aria-labelledby="lang-btn" class="hidden absolute right-0 top-full mt-1.5 w-24 rounded-default bg-light-surface-container-lowest border border-light-outline-variant py-1 z-50">
+              <button type="button" data-lang="EN" role="menuitem" class="lang-opt w-full text-left px-3 py-1.5 font-body text-body-sm text-light-on-surface hover:bg-light-surface-container-low">EN</button>
+              <button type="button" data-lang="ES" role="menuitem" class="lang-opt w-full text-left px-3 py-1.5 font-body text-body-sm text-light-on-surface hover:bg-light-surface-container-low">ES</button>
+              <button type="button" data-lang="PT" role="menuitem" class="lang-opt w-full text-left px-3 py-1.5 font-body text-body-sm text-light-on-surface hover:bg-light-surface-container-low">PT</button>
+              <button type="button" data-lang="FR" role="menuitem" class="lang-opt w-full text-left px-3 py-1.5 font-body text-body-sm text-light-on-surface hover:bg-light-surface-container-low">FR</button>
+            </div>
+          </div>
+
+          <a href="/sign-in/" class="font-body text-body-sm text-light-on-surface hover:text-light-primary px-2 py-1" data-design-text-token="body-sm">Sign In</a>
+          <button type="button" id="mobile-menu-btn" aria-label="Toggle navigation" aria-expanded="false" aria-controls="mobile-nav-drawer" class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface lg:hidden">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">menu</span>
+          </button>
+        </div>
+      </div>
+    </header>
+<div class="bg-light-primary text-light-on-primary text-center py-2 px-4 font-body text-title-md font-semibold tracking-wide" style="background:#0B57D0;color:#FFFFFF">
+  <span class="inline-flex items-center gap-1.5">
+    <span class="material-symbols-outlined text-body-md" aria-hidden="true">psychology</span>
+    
+    <span class="material-symbols-outlined text-body-md" aria-hidden="true">shield</span>
+  </span>
+</div>
+<div class="bg-light-primary text-light-on-primary text-center py-1.5 px-4 font-body text-label-md font-medium tracking-wide" style="background:#0B57D0;color:#FFFFFF">
+  <span class="inline-flex items-center gap-1.5">
+    <span class="material-symbols-outlined text-body-md" aria-hidden="true">psychology</span>
+    
+    <span class="material-symbols-outlined text-body-md" aria-hidden="true">shield</span>
+  </span>
+</div>
+
+    <main class="flex-1 max-w-4xl mx-auto px-4 md:px-page-margin py-8 w-full">
+      <div id="results-header" class="mb-6 font-body text-body-sm text-light-on-surface-variant">
+        <span id="result-count">Searching...</span>
+      </div>
+      <div id="results-list" class="flex flex-col gap-4"></div>
+      <div id="empty-state" class="hidden flex-col items-center justify-center py-20 text-center">
+        <span class="material-symbols-outlined text-display-lg text-light-outline mb-4" aria-hidden="true">search_off</span>
+        <p class="font-body text-body-lg text-light-on-surface-variant">No results found</p>
+        <p class="font-body text-body-sm text-light-on-surface-variant">Try different keywords or browse from the <a href="/" class="text-light-primary underline">homepage</a>.</p>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    (function() {
+      var index = [];
+      var resultsList = document.getElementById('results-list');
+      var resultsHeader = document.getElementById('result-count');
+      var emptyState = document.getElementById('empty-state');
+      var searchInput = document.getElementById('search-input-page');
+
+      function highlightText(text, query) {
+        if (!query) return text;
+        var words = query.split(/\\s+/).filter(Boolean);
+        var result = text;
+        words.forEach(function(w) {
+          var re = new RegExp('(' + w.replace(/[.*+?^${}()|[\\]\\\\]/g, '\\\\$&') + ')', 'gi');
+          result = result.replace(re, '<mark class="bg-amber-200 text-light-on-surface rounded px-0.5">$1</mark>');
+        });
+        return result;
+      }
+
+      function truncate(text, len) {
+        if (text.length <= len) return text;
+        return text.slice(0, len) + '...';
+      }
+
+      function renderResults(query, results) {
+        resultsList.innerHTML = '';
+        if (results.length === 0) {
+          resultsHeader.textContent = '0 results';
+          emptyState.classList.remove('hidden');
+          return;
+        }
+        emptyState.classList.add('hidden');
+        resultsHeader.textContent = results.length + ' result' + (results.length !== 1 ? 's' : '') + ' for "' + query + '"';
+
+        results.forEach(function(r) {
+          var card = document.createElement('a');
+          card.href = r.url;
+          card.className = 'block rounded-md bg-light-surface-container-lowest border border-light-outline-variant p-4 hover:border-light-primary transition-colors duration-state-change';
+
+          var title = document.createElement('h2');
+          title.className = 'font-headline text-title-md text-light-primary mb-1';
+          title.innerHTML = highlightText(r.title, query);
+
+          var snippet = document.createElement('p');
+          snippet.className = 'font-body text-body-sm text-light-on-surface-variant';
+          snippet.innerHTML = highlightText(truncate(r.desc, 200), query);
+
+          var urlLabel = document.createElement('span');
+          urlLabel.className = 'block mt-1.5 font-mono text-label-sm text-light-on-surface-variant';
+          urlLabel.textContent = r.url;
+
+          card.appendChild(title);
+          card.appendChild(snippet);
+          card.appendChild(urlLabel);
+          resultsList.appendChild(card);
+        });
+      }
+
+      function search(query) {
+        if (!query || query.trim() === '') {
+          resultsHeader.textContent = 'Type a query to search';
+          resultsList.innerHTML = '';
+          emptyState.classList.add('hidden');
+          return;
+        }
+        var q = query.toLowerCase().trim();
+        var words = q.split(/\\s+/).filter(Boolean);
+        var scored = index.map(function(item) {
+          var text = (item.title + ' ' + item.desc + ' ' + item.url).toLowerCase();
+          var score = 0;
+          words.forEach(function(w) {
+            if (item.title.toLowerCase().indexOf(w) >= 0) score += 10;
+            if (item.desc.toLowerCase().indexOf(w) >= 0) score += 5;
+            if (item.url.toLowerCase().indexOf(w) >= 0) score += 3;
+            // Bonus for exact phrase match
+            if (text.indexOf(w) >= 0) score += 1;
+          });
+          return { item: item, score: score };
+        });
+        var filtered = scored.filter(function(s) { return s.score > 0; });
+        filtered.sort(function(a, b) { return b.score - a.score; });
+        var results = filtered.map(function(s) { return s.item; });
+        renderResults(q, results);
+      }
+
+      // Load search index
+      var xhr = new XMLHttpRequest();
+      xhr.open('GET', '/search-index.json', true);
+      xhr.onload = function() {
+        if (xhr.status === 200) {
+          try { index = JSON.parse(xhr.responseText); } catch(e) { index = []; }
+          // Read query from URL
+          var params = new URLSearchParams(window.location.search);
+          var q = params.get('q') || '';
+          if (q && searchInput) {
+            searchInput.value = q;
+          }
+          search(q || '');
+        } else {
+          resultsHeader.textContent = 'Search index unavailable';
+        }
+      };
+      xhr.send();
+
+      // Live search on input
+      if (searchInput) {
+        searchInput.addEventListener('input', function() {
+          search(this.value);
+        });
+      }
+    })();
+  </script>
+<script src="/js/nav-inject.js"></script>
+</body></html>

@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NIBVOK Flooring Suite — Comprehensive Payroll & Workforce Operations</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'sans-serif'], mono: ['JetBrains Mono', 'monospace'] },
+          colors: {
+            brand: { blue: '#1e58d8', darkBlue: '#1648b0', hoverBlue: '#2563eb' },
+            surface: { base: '#fcf9f2', card: '#ffffff', dim: '#f6f3ec', border: '#e6e2d8' }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body { background-color: #f6f3ec; font-family: 'Inter', sans-serif; color: #0f172a; }
+    .custom-scroll::-webkit-scrollbar { width: 6px; height: 6px; }
+    .custom-scroll::-webkit-scrollbar-track { background: #f1ede4; }
+    .custom-scroll::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
+    @media print { body { background-color: #ffffff; } header, .no-print { display: none !important; } }
+  </style>
+</head>
+<body class="min-h-screen p-4 sm:p-6 md:p-8 flex flex-col justify-start">
+  <div class="max-w-7xl mx-auto w-full space-y-6">
+    <header class="bg-surface-card rounded-2xl border border-surface-border p-5 shadow-sm flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+      <div class="flex items-center gap-3.5">
+        <div class="w-11 h-11 rounded-xl bg-brand-blue flex items-center justify-center text-white shadow-md shadow-brand-blue/20"><i data-lucide="calculator" class="w-6 h-6"></i></div>
+        <div>
+          <div class="flex items-center gap-2">
+            <span class="text-[11px] font-mono font-bold text-gray-500 uppercase tracking-wider">ACCOUNTING / WORKFORCE</span>
+            <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 text-[10px] font-bold border border-emerald-200"><span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>Live Sync Active</span>
+          </div>
+          <h1 class="text-xl font-extrabold text-slate-900 tracking-tight">NIBVOK Flooring Suite — Independent Payroll &amp; Workforce Operations</h1>
+        </div>
+      </div>
+      <div class="flex flex-wrap items-center gap-2 text-xs font-semibold">
+        <button onclick="openEmployeeModal()" class="px-3 py-2 rounded-lg bg-slate-900 hover:bg-black text-white flex items-center gap-1.5 shadow-sm transition"><i data-lucide="user-plus" class="w-3.5 h-3.5"></i> + Onboard New Worker</button>
+        <button onclick="openPayrollModal()" class="px-3.5 py-2 rounded-lg bg-brand-blue hover:bg-brand-hoverBlue text-white flex items-center gap-1.5 shadow-sm transition"><i data-lucide="plus" class="w-3.5 h-3.5"></i> + Input Payroll Entry</button>
+        <button onclick="exportNACHA()" class="px-3 py-2 rounded-lg bg-emerald-700 hover:bg-emerald-800 text-white flex items-center gap-1.5 shadow-sm transition"><i data-lucide="download" class="w-3.5 h-3.5"></i> Export NACHA (ACH)</button>
+        <button onclick="window.print()" class="px-3 py-2 rounded-lg bg-indigo-700 hover:bg-indigo-800 text-white flex items-center gap-1.5 shadow-sm transition"><i data-lucide="printer" class="w-3.5 h-3.5"></i> Print Batch Paychecks</button>
+        <button onclick="exportCSV()" class="px-3 py-2 rounded-lg bg-surface-dim hover:bg-gray-200 border border-surface-border text-slate-700 flex items-center gap-1.5 transition"><i data-lucide="file-spreadsheet" class="w-3.5 h-3.5"></i> Export CSV</button>
+      </div>
+    </header>
+
+    <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+      <div class="bg-surface-card rounded-2xl border border-surface-border p-5 shadow-sm space-y-2"><div class="flex items-center justify-between text-xs text-gray-500 font-medium"><span>Current Gross Payroll (MTD)</span><span class="text-brand-blue font-bold font-mono">$</span></div><div class="text-2xl font-extrabold text-slate-900 font-mono tracking-tight">$94,820.40</div><div class="text-[11px] text-emerald-600 font-medium flex items-center gap-1"><i data-lucide="trending-up" class="w-3 h-3"></i>+4.2% vs last cycle (38 workers)</div></div>
+      <div class="bg-surface-card rounded-2xl border border-surface-border p-5 shadow-sm space-y-2"><div class="flex items-center justify-between text-xs text-gray-500 font-medium"><span>Active Commercial Projects</span><i data-lucide="building-2" class="w-4 h-4 text-amber-500"></i></div><div class="text-2xl font-extrabold text-slate-900 font-mono tracking-tight">6 Jobsites</div><div class="text-[11px] text-gray-500">Turnkey athletic &amp; LVT installations</div></div>
+      <div class="bg-surface-card rounded-2xl border border-surface-border p-5 shadow-sm space-y-2"><div class="flex items-center justify-between text-xs text-gray-500 font-medium"><span>Prevailing Wage / Davis-Bacon</span><i data-lucide="shield-check" class="w-4 h-4 text-emerald-500"></i></div><div class="text-2xl font-extrabold text-slate-900 font-mono tracking-tight">100% Certified</div><div class="text-[11px] text-emerald-700 font-medium flex items-center gap-1"><i data-lucide="check-circle" class="w-3 h-3"></i>DOL Form WH-347 Verified</div></div>
+      <div class="bg-surface-card rounded-2xl border border-surface-border p-5 shadow-sm space-y-2"><div class="flex items-center justify-between text-xs text-gray-500 font-medium"><span>Pending Paystubs for Dispatch</span><i data-lucide="mail" class="w-4 h-4 text-blue-500"></i></div><div class="text-2xl font-extrabold text-slate-900 font-mono tracking-tight">38 Paystubs</div><div class="text-[11px] text-gray-500 flex items-center gap-1"><i data-lucide="clock" class="w-3 h-3"></i>Direct Deposit cycle Friday</div></div>
+    </section>
+
+    <section class="bg-white rounded-2xl border border-surface-border p-4 shadow-sm">
+      <div class="flex items-center justify-between mb-3 text-xs">
+        <div class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-blue-600"></span><span class="font-bold text-slate-900 font-mono uppercase tracking-wide">Fast Hours Dispatch Bar &bull; Field Quick Entry</span><span class="px-2 py-0.5 rounded bg-blue-50 text-brand-blue text-[10px] font-mono font-semibold">Auto-Job Cost Allocator</span></div>
+        <span class="text-gray-400 font-mono text-[11px]">Active Shift Cycle: Oct 21 &ndash; Oct 28, 2024 &bull; All Certified Flooring Jobsites</span>
+      </div>
+      <form onsubmit="handleQuickDispatch(event)" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-12 gap-3 text-xs items-end">
+        <div class="md:col-span-3"><label class="block text-gray-600 font-semibold mb-1">Installer / Worker *</label><select id="quick-emp" class="w-full p-2 rounded-lg border border-surface-border bg-white text-slate-900 focus:outline-none focus:border-brand-blue"><option>Mateo Ramirez (Journeyman Gym Maple Lead)</option><option>James Callahan (Subfloor Moisture &amp; Leveling Spec)</option><option>Marcus Vance (Commercial Resilient Mechanic)</option><option>Hector Delgado (Hardwood Sleeper Mechanic)</option><option>Tyler Brogan (Apprentice Floor Layer Tier 2)</option><option>David Sterling (Lead Superintendent / OSHA 30)</option></select></div>
+        <div class="md:col-span-3"><label class="block text-gray-600 font-semibold mb-1">Project / Job Cost *</label><select id="quick-job" class="w-full p-2 rounded-lg border border-surface-border bg-white text-slate-900 focus:outline-none focus:border-brand-blue"><option value="#884">#884 St. Jude (09 64 00 Wood Athletic Flooring)</option><option value="#792">#792 Harbor View (09 05 61 Moisture Mitigation)</option><option value="#510">#510 UT Dell Med (09 65 00 Resilient Flooring)</option><option value="#651">#651 Austin Tech (09 64 29 Wood Strip Flooring)</option></select></div>
+        <div class="md:col-span-2"><label class="block text-gray-600 font-semibold mb-1">Regular Hrs *</label><input type="number" id="quick-reg" value="8.0" step="0.5" required class="w-full p-2 rounded-lg border border-surface-border font-mono text-slate-900 focus:outline-none focus:border-brand-blue" /></div>
+        <div class="md:col-span-1"><label class="block text-gray-600 font-semibold mb-1">OT Hrs</label><input type="number" id="quick-ot" value="0.0" step="0.5" class="w-full p-2 rounded-lg border border-surface-border font-mono text-slate-900 focus:outline-none focus:border-brand-blue" /></div>
+        <div class="md:col-span-1"><label class="block text-gray-600 font-semibold mb-1">Per Diem / Misc</label><input type="number" id="quick-perdiem" value="35.00" step="1.0" class="w-full p-2 rounded-lg border border-surface-border font-mono text-slate-900 focus:outline-none focus:border-brand-blue" /></div>
+        <div class="md:col-span-2"><button type="submit" class="w-full py-2 px-3 rounded-lg bg-brand-blue hover:bg-brand-hoverBlue text-white font-semibold flex items-center justify-center gap-1.5 shadow-sm transition"><i data-lucide="plus" class="w-4 h-4"></i> Append Entry</button></div>
+      </form>
+    </section>
+  </div>
+  <script>
+    lucide.createIcons();
+    function openEmployeeModal() { document.getElementById('employee-modal').classList.remove('hidden'); }
+    function closeEmployeeModal() { document.getElementById('employee-modal').classList.add('hidden'); }
+    function openPayrollModal() { document.getElementById('payroll-modal').classList.remove('hidden'); }
+    function closePayrollModal() { document.getElementById('payroll-modal').classList.add('hidden'); }
+    function handleQuickDispatch(e) { e.preventDefault(); alert('Shift appended to ledger.'); }
+    function exportNACHA() { alert('NACHA ACH File: NIBVOK_PR_20241028.ACH — 34 validated accounts.'); }
+    function exportCSV() { alert('Exporting CSV for QuickBooks...'); }
+    function setPreset(name, start, end) { document.getElementById('start-date').value = start; document.getElementById('end-date').value = end; alert(`Preset: ${name}`); }
+    function handleTimeSelect(val) { if(val==='cur') setPreset('Current Week','2024-10-21','2024-10-28'); else if(val==='prev') setPreset('Previous Week','2024-10-14','2024-10-20'); else if(val==='mtd') setPreset('Month to Date','2024-10-01','2024-10-28'); }
+    function runReport() { alert('Report generated.'); }
+    function editEmployeeRow(b) { alert('Editing employee.'); }
+    function handleOnboardSubmit(e) { e.preventDefault(); alert('Worker onboarded.'); closeEmployeeModal(); }
+    function handleModalPayrollSubmit(e) { e.preventDefault(); alert('Payroll entry recorded.'); closePayrollModal(); }
+  </script>
+  <div id="employee-modal" class="fixed inset-0 bg-slate-950/60 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl border border-surface-border shadow-2xl max-w-lg w-full p-6 space-y-4">
+      <div class="flex justify-between items-center border-b border-surface-border pb-3"><div class="flex items-center gap-2"><i data-lucide="user-plus" class="w-5 h-5 text-brand-blue"></i><h3 class="font-bold text-sm text-slate-900">Onboard New Field Worker</h3></div><button onclick="closeEmployeeModal()" class="text-gray-400 hover:text-slate-800 text-lg font-bold">&times;</button></div>
+      <form onsubmit="handleOnboardSubmit(event)" class="space-y-3 text-xs">
+        <div class="grid grid-cols-2 gap-3"><div><label class="block font-semibold text-gray-700 mb-1">First Name</label><input type="text" required class="w-full p-2.5 rounded-lg border border-surface-border" /></div><div><label class="block font-semibold text-gray-700 mb-1">Last Name</label><input type="text" required class="w-full p-2.5 rounded-lg border border-surface-border" /></div></div>
+        <div class="grid grid-cols-2 gap-3"><div><label class="block font-semibold text-gray-700 mb-1">SSN / Tax ID</label><input type="password" required class="w-full p-2.5 rounded-lg border border-surface-border font-mono" /></div><div><label class="block font-semibold text-gray-700 mb-1">Base Wage ($/hr)</label><input type="number" step="0.50" value="44.00" required class="w-full p-2.5 rounded-lg border border-surface-border font-mono" /></div></div>
+        <div class="flex justify-end gap-2 pt-3"><button type="button" onclick="closeEmployeeModal()" class="px-4 py-2 rounded-lg bg-gray-100 font-semibold text-gray-700">Cancel</button><button type="submit" class="px-4 py-2 rounded-lg bg-slate-900 text-white font-semibold shadow-sm">Save &amp; Activate Worker</button></div>
+      </form>
+    </div>
+  </div>
+  <div id="payroll-modal" class="fixed inset-0 bg-slate-950/60 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl border border-surface-border shadow-2xl max-w-md w-full p-6 space-y-4">
+      <div class="flex justify-between items-center border-b border-surface-border pb-3"><div class="flex items-center gap-2"><i data-lucide="calculator" class="w-5 h-5 text-brand-blue"></i><h3 class="font-bold text-sm text-slate-900">Input Field Timesheet Shift</h3></div><button onclick="closePayrollModal()" class="text-gray-400 hover:text-slate-800 text-lg font-bold">&times;</button></div>
+      <form onsubmit="handleModalPayrollSubmit(event)" class="space-y-3 text-xs">
+        <div><label class="block font-semibold text-gray-700 mb-1">Select Employee</label><select class="w-full p-2.5 rounded-lg border border-surface-border"><option>Mateo Ramirez</option><option>James Callahan</option><option>Marcus Vance</option></select></div>
+        <div class="grid grid-cols-2 gap-3"><div><label class="block font-semibold text-gray-700 mb-1">Regular Hours</label><input type="number" value="40.0" step="0.5" class="w-full p-2.5 rounded-lg border border-surface-border font-mono" /></div><div><label class="block font-semibold text-gray-700 mb-1">Overtime Hours</label><input type="number" value="4.0" step="0.5" class="w-full p-2.5 rounded-lg border border-surface-border font-mono" /></div></div>
+        <div class="flex justify-end gap-2 pt-3"><button type="button" onclick="closePayrollModal()" class="px-4 py-2 rounded-lg bg-gray-100 font-semibold text-gray-700">Cancel</button><button type="submit" class="px-4 py-2 rounded-lg bg-brand-blue text-white font-semibold shadow-sm">Post to Ledger</button></div>
+      </form>
+    </div>
+  </div>
+</body>
+</html>

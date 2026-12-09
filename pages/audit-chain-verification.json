@@ -1,0 +1,28 @@
+{
+  "chain": "NIBVOK AI Security Audit Chain",
+  "log": "/root/.openclaw/nibvok-ai-security-audit.log",
+  "verified_at": "2026-12-09T12:00:01.974Z",
+  "log_size_bytes": 17469277,
+  "total_lines": 41695,
+  "status": "BROKEN — 2 problem(s) (0 new)",
+  "summary": {
+    "total_lines": 41695,
+    "chained_entries": 39667,
+    "pre_chain_legacy": 2027
+  },
+  "head_hash": "273e90806e6a6342c4822db53705de7551fba43954dc8ce5e73903480313d194",
+  "issues": [
+    {
+      "line": 24584,
+      "code": "prev-mismatch",
+      "detail": "expected prev_hash e4e714c0bd90…, found 9614b7a7f0fb…",
+      "new": false
+    },
+    {
+      "line": 25743,
+      "code": "no-chain-field",
+      "detail": "entry has no `hash` after the chain started",
+      "new": false
+    }
+  ]
+}

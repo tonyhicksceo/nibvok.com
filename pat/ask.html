@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Ask Anything — NIBVOK for Pat</title>
+<style>:root{--bg:#f4f4f4;--surface:#ebebeb;--border:#d1d1d1;--text:#202020;--muted:#5e5e5e;--accent:#d13c3c;--accent2:#ff5c5c;--green:#16a34a;--amber:#d97706;--red:#dc2626;--font:system-ui,-apple-system,sans-serif}*{margin:0;padding:0;box-sizing:border-box}html{background:var(--bg);color:var(--text);font:15px/1.5 var(--font)}body{min-height:100vh;display:flex;flex-direction:column}
+/* header */
+.head{background:rgba(244,244,244,.98);border-bottom:1px solid var(--border);padding:0 24px;position:sticky;top:0;z-index:40}
+.head-inner{display:flex;align-items:center;justify-content:space-between;max-width:1000px;margin:0 auto;height:52px}
+.head-logo{font-weight:700;font-size:16px;color:var(--accent)}
+.head-logo span{color:var(--muted);font-size:11px;margin-left:4px}
+.head-links{display:flex;gap:4px}
+.head-links a{padding:6px 12px;font-size:12px;color:var(--muted);text-decoration:none;border-radius:6px}
+.head-links a:hover{color:var(--text);background:rgba(209,60,60,.06)}
+/* main section */
+.main{max-width:800px;margin:0 auto;padding:20px 24px;display:flex;flex-direction:column;min-height:calc(100vh - 120px)}
+/* hero search area */
+.search-hero{text-align:center;padding:20px 0 10px}
+.search-hero h1{font-size:22px;font-weight:700;margin-bottom:4px;background:linear-gradient(135deg,#d13c3c,#ff5c5c);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.search-hero p{color:var(--muted);font-size:13px}
+/* search bar */
+.search-box{display:flex;gap:8px;max-width:700px;margin:8px auto 0;padding:0}
+.search-box input{flex:1;padding:12px 16px;border-radius:10px;border:2px solid var(--border);background:var(--surface);color:var(--text);font:inherit;font-size:15px;outline:none;transition:border-color .2s}
+.search-box input:focus{border-color:var(--accent)}
+.search-box input::placeholder{color:var(--muted);font-size:14px}
+.search-box button{padding:12px 28px;background:var(--accent);color:#fff;border:none;border-radius:10px;font-size:15px;font-weight:600;cursor:pointer;transition:all .15s}
+.search-box button:hover{background:#bd4531}
+/* suggestions */
+.sugg{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;padding:6px 0;margin-top:6px}
+.sugg button{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:4px 12px;font-size:11px;cursor:pointer;color:var(--muted);transition:all .15s;white-space:nowrap}
+.sugg button:hover{border-color:var(--accent);color:var(--text)}
+/* conversation area */
+.convo{flex:1;display:flex;flex-direction:column;gap:10px;padding:10px 0;overflow-y:auto;min-height:200px}
+.msg{max-width:92%;padding:12px 16px;border-radius:12px;line-height:1.6;font-size:14px;animation:fadeIn .3s}
+@keyframes fadeIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+.msg.user{align-self:flex-end;background:rgba(209,60,60,.06);border:1px solid rgba(209,60,60,.15);color:var(--text)}
+.msg.ai{align-self:flex-start;background:var(--surface);border:1px solid var(--border);color:var(--text)}
+.msg.ai .badge{display:inline-block;font-size:10px;background:rgba(255,92,92,.1);color:var(--accent2);padding:2px 10px;border-radius:8px;margin-bottom:6px}
+.msg .ts{font-size:11px;color:var(--muted);margin-top:6px}
+.msg .thinking{font-size:12px;color:var(--muted);font-style:italic;padding:4px 0}
+/* empty state */
+.empty{text-align:center;padding:40px 16px;color:var(--muted)}
+.empty .icon{font-size:40px;margin-bottom:10px}
+.empty p{font-size:14px;margin-bottom:6px;line-height:1.5}
+.empty .sub{font-size:12px;color:var(--muted)} 
+/* error */
+.error-msg{padding:10px 16px;background:rgba(239,68,68,.08);border:1px solid var(--red);border-radius:10px;color:var(--red);font-size:13px;margin:8px 0}
+/* loading */
+.loading{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:13px;padding:8px 0}
+.loading .dot{width:6px;height:6px;background:var(--accent);border-radius:50%;animation:pulse 1s infinite}
+@keyframes pulse{0%,100%{opacity:.4}50%{opacity:1}}
+/* source indicator */
+.source-note{font-size:10px;color:var(--muted);text-align:center;padding:4px 0;border-top:1px solid rgba(30,42,69,.3);margin-top:auto}
+</style>
+</head>
+<body>
+<div style="background:#2563eb;color:#fff;padding:6px 16px;font-size:13px;font-family:sans-serif"><a href="/" style="color:#fff;text-decoration:none;display:inline-flex;align-items:center;gap:6px"><span style="font-size:18px">←</span> Back to NIBVOK</a></div>
+
+
+<div class="head">
+<div class="head-inner">
+<div class="head-logo">NIBVOK <span>for Pat</span></div>
+<div class="head-links">
+<a href="/pat/index.html">Home</a>
+<a href="/pat/dashboard.html">Dashboard</a>
+<a href="/pat/chat.html">Chat</a>
+<a href="/pat/downloads.html">Downloads</a>
+<a href="/pat/ai-store.html">Store</a>
+<a href="/pages/faq.html">FAQ</a>
+</div>
+</div>
+</div>
+
+<div class="main">
+
+<div class="search-hero">
+<h1>🔍 Ask Anything</h1>
+<p>Ask about governed AI, the platform, pricing, security — or anything else.</p>
+</div>
+
+<div class="search-box">
+<input id="q" type="text" placeholder="Ask a question..." autofocus>
+<button onclick="ask()">Ask</button>
+</div>
+
+<div class="sugg">
+<button onclick="askSugg(this)">What is governed AI?</button>
+<button onclick="askSugg(this)">How does the AI Court System work?</button>
+<button onclick="askSugg(this)">What agents are available?</button>
+<button onclick="askSugg(this)">How much does it cost?</button>
+<button onclick="askSugg(this)">Is my data secure?</button>
+</div>
+
+<div class="convo" id="convo">
+<div class="empty">
+<div class="icon">💡</div>
+<p>Type a question above or pick a suggestion to get started.</p>
+<span class="sub">Every answer is powered by governed AI.</span>
+</div>
+</div>
+
+<div class="source-note">Answers from NIBVOK governed AI · <a href="/pat/chat.html" style="color:var(--accent);text-decoration:none">Full Chat →</a></div>
+</div>
+
+<script>
+let history = [];
+let askCount = 0;
+
+function addMsg(role, text) {
+  const convo = document.getElementById('convo');
+  // Remove empty state if present
+  const empty = convo.querySelector('.empty');
+  if (empty) empty.remove();
+  
+  const div = document.createElement('div');
+  div.className = 'msg ' + role;
+  
+  if (role === 'ai') {
+    div.innerHTML = '<div class="badge">🛡️ Governed Response</div><div>' + text.replace(/\n/g, '<br>') + '</div><div class="ts">just now</div>';
+    div.style.cssText = 'max-width:92%;padding:12px 16px;border-radius:12px;align-self:flex-start;background:#ebebeb;border:1px solid #1e2a45;color:#202020;line-height:1.6;font-size:14px;animation:fadeIn .3s';
+  } else {
+    div.innerHTML = text.replace(/\n/g, '<br>') + '<div class="ts">just now</div>';
+    div.style.cssText = 'max-width:92%;padding:12px 16px;border-radius:12px;align-self:flex-end;background:rgba(209,60,60,.06);border:1px solid rgba(209,60,60,.15);color:#202020;line-height:1.6;font-size:14px;animation:fadeIn .3s';
+  }
+  
+  convo.appendChild(div);
+  convo.scrollTop = convo.scrollHeight;
+}
+
+function addLoading() {
+  const convo = document.getElementById('convo');
+  const div = document.createElement('div');
+  div.className = 'loading';
+  div.id = 'loadingIndicator';
+  div.innerHTML = '<span class="dot"></span><span class="dot" style="animation-delay:.3s"></span><span class="dot" style="animation-delay:.6s"></span> Thinking...';
+  div.style.cssText = 'display:flex;align-items:center;gap:6px;color:#5e5e5e;font-size:13px;padding:8px 0;align-self:flex-start;animation:fadeIn .3s';
+  convo.appendChild(div);
+  convo.scrollTop = convo.scrollHeight;
+}
+
+function removeLoading() {
+  const el = document.getElementById('loadingIndicator');
+  if (el) el.remove();
+}
+
+function addError(msg) {
+  const convo = document.getElementById('convo');
+  const div = document.createElement('div');
+  div.className = 'error-msg';
+  div.textContent = '⚠️ ' + msg;
+  div.style.cssText = 'padding:10px 16px;background:rgba(239,68,68,.08);border:1px solid #ef4444;border-radius:10px;color:#ef4444;font-size:13px;margin:8px 0;align-self:flex-start;animation:fadeIn .3s';
+  convo.appendChild(div);
+  convo.scrollTop = convo.scrollHeight;
+}
+
+async function ask() {
+  const input = document.getElementById('q');
+  const text = input.value.trim();
+  if (!text) return;
+  input.value = '';
+  askCount++;
+  
+  // Add user message
+  addMsg('user', text);
+  addLoading();
+  
+  try {
+    const resp = await fetch('/api/chat/nibvok-qa', {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({
+        message: text,
+        history: history.slice(-24)
+      })
+    });
+    
+    removeLoading();
+    
+    if (resp.status === 429) {
+      addError('Rate limited. Please wait a moment and try again.');
+      return;
+    }
+    
+    if (resp.status === 402) {
+      const data = await resp.json();
+      addError('Free demo limit reached. ' + (data.sign_up_url ? '<a href="'+data.sign_up_url+'" style="color:#d13c3c;text-decoration:none">Sign up</a> to continue.' : ''));
+      return;
+    }
+    
+    if (!resp.ok) {
+      addError('Something went wrong. Please try again.');
+      return;
+    }
+    
+    const data = await resp.json();
+    const reply = data.reply || data.message || 'No response.';
+    
+    addMsg('ai', reply);
+    
+    // Update history
+    history.push({role: 'user', content: text});
+    history.push({role: 'assistant', content: reply});
+    
+  } catch (err) {
+    removeLoading();
+    addError('Could not reach the server. Please check your connection.');
+  }
+}
+
+function askSugg(el) {
+  document.getElementById('q').value = el.textContent;
+  ask();
+}
+
+// Enter to submit
+document.getElementById('q').addEventListener('keydown', function(e) {
+  if (e.key === 'Enter') ask();
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Download Runtime Governance — NIBVOK</title>
+<link rel="canonical" href="https://nibvok.com/pages/runtime-gov-gate.html" />
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Inter',system-ui,-apple-system,sans-serif;background:#faf6ee;color:#000000;display:flex;align-items:center;justify-content:center;min-height:100vh;padding:1rem}
+.card{background:#e8e4d8;padding:3rem;border-radius:16px;max-width:480px;width:100%;border:1px solid #1e293b;text-align:center}
+h1{font-size:1.4rem;margin-bottom:.5rem;color:#000000}
+.price{font-size:1.8rem;font-weight:800;color:#22c55e;margin:.5rem 0}.desc{color:#000000;font-size:.9rem;line-height:1.5;margin-bottom:1.5rem}
+.input{width:100%;padding:14px;border-radius:10px;border:1px solid #334155;background:#e8e4d8;color:#000000;font-size:1rem;margin-bottom:12px;outline:none}.input:focus{border-color:#2563eb}
+.btn{width:100%;padding:14px;border-radius:10px;border:none;background:#16a34a;color:#fff;font-size:1rem;font-weight:600;cursor:pointer}.btn:hover{background:#15803d}
+.status{color:#000000;font-size:.85rem;margin-top:1rem}
+.back{display:inline-block;margin-top:1.5rem;color:#000000;font-size:.85rem;text-decoration:none}
+</style><script src="/js/nav-inject.js" defer></script>
+</head>
+<body>
+<div class="card">
+<span style="display:inline-block;background:#e0dccd;color:#22c55e;padding:4px 12px;border-radius:8px;font-size:.8rem;margin-bottom:12px">⬇ Free Download — No Credit Card</span>
+<h1>🛡️ Runtime Governance</h1>
+<p class="desc">NIBVOK Gateway — open-source AI agent security. Classifies every tool call, blocks policy violations, logs all actions. Free tier supports 3 agent environments. No credit card needed.</p>
+<div style="font-size:1.5rem;font-weight:800;color:#22c55e;margin:.5rem 0">$0</div>
+<p style="font-size:.85rem;color:#000000;margin-bottom:1rem">Enter your email to get the free download and setup guide:</p>
+<input class="input" id="emailInput" type="email" placeholder="your@email.com" autocomplete="email" />
+<button class="btn" id="dlBtn" onclick="gateDownload()">⬇ Get Free Download →</button>
+<div class="status" id="status"></div>
+<a href="/tiers/runtime-governance.html" class="back">← Back to Runtime Governance</a>
+</div>
+<script async>
+function gateDownload(){
+  const btn=document.getElementById('dlBtn');const s=document.getElementById('status');
+  const e=document.getElementById('emailInput').value.trim();
+  if(!e||!e.includes('@')){s.textContent='Please enter a valid email.';return}
+  btn.disabled=true;btn.textContent='Processing...';s.textContent='Getting your download...';
+  fetch('/api/contact',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:e,email:e,message:'Runtime Governance free download',subject:'Free Runtime Governance Download',type:'free-download'})})
+  .then(r=>r.json()).then(d=>{if(d.success){window.location.href='/downloads/nibvok-mcp-security-server.zip'}else{s.textContent=d.detail||'Try again.';btn.disabled=false;btn.textContent='⬇ Get Free Download →'}})
+  .catch(()=>{s.textContent='Connection error.';btn.disabled=false;btn.textContent='⬇ Get Free Download →'})
+}
+</script>
+</body>
+</html>

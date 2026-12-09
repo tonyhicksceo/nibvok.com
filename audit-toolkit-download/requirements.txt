@@ -1,0 +1,9 @@
+# nibvok_audit.py — required
+requests>=2.31.0
+
+# needed for the `gates` and `book` steps (PDF inspection)
+pymupdf>=1.23.0
+
+# needed for the `render` step (headless browser)
+# after installing, run: playwright install chromium
+playwright>=1.40.0

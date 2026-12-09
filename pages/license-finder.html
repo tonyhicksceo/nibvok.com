@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en" data-nv-site="creator">
+<head>
+<script src="/js/load-nav.js"></script>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>License Finder — Free Tool by NIBVOK</title>
+    <meta name="description" content="Find the official state licensing portal for a US ZIP code, with a plain-English checklist of the requirements that typically apply. Free, no signup. Not a registry lookup and not legal advice." />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&family=Golos+Text:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="landing.css" />
+    <link rel="icon" href="../favicon.ico" sizes="any" />
+    <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+    <link rel="apple-touch-icon" href="../apple-touch-icon.png" />
+    <link rel="stylesheet" href="../css/nibvok-theme.css" />
+    <link rel="canonical" href="https://nibvok.com/pages/license-finder.html" />
+    <style>
+        /* ---- Page-specific: the license finder ----------------------------
+           Structure (bands, buttons, footer, type scale, the creator accent)
+           comes from nibvok-theme.css + landing.css. This block only styles the
+           pieces unique to this page. */
+
+        .ox-tool { padding: 132px 40px 60px; max-width: 1080px; margin: 0 auto; }
+
+        .ox-tool-head { max-width: 780px; margin-bottom: 34px; }
+        .ox-tool-head h1 {
+            font-family: var(--nv-font-display);
+            font-weight: 900; letter-spacing: -0.02em;
+            font-size: clamp(2rem, 4.4vw, 3.25rem); line-height: 1.06;
+            margin: 14px 0 16px;
+        }
+        .ox-tool-head h1 .highlight { color: var(--nv-accent); }
+        .ox-tool-head p { font-size: var(--nv-body-lg); color: var(--nv-body); line-height: 1.55; }
+
+        .ox-card {
+            background: var(--nv-surface);
+            border: 1px solid var(--nv-line);
+            border-radius: var(--nv-radius-lg);
+            box-shadow: var(--nv-shadow);
+            padding: 28px;
+        }
+
+        .ox-field-label {
+            font-family: var(--nv-font-mono); font-size: var(--nv-eyebrow);
+            text-transform: uppercase; letter-spacing: 0.08em;
+            color: var(--nv-body); display: block; margin-bottom: 8px;
+        }
+
+        .ox-row { display: flex; flex-wrap: wrap; gap: 16px; align-items: flex-end; }
+        .ox-row .ox-col { flex: 1 1 200px; min-width: 180px; }
+
+        #zipInput, #categorySelect {
+            width: 100%;
+            font-family: var(--nv-font-body); font-size: 17px; line-height: 1.5;
+            color: var(--nv-text); background: var(--nv-surface);
+            border: 1px solid var(--nv-line); border-radius: var(--nv-radius);
+            padding: 12px 14px;
+        }
+        #zipInput { font-family: var(--nv-font-mono); letter-spacing: 0.06em; }
+        #zipInput:focus, #categorySelect:focus {
+            outline: none; border-color: var(--nv-accent); box-shadow: var(--nv-ring);
+        }
+
+        .ox-tool-actions { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-top: 18px; }
+        .ox-hint { font-family: var(--nv-font-mono); font-size: 12.5px; color: var(--nv-body-2); margin-left: auto; }
+
+        #toolError {
+            display: none; margin-top: 14px; padding: 12px 14px;
+            background: var(--nv-danger-soft); color: var(--nv-danger-dark);
+            border: 1px solid var(--nv-danger); border-radius: var(--nv-radius); font-size: 14px;
+        }
+
+        /* ---- Result --------------------------------------------------------- */
+        #result { display: none; margin-top: 28px; }
+
+        .ox-portal {
+            display: flex; flex-wrap: wrap; gap: 16px; align-items: center;
+            border: 1px solid var(--nv-accent); background: var(--nv-accent-soft);
+            border-radius: var(--nv-radius-lg); padding: 20px 22px;
+        }
+        .ox-portal .flag {
+            font-family: var(--nv-font-display); font-weight: 900; font-size: 26px;
+            letter-spacing: -0.02em; color: var(--nv-accent-dark);
+        }
+        .ox-portal .who { font-family: var(--nv-font-body); font-size: 15.5px; color: var(--nv-text); }
+        .ox-portal .who span { display: block; color: var(--nv-body); font-size: 13.5px; margin-top: 2px; }
+        .ox-portal .go { margin-left: auto; }
+
+        .ox-unmapped {
+            border: 1px solid var(--nv-warning); background: var(--nv-warning-soft);
+            border-radius: var(--nv-radius-lg); padding: 20px 22px;
+        }
+        .ox-unmapped h3 { font-family: var(--nv-font-display); font-weight: 800; font-size: 18px; margin: 0 0 8px; color: var(--nv-warning-dark); }
+        .ox-unmapped p { font-size: 14.5px; line-height: 1.55; color: var(--nv-text); margin: 0 0 8px; }
+        .ox-unmapped p:last-child { margin-bottom: 0; }
+
+        .ox-subhead {
+            font-family: var(--nv-font-mono); font-size: var(--nv-eyebrow);
+            text-transform: uppercase; letter-spacing: 0.08em; color: var(--nv-body);
+            margin: 26px 0 10px;
+        }
+
+        ul.ox-checklist { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
+        ul.ox-checklist li {
+            display: grid; grid-template-columns: 22px 1fr; gap: 12px;
+            background: var(--nv-surface-2); border-radius: var(--nv-radius); padding: 13px 15px;
+        }
+        ul.ox-checklist li i { color: var(--nv-accent); margin-top: 3px; }
+        ul.ox-checklist .req { font-size: 15.5px; font-weight: 600; color: var(--nv-text); }
+        ul.ox-checklist .det { display: block; font-weight: 400; font-size: 14px; color: var(--nv-body); margin-top: 4px; line-height: 1.5; }
+        .ox-layer {
+            display: inline-block; font-family: var(--nv-font-mono); font-size: 11px;
+            text-transform: uppercase; letter-spacing: 0.06em;
+            border: 1px solid var(--nv-line); border-radius: 999px;
+            padding: 1px 9px; margin-left: 8px; color: var(--nv-body); vertical-align: middle;
+        }
+        .ox-layer.state { background: var(--nv-accent-soft); color: var(--nv-accent-dark); border-color: var(--nv-accent); }
+        .ox-layer.local { background: var(--nv-warning-soft); color: var(--nv-warning-dark); border-color: var(--nv-warning); }
+
+        ul.ox-watch { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
+        ul.ox-watch li {
+            display: flex; gap: 10px; font-size: 15px; line-height: 1.5; color: var(--nv-text);
+            background: var(--nv-surface-2); border-radius: var(--nv-radius); padding: 12px 14px;
+        }
+        ul.ox-watch li i { color: var(--nv-warning-dark); margin-top: 3px; }
+
+        ul.ox-layers { list-style: disc; padding-left: 20px; margin: 0; }
+        ul.ox-layers li { font-size: 14.5px; line-height: 1.55; color: var(--nv-text); margin-bottom: 7px; }
+
+        /* ---- Honesty box ---------------------------------------------------- */
+        .ox-honest {
+            border-left: 4px solid var(--nv-warning);
+            background: var(--nv-warning-soft);
+            border-radius: var(--nv-radius); padding: 16px 18px; margin-top: 26px;
+        }
+        .ox-honest h3 { font-family: var(--nv-font-display); font-size: 16px; font-weight: 800; margin: 0 0 8px; color: var(--nv-warning-dark); }
+        .ox-honest p { font-size: 14.5px; line-height: 1.55; color: var(--nv-text); margin: 0 0 8px; }
+        .ox-honest p:last-child { margin-bottom: 0; }
+        .ox-honest ul { margin: 8px 0 0; padding-left: 20px; }
+        .ox-honest li { font-size: 14px; line-height: 1.5; color: var(--nv-text); margin-bottom: 6px; }
+
+        .ox-related { margin-top: 22px; display: flex; flex-wrap: wrap; gap: 10px; }
+        .ox-related a {
+            font-size: 14px; color: var(--nv-accent-dark); background: var(--nv-surface-2);
+            border: 1px solid var(--nv-line); border-radius: 999px; padding: 7px 14px; text-decoration: none;
+        }
+        .ox-related a:hover { border-color: var(--nv-accent); }
+
+        @media (max-width: 720px) {
+            .ox-tool { padding: 116px 20px 40px; }
+            .ox-portal .go { margin-left: 0; }
+        }
+    </style>
+<link rel="stylesheet" href="../css/nibvok-topbar.css" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="NIBVOK" />
+    <meta property="og:title" content="License Finder — Free Tool by NIBVOK" />
+    <meta property="og:description" content="Find the official state licensing portal for a US ZIP code, with a plain-English checklist of the requirements that typically apply. Free, no signup. Not a registry lookup and not legal advice." />
+    <meta property="og:url" content="https://nibvok.com/pages/license-finder.html" />
+    <meta property="og:image" content="https://nibvok.com/assets/brand/og-card.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="NIBVOK" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="License Finder — Free Tool by NIBVOK" />
+    <meta name="twitter:description" content="Find the official state licensing portal for a US ZIP code, with a plain-English checklist of the requirements that typically apply. Free, no signup. Not a registry lookup and not legal advice." />
+    <meta name="twitter:image" content="https://nibvok.com/assets/brand/og-card.png" />
+    <link rel="manifest" href="../site.webmanifest" />
+  <link src="https://cdn.tailwindcss.com?plugins=forms,typography" />
+<link rel="stylesheet" href="../assets/css/styles.css" />
+<style>
+.nav-header{background:#ffffff;border-bottom:1px solid #e2e8f0}
+.nav-link{color:#4f46e5!important}
+.nav-link:hover{color:#3730a3!important;background:rgba(79,70,229,.08)}
+.nav-link-home{background:#4f46e5;color:#ffffff!important}
+.nav-link-home:hover{background:#3730a3}
+.btn-nav-ghost{color:#000000!important;border:1px solid #e2e8f0}
+.btn-nav-ghost:hover{color:#4f46e5!important;border-color:#4f46e5}
+.product-dd-wrap{position:relative}
+.nav-dd-panel{display:none;position:absolute;top:calc(100% + 10px);left:50%;transform:translateX(-50%);min-width:580px;background:#ffffff;border:1px solid #e2e8f0;border-radius:16px;padding:14px 16px;box-shadow:0 8px 30px rgba(0,0,0,.12);z-index:999}
+.nav-dd-panel.is-open{display:grid;grid-template-columns:1fr 1fr;gap:10px 16px}
+.nav-dd-panel.show{display:grid;grid-template-columns:1fr 1fr;gap:10px 16px}
+.product-dd-panel{color:#000000!important;font-size:14px!important}
+.product-dd-panel.show{display:grid;grid-template-columns:1fr 1fr;gap:10px 16px}
+.dd-grid{display:flex;gap:10px 16px;flex-direction:row}
+.dd-col{flex:1}
+.product-dd-panel .nav-dd-item{color:#4f46e5!important;font-size:14px!important;font-weight:400!important;line-height:1.5;padding:7px 12px;white-space:nowrap}
+.product-dd-panel .nav-dd-item:hover{color:#4f46e5!important;background:rgba(79,70,229,.06)}
+.product-dd-panel .nav-dd-num{background:rgba(79,70,229,.08);color:#818cf8;font-size:12px!important}
+.product-dd-panel .nav-dd-item:hover .nav-dd-num{background:#4f46e5;color:#ffffff!important}
+.product-dd-overlay{display:none;position:fixed;inset:0;z-index:998}
+.product-dd-overlay.show{display:block}
+</style><script src="/js/nav-inject.js" defer></script>
+</head>
+<body style="padding-top:120px">
+<div class="announce">
+    <!-- removed -->
+  </div>
+
+  <header class="nav">
+    <a class="brand" href="#top">
+      <span class="mark" aria-hidden="true"></span>
+      NIBVOK
+    </a>
+    <div class="nav-cta">
+      <a class="btn light" href="#install">Free install</a>
+      <a class="btn dark" href="#demo">Get a demo</a>
+    </div>
+    <button class="burger" id="burger" aria-label="Open menu">Menu</button>
+  </header>
+
+
+    <!-- ============================================================
+    HEADER (same fixed navbar pattern as pages/landing.html)
+    ============================================================ -->
+    <div class="ox-header">
+        </div>
+
+    <main>
+        <section class="ox-tool">
+            <div class="ox-tool-head">
+                <span class="ox-eyebrow">→ Free tool · no signup</span>
+                <h1>License <span class="highlight">Finder</span></h1>
+                <p>
+                    Enter a US ZIP code and get the <strong>official state licensing portal</strong>
+                    for that state, plus a plain-English checklist of what businesses like yours
+                    typically have to deal with. Instant, free, no email. It links you to the
+                    authority — it does not decide anything for you.
+                </p>
+            </div>
+
+            <div class="ox-card">
+                <div class="ox-row">
+                    <div class="ox-col">
+                        <label class="ox-field-label" for="zipInput">US ZIP code</label>
+                        <input id="zipInput" type="text" inputmode="numeric" autocomplete="postal-code"
+                               maxlength="10" placeholder="e.g. 07001" />
+                    </div>
+                    <div class="ox-col">
+                        <label class="ox-field-label" for="categorySelect">What kind of business?</label>
+                        <select id="categorySelect">
+                            <option value="general">A general business</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="ox-tool-actions">
+                    <button class="btn-primary" id="findBtn">
+                        <i class="fas fa-location-dot"></i> Find my state's portal
+                    </button>
+                    <span class="ox-hint" id="coverageHint"></span>
+                </div>
+                <div id="toolError"></div>
+            </div>
+
+            <div id="result"></div>
+
+            <div class="ox-honest">
+                <h3><i class="fas fa-triangle-exclamation"></i> What this is — and what it is not</h3>
+                <p>
+                    <strong>General guidance with links to the authoritative state source.</strong>
+                    This is <strong>NOT a live registry lookup</strong>, <strong>NOT a determination that
+                    you are licensed</strong>, and <strong>NOT legal advice</strong>.
+                </p>
+                <p>
+                    <strong>Most states also license at the city and county level</strong>, so a
+                    checklist here <strong>may not be complete</strong> — and may not apply to your
+                    business at all. The state portal linked above and your local government are
+                    the authority. Requirements change; check the state's own site before you rely
+                    on anything on this page.
+                </p>
+                <p>
+                    No registry is queried. There is no live lookup behind this page, so it cannot
+                    and does not tell you whether a licence exists, whether one is required of you,
+                    or whether you hold one. It reads a static ZIP-prefix table, and that is all.
+                </p>
+                <p style="font-size:13.5px;color:var(--nv-body-2);">
+                    <!--
+                    The string below is the required disclaimer, byte-for-byte, as it is
+                    returned in the API payload (data key: disclaimer). It is rendered
+                    plainly rather than abbreviated so the page and the endpoint cannot drift:
+
+                    General guidance with links to the authoritative state source - nothing more. This is NOT a live registry lookup, NOT a determination that you are licensed, and NOT legal advice. Most states also license at the city or county level, so this checklist may not be complete and may not apply to your business at all. The state portal linked above and your local government are the authority. Requirements change; check the state's own site before you rely on anything here.
+                    -->
+                    <span id="disclaimerText"></span>
+                </p>
+            </div>
+
+            <div class="ox-related">
+                <a href="free-tools.html"><i class="fas fa-toolbox"></i> All free tools</a>
+                <a href="business-name-generator.html"><i class="fas fa-signature"></i> Business Name Generator</a>
+                <a href="break-even-calculator.html"><i class="fas fa-scale-balanced"></i> Break-even Calculator</a>
+            </div>
+        </section>
+    </main>
+
+    <!-- ============================================================
+    FOOTER (same as pages/landing.html)
+    ============================================================ -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-brand">
+                <div class="logo"><span class="ox">NIB</span><span class="eightyeight">VOK</span></div>
+                <p>All-in-one platform for creators to build, launch, and scale their business.</p>
+            </div>
+            <div>
+                <h4>Free tools</h4>
+                <a href="free-tools.html">All free tools</a>
+                <a href="hook-strength-checker.html">Hook Strength Checker</a>
+                <a href="license-finder.html">License Finder</a>
+            </div>
+            <div>
+                <h4>Products</h4>
+                <a href="pricing-dashboard.html">Store</a>
+                <a href="pricing-dashboard.html">Plans &amp; Pricing</a>
+            </div>
+            <div>
+                <h4>Company</h4>
+                <a href="contact.html">Contact</a>
+                <a href="privacy.html">Privacy Policy</a>
+                <a href="terms.html">Terms of Service</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <span>&copy; 2026 NIBVOK. All rights reserved.</span>
+            <div class="footer-social">
+                <a href="mailto:data@nibvok.com" aria-label="Email NIBVOK support"><i class="fas fa-envelope"></i></a>
+                <a href="contact.html" aria-label="Contact NIBVOK"><i class="fas fa-life-ring"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="license-finder.js"></script>
+<script src="../js/nibvok-topbar.js" defer></script>
+
+<script>
+(function(){ if(document.querySelector(".product-dd-wrap")){
+  var dd=document.querySelectorAll(".product-dd-wrap");
+  dd.forEach(function(w){
+    var label=w.querySelector(".dd-label"), panel=w.querySelector(".product-dd-panel"), overlay=w.querySelector(".product-dd-overlay");
+    if(!label||!panel) return;
+    function show(){ panel.classList.add("show"); if(overlay) overlay.classList.add("show"); }
+    function hide(){ panel.classList.remove("show"); if(overlay) overlay.classList.remove("show"); }
+    label.addEventListener("click",function(e){ e.preventDefault();
+      if(panel.classList.contains("show")){ hide(); }else{ show(); }
+    });
+        w.addEventListener("mouseleave",function(e){ setTimeout(function(){
+      var hover=w.matches(":hover"); if(!hover) hide();
+    },150); });
+    if(overlay) overlay.addEventListener("click",hide);
+  });
+  document.addEventListener("click",function(e){
+    var t=e.target; var inDropdown=false;
+    dd.forEach(function(w){ if(w.contains(t)) inDropdown=true; });
+    if(!inDropdown) dd.forEach(function(w){
+      var p=w.querySelector(".product-dd-panel");
+      if(p) p.classList.remove("show");
+      var o=w.querySelector(".product-dd-overlay");
+      if(o) o.classList.remove("show");
+    });
+  });
+}}());
+
+
+<script>
+document.querySelectorAll(".drop > button").forEach(function(btn) {
+  btn.addEventListener("pointerdown", function(e) {
+    var menu = this.parentElement.querySelector(".menu");
+    if (!menu) return;
+    document.querySelectorAll(".drop .menu").forEach(function(m) {
+      if (m !== menu && m.style.display === "grid") m.style.display = "";
+    });
+    menu.style.display = (menu.style.display === "grid") ? "" : "grid";
+    e.preventDefault();
+  });
+});
+document.addEventListener("pointerdown", function(e) {
+  if (!e.target.closest(".drop")) {
+    document.querySelectorAll(".drop .menu").forEach(function(m) {
+      m.style.display = "";
+    });
+  }
+});
+</script>
+</body>
+</html>

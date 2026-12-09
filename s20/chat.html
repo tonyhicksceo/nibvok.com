@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script src="/js/load-nav.js"></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>NIBVOK Chat</title>
+<link rel="canonical" href="https://nibvok.com/s20/chat.html" />
+  <meta name="description" content="NIBVOK Chat — ask for what you need and act on it inside the suite. Not a general chatbot: it reads YOUR leads, books, legal and inbox." />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="icon" href="../favicon.ico" sizes="any" />
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+  <link rel="apple-touch-icon" href="../apple-touch-icon.png" />
+  <style>
+    /* Simple, OpenClaw-like aesthetic: neutral, hairline borders, one sparing accent, lots of air. */
+    :root{
+      --bg:#ffffff; --bg2:#fafafa; --ink:#111827; --body:#374151; --mut:#6b7280; --faint:#9ca3af;
+      --line:#b9c2d0; --accent:#3034F4; --accent-dark:#2327C9; --accent-soft:#EEF0FF; --ok:#1e7a4d; --warn:#a5650a; --side:#fafafa;
+      /* Owner 2026-10-12: the MAIN chat column is deliberately DARKER than both
+         sidebars (--side:#fafafa) so the conversation reads as the focus. */
+      --chat:#e9edf3;
+      --side-w:264px;   /* resizable */
+      --right-w:320px;  /* preview rail (owner 2026-10-12) */
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Inter",system-ui,"Segoe UI",Roboto,sans-serif;
+      font-size:14px;color:var(--ink);background:var(--bg);-webkit-font-smoothing:antialiased}
+    a{color:inherit}
+
+    /* grid col = the CSS var, so the sidebar can be dragged */
+    .nc-shell{display:grid;grid-template-columns:var(--side-w) 1fr;height:100vh;position:relative;transition:none}
+
+    /* ---- MOBILE DRAWER (owner 2026-10-12: "Mobile: chat box should be at the top.
+       All others should be on a hamburger menu."). At <=820px the chat IS the page at
+       the top; the left sidebar becomes an OFF-CANVAS drawer, closed by default and
+       opened by the hamburger in the top bar. Everything here is inside the <=820px
+       block, so the desktop column layout below is untouched. ---- */
+    .nc-burger{display:none;align-items:center;justify-content:center;width:36px;height:36px;flex:0 0 auto;
+      background:var(--bg);border:2px solid var(--line);border-radius:9px;color:var(--ink);font-size:15px;cursor:pointer}
+    .nc-burger:hover{border-color:var(--accent);color:var(--accent)}
+    .nc-burger:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+    .nc-backdrop{display:none}
+    @media (max-width:820px){
+      .nc-shell{grid-template-columns:1fr}
+      .nc-resize{display:none}
+      .nc-burger{display:inline-flex}
+      .nc-side{position:fixed;top:0;bottom:0;left:0;width:min(86vw,320px);z-index:60;
+        transform:translateX(-100%);transition:transform .22s ease;will-change:transform}
+      .nc-side.is-open{transform:translateX(0);box-shadow:8px 0 32px rgba(15,23,42,.20)}
+      .nc-backdrop{display:block;position:fixed;inset:0;background:rgba(15,23,42,.42);z-index:55;border:0}
+      .nc-backdrop[hidden]{display:none}
+    }
+
+    /* drag handle on the sidebar's right edge */
+    .nc-resize{position:absolute;top:0;bottom:0;left:calc(var(--side-w) - 3px);width:6px;cursor:col-resize;z-index:5}
+    .nc-resize::after{content:"";position:absolute;top:0;bottom:0;left:2px;width:2px;background:transparent;transition:background .12s}
+    .nc-resize:hover::after,.nc-resizing .nc-resize::after{background:#c7c9d1}
+    body.nc-resizing{cursor:col-resize;user-select:none}
+
+    /* drag handle on the RIGHT rail's LEFT edge (owner 2026-10-12) — same idiom as
+       .nc-resize; only shown where the rail is (>=1101px). */
+    .nc-resize-r{position:absolute;top:0;bottom:0;right:calc(var(--right-w,320px) - 3px);width:6px;cursor:col-resize;z-index:5;display:none}
+    .nc-resize-r::after{content:"";position:absolute;top:0;bottom:0;left:2px;width:2px;background:transparent;transition:background .12s}
+    .nc-resize-r:hover::after,.nc-resizing-r .nc-resize-r::after{background:#c7c9d1}
+    body.nc-resizing-r{cursor:col-resize;user-select:none}
+    @media (min-width:1101px){ .nc-resize-r{display:block} }
+
+    /* ---- sidebar ---- */
+    .nc-side{background:var(--side);border-right:2px solid var(--line);display:flex;flex-direction:column;min-height:0;overflow:hidden}
+    .nc-side-head{display:flex;align-items:center;justify-content:space-between;padding:16px 16px 10px}
+    .nc-brand{font-weight:800;font-size:18px;display:flex;align-items:center;gap:8px;color:var(--ink);text-decoration:none;white-space:nowrap;overflow:hidden}
+    .nc-mk{width:20px;height:20px;border-radius:6px;background:var(--accent);color:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:11px;flex:0 0 auto}
+    .nc-brand .nc-s{color:var(--mut);font-weight:600}
+    .nc-head-icons{display:flex;gap:10px;color:var(--faint);font-size:13px;flex:0 0 auto}
+
+    .nc-side-scroll{flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;padding-bottom:8px}
+    .nc-seeall{margin:2px 16px 12px;background:var(--bg);color:var(--body);border:1px solid var(--line);border-radius:7px;padding:6px 12px;font-size:15px;font-weight:600;cursor:pointer}
+    .nc-seeall:hover{color:var(--ink);border-color:#000000}
+
+    .nc-sec{padding:4px 0}
+    .nc-sec + .nc-sec{border-top:1px solid #c0c6d1;margin-top:6px;padding-top:8px}
+    .nc-sec-h{display:flex;align-items:center;justify-content:space-between;padding:10px 16px 5px;
+      color:var(--body);font-size:13px;letter-spacing:.07em;text-transform:uppercase;font-weight:700}
+    .nc-plus{background:transparent;border:0;color:var(--faint);font-size:15px;line-height:1;cursor:pointer;padding:0 2px}
+    .nc-plus:hover{color:var(--ink)}
+    .nc-row{display:flex;align-items:center;gap:10px;padding:9px 16px;font-size:17px;font-weight:500;color:var(--ink);text-decoration:none;cursor:pointer;white-space:nowrap;overflow:hidden}
+    .nc-row:hover{background:#f3f4f6;color:var(--ink)}
+    .nc-row i{width:15px;color:var(--faint);font-size:12px;text-align:center;flex:0 0 auto}
+
+    #threadList{list-style:none;margin:0;padding:0}
+    .nc-thread{width:100%;text-align:left;background:transparent;border:0;padding:9px 16px;font:inherit;font-size:17px;font-weight:500;color:var(--ink);cursor:pointer}
+    .nc-thread:hover{background:#f3f4f6}
+    .nc-thread.is-active{background:#f3f4f6;color:var(--ink);font-weight:600}
+    .nc-thread-title{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+    .nc-empty{padding:2px 16px 10px;font-size:12px;color:var(--faint)}
+
+    /* bottom block: tokens meter, then the OWNER row (account pinned at the bottom) */
+    .nc-credits{border-top:1px solid var(--line);padding:12px 16px 10px}
+    .nc-cred-row{display:flex;align-items:center;justify-content:space-between;font-size:14px;font-weight:600;color:var(--body);margin-bottom:7px}
+    #tokMeter{color:var(--mut);font-weight:500}
+    .nc-bar{height:4px;border-radius:999px;background:#eceef1;overflow:hidden}
+    #tokBar{display:block;height:100%;width:0%;background:var(--accent);transition:width .4s}
+
+    .nc-owner{display:flex;align-items:center;gap:9px;padding:10px 14px;border-top:1px solid var(--line);position:relative}
+    .nc-owner:hover{background:#f3f4f6}
+    .nc-owner-av{width:22px;height:22px;border-radius:6px;background:#eef0f3;color:var(--body);display:inline-flex;align-items:center;justify-content:center;font-size:11px;font-weight:600;flex:0 0 auto}
+    .nc-owner-name{font-size:17px;font-weight:700;color:var(--ink);flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+    .nc-owner a,.nc-owner button{background:transparent;border:0;color:var(--faint);font-size:13px;cursor:pointer;padding:2px 4px;text-decoration:none}
+    .nc-owner a:hover,.nc-owner button:hover{color:var(--ink)}
+
+    /* ---- main ---- */
+    .nc-main{display:flex;flex-direction:column;min-height:0;background:var(--chat)}
+    .nc-top{display:flex;align-items:center;gap:10px;padding:12px 20px;border-bottom:2px solid var(--line)}
+    .nc-back{color:var(--faint);text-decoration:none;font-size:14px}
+    .nc-back:hover{color:var(--ink)}
+    .nc-brand2{font-weight:650;font-size:14.5px}
+    #laneBadge{margin-left:auto;font-size:11px;color:var(--mut);border:1px solid var(--line);border-radius:999px;padding:4px 10px}
+    #laneBadge.is-preview{color:var(--warn);border-color:#f3e2c4;background:#fdf9f2}
+
+    #chatLog{flex:1;overflow-y:auto;padding:26px 20px 8px}
+    .nc-col{max-width:736px;margin:0 auto;width:100%;display:flex;flex-direction:column;gap:18px}
+
+    .nc-hello{max-width:736px;margin:0 auto;padding:4vh 2px 8px}
+    .nc-hello h1{font-size:clamp(30px,4.6vw,54px);font-weight:900;letter-spacing:-.03em;margin:0 0 10px;line-height:1.05}
+    .nc-hello .sub{color:var(--mut);font-size:15px;margin:0 0 18px;line-height:1.6;max-width:46ch}
+    .nc-hello .k2{color:var(--faint);font-size:10.5px;letter-spacing:.09em;text-transform:uppercase;font-weight:600;display:block;margin:18px 0 7px}
+    .nc-hello .wedge{border:1px solid var(--line);border-radius:8px;padding:11px 13px;margin:0 0 10px;background:var(--bg2)}
+    .nc-hello .wedge code{font-family:ui-monospace,Menlo,monospace;font-size:12.5px;display:block;color:var(--body)}
+    .nc-hello .wedge .p{color:var(--faint)}
+    .nc-hello .wedge .res{color:var(--ok);margin-top:5px}
+    .nc-hello p{font-size:13px;line-height:1.6;color:var(--mut);margin:0 0 10px}
+    .nc-hello .meter{font-size:12px;color:var(--mut);border:1px solid var(--line);border-radius:8px;padding:9px 12px;margin:8px 0 12px}
+    .nc-hello .stateline{font-size:11.5px;line-height:1.6;color:var(--faint);margin:0 0 6px}
+    .nc-hello .stateline b{color:var(--body);font-weight:600}
+    .nc-ad-kicker{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);background:var(--accent-soft);border-radius:999px;padding:4px 12px;margin-bottom:12px}
+    .nc-wedge{border:1px solid #d7dbf7;border-radius:10px;padding:11px 13px;margin:0 0 6px;background:var(--accent-soft)}
+    .nc-wedge code{font-family:ui-monospace,Menlo,monospace;font-size:12.5px;display:block;color:var(--body)}
+    .nc-wedge .p{color:var(--accent)}
+    .nc-wedge .res{color:var(--ok);margin-top:5px}
+    .nc-chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+    .nc-chip{background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:7px 14px;font:inherit;font-size:12.5px;font-weight:600;color:var(--body);cursor:pointer}
+    .nc-chip:hover{border-color:#000000;color:var(--ink)}
+
+    .nc-msg{display:flex;gap:10px}
+    .nc-user{justify-content:flex-end}
+    .nc-bubble{font-size:14px;line-height:1.65;white-space:pre-wrap}
+    .nc-user .nc-bubble{max-width:78%;background:#f3f4f6;color:var(--ink);padding:9px 13px;border-radius:14px}
+    .nc-ai .nc-bubble{max-width:100%;padding-top:2px;color:var(--body)}
+    .nc-avatar{flex:0 0 auto;width:22px;height:22px;border-radius:6px;background:#f3f4f6;display:flex;align-items:center;justify-content:center;font-size:11px;color:var(--mut)}
+    .nc-bubble.is-streaming::after{content:"▍";margin-left:2px;color:var(--faint);animation:nc-blink 1s steps(1) infinite}
+    @keyframes nc-blink{50%{opacity:0}}
+    .nc-tool{flex-direction:column;gap:8px}
+    .nc-cards{display:flex;flex-wrap:wrap;gap:8px}
+    .nc-card{border:1px solid var(--line);border-radius:9px;padding:9px 12px;min-width:160px;background:var(--bg)}
+    .nc-card-name{font-size:13px;font-weight:600;color:var(--ink)}
+    .nc-card-line{font-size:12px;color:var(--mut)}
+    .nc-card-meta{font-size:10px;color:var(--faint);margin-top:3px;text-transform:uppercase;letter-spacing:.04em}
+    .nc-imgwrap{max-width:340px}
+    .nc-img{width:100%;border:1px solid var(--line);border-radius:10px;display:block;background:var(--bg2)}
+    .nc-imgcap{font-size:11.5px;color:var(--faint);margin-top:6px}
+
+    .nc-chatbox{flex:1;min-height:0;display:flex;flex-direction:column;margin:12px 20px;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--bg);box-shadow:0 1px 2px rgba(16,24,40,.03)}
+    .nc-composer{border-top:2px solid var(--line);padding:14px 16px 12px;background:var(--accent-soft)}
+    .nc-inputrow{display:flex;align-items:flex-end;gap:10px;max-width:736px;margin:0 auto}
+    .nc-input{flex:1;min-height:88px;max-height:260px;padding:18px 20px;border:1px solid #d7dbf7;border-radius:16px;font:inherit;font-size:16px;line-height:1.5;background:var(--bg);color:inherit;outline:none;resize:none}
+    .nc-input:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+    #sendBtn{flex:0 0 auto;width:52px;height:52px;border-radius:14px;background:var(--accent);color:#fff;border:0;font-size:17px;cursor:pointer}
+    #sendBtn:hover{background:var(--accent-dark)}
+    #sendBtn:disabled{opacity:.5;cursor:default}
+    .nc-note{max-width:none;margin:8px 0 0;font-size:14px;color:var(--faint)}
+
+    /* ---- Thinking indicator (owner 2026-10-12): "our NIBVOK man always buffers when
+       chat is thinking on the LEFT side of the conversation." The man + a buffer
+       appear at the left while a turn is in flight and are removed on the first
+       token (or on an honest error), so a slow turn is never a blank wait. */
+    .nc-think .nc-avatar{animation:nc-buf 1.15s ease-in-out infinite}
+    @keyframes nc-buf{0%,100%{opacity:.35}50%{opacity:1}}
+    .nc-dots{display:inline-flex;gap:6px;padding-top:8px}
+    .nc-dots i{width:8px;height:8px;border-radius:50%;background:var(--faint);display:inline-block;animation:nc-dot 1.2s infinite}
+    .nc-dots i:nth-child(2){animation-delay:.15s}
+    .nc-dots i:nth-child(3){animation-delay:.3s}
+    @keyframes nc-dot{0%,60%,100%{opacity:.3;transform:translateY(0)}30%{opacity:1;transform:translateY(-2px)}}
+
+    /* ---- Walking-N mascot (owner 2026-10-12) -------------------------------
+       The brand N as a little figure with two legs. ONE definition of the mark
+       lives in #ncIntro (just below <body style="padding-top:120px">
+<div class="announce">
+    <!-- removed -->
+  </div>
+
+  <header class="nav">
+    <a class="brand" href="#top">
+      <span class="mark" aria-hidden="true"></span>
+      NIBVOK
+    </a>
+    <div class="nav-cta">
+      <a class="btn light" href="#install">Free install</a>
+      <a class="btn dark" href="#demo">Get a demo</a>
+    </div>
+    <button class="burger" id="burger" aria-label="Open menu">Menu</button>
+  </header>
+); the turn buffer CLONES it. Used in
+       exactly two places: the load INTRO and the per-turn BUFFER. Inline SVG +
+       CSS only — no library, no build step, no new dependencies. */
+    .nc-walk{display:inline-block;line-height:0}
+    .nc-walk svg{display:block;overflow:visible;width:100%;height:100%}
+    /* body bob (2 keyframes) + opposite-phase leg swing (2 keyframes) */
+    .nc-walk .nc-fig{transform-box:fill-box;transform-origin:center bottom;animation:nc-bob .7s ease-in-out infinite}
+    .nc-walk .nc-leg{transform-box:fill-box;transform-origin:top center;animation:nc-step .7s ease-in-out infinite}
+    .nc-walk .nc-leg-r{animation-delay:-.35s}
+    @keyframes nc-step{0%,100%{transform:rotate(18deg)}50%{transform:rotate(-18deg)}}
+    @keyframes nc-bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-2.5px)}}
+
+    /* (a) INTRO: a brief walking pass on load. pointer-events:none so it can NEVER
+       take a click; it fades out and hides itself (visibility:hidden) at the end. */
+    .nc-intro{position:fixed;inset:0;z-index:70;display:flex;align-items:center;justify-content:center;
+      pointer-events:none;opacity:0;animation:nc-intro 5s ease forwards}
+    .nc-intro-walk{width:88px;height:110px;filter:drop-shadow(0 10px 22px rgba(48,52,244,.28))}
+    @keyframes nc-intro{
+      0%{opacity:0;transform:translateX(-44px)}
+      18%{opacity:1;transform:translateX(0)}
+      72%{opacity:1;transform:translateX(0)}
+      100%{opacity:0;transform:translateX(44px);visibility:hidden}
+    }
+    @keyframes nc-intro-rm{0%{opacity:0}15%{opacity:1}72%{opacity:1}100%{opacity:0;visibility:hidden}}
+
+    /* (b) TURN BUFFER: the same figure walks at the left until the reply lands.
+       The node is removed on the first server event, so the loop stops cleanly. */
+    .nc-think .nc-walk{width:30px;height:37px;flex:0 0 auto}
+
+    /* Reduced motion: no walk, no bob, no slide — a static mark with only a fade. */
+    @media (prefers-reduced-motion: reduce){
+      .nc-walk .nc-fig,.nc-walk .nc-leg{animation:none;transform:none}
+      .nc-intro{animation:nc-intro-rm 2s ease forwards}
+    }
+
+    /* ---- Owner 2026-10-12 ----------------------------------------------------
+       (1) the chat column is LEFT-aligned (typing starts at the left, not the centre);
+       (2) type sits one clear step ABOVE stock — the first pass at 3x was "entirely
+           too big" (owner), so these are ~1.5x;
+       (3) a "+" attach button that opens a file picker.
+       Kept as one override block so every size lives in ONE place and is easy to dial. */
+    .nc-col,.nc-hello,.nc-inputrow{max-width:none;margin-left:0;margin-right:0}
+    .nc-bubble{font-size:21px;line-height:1.5}
+    .nc-user .nc-bubble{max-width:80%}
+    .nc-avatar{width:26px;height:26px;font-size:13px;border-radius:7px}
+    .nc-card-name{font-size:15px}
+    .nc-card-line{font-size:14px}
+    .nc-card-meta{font-size:11px}
+    .nc-imgwrap{max-width:420px}
+    .nc-imgcap{font-size:13px}
+    .nc-hello h1{font-size:clamp(30px,4.6vw,54px)}
+    .nc-hello .sub{font-size:18px;max-width:none}
+    .nc-hello p{font-size:16px}
+    .nc-hello .k2{font-size:11px}
+    .nc-hello .stateline{font-size:14px}
+    .nc-ad-kicker{font-size:13px}
+    .nc-chips{gap:10px;margin-top:18px}
+    .nc-chip{font-size:15px;padding:9px 18px}
+    .nc-input{font-size:22px;min-height:108px;max-height:340px;padding:20px 22px;border-radius:18px}
+    #sendBtn,#attachBtn{width:56px;height:56px;border-radius:16px;font-size:18px}
+    #attachBtn{background:var(--bg);color:var(--body);border:1px solid #d7dbf7;cursor:pointer;flex:0 0 auto}
+    #attachBtn:hover{border-color:var(--accent);color:var(--accent)}
+    .nc-attach-row{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 10px}
+    /* OWNER SPEC 2026-10-12: the sign-up gate lives INSIDE the chat, fires on SEND. */
+    .nc-guestgate{margin:0 0 10px;border:2px solid var(--line);border-radius:12px;background:var(--bg);padding:14px 16px;font-size:15px;color:var(--body)}
+    .nc-guestgate a{color:var(--accent);font-weight:700;text-decoration:none}
+    .nc-hello-sub{color:var(--mut);font-size:16px;line-height:1.6;margin:0 0 18px;max-width:56ch}
+    .nc-attach-chip{display:inline-flex;align-items:center;gap:8px;background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:7px 14px;font-size:14px}
+    .nc-attach-chip button{background:transparent;border:0;font-size:16px;line-height:1;cursor:pointer;color:var(--faint)}
+
+    /* ---- Right rail: PREVIEWS (owner 2026-10-12: "there should be a right sidebar
+       for previews etc"). It mirrors what the tools ACTUALLY returned — a render or
+       lead rows — so artefacts sit beside the chat, not only in the scrollback.
+       Hidden at <=1100px so the chat keeps its width on smaller screens. */
+    .nc-preview{width:var(--right-w,320px);border-left:2px solid var(--line);background:var(--side);display:flex;flex-direction:column;min-height:0;overflow:hidden}
+    .nc-pv-head{padding:16px;font-size:12px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--body);border-bottom:1px solid var(--line)}
+    .nc-pv-body{flex:1;min-height:0;overflow-y:auto;padding:14px}
+    .nc-pv-empty{color:var(--faint);font-size:13px;line-height:1.6;margin:0}
+    .nc-pv-card{border:1px solid var(--line);border-radius:10px;padding:10px;margin-bottom:10px;background:var(--bg)}
+    .nc-pv-img{width:100%;border-radius:8px;display:block}
+    .nc-pv-cap{font-size:12px;color:var(--mut);margin-top:6px}
+    .nc-pv-cap strong{color:var(--body)}
+    .nc-pv-lead{font-size:13px;padding:5px 0;border-bottom:1px dashed var(--line);color:var(--body)}
+    .nc-pv-lead:last-child{border-bottom:0}
+    @media (min-width:1101px){ .nc-shell{grid-template-columns:var(--side-w) 1fr var(--right-w,320px)} }
+    @media (max-width:1100px){ .nc-preview{display:none} }
+
+    /* Account popover — the owner name is a real button (owner 2026-10-12): Enter/Space
+       open it, Escape + outside-click close it. Definite 2px border, same idiom as the
+       rest of the page. Higher specificity than `.nc-owner button` so the name keeps its
+       size (the generic footer-button rule would otherwise shrink it). */
+    .nc-owner .nc-owner-name{font-size:17px;font-weight:700;color:var(--ink);flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;background:transparent;border:0;text-align:left;cursor:pointer;padding:2px 4px;font-family:inherit}
+    .nc-owner .nc-owner-name:hover{color:var(--accent)}
+    .nc-owner .nc-owner-name:focus-visible{outline:2px solid var(--accent);border-radius:6px}
+    .nc-usermenu{position:absolute;left:12px;right:12px;bottom:calc(100% + 6px);background:var(--bg);border:2px solid var(--line);border-radius:12px;padding:6px;display:flex;flex-direction:column;gap:2px;box-shadow:0 12px 32px rgba(15,23,42,.14);z-index:40}
+    .nc-usermenu[hidden]{display:none}
+    .nc-usermenu a{display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:8px;font-size:14px;color:var(--body);text-decoration:none}
+    .nc-usermenu a:hover{background:var(--side,#f3f4f6);color:var(--accent)}
+    .nc-usermenu a i{width:16px;text-align:center;color:var(--faint)}
+
+    /* Plug result cards (Phase 2b): code / OCR / video + the attach chip states. */
+    .nc-codecard{border:2px solid var(--line);border-radius:12px;overflow:hidden;max-width:640px;background:var(--bg)}
+    .nc-codecap{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:12px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--faint);padding:8px 12px;border-bottom:1px solid var(--line)}
+    .nc-zipbtn{display:inline-flex;align-items:center;gap:6px;border:2px solid var(--line);background:var(--bg);color:var(--body);font:inherit;font-size:12px;font-weight:600;letter-spacing:0;text-transform:none;padding:5px 10px;border-radius:8px;cursor:pointer}
+    .nc-zipbtn:hover{border-color:var(--accent);color:var(--accent)}
+    .nc-codenote{padding:8px 12px;border-top:1px solid var(--line);font-size:12px;color:var(--mut,#6b7280)}
+    .nc-code{margin:0;padding:12px 14px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;line-height:1.5;color:var(--ink);white-space:pre-wrap;word-break:break-word;overflow:auto;max-height:420px}
+    .nc-vidwrap{max-width:420px}
+    .nc-video{width:100%;border-radius:10px;display:block;background:#000}
+    .nc-pv-video{width:100%;border-radius:8px;display:block;background:#000}
+    .nc-attach-chip.is-uploading{opacity:.7}
+    .nc-attach-chip.is-error{border-color:#e11d48;color:#e11d48}
+    .nc-attach-state{font-size:12px;color:var(--faint)}
+
+    /* ---- FREE PLUGS (owner 2026-10-12) ----------------------------------------
+       Discoverability: a small "Free plugins" button beside the composer plus the
+       result cards the plugs render into the thread. Everything is in the page's own
+       idiom (2px borders, --line, --accent). */
+    .nc-plugbar{max-width:none;margin:0 0 10px}
+    .nc-plugbtn{display:inline-flex;align-items:center;gap:8px;background:var(--bg);color:var(--body);
+      border:2px solid var(--line);border-radius:999px;padding:7px 14px;font:inherit;font-size:13px;
+      font-weight:600;cursor:pointer}
+    .nc-plugbtn:hover{border-color:var(--accent);color:var(--accent)}
+    .nc-plugbtn i{font-size:12px}
+    .nc-plugcount{background:var(--accent-soft);color:var(--accent);border-radius:999px;padding:1px 8px;font-size:11px;font-weight:700}
+    .nc-plugmenu{margin-top:10px;border:2px solid var(--line);border-radius:12px;background:var(--bg);
+      padding:12px;box-shadow:0 12px 32px rgba(15,23,42,.10);max-width:760px}
+    .nc-plugmenu[hidden]{display:none}
+    .nc-plugmenu-head{font-size:12px;color:var(--faint);margin-bottom:10px}
+    .nc-plugmenu-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+    @media (max-width:640px){.nc-plugmenu-grid{grid-template-columns:1fr}}
+    .nc-plugitem{display:flex;flex-direction:column;gap:2px;text-align:left;background:var(--bg2);
+      border:1px solid var(--line);border-radius:9px;padding:9px 12px;font:inherit;cursor:pointer}
+    .nc-plugitem:hover{border-color:var(--accent);background:var(--accent-soft)}
+    .nc-plugitem b{font-size:13px;color:var(--ink);font-weight:700}
+    .nc-plugitem span{font-size:12px;color:var(--mut)}
+
+    /* result cards */
+    .nc-plugcard{max-width:620px}
+    .nc-plug-pad{padding:14px}
+    .nc-score{font-size:40px;font-weight:800;color:var(--ink);line-height:1}
+    .nc-score span{font-size:16px;font-weight:600;color:var(--faint)}
+    .nc-score-verdict{font-size:14px;color:var(--body);margin:6px 0 10px}
+    .nc-plug-kv{border-top:1px solid var(--line);margin:4px 0}
+    .nc-kv-row{display:flex;justify-content:space-between;gap:12px;padding:6px 0;border-bottom:1px dashed var(--line);font-size:13px}
+    .nc-kv-k{color:var(--mut)}
+    .nc-kv-v{color:var(--ink);font-weight:600;text-align:right}
+    .nc-plug-list{margin:10px 0 0;padding-left:18px}
+    .nc-plug-list li{font-size:13px;color:var(--body);line-height:1.5;margin-bottom:5px}
+    .nc-plug-before{font-size:14px;color:var(--mut);text-decoration:line-through;margin-bottom:6px}
+    .nc-plug-after{font-size:15px;color:var(--ink);font-weight:600;margin-bottom:10px}
+    .nc-plug-chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}
+    .nc-namechip{background:var(--accent-soft);color:var(--accent-dark);border-radius:8px;padding:5px 10px;font-size:13px;font-weight:600}
+    .nc-idea{padding:7px 0;border-bottom:1px dashed var(--line)}
+    .nc-idea:last-child{border-bottom:0}
+    .nc-idea-fw{font-size:10px;letter-spacing:.05em;text-transform:uppercase;color:var(--faint);font-weight:700}
+    .nc-idea-hook{font-size:14px;color:var(--ink);line-height:1.45}
+    .nc-plug-link{margin:8px 0}
+    .nc-plug-link a{font-size:14px;font-weight:700;color:var(--accent);text-decoration:none}
+    .nc-plug-link a:hover{text-decoration:underline}
+    .nc-plug-link-sm{display:inline-block;margin-top:4px;font-size:12px;font-weight:600;color:var(--accent);text-decoration:none}
+    .nc-plug-link-sm:hover{text-decoration:underline}
+    .nc-form-row{padding:9px 0;border-bottom:1px dashed var(--line)}
+    .nc-form-row:last-child{border-bottom:0}
+    .nc-form-name{font-size:14px;font-weight:600;color:var(--ink)}
+
+    /* FREE export plugs (owner 2026-10-12): table + document download cards */
+    .nc-dlrow{display:flex;flex-wrap:wrap;gap:8px;padding:12px 14px 4px}
+    .nc-tablewrap{max-width:100%;overflow-x:auto;padding:4px 14px 0}
+    .nc-table{border-collapse:collapse;width:100%;font-size:13px}
+    .nc-table th,.nc-table td{border:1px solid var(--line);padding:6px 9px;text-align:left;color:var(--body)}
+    .nc-table th{background:var(--bg2);color:var(--ink);font-weight:700}
+    .nc-docpre{max-height:340px;overflow:auto;white-space:pre-wrap}
+  </style>
+  <link src="https://cdn.tailwindcss.com?plugins=forms,typography" />
+<link rel="stylesheet" href="../assets/css/styles.css" />
+<style>
+.nav-header{background:#ffffff;border-bottom:1px solid #e2e8f0}
+.nav-link{color:#4f46e5!important}
+.nav-link:hover{color:#3730a3!important;background:rgba(79,70,229,.08)}
+.nav-link-home{background:#4f46e5;color:#ffffff!important}
+.nav-link-home:hover{background:#3730a3}
+.btn-nav-ghost{color:#000000!important;border:1px solid #e2e8f0}
+.btn-nav-ghost:hover{color:#4f46e5!important;border-color:#4f46e5}
+.product-dd-wrap{position:relative}
+.nav-dd-panel{display:none;position:absolute;top:calc(100% + 10px);left:50%;transform:translateX(-50%);min-width:580px;background:#ffffff;border:1px solid #e2e8f0;border-radius:16px;padding:14px 16px;box-shadow:0 8px 30px rgba(0,0,0,.12);z-index:999}
+.nav-dd-panel.is-open{display:grid;grid-template-columns:1fr 1fr;gap:10px 16px}
+.nav-dd-panel.show{display:grid;grid-template-columns:1fr 1fr;gap:10px 16px}
+.product-dd-panel{color:#000000!important;font-size:14px!important}
+.product-dd-panel.show{display:grid;grid-template-columns:1fr 1fr;gap:10px 16px}
+.dd-grid{display:flex;gap:10px 16px;flex-direction:row}
+.dd-col{flex:1}
+.product-dd-panel .nav-dd-item{color:#4f46e5!important;font-size:14px!important;font-weight:400!important;line-height:1.5;padding:7px 12px;white-space:nowrap}
+.product-dd-panel .nav-dd-item:hover{color:#4f46e5!important;background:rgba(79,70,229,.06)}
+.product-dd-panel .nav-dd-num{background:rgba(79,70,229,.08);color:#818cf8;font-size:12px!important}
+.product-dd-panel .nav-dd-item:hover .nav-dd-num{background:#4f46e5;color:#ffffff!important}
+.product-dd-overlay{display:none;position:fixed;inset:0;z-index:998}
+.product-dd-overlay.show{display:block}
+</style><script src="/js/nav-inject.js" defer></script>
+</head>
+<body>
+  <!-- Walking-N INTRO (owner 2026-10-12): the brand N as a figure with legs does one
+       walk pass on load, then fades out. pointer-events:none, so it never blocks a
+       click. The turn BUFFER clones this exact mark (see nibvok-chat.js) — one source. -->
+  <div class="nc-intro" id="ncIntro" aria-hidden="true">
+    <div class="nc-walk nc-intro-walk">
+      <svg viewBox="0 0 64 80" aria-hidden="true" focusable="false">
+        <g class="nc-fig">
+          <rect class="nc-leg nc-leg-l" x="24" y="56" width="5" height="22" rx="2.5" fill="#2327C9"/>
+          <rect class="nc-leg nc-leg-r" x="35" y="56" width="5" height="22" rx="2.5" fill="#2327C9"/>
+          <rect x="2" y="2" width="60" height="60" rx="15" fill="#3034F4"/>
+          <path fill="#FFFFFF" d="M17,47 L17,17 L22,17 L42,37.5 L42,17 L47,17 L47,47 L42,47 L22,26.5 L22,47 Z"/>
+          <circle cx="23" cy="10.8" r="3.6" fill="#FFFFFF"/>
+          <circle cx="41" cy="10.8" r="3.6" fill="#FFFFFF"/>
+        </g>
+      </svg>
+    </div>
+  </div>
+  <div class="nc-shell" id="ncShell">
+    <aside class="nc-side" id="ncSide">
+      <div class="nc-side-head">
+        <a class="nc-brand" href="/pages/nibvok-chat.html"><span class="nc-mk">◈</span>NIBVOK <span class="nc-s">Chat</span></a>
+        <div class="nc-head-icons"><i class="fas fa-magnifying-glass"></i><i class="fas fa-table-columns"></i></div>
+      </div>
+
+      <div class="nc-side-scroll">
+        <!-- Owner 2026-10-12: the Personal group (Connectors / Artifacts / Skills / Brain)
+             sits at the TOP of the sidebar. -->
+        <div class="nc-sec">
+          <div class="nc-sec-h"><span>Personal</span></div>
+          <a class="nc-row" href="/pages/plugins.html"><i class="fas fa-plug"></i> Connectors</a>
+          <a class="nc-row" href="/pages/artifacts.html"><i class="fas fa-shapes"></i> Artifacts</a>
+          <a class="nc-row" href="/pages/analytics.html"><i class="fas fa-chart-line"></i> Analytics</a>
+          <a class="nc-row" href="/pages/analytics.html"><i class="fas fa-brain"></i> Brain</a>
+        </div>
+
+        <button type="button" class="nc-seeall" id="seeAllBtn">··· See all</button>
+
+        <div class="nc-sec">
+          <div class="nc-sec-h"><span>Recent chats</span><button type="button" class="nc-plus" id="newBtn" title="New chat">+</button></div>
+          <ul id="threadList"><li class="nc-empty">Loading…</li></ul>
+        </div>
+
+        <div class="nc-sec">
+          <div class="nc-sec-h"><span>Teams</span></div>
+          <a class="nc-row" href="/pages/business-suite.html"><i class="fas fa-briefcase"></i> Business Suite <span style="color:var(--faint);font-weight:600;font-size:.8em">· coming soon</span></a>
+          <a class="nc-row" href="/pages/studio.html"><i class="fas fa-clapperboard"></i> Studio</a>
+          <a class="nc-row" href="/pages/leads.html"><i class="fas fa-users"></i> Leads</a>
+          <a class="nc-row" href="/pages/referral.html"><i class="fas fa-user-plus"></i> Invite your team</a>
+          <a class="nc-row" href="/pages/pricing-dashboard.html"><i class="fas fa-credit-card"></i> Billing</a>
+          <a class="nc-row" href="/pages/profile.html"><i class="fas fa-gear"></i> Settings</a>
+          <a class="nc-row" href="/pages/contact.html"><i class="fas fa-headset"></i> Contact Sales</a>
+        </div>
+      </div>
+
+      <div class="nc-credits">
+        <div class="nc-cred-row"><span>Tokens remaining</span><span id="tokMeter">—</span></div>
+        <div class="nc-bar"><i id="tokBar"></i></div>
+      </div>
+
+      <div class="nc-owner">
+        <span class="nc-owner-av" id="wsAvatar">◈</span>
+        <button type="button" class="nc-owner-name" id="wsNameBtn" aria-haspopup="menu" aria-expanded="false" title="Account menu"><span id="wsName">Your workspace</span></button>
+        <a id="settingsBtn" href="/pages/profile.html" title="Settings"><i class="fas fa-gear"></i></a>
+        <button id="bellBtn" type="button" title="Notifications"><i class="fas fa-bell"></i></button>
+        <button id="logoutBtn" type="button" title="Log out"><i class="fas fa-right-from-bracket"></i></button>
+        <div class="nc-usermenu" id="wsMenu" role="menu" hidden>
+          <a role="menuitem" href="/pages/profile.html"><i class="fas fa-user"></i> Profile</a>
+          <a role="menuitem" href="/pages/analytics.html"><i class="fas fa-chart-simple"></i> Usage</a>
+          <a role="menuitem" href="/pages/contact.html"><i class="fas fa-life-ring"></i> Help</a>
+          <a role="menuitem" href="/pages/terms.html"><i class="fas fa-file-shield"></i> Disclaimer</a>
+        </div>
+      </div>
+    </aside>
+
+    <!-- MOBILE DRAWER backdrop (owner 2026-10-12): closes the drawer. Hidden <=> the
+         drawer is open; only painted at <=820px (see .nc-backdrop above). -->
+    <div class="nc-backdrop" id="ncBackdrop" hidden></div>
+
+    <div class="nc-resize" id="ncResize" title="Drag to resize"></div>
+    <div class="nc-resize-r" id="ncResizeR" title="Drag to resize previews"></div>
+
+    <main class="nc-main">
+      <div class="nc-top">
+        <!-- MOBILE ONLY (owner 2026-10-12): opens the off-canvas sidebar drawer. -->
+        <button type="button" class="nc-burger" id="ncBurger" aria-label="Open menu" aria-expanded="false" aria-controls="ncSide"><i class="fas fa-bars" aria-hidden="true"></i></button>
+        <a class="nc-back" href="business-suite.html" title="Back to Business Suite"><i class="fas fa-arrow-left"></i></a>
+        <span class="nc-brand2">NIBVOK Chat</span>
+        <span id="laneBadge">Connecting…</span>
+      </div>
+
+      <div class="nc-chatbox">
+      <div id="chatLog" aria-live="polite">
+        <div class="nc-col" id="chatCol">
+          <div class="nc-hello" id="ncHello">
+            <h1>What would you like to chat about or build?</h1>
+            <!-- Front-door alignment (owner decision 2026-10-12): the STUDIO is the product,
+                 the chat is how you use it. One sentence, same promise as the landing. -->
+            <p class="nc-hello-sub" style="font-weight:700;font-size:18px">NIBVOK turns one idea into a week of content — and this is its chat. Ask for leads, a draft, a render, or a document.</p>
+
+          </div>
+        </div>
+      </div>
+        <div class="nc-composer">
+          <div id="attachRow" class="nc-attach-row" hidden></div>
+          <!-- OWNER SPEC 2026-10-12: shown only when a GUEST hits send (state.guest). -->
+          <div id="guestGate" class="nc-guestgate" hidden>Chatting needs a free account — it runs under <b>your own</b> account and reads only your own data. <a href="/signup.html">Sign up free</a> &nbsp;·&nbsp; <a href="/login.html">Sign in</a></div>
+          <!-- Owner 2026-10-12 (discoverability): "Free plugins" names what the chat can
+               do. It FILLS the composer with an editable example; it sends nothing. -->
+          <div class="nc-plugbar">
+            <button type="button" id="plugBtn" class="nc-plugbtn" aria-expanded="false" aria-controls="plugMenu" title="Free plugins">
+              <i class="fas fa-puzzle-piece" aria-hidden="true"></i> Free plugins <span class="nc-plugcount">13</span>
+            </button>
+            <div class="nc-plugmenu" id="plugMenu" role="menu" hidden>
+              <div class="nc-plugmenu-head">Free plugins — pick one to fill the box, then edit the example and send. These cost nothing extra to run.</div>
+              <a href="/pages/plugins.html" style="display:inline-block;margin:0 0 10px;font-size:12px;font-weight:700;color:var(--accent);text-decoration:none">All plugins &amp; how to connect →</a>
+              <div class="nc-plugmenu-grid">
+                <button type="button" role="menuitem" class="nc-plugitem" data-say="score this hook: Stop posting daily and hoping it works"><b>Hook score</b><span>Structural fit of a hook</span></button>
+                <button type="button" role="menuitem" class="nc-plugitem" data-say="rewrite this hook: I post every day on TikTok"><b>Rewrite a hook</b><span>Rebuild it in a corpus shape</span></button>
+                <button type="button" role="menuitem" class="nc-plugitem" data-say="hook ideas for saving money on coffee"><b>Hook ideas</b><span>Ideas across 12 frameworks</span></button>
+                <button type="button" role="menuitem" class="nc-plugitem" data-say="business name ideas for a fitness studio"><b>Name ideas</b><span>Business / creator names</span></button>
+                <button type="button" role="menuitem" class="nc-plugitem" data-say="engagement rate followers=10000 likes=400 comments=20 shares=5 saves=10"><b>Engagement rate</b><span>From your raw counts</span></button>
+                <button type="button" role="menuitem" class="nc-plugitem" data-say="break even price=30 fixed_costs=5000 variable_cost=12"><b>Break-even</b><span>Units to cover fixed costs</span></button>
+                <button type="button" role="menuitem" class="nc-plugitem" data-say="sponsorship rate followers=50000 engagement=3.5 niche=fitness platform=instagram"><b>Sponsorship rate</b><span>A negotiation range</span></button>
+                <button type="button" role="menuitem" class="nc-plugitem" data-say="what business license do i need in 07001 for a food business"><b>Licence finder</b><span>ZIP to your state's portal</span></button>
+                <button type="button" role="menuitem" class="nc-plugitem" data-say="find a legal form for a w-9"><b>Legal forms</b><span>Free blank form library</span></button>
+                <button type="button" role="menuitem" class="nc-plugitem" data-say="word count: the quick brown fox jumps over the lazy dog"><b>Text stats</b><span>Words, characters, reading time</span></button>
+                <button type="button" role="menuitem" class="nc-plugitem" data-say="what does the bbc news rss feed say"><b>RSS / news feed</b><span>Read a public feed</span></button>
+                <button type="button" role="menuitem" class="nc-plugitem" data-say="github repo openclaw/openclaw"><b>GitHub</b><span>Repo, user, issues, commits</span></button>
+                <button type="button" role="menuitem" class="nc-plugitem" data-say="court opinions about first amendment"><b>Court opinions</b><span>US case law search</span></button>
+              </div>
+            </div>
+          </div>
+          <div class="nc-inputrow">
+            <!-- Owner 2026-10-12: "the chat should have a + for upload files". -->
+            <button id="attachBtn" type="button" aria-label="Attach files" title="Attach files"><i class="fas fa-plus"></i></button>
+            <input id="fileInput" type="file" multiple hidden>
+            <textarea id="msgInput" class="nc-input" placeholder="Message NIBVOK Chat…" rows="2"></textarea>
+            <button id="sendBtn" type="button" aria-label="Send"><i class="fas fa-arrow-up"></i></button>
+          </div>
+          <p class="nc-note">Chat and search are included · renders and builds use tokens.</p>
+        </div>
+      </div>
+    </main>
+
+    <!-- Right rail: PREVIEWS (owner 2026-10-12). Filled by nibvok-chat.js from the real
+         tool output (a render thumbnail or lead rows); empty until one arrives. -->
+    <aside class="nc-preview" aria-label="Previews">
+      <div class="nc-pv-head">Previews</div>
+      <div class="nc-pv-body" id="previewBody">
+        <p class="nc-pv-empty">Nothing yet — ask for a render or “find me customers” and it lands here.</p>
+      </div>
+      <!-- OFFICE rail (owner 2026-10-12): the app's OWN calendar, below Previews.
+           Filled by nibvok-office-rail.js from /api/office/calendar; an honest empty
+           state until a calendar is connected. Nothing is invented here. -->
+      <div class="nc-office" id="officeRail">
+        <div class="nc-pv-head nc-office-head">Calendar</div>
+        <div class="nc-office-body" id="officeRailBody">
+          <p class="nc-office-empty">Loading calendar…</p>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <script src="../js/nibvok-chat.js"></script>
+  <script src="../js/nibvok-office-rail.js"></script>
+
+<script>
+(function(){ if(document.querySelector(".product-dd-wrap")){
+  var dd=document.querySelectorAll(".product-dd-wrap");
+  dd.forEach(function(w){
+    var label=w.querySelector(".dd-label"), panel=w.querySelector(".product-dd-panel"), overlay=w.querySelector(".product-dd-overlay");
+    if(!label||!panel) return;
+    function show(){ panel.classList.add("show"); if(overlay) overlay.classList.add("show"); }
+    function hide(){ panel.classList.remove("show"); if(overlay) overlay.classList.remove("show"); }
+    label.addEventListener("click",function(e){ e.preventDefault();
+      if(panel.classList.contains("show")){ hide(); }else{ show(); }
+    });
+        w.addEventListener("mouseleave",function(e){ setTimeout(function(){
+      var hover=w.matches(":hover"); if(!hover) hide();
+    },150); });
+    if(overlay) overlay.addEventListener("click",hide);
+  });
+  document.addEventListener("click",function(e){
+    var t=e.target; var inDropdown=false;
+    dd.forEach(function(w){ if(w.contains(t)) inDropdown=true; });
+    if(!inDropdown) dd.forEach(function(w){
+      var p=w.querySelector(".product-dd-panel");
+      if(p) p.classList.remove("show");
+      var o=w.querySelector(".product-dd-overlay");
+      if(o) o.classList.remove("show");
+    });
+  });
+}}());
+
+
+<script>
+document.querySelectorAll(".drop > button").forEach(function(btn) {
+  btn.addEventListener("pointerdown", function(e) {
+    var menu = this.parentElement.querySelector(".menu");
+    if (!menu) return;
+    document.querySelectorAll(".drop .menu").forEach(function(m) {
+      if (m !== menu && m.style.display === "grid") m.style.display = "";
+    });
+    menu.style.display = (menu.style.display === "grid") ? "" : "grid";
+    e.preventDefault();
+  });
+});
+document.addEventListener("pointerdown", function(e) {
+  if (!e.target.closest(".drop")) {
+    document.querySelectorAll(".drop .menu").forEach(function(m) {
+      m.style.display = "";
+    });
+  }
+});
+</script>
+</body>
+</html>

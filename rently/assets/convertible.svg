@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 110" width="260" height="110">
+  <!-- Convertible silhouette — lower profile, open top, no plate -->
+  <path d="M15,70 L25,62 L45,55 L60,48 L80,42 L110,38 L140,40 L165,48 L185,55 L205,62 L220,70 L235,78 L248,85 L260,92" fill="none" stroke="#475569" stroke-width="2.5"/>
+  <path d="M25,60 Q55,48 80,42 Q120,38 155,45 Q185,55 210,68 Q235,82 255,92" fill="#475569" opacity="0.2"/>
+  <!-- Low windshield -->
+  <path d="M80,45 Q95,40 110,38 Q130,42 145,48" fill="#64748b" opacity="0.5"/>
+  <!-- Sleek wheels -->
+  <circle cx="60" cy="88" r="13" fill="#1e293b"/><circle cx="60" cy="88" r="7" fill="#334155"/>
+  <circle cx="200" cy="88" r="13" fill="#1e293b"/><circle cx="200" cy="88" r="7" fill="#334155"/>
+  <!-- Speed lines -->
+  <line x1="220" y1="42" x2="250" y2="42" stroke="#94a3b8" stroke-width="1" opacity="0.3"/>
+  <line x1="225" y1="48" x2="255" y2="48" stroke="#94a3b8" stroke-width="1" opacity="0.2"/>
+</svg>

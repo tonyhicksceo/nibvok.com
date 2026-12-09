@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en" data-nv-site="default">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>Rently — Peer-to-Peer Vehicle Rental</title>
+<link rel="canonical" href="https://nibvok.com/pages/rently.html" />
+  <meta name="description" content="Rent vehicles from local hosts. Pay-to-reveal pickup locations. Secure Stripe payments."/>
+  <link rel="stylesheet" href="/css/nibvok-topbar.css"/>
+  <link rel="stylesheet" href="/css/nibvok-theme.css"/>
+  <link rel="stylesheet" href="/css/styles.css"/>
+  <style>
+    /* ── Page-specific refinements ─────────────────────────────── */
+    .rently-hero-diagram {
+      background: var(--nv-surface);
+      border: 1px solid var(--nv-line);
+      border-radius: var(--nv-radius-lg);
+      padding: 28px;
+      box-shadow: var(--nv-shadow);
+    }
+    .rently-hero-diagram .step-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px 16px;
+      flex-wrap: wrap;
+      font-family: var(--nv-font-mono);
+      font-size: 14px;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+    }
+    .rently-hero-diagram .step-row > span {
+      background: var(--nv-accent-soft);
+      color: var(--nv-accent-dark);
+      padding: 12px 18px;
+      border-radius: var(--nv-radius-btn);
+      font-weight: 600;
+    }
+    .rently-hero-diagram .step-row .arrow {
+      color: var(--nv-accent);
+      font-size: 18px;
+      font-weight: 700;
+    }
+    .rently-hero-diagram .step-note {
+      margin-top: 16px;
+      font-family: var(--nv-font-mono);
+      font-size: 12px;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      color: var(--nv-body-2);
+      text-align: center;
+    }
+
+    .rently-feature-icon { font-size: 36px; line-height: 1; margin-bottom: 8px; }
+
+    .rently-pricing-card {
+      background: var(--nv-surface);
+      border: 1px solid var(--nv-line);
+      border-radius: var(--nv-radius-lg);
+      padding: 32px 28px;
+      text-align: center;
+    }
+    .rently-pricing-card .price {
+      font-family: var(--nv-font-display);
+      font-weight: 800;
+      font-size: 44px;
+      letter-spacing: -0.02em;
+      color: var(--nv-text);
+      margin-bottom: 6px;
+    }
+    .rently-pricing-card .price-sub {
+      font-family: var(--nv-font-mono);
+      font-size: 12px;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      color: var(--nv-body-2);
+      margin-bottom: 18px;
+    }
+    .rently-pricing-card ul {
+      list-style: none;
+      margin: 0 0 22px;
+      padding: 0;
+      text-align: left;
+    }
+    .rently-pricing-card li {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      padding: 6px 0;
+      font-size: 14px;
+      line-height: 1.5;
+      color: var(--nv-body);
+    }
+    .rently-pricing-card li i { color: var(--nv-accent); }
+
+    .rently-step {
+      display: grid;
+      grid-template-columns: 60px 1fr;
+      gap: 6px 18px;
+      margin-bottom: 24px;
+    }
+    .rently-step .num {
+      font-family: var(--nv-font-display);
+      font-weight: 800;
+      font-size: 36px;
+      line-height: 1;
+      letter-spacing: -0.02em;
+      color: var(--nv-accent);
+    }
+    .rently-step h4 {
+      font-family: var(--nv-font-display);
+      font-weight: 700;
+      font-size: 18px;
+      margin: 0 0 4px;
+    }
+    .rently-step p {
+      font-size: 14px;
+      line-height: 1.55;
+      color: var(--nv-body);
+      margin: 0;
+    }
+
+    @media (max-width: 900px) {
+      .rently-pricing-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+  <link src="https://cdn.tailwindcss.com?plugins=forms,typography" />
+<link rel="stylesheet" href="../assets/css/styles.css" />
+<style>
+.nav-header{background:#ffffff;border-bottom:1px solid #e2e8f0}
+.nav-link{color:#4f46e5!important}
+.nav-link:hover{color:#3730a3!important;background:rgba(79,70,229,.08)}
+.nav-link-home{background:#4f46e5;color:#ffffff!important}
+.nav-link-home:hover{background:#3730a3}
+.btn-nav-ghost{color:#000000!important;border:1px solid #e2e8f0}
+.btn-nav-ghost:hover{color:#4f46e5!important;border-color:#4f46e5}
+.product-dd-wrap{position:relative}
+.nav-dd-panel{display:none;position:absolute;top:calc(100% + 10px);left:50%;transform:translateX(-50%);min-width:580px;background:#ffffff;border:1px solid #e2e8f0;border-radius:16px;padding:14px 16px;box-shadow:0 8px 30px rgba(0,0,0,.12);z-index:999}
+.nav-dd-panel.is-open{display:grid;grid-template-columns:1fr 1fr;gap:10px 16px}
+.nav-dd-panel.show{display:grid;grid-template-columns:1fr 1fr;gap:10px 16px}
+.product-dd-panel{color:#000000!important;font-size:14px!important}
+.product-dd-panel.show{display:grid;grid-template-columns:1fr 1fr;gap:10px 16px}
+.dd-grid{display:flex;gap:10px 16px;flex-direction:row}
+.dd-col{flex:1}
+.product-dd-panel .nav-dd-item{color:#4f46e5!important;font-size:14px!important;font-weight:400!important;line-height:1.5;padding:7px 12px;white-space:nowrap}
+.product-dd-panel .nav-dd-item:hover{color:#4f46e5!important;background:rgba(79,70,229,.06)}
+.product-dd-panel .nav-dd-num{background:rgba(79,70,229,.08);color:#818cf8;font-size:12px!important}
+.product-dd-panel .nav-dd-item:hover .nav-dd-num{background:#4f46e5;color:#ffffff!important}
+.product-dd-overlay{display:none;position:fixed;inset:0;z-index:998}
+.product-dd-overlay.show{display:block}
+</style>
+</body>
+</html>

@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NIBVOK — Governed AI for Business</title>
+<style>
+:root{--bg:#f4f4f4;--surface:#ebebeb;--border:#d1d1d1;--text:#202020;--muted:#5e5e5e;--accent:#d13c3c;--accent2:#ff5c5c;--green:#16a34a;--amber:#d97706;--font:system-ui,-apple-system,sans-serif;--mono:'JetBrains Mono','Fira Code',monospace}
+*{margin:0;padding:0;box-sizing:border-box}
+html{background:var(--bg);color:var(--text);font-family:var(--font);font-size:15px;line-height:1.6}
+body{min-height:100vh;display:flex;flex-direction:column}
+a{color:var(--accent);text-decoration:none}
+a:hover{color:#ff5c5c}
+/* nav */
+nav{position:sticky;top:0;z-index:50;background:rgba(244,244,244,.95);backdrop-filter:blur(6px);border-bottom:1px solid var(--border);padding:0 24px}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;max-width:1200px;margin:0 auto;height:52px}
+.nav-logo{font-weight:700;font-size:17px;letter-spacing:-.02em;color:var(--accent)}
+.nav-logo span{color:var(--muted);font-size:12px;font-weight:400;margin-left:6px}
+.nav-links{display:flex;gap:6px;align-items:center}
+.nav-links a{padding:6px 14px;font-size:13px;border-radius:8px;transition:background .15s,color .15s;color:var(--muted)}
+.nav-links a:hover{background:rgba(209,60,60,.08);color:var(--text)}
+.nav-links .cta{background:var(--accent);color:#fff;padding:6px 18px;font-weight:600;border-radius:8px}
+.nav-links .cta:hover{background:#bd4531}
+/* hero */
+.hero{display:flex;flex-direction:column;align-items:center;text-align:center;padding:80px 24px 60px;max-width:800px;margin:0 auto}
+.hero-badge{display:inline-block;background:rgba(255,92,92,.12);color:var(--accent2);font-size:12px;padding:4px 14px;border-radius:20px;margin-bottom:24px}
+.hero h1{font-size:clamp(28px,5vw,52px);font-weight:800;letter-spacing:-.03em;line-height:1.15;margin-bottom:18px;background:linear-gradient(135deg,#d13c3c,#ff5c5c,#991b1b);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.hero p{font-size:clamp(15px,2vw,19px);color:var(--muted);max-width:600px;margin-bottom:28px}
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
+.hero-actions .btn-primary{display:inline-block;padding:14px 32px;background:var(--accent);color:#fff;font-weight:700;font-size:16px;border-radius:10px;transition:all .2s}
+.hero-actions .btn-primary:hover{background:#bd4531;transform:translateY(-1px);box-shadow:0 8px 24px -8px rgba(209,60,60,.15)}
+.hero-actions .btn-secondary{display:inline-block;padding:14px 32px;background:transparent;border:1px solid var(--border);color:var(--text);font-weight:600;font-size:16px;border-radius:10px}
+.hero-actions .btn-secondary:hover{border-color:var(--accent);color:var(--accent)}
+/* features grid */
+.features{padding:60px 24px;max-width:1100px;margin:0 auto}
+.features h2{text-align:center;font-size:28px;font-weight:700;margin-bottom:40px;color:var(--text)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:28px 24px;transition:border-color .2s}
+.card:hover{border-color:var(--accent)}
+.card .icon{font-size:28px;margin-bottom:12px}
+.card h3{font-size:17px;font-weight:600;margin-bottom:10px}
+.card p{font-size:13px;color:var(--muted);line-height:1.55}
+/* cta section */
+.cta-section{text-align:center;padding:60px 24px;max-width:800px;margin:0 auto}
+.cta-section h2{font-size:26px;font-weight:700;margin-bottom:16px}
+.cta-section p{color:var(--muted);font-size:15px;margin-bottom:24px}
+.cta-section .btn{display:inline-block;padding:14px 36px;background:var(--accent);color:#fff;font-weight:700;border-radius:10px;font-size:16px}
+/* footer */
+footer{background:var(--surface);border-top:1px solid var(--border);padding:32px 24px;margin-top:auto}
+.footer-inner{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;max-width:1000px;margin:0 auto}
+.footer-col h4{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin-bottom:12px}
+.footer-col a{display:block;font-size:13px;padding:4px 0;color:var(--muted)}
+.footer-col a:hover{color:var(--text)}
+.footer-bottom{text-align:center;padding:16px 0 0;font-size:12px;color:var(--muted);border-top:1px solid var(--border);margin-top:20px}
+</style>
+</head>
+<body>
+
+<nav>
+<div class="nav-inner">
+<div class="nav-logo">NIBVOK <span>governed AI</span></div>
+<div class="nav-links">
+<a href="/pat/dashboard.html">Dashboard</a>
+<a href="/pat/ask.html">Ask</a>
+<a href="/pat/chat.html">Chat</a>
+<a href="/pat/downloads.html">Downloads</a>
+<a href="/pat/ai-store.html">AI Store</a>
+<a href="/pages/faq.html">FAQ</a>
+<a href="/pages/faq.html">FAQ</a>
+<a href="/pat/blog/">Blog</a>
+<a href="/pat/signup.html" class="cta">Get Started</a>
+</div>
+</div>
+</nav>
+
+<section class="hero">
+<span class="hero-badge">✦ Governed AI Platform</span>
+<h1>1st on the Planet.<br>AI That Works Within Your Rules</h1>
+<p> NIBVOK gives you governed AI agents — trained, audited, and constrained to your policies. Chat with agents that are transparent about their reasoning and accountable for their actions.</p>
+<div class="hero-actions">
+<a href="/pat/signup.html" class="btn-primary">Start Free →</a>
+<a href="/pat/chat.html" class="btn-secondary">Try the Chat</a>
+</div>
+</section>
+
+<section class="features">
+<h2>What You Get</h2>
+<div class="grid">
+
+<div class="card">
+<div class="icon">🤖</div>
+<h3>Governed AI Agents</h3>
+<p>Trained AI agents with built-in governance — every response is audited, attributed, and bounded by policy. No black boxes.</p>
+</div>
+
+<div class="card">
+<div class="icon">🛡️</div>
+<h3>Runtime Governance</h3>
+<p>Every agent action runs through a governance layer that enforces rules, logs decisions, and prevents policy violations before they happen.</p>
+</div>
+
+<div class="card">
+<div class="icon">🔗</div>
+<h3>Audit &amp; Verification</h3>
+<p>Complete audit trail for every agent interaction. See which agent said what, under which rules, and why.</p>
+</div>
+
+<div class="card">
+<div class="icon">📊</div>
+<h3>Business Suite</h3>
+<p>Dashboard, analytics, AI store, downloads — all your business tools in one place. Chat, create, and manage from a single interface.</p>
+</div>
+
+<div class="card">
+<div class="icon">⚖️</div>
+<h3>AI Court System</h3>
+<p>Dispute resolution for AI decisions. When an agent makes a call you disagree with, escalate to the AI Court for transparent review.</p>
+</div>
+
+<div class="card">
+<div class="icon">📄</div>
+<h3>Free Resources</h3>
+<p>Whitepapers, audit toolkits, MCP servers, and case studies — all available as free downloads to help you understand governed AI.</p>
+</div>
+
+</div>
+</section>
+
+<section class="cta-section">
+<h2>Ready to Experience Governed AI?</h2>
+<p>Sign up free. No credit card required. 3 free chat interactions to see what governed AI feels like.</p>
+<a href="/pat/signup.html" class="btn">Create Free Account →</a>
+</section>
+
+<footer>
+<div class="footer-inner">
+<div class="footer-col">
+<h4>Platform</h4>
+<a href="/pat/dashboard.html">Dashboard</a>
+<a href="/pat/ask.html">Ask</a>
+<a href="/pat/chat.html">Chat</a>
+<a href="/pat/ai-store.html">AI Store</a>
+<a href="/pat/downloads.html">Downloads</a>
+</div>
+<div class="footer-col">
+<h4>Resources</h4>
+<a href="/pages/faq.html">FAQ</a>
+<a href="/pages/faq.html">FAQ</a>
+<a href="/pat/blog/">Blog</a>
+<a href="/pat/downloads.html">Whitepapers</a>
+<a href="/pat/contact.html">Contact</a>
+</div>
+<div class="footer-col">
+<h4>Legal</h4>
+<a href="/pat/legal/terms.html">Terms of Service</a>
+<a href="/pat/legal/privacy.html">Privacy Policy</a>
+</div>
+</div>
+<div class="footer-bottom">NIBVOK — Governed AI for Business. © 2026</div>
+</footer>
+
+<script>
+// Minimal nav-inject equivalent for Pat platform
+document.querySelectorAll('.nav-links a').forEach(a => {
+  a.addEventListener('mouseenter', () => a.style.color = '#202020');
+  a.addEventListener('mouseleave', () => {
+    if (!a.classList.contains('cta')) a.style.color = '#8899b0';
+  });
+});
+</script>
+</body>
+</html>

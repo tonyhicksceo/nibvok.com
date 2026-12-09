@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>NIBVOK – Admin Payments</title>
+<link rel="canonical" href="https://nibvok.com/admin/payments.html" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="css/admin.css" />
+    <link rel="stylesheet" href="css/payments.css" />
+    <script>
+      document.documentElement.classList.toggle(
+        'dark',
+        window.matchMedia('(prefers-color-scheme: dark)').matches
+      );
+    </script>
+    <link rel="icon" href="../favicon.ico" sizes="any" />
+    <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+    <link rel="apple-touch-icon" href="../apple-touch-icon.png" />
+<link rel="stylesheet" href="../css/nibvok-theme.css" />
+<script src="/js/nav-inject.js" defer></script>
+</head>
+<body>
+
+    <!-- ============================================================
+    SIDEBAR
+    ============================================================ -->
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-brand">
+            <span class="ox">NIB</span><span class="eightyeight">VOK</span>
+            <span class="badge">ADMIN</span>
+        </div>
+
+        <ul class="sidebar-nav">
+            <li onclick="window.location.href='index.html'">
+                <i class="fas fa-th-large"></i> Dashboard
+            </li>
+            <li onclick="window.location.href='index.html#testing'">
+                <i class="fas fa-flask"></i> Testing Panel
+            </li>
+            <li onclick="window.location.href='users.html'">
+                <i class="fas fa-users"></i> Users
+            </li>
+            <li class="divider"></li>
+            <li onclick="window.location.href='products.html'">
+                <i class="fas fa-box"></i> Products
+            </li>
+            <li onclick="window.location.href='subscriptions.html'">
+                <i class="fas fa-credit-card"></i> Subscriptions
+            </li>
+            <li class="active" onclick="window.location.href='payments.html'">
+                <i class="fas fa-dollar-sign"></i> Payments
+            </li>
+            <li class="divider"></li>
+            <li onclick="window.location.href='analytics.html'">
+                <i class="fas fa-chart-line"></i> Analytics
+            </li>
+            <li onclick="window.location.href='settings.html'">
+                <i class="fas fa-cog"></i> Settings
+            </li>
+        </ul>
+
+        <div class="sidebar-footer">
+            <div class="user-card">
+                <div class="avatar">A</div>
+                <div>
+                    <span class="name">Alex Johnson</span>
+                    <span class="role">Super Admin</span>
+                </div>
+            </div>
+            <button class="logout-btn" onclick="confirmLogout()">
+                <i class="fas fa-sign-out-alt"></i> Logout
+            </button>
+        </div>
+    </aside>
+
+    <!-- ============================================================
+    MAIN CONTENT
+    ============================================================ -->
+    <main class="main-content">
+
+        <!-- TOP HEADER -->
+        <div class="top-header">
+            <div class="breadcrumb">
+                <i class="fas fa-dollar-sign"></i>
+                <span>/</span>
+                <span class="active">Payments</span>
+            </div>
+            <div class="header-actions">
+                <button onclick="window.location.reload()"><i class="fas fa-sync-alt"></i></button>
+                <button onclick="window.location.href='index.html'"><i class="fas fa-arrow-left"></i> Back</button>
+            </div>
+        </div>
+
+        <!-- STATS -->
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-icon">💰</div>
+                <div class="stat-number">$47,234</div>
+                <div class="stat-label">Total Revenue</div>
+                <div class="stat-change up">↑ 8% this month</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">📊</div>
+                <div class="stat-number">423</div>
+                <div class="stat-label">Active Subscriptions</div>
+                <div class="stat-change up">↑ 12% this month</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">🔄</div>
+                <div class="stat-number">12</div>
+                <div class="stat-label">Pending Refunds</div>
+                <div class="stat-change down">↑ 2 this month</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">📈</div>
+                <div class="stat-number">$1,247</div>
+                <div class="stat-label">Average Revenue Per User</div>
+                <div class="stat-change up">↑ 5% this month</div>
+            </div>
+        </div>
+
+        <!-- FILTERS -->
+        <div class="filter-bar">
+            <input type="text" placeholder="🔍 Search transactions..." />
+            <select>
+                <option value="all">All Status</option>
+                <option value="success">✅ Success</option>
+                <option value="pending">⏳ Pending</option>
+                <option value="failed">❌ Failed</option>
+                <option value="refunded">🔄 Refunded</option>
+            </select>
+            <select>
+                <option value="all">All Plans</option>
+                <option value="growth">Growth</option>
+                <option value="scale">Scale</option>
+                <option value="pro">Pro</option>
+                <option value="book">Book</option>
+                <option value="tokens">Tokens</option>
+            </select>
+            <button style="padding:8px 20px; background:var(--primary); color:white; border:none; border-radius:var(--radius-sm); font-weight:600; cursor:pointer;">Apply Filters</button>
+            <button style="padding:8px 20px; background:var(--gray-bg); color:var(--gray); border:1px solid var(--gray-light); border-radius:var(--radius-sm); font-weight:600; cursor:pointer;">Export CSV</button>
+        </div>
+
+        <!-- TRANSACTIONS TABLE -->
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Transaction ID</th>
+                        <th>User</th>
+                        <th>Plan</th>
+                        <th>Amount</th>
+                        <th>Date</th>
+                        <th>Status</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><span style="font-family:monospace; font-size:12px;">#TX-2024-001</span></td>
+                        <td><strong>Sarah J.</strong></td>
+                        <td>Pro</td>
+                        <td><span style="font-weight:600; color:var(--success);">$199.00</span></td>
+                        <td>Jan 15, 2026</td>
+                        <td><span class="status-badge success">✅ Success</span></td>
+                        <td>
+                            <button class="btn-action">View</button>
+                            <button class="btn-action refund">Refund</button>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td><span style="font-family:monospace; font-size:12px;">#TX-2024-002</span></td>
+                        <td><strong>Mike R.</strong></td>
+                        <td>Growth</td>
+                        <td><span style="font-weight:600; color:var(--success);">$49.00</span></td>
+                        <td>Jan 14, 2026</td>
+                        <td><span class="status-badge success">✅ Success</span></td>
+                        <td>
+                            <button class="btn-action">View</button>
+                            <button class="btn-action refund">Refund</button>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td><span style="font-family:monospace; font-size:12px;">#TX-2024-003</span></td>
+                        <td><strong>Emily T.</strong></td>
+                        <td>Scale</td>
+                        <td><span style="font-weight:600; color:var(--success);">$97.00</span></td>
+                        <td>Jan 13, 2026</td>
+                        <td><span class="status-badge pending">⏳ Pending</span></td>
+                        <td>
+                            <button class="btn-action">View</button>
+                            <button class="btn-action">Retry</button>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td><span style="font-family:monospace; font-size:12px;">#TX-2024-004</span></td>
+                        <td><strong>David K.</strong></td>
+                        <td>Tokens (500)</td>
+                        <td><span style="font-weight:600; color:var(--success);">$35.00</span></td>
+                        <td>Jan 12, 2026</td>
+                        <td><span class="status-badge success">✅ Success</span></td>
+                        <td>
+                            <button class="btn-action">View</button>
+                            <button class="btn-action refund">Refund</button>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td><span style="font-family:monospace; font-size:12px;">#TX-2024-005</span></td>
+                        <td><strong>Lisa M.</strong></td>
+                        <td>Book</td>
+                        <td><span style="font-weight:600; color:var(--success);">$5.99</span></td>
+                        <td>Jan 11, 2026</td>
+                        <td><span class="status-badge failed">❌ Failed</span></td>
+                        <td>
+                            <button class="btn-action">View</button>
+                            <button class="btn-action">Retry</button>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td><span style="font-family:monospace; font-size:12px;">#TX-2024-006</span></td>
+                        <td><strong>James W.</strong></td>
+                        <td>Pro</td>
+                        <td><span style="font-weight:600; color:var(--primary-light);">$199.00</span></td>
+                        <td>Jan 10, 2026</td>
+                        <td><span class="status-badge refunded">🔄 Refunded</span></td>
+                        <td>
+                            <button class="btn-action">View</button>
+                            <span style="font-size:12px; color:var(--gray);">Refunded</span>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- PAGINATION -->
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-top:16px; flex-wrap:wrap; gap:12px;">
+            <span style="font-size:13px; color:var(--gray);">Showing 1-6 of 423 transactions</span>
+            <div style="display:flex; gap:6px;">
+                <button style="padding:6px 14px; border:1px solid var(--gray-light); border-radius:var(--radius-sm); background:var(--white); cursor:pointer;">←</button>
+                <button style="padding:6px 14px; background:var(--primary); color:white; border:1px solid var(--primary); border-radius:var(--radius-sm); cursor:pointer;">1</button>
+                <button style="padding:6px 14px; border:1px solid var(--gray-light); border-radius:var(--radius-sm); background:var(--white); cursor:pointer;">2</button>
+                <button style="padding:6px 14px; border:1px solid var(--gray-light); border-radius:var(--radius-sm); background:var(--white); cursor:pointer;">3</button>
+                <button style="padding:6px 14px; border:1px solid var(--gray-light); border-radius:var(--radius-sm); background:var(--white); cursor:pointer;">→</button>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- ============================================================
+    JAVASCRIPT
+    ============================================================ -->
+        <script src="js/admin.js"></script>
+    <script src="js/payments.js"></script>
+</body>
+</html>

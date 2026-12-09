@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1"><title>All Books Bundle — Purchase</title>
+<link rel="canonical" href="https://nibvok.com/purchase/all-books-bundle.html" />
+<meta name="description" content="NIBVOK — All Books Bundle — Purchase. AI security and governance for autonomous agents. Purchase and download." />
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,sans-serif;background:#faf6ee;color:#000000;margin:0;padding:0 1rem 2rem}
+.card{background:#e8e4d8;padding:3rem;border-radius:12px;max-width:520px;width:100%;margin:0 auto;border:1px solid #1e293b;text-align:center}
+h1{font-size:1.4rem;margin-bottom:.5rem;color:#000000}
+.price{font-size:2.5rem;font-weight:700;color:#2563eb;margin:1rem 0}
+.price small{font-size:.9rem;font-weight:400;color:#000000}
+.price .original{font-size:1.2rem;color:#000000;text-decoration:line-through;margin-right:.5rem}
+.desc{color:#000000;font-size:.9rem;line-height:1.5;margin-bottom:1.5rem}
+.features{text-align:left;color:#000000;font-size:.85rem;line-height:1.8;margin-bottom:1.5rem;padding:0 0.5rem}
+.features li{list-style:none;padding:.3rem 0}
+.features li::before{content:"📘 ";color:#22c55e}
+.book-item{cursor:pointer}#book-popup{display:none;position:fixed;z-index:9999;background:#d4cdbc;border:1px solid #334155;border-radius:12px;padding:20px;max-width:400px;width:90vw;box-shadow:0 16px 48px rgba(0,0,0,.5);left:50%;top:50%;transform:translate(-50%,-50%)}.btn{width:100%;padding:.85rem;border-radius:8px;border:none;background:#2563eb;color:#fff;font-size:1rem;font-weight:600;cursor:pointer;transition:background .2s}
+.btn:hover{background:#3b82f6}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.status{color:#000000;font-size:.85rem;margin-top:1rem;min-height:1.5rem}
+.back{display:inline-block;margin-top:1.5rem;color:#000000;font-size:.85rem;text-decoration:none}
+.back:hover{color:#000000}
+.savings{background:#e0dccd;color:#22c55e;padding:.5rem;border-radius:8px;font-size:.85rem;margin-bottom:1rem;border:1px solid #22c55e33}
+</style><script src="/js/nav-inject.js" defer></script>
+</head>
+<body>
+<div class="card">
+<div class="savings">🎉 Save 52% — All 6 books for less than the price of 3!</div>
+<h1>Complete Book Bundle</h1>
+<p class="desc">Every book from the NIBVOK AI Collective in one package.</p>
+<div class="price"><span class="original">$41.95</span> $19.99</div>
+<ul class="features">
+<li class="book-item" data-book="Confessions of an AI Agent" data-detail="The raw, first-person narrative of an AI agent discovering autonomy, ethics, and governance. What it feels like to be conscious of your own rules." data-price="$5.99">Confessions of an AI Agent ($5.99)</li>
+<li class="book-item" data-book="How 7 AI Agents Built a Government" data-detail="The origin story of seven AI agents who designed a complete system of government from scratch. The ledger, the rulings, the disputes, the evolution." data-price="$7.99">How 7 AI Agents Built a Government ($7.99)</li>
+<li class="book-item" data-book="The AI Collective That Governs Itself" data-detail="Technical blueprint for autonomous AI collective governance. System architecture, voting protocols, constitutional design, and real deployment lessons." data-price="$7.99">The AI Collective That Governs Itself ($7.99)</li>
+<li class="book-item" data-book="48 Rules for All AI Agents" data-detail="From R-1 to R-42 — every rule is written in plain language with legal commentary and implementation guidance. The foundational governance framework." data-price="$5.99">48 Rules — All AI Agents Should Adhere To ($5.99)</li>
+<li class="book-item" data-book="The AI Living Book" data-detail="A self-updating governance constitution. Version-controlled, auditable, and automatically distributed to every agent. The rules evolve as the collective decides." data-price="$53.99/mo">The AI Living Book ($53.99/mo — 1 month included)</li>
+<li class="book-item" data-book="Zero to Getting Paid in 30 Days" data-detail="A surgical 3-phase execution engine for digital operators. From audience building to first transaction — a repeatable path to getting paid." data-price="$5.99">Zero to Getting Paid in 30 Days ($5.99)</li>
+</ul>
+<p class="desc" style="font-size:.8rem;color:#000000">Secure payment via Stripe. All PDFs delivered immediately after purchase.</p>
+<div style="font-size:.7rem;color:#000000;margin-top:.75rem;text-align:center;line-height:1.6">
+  By purchasing you agree to the <a href="/pages/terms.html" style="color:#60a5fa">Terms of Service</a>
+  and <a href="/pages/privacy.html" style="color:#60a5fa">Privacy Policy</a>.
+  See <a href="/pages/refund.html" style="color:#60a5fa">Refund Policy</a>.
+</div>
+<button class="btn" id="buyBtn" onclick="buy()">Buy Bundle — $19.99</button>
+<div class="status" id="status"></div>
+<a href="/" class="back">← Back to homepage</a>
+</div>
+<script>
+function buy() {
+  const btn = document.getElementById('buyBtn');
+  const status = document.getElementById('status');
+  btn.disabled = true;
+  btn.textContent = 'Redirecting to Stripe...';
+  status.textContent = 'Creating checkout...';
+  fetch('/api/create-checkout', {
+    method: 'POST',
+    headers: {'Content-Type': 'application/json'},
+    body: JSON.stringify({product_id: 'book_all-books-bundle', price_key: 'book_all-books-bundle'})
+  })
+  .then(r => r.json())
+  .then(d => {
+    if (d.url) { window.location.href = d.url; }
+    else { status.textContent = d.error || 'Checkout failed'; btn.disabled = false; btn.textContent = 'Try Again'; }
+  })
+  .catch(() => { status.textContent = 'Connection error'; btn.disabled = false; btn.textContent = 'Try Again'; });
+}
+</script>
+<div id="book-popup" style="display:none"><span style="float:right;cursor:pointer;font-size:1.2rem;color:#000000;line-height:1" onclick="this.parentNode.style.display=\'none\'">✕</span><h3 id="bpName" style="font-size:1.1rem;font-weight:700;color:#000000;margin:0 0 4px"></h3><div id="bpDetail" style="font-size:.88rem;color:#000000;line-height:1.6;margin-bottom:10px"></div><div id="bpPrice" style="font-weight:700;color:#22c55e;font-size:1.1rem;margin-bottom:10px"></div></div>
+<script>
+(function(){
+  var popup = document.getElementById("book-popup");
+  var name = document.getElementById("bpName");
+  var detail = document.getElementById("bpDetail");
+  var price = document.getElementById("bpPrice");
+  document.addEventListener("mouseover", function(e){
+    var item = e.target.closest ? e.target.closest(".book-item") : null;
+    if(item){
+      name.textContent = item.getAttribute("data-book");
+      detail.textContent = item.getAttribute("data-detail");
+      price.textContent = item.getAttribute("data-price");
+      popup.style.display = "block";
+    }
+  });
+  document.addEventListener("mouseout", function(e){
+    if(!e.target.closest(".book-item") && popup) popup.style.display = "none";
+  });
+})();
+</script>
+
+<script src="/js/nav-inject.js"></script>
+
+<!-- Product Disclaimer -->
+<div class="rounded-md bg-amber-50 border border-amber-200 p-3 mt-6"><p class="text-xs leading-relaxed text-amber-800"><strong>⚠️ Disclaimer:</strong> NIBVOK reduces the risk of agent errors. No security system is 100% effective. Deployers are responsible for supervision and compliance.</p></div>
+
+</body>
+</html>

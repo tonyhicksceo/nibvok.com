@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 120" width="240" height="120">
+  <!-- Sedan silhouette — no license plate -->
+  <path d="M20,80 L30,70 L50,65 L70,55 L85,50 L110,50 L130,55 L150,65 L170,70 L180,75 L190,80 L200,85 L210,90 L220,95 L230,100 L235,105 L240,110" fill="none" stroke="#475569" stroke-width="2.5"/>
+  <!-- Body -->
+  <rect x="30" y="68" rx="6" ry="6" width="190" height="32" fill="#475569" opacity="0.2"/>
+  <path d="M30,68 Q45,60 70,55 Q100,52 130,55 Q155,65 180,72 Q195,80 220,100" fill="#475569" opacity="0.3"/>
+  <!-- Cabin -->
+  <path d="M75,52 Q90,45 105,42 Q130,45 145,52" fill="#64748b" opacity="0.6"/>
+  <path d="M80,55 L80,52 L82,55" fill="none"/>
+  <!-- Wheels -->
+  <circle cx="65" cy="98" r="14" fill="#1e293b"/><circle cx="65" cy="98" r="8" fill="#334155"/>
+  <circle cx="185" cy="98" r="14" fill="#1e293b"/><circle cx="185" cy="98" r="8" fill="#334155"/>
+  <!-- Windows -->
+  <rect x="80" y="56" rx="2" ry="2" width="35" height="16" fill="#64748b" opacity="0.4"/>
+  <rect x="125" y="56" rx="2" ry="2" width="40" height="16" fill="#64748b" opacity="0.4"/>
+  <!-- Headlight hints -->
+  <circle cx="205" cy="75" r="4" fill="#f8fafc" opacity="0.3"/>
+  <circle cx="205" cy="82" r="4" fill="#f8fafc" opacity="0.3"/>
+</svg>

@@ -1,0 +1,24 @@
+# NIBVOK
+
+> NIBVOK is an AI software company. It builds tools that put AI to work for people without a department to do it for them — including a browser-based Studio: paste a hook or a plain-English prompt, and it writes the script, renders a vertical clip, adds a voiceover, and gives you a file you keep. Plus a set of free, no-account marketing tools.
+
+Honest scope: NIBVOK is an early-stage company. First video is free and watermarked; no account is needed to use the free tools. We publish real numbers and real evidence, and when something changes we say so.
+
+## Studio and tools
+- [Create a video from a hook](https://nibvok.com/pages/create-video.html): the content Studio entry point — paste a hook, get a video.
+- [Free tools hub](https://nibvok.com/pages/free-tools.html): no-account calculators and generators.
+- [Hook strength checker](https://nibvok.com/pages/hook-strength-checker.html): score a hook 0-100 against a 600-hook corpus.
+- [Break-even calculator](https://nibvok.com/pages/break-even-calculator.html): find the units needed to break even.
+- [Business name generator](https://nibvok.com/pages/business-name-generator.html): name ideas for a new business.
+- [Engagement rate calculator](https://nibvok.com/pages/engagement-rate-calculator.html): compute engagement rate per post.
+- [Sponsorship rate calculator](https://nibvok.com/pages/sponsorship-rate-calculator.html): estimate a fair sponsor rate.
+- [Landing page](https://nibvok.com/pages/landing.html): what NIBVOK is, and the free tools.
+
+## NIBVOK AI Security
+Runtime policy enforcement for OpenClaw agents: allow, confirm, or deny every tool call before it runs.
+- [NIBVOK AI Security — documentation and evidence](https://nibvok.com/news/ai-security/): v0.1.2, SHA-256, an open test suite, and a public incident record.
+- [Install on ClawHub](https://clawhub.ai/plugins/@nibvok-llc/nibvok-ai-security?c=ai-security): the published `@nibvok-llc/nibvok-ai-security` plugin.
+
+## Machine discovery
+- [Sitemap](https://nibvok.com/sitemap.xml)
+- [Robots](https://nibvok.com/robots.txt)

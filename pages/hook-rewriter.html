@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="en" data-nv-site="creator">
+<head>
+<script src="/js/load-nav.js"></script>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Hook Rewriter — Free Tool by NIBVOK</title>
+    <meta name="description" content="Rewrite a weak hook into the structure of one of 12 frameworks drawn from 600 real hooks. Free, no signup, instant — and honest about what it does not measure." />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&family=Golos+Text:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="landing.css" />
+    <link rel="icon" href="../favicon.ico" sizes="any" />
+    <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+    <link rel="apple-touch-icon" href="../apple-touch-icon.png" />
+    <link rel="stylesheet" href="../css/nibvok-theme.css" />
+    <link rel="canonical" href="https://nibvok.com/pages/hook-rewriter.html" />
+    <style>
+        /* ---- Page-specific: the rewriter tool -----------------------------
+           Everything structural (bands, buttons, footer, type scale, the creator
+           accent) comes from nibvok-theme.css + landing.css. This block only styles
+           the pieces unique to this page. */
+
+        .ox-tool { padding: 132px 40px 60px; max-width: 1080px; margin: 0 auto; }
+
+        .ox-tool-head { max-width: 760px; margin-bottom: 34px; }
+        .ox-tool-head h1 {
+            font-family: var(--nv-font-display);
+            font-weight: 900; letter-spacing: -0.02em;
+            font-size: clamp(2rem, 4.4vw, 3.25rem); line-height: 1.06;
+            margin: 14px 0 16px;
+        }
+        .ox-tool-head h1 .highlight { color: var(--nv-accent); }
+        .ox-tool-head p { font-size: var(--nv-body-lg); color: var(--nv-body); line-height: 1.55; }
+
+        .ox-card {
+            background: var(--nv-surface);
+            border: 1px solid var(--nv-line);
+            border-radius: var(--nv-radius-lg);
+            box-shadow: var(--nv-shadow);
+            padding: 28px;
+        }
+
+        .ox-field-label {
+            font-family: var(--nv-font-mono); font-size: var(--nv-eyebrow);
+            text-transform: uppercase; letter-spacing: 0.08em;
+            color: var(--nv-body); display: block; margin-bottom: 8px;
+        }
+
+        #hookInput {
+            width: 100%; min-height: 96px; resize: vertical;
+            font-family: var(--nv-font-body); font-size: 17px; line-height: 1.5;
+            color: var(--nv-text); background: var(--nv-surface);
+            border: 1px solid var(--nv-line); border-radius: var(--nv-radius);
+            padding: 14px 16px;
+        }
+        #hookInput:focus { outline: none; border-color: var(--nv-accent); box-shadow: var(--nv-ring); }
+
+        .ox-tool-actions { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-top: 16px; }
+        .ox-counter { margin-left: auto; font-family: var(--nv-font-mono); font-size: 13px; color: var(--nv-body-2); }
+        .ox-counter.over { color: var(--nv-danger); font-weight: 700; }
+
+        .ox-examples { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+        .ox-example {
+            font-family: var(--nv-font-body); font-size: 13px; color: var(--nv-body);
+            background: var(--nv-surface-2); border: 1px solid var(--nv-line);
+            border-radius: 999px; padding: 6px 12px; cursor: pointer; transition: var(--transition);
+        }
+        .ox-example:hover { border-color: var(--nv-accent); color: var(--nv-accent); background: var(--nv-accent-soft); }
+
+        #toolError {
+            display: none; margin-top: 14px; padding: 12px 14px;
+            background: var(--nv-danger-soft); color: var(--nv-danger-dark);
+            border: 1px solid var(--nv-danger); border-radius: var(--nv-radius); font-size: 14px;
+        }
+
+        /* ---- Result --------------------------------------------------------- */
+        #result { display: none; margin-top: 28px; }
+
+        .ox-compare { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 4px; }
+        .ox-pane {
+            border: 1px solid var(--nv-line); border-radius: var(--nv-radius);
+            padding: 16px 18px; background: var(--nv-surface-2);
+        }
+        .ox-pane.fixed { border-color: var(--nv-accent); background: var(--nv-accent-soft); }
+        .ox-pane h3 {
+            font-family: var(--nv-font-mono); font-size: 12px; text-transform: uppercase;
+            letter-spacing: .06em; color: var(--nv-body); margin: 0 0 10px;
+        }
+        .ox-pane blockquote {
+            margin: 0; font-size: 17px; line-height: 1.5; color: var(--nv-text);
+            font-family: var(--nv-font-body);
+        }
+        .ox-pane .ox-fit { font-family: var(--nv-font-mono); font-size: 12.5px; color: var(--nv-body-2); margin-top: 12px; }
+
+        .ox-delta {
+            display: inline-flex; align-items: center; gap: 8px; margin-top: 18px;
+            font-family: var(--nv-font-display); font-weight: 800; font-size: 15px;
+            background: var(--nv-surface-2); border: 1px solid var(--nv-line);
+            border-radius: 999px; padding: 8px 16px;
+        }
+        .ox-delta .up { color: var(--nv-success); }
+        .ox-delta .flat { color: var(--nv-body-2); }
+
+        .ox-badges { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+        .ox-badge {
+            font-family: var(--nv-font-mono); font-size: 12.5px; letter-spacing: 0.02em;
+            background: var(--nv-accent-soft); color: var(--nv-accent-dark);
+            border: 1px solid var(--nv-line); border-radius: 999px; padding: 4px 12px;
+        }
+        .ox-badge.neutral { background: var(--nv-surface-2); color: var(--nv-body); }
+
+        .ox-subhead {
+            font-family: var(--nv-font-mono); font-size: var(--nv-eyebrow);
+            text-transform: uppercase; letter-spacing: 0.08em; color: var(--nv-body);
+            margin: 26px 0 10px;
+        }
+
+        table.ox-moves { width: 100%; border-collapse: collapse; font-size: 14.5px; }
+        table.ox-moves th, table.ox-moves td {
+            text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--nv-line-2); vertical-align: top;
+        }
+        table.ox-moves th { font-family: var(--nv-font-mono); font-size: 12px; text-transform: uppercase; letter-spacing: .06em; color: var(--nv-body); }
+        table.ox-moves td .norm { display: block; color: var(--nv-body-2); font-size: 12.5px; margin-top: 3px; }
+        table.ox-moves td.delta { font-family: var(--nv-font-mono); font-weight: 700; white-space: nowrap; }
+        table.ox-moves td.delta.up { color: var(--nv-success); }
+        table.ox-moves td.delta.down { color: var(--nv-warning-dark); }
+
+        ul.ox-why { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
+        ul.ox-why li {
+            display: flex; gap: 10px; font-size: 15px; line-height: 1.5; color: var(--nv-text);
+            background: var(--nv-surface-2); border-radius: var(--nv-radius); padding: 12px 14px;
+        }
+        ul.ox-why li i { color: var(--nv-accent); margin-top: 3px; }
+
+        /* ---- Honesty box ---------------------------------------------------- */
+        .ox-honest {
+            border-left: 4px solid var(--nv-warning);
+            background: var(--nv-warning-soft);
+            border-radius: var(--nv-radius); padding: 16px 18px; margin-top: 26px;
+        }
+        .ox-honest h3 { font-family: var(--nv-font-display); font-size: 16px; font-weight: 800; margin: 0 0 8px; color: var(--nv-warning-dark); }
+        .ox-honest p { font-size: 14.5px; line-height: 1.55; color: var(--nv-text); margin: 0 0 8px; }
+        .ox-honest p:last-child { margin-bottom: 0; }
+
+        .ox-copied { font-family: var(--nv-font-mono); font-size: 12.5px; color: var(--nv-success); margin-left: 10px; }
+
+        .ox-related { margin-top: 22px; display: flex; flex-wrap: wrap; gap: 10px; }
+        .ox-related a {
+            font-size: 14px; color: var(--nv-accent-dark); background: var(--nv-surface-2);
+            border: 1px solid var(--nv-line); border-radius: 999px; padding: 7px 14px; text-decoration: none;
+        }
+        .ox-related a:hover { border-color: var(--nv-accent); }
+
+        @media (max-width: 720px) {
+            .ox-tool { padding: 116px 20px 40px; }
+            .ox-compare { grid-template-columns: 1fr; }
+            table.ox-moves th:nth-child(3), table.ox-moves td:nth-child(3) { display: none; }
+        }
+    </style>
+<link rel="stylesheet" href="../css/nibvok-topbar.css" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="NIBVOK" />
+    <meta property="og:title" content="Hook Rewriter — Free Tool by NIBVOK" />
+    <meta property="og:description" content="Rewrite a weak hook into the structure of one of 12 frameworks drawn from 600 real hooks. Free, no signup, instant — and honest about what it does not measure." />
+    <meta property="og:url" content="https://nibvok.com/pages/hook-rewriter.html" />
+    <meta property="og:image" content="https://nibvok.com/assets/brand/og-card.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="NIBVOK" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Hook Rewriter — Free Tool by NIBVOK" />
+    <meta name="twitter:description" content="Rewrite a weak hook into the structure of one of 12 frameworks drawn from 600 real hooks. Free, no signup, instant — and honest about what it does not measure." />
+    <meta name="twitter:image" content="https://nibvok.com/assets/brand/og-card.png" />
+    <link rel="manifest" href="../site.webmanifest" />
+  <link src="https://cdn.tailwindcss.com?plugins=forms,typography" />
+<link rel="stylesheet" href="../assets/css/styles.css" />
+<style>
+.nav-header{background:#ffffff;border-bottom:1px solid #e2e8f0}
+.nav-link{color:#4f46e5!important}
+.nav-link:hover{color:#3730a3!important;background:rgba(79,70,229,.08)}
+.nav-link-home{background:#4f46e5;color:#ffffff!important}
+.nav-link-home:hover{background:#3730a3}
+.btn-nav-ghost{color:#000000!important;border:1px solid #e2e8f0}
+.btn-nav-ghost:hover{color:#4f46e5!important;border-color:#4f46e5}
+.product-dd-wrap{position:relative}
+.nav-dd-panel{display:none;position:absolute;top:calc(100% + 10px);left:50%;transform:translateX(-50%);min-width:580px;background:#ffffff;border:1px solid #e2e8f0;border-radius:16px;padding:14px 16px;box-shadow:0 8px 30px rgba(0,0,0,.12);z-index:999}
+.nav-dd-panel.is-open{display:grid;grid-template-columns:1fr 1fr;gap:10px 16px}
+.nav-dd-panel.show{display:grid;grid-template-columns:1fr 1fr;gap:10px 16px}
+.product-dd-panel{color:#000000!important;font-size:14px!important}
+.product-dd-panel.show{display:grid;grid-template-columns:1fr 1fr;gap:10px 16px}
+.dd-grid{display:flex;gap:10px 16px;flex-direction:row}
+.dd-col{flex:1}
+.product-dd-panel .nav-dd-item{color:#4f46e5!important;font-size:14px!important;font-weight:400!important;line-height:1.5;padding:7px 12px;white-space:nowrap}
+.product-dd-panel .nav-dd-item:hover{color:#4f46e5!important;background:rgba(79,70,229,.06)}
+.product-dd-panel .nav-dd-num{background:rgba(79,70,229,.08);color:#818cf8;font-size:12px!important}
+.product-dd-panel .nav-dd-item:hover .nav-dd-num{background:#4f46e5;color:#ffffff!important}
+.product-dd-overlay{display:none;position:fixed;inset:0;z-index:998}
+.product-dd-overlay.show{display:block}
+</style><script src="/js/nav-inject.js" defer></script>
+</head>
+<body style="padding-top:120px">
+<div class="announce">
+    <!-- removed -->
+  </div>
+
+  <header class="nav">
+    <a class="brand" href="#top">
+      <span class="mark" aria-hidden="true"></span>
+      NIBVOK
+    </a>
+    <div class="nav-cta">
+      <a class="btn light" href="#install">Free install</a>
+      <a class="btn dark" href="#demo">Get a demo</a>
+    </div>
+    <button class="burger" id="burger" aria-label="Open menu">Menu</button>
+  </header>
+
+
+    <!-- ============================================================
+    HEADER (same fixed navbar pattern as pages/landing.html)
+    ============================================================ -->
+    <div class="ox-header">
+        </div>
+
+    <main>
+        <section class="ox-tool">
+            <div class="ox-tool-head">
+                <span class="ox-eyebrow">→ Free tool · no signup</span>
+                <h1>Hook <span class="highlight">Rewriter</span></h1>
+                <p>
+                    Paste a hook. Get it rebuilt in the shape of one of the 12 frameworks drawn from
+                    <strong>600 real hooks</strong> — and see exactly which structural features moved.
+                    Instant, free, unlimited, and no email required.
+                </p>
+            </div>
+
+            <div class="ox-card">
+                <label class="ox-field-label" for="hookInput">Your hook</label>
+                <textarea id="hookInput" maxlength="400" placeholder="e.g. content"></textarea>
+                <div class="ox-tool-actions">
+                    <button class="btn-primary" id="rewriteBtn">
+                        <i class="fas fa-wand-magic-sparkles"></i> Rewrite this hook
+                    </button>
+                    <span class="ox-counter" id="counter">0 / 300</span>
+                </div>
+                <div class="ox-examples" id="examples">
+                    <span style="font-size:13px;color:var(--nv-body-2);align-self:center;">Try:</span>
+                    <button class="ox-example" data-hook="content">a bare topic</button>
+                    <button class="ox-example" data-hook="i post every day and nothing works">a frustrated one</button>
+                    <button class="ox-example" data-hook="used to post 3x a day">a fragment</button>
+                </div>
+                <div id="toolError"></div>
+            </div>
+
+            <div id="result">
+                <div class="ox-card" style="margin-top:20px;">
+                    <div class="ox-compare">
+                        <div class="ox-pane">
+                            <h3>Before</h3>
+                            <blockquote id="originalHook">–</blockquote>
+                            <div class="ox-fit" id="fitBefore"></div>
+                        </div>
+                        <div class="ox-pane fixed">
+                            <h3>After — rebuilt</h3>
+                            <blockquote id="rewrittenHook">–</blockquote>
+                            <div class="ox-fit" id="fitAfter"></div>
+                            <button class="ox-example" id="copyBtn" style="margin-top:12px;">
+                                <i class="fas fa-copy"></i> Copy rewrite
+                            </button>
+                            <span class="ox-copied" id="copyNote"></span>
+                        </div>
+                    </div>
+
+                    <div class="ox-delta" id="deltaBox"></div>
+                    <div class="ox-badges" id="badges"></div>
+
+                    <div class="ox-subhead">Why it changed</div>
+                    <ul class="ox-why" id="whyList"></ul>
+
+                    <div class="ox-subhead">Structural features that moved</div>
+                    <table class="ox-moves">
+                        <thead>
+                            <tr><th>Feature</th><th>Change</th><th>Why</th><th>Δ</th></tr>
+                        </thead>
+                        <tbody id="moveRows"></tbody>
+                    </table>
+
+                    <div class="ox-subhead">What we did not measure</div>
+                    <p style="font-size:14.5px;color:var(--nv-body);" id="notMeasured"></p>
+                </div>
+            </div>
+
+            <div class="ox-honest">
+                <h3><i class="fas fa-triangle-exclamation"></i> Read this before you use the rewrite</h3>
+                <p>
+                    <strong>This is a structural rewrite, not a performance prediction.</strong>
+                    The corpus has no engagement data — no views, likes, clicks or retention for any
+                    hook. So nothing here can tell you the rewrite will get more reach. A higher number
+                    means <em>structured closer to the corpus</em>, not “proven to work”.
+                </p>
+                <p>
+                    <strong>The tool does not understand meaning.</strong>
+                    It matches and rebuilds structure, then fills a template with your own words. It
+                    cannot tell whether the sentence is accurate about your topic, on-brand, or even
+                    true. Read it before you post it — every time.
+                </p>
+                <p style="font-size:13.5px;color:var(--nv-body-2);">
+                    If no rewrite scores higher than what you submitted, you get your hook back
+                    unchanged. That is deliberate: the tool declines rather than making a good hook worse.
+                </p>
+            </div>
+
+            <div class="ox-related">
+                <a href="hook-strength-checker.html"><i class="fas fa-bolt"></i> Score a hook</a>
+                <a href="hook-ideas.html"><i class="fas fa-lightbulb"></i> Generate hook ideas</a>
+                <a href="hook-frameworks.html"><i class="fas fa-shapes"></i> The 12 frameworks</a>
+            </div>
+        </section>
+    </main>
+
+    <!-- ============================================================
+    FOOTER (same as pages/landing.html)
+    ============================================================ -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-brand">
+                <div class="logo"><span class="ox">NIB</span><span class="eightyeight">VOK</span></div>
+                <p>All-in-one platform for creators to build, launch, and scale their business.</p>
+            </div>
+            <div>
+                <h4>Free tools</h4>
+                <a href="hook-strength-checker.html">Hook Strength Checker</a>
+                <a href="hook-rewriter.html">Hook Rewriter</a>
+                <a href="hook-ideas.html">Hook Ideas</a>
+                <a href="hook-frameworks.html">The 12 Frameworks</a>
+            </div>
+            <div>
+                <h4>Products</h4>
+                <a href="pricing-dashboard.html">Store</a>
+                <a href="pricing-dashboard.html">Plans &amp; Pricing</a>
+            </div>
+            <div>
+                <h4>Company</h4>
+                <a href="contact.html">Contact</a>
+                <a href="privacy.html">Privacy Policy</a>
+                <a href="terms.html">Terms of Service</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <span>&copy; 2026 NIBVOK. All rights reserved.</span>
+            <div class="footer-social">
+                <a href="mailto:data@nibvok.com" aria-label="Email NIBVOK support"><i class="fas fa-envelope"></i></a>
+                <a href="contact.html" aria-label="Contact NIBVOK"><i class="fas fa-life-ring"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="hook-rewriter.js"></script>
+<script src="../js/nibvok-topbar.js" defer></script>
+
+<script>
+(function(){ if(document.querySelector(".product-dd-wrap")){
+  var dd=document.querySelectorAll(".product-dd-wrap");
+  dd.forEach(function(w){
+    var label=w.querySelector(".dd-label"), panel=w.querySelector(".product-dd-panel"), overlay=w.querySelector(".product-dd-overlay");
+    if(!label||!panel) return;
+    function show(){ panel.classList.add("show"); if(overlay) overlay.classList.add("show"); }
+    function hide(){ panel.classList.remove("show"); if(overlay) overlay.classList.remove("show"); }
+    label.addEventListener("click",function(e){ e.preventDefault();
+      if(panel.classList.contains("show")){ hide(); }else{ show(); }
+    });
+        w.addEventListener("mouseleave",function(e){ setTimeout(function(){
+      var hover=w.matches(":hover"); if(!hover) hide();
+    },150); });
+    if(overlay) overlay.addEventListener("click",hide);
+  });
+  document.addEventListener("click",function(e){
+    var t=e.target; var inDropdown=false;
+    dd.forEach(function(w){ if(w.contains(t)) inDropdown=true; });
+    if(!inDropdown) dd.forEach(function(w){
+      var p=w.querySelector(".product-dd-panel");
+      if(p) p.classList.remove("show");
+      var o=w.querySelector(".product-dd-overlay");
+      if(o) o.classList.remove("show");
+    });
+  });
+}}());
+
+
+<script>
+document.querySelectorAll(".drop > button").forEach(function(btn) {
+  btn.addEventListener("pointerdown", function(e) {
+    var menu = this.parentElement.querySelector(".menu");
+    if (!menu) return;
+    document.querySelectorAll(".drop .menu").forEach(function(m) {
+      if (m !== menu && m.style.display === "grid") m.style.display = "";
+    });
+    menu.style.display = (menu.style.display === "grid") ? "" : "grid";
+    e.preventDefault();
+  });
+});
+document.addEventListener("pointerdown", function(e) {
+  if (!e.target.closest(".drop")) {
+    document.querySelectorAll(".drop .menu").forEach(function(m) {
+      m.style.display = "";
+    });
+  }
+});
+</script>
+</body>
+</html>

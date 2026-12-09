@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NIBVOK AI Security Proxy — Runtime Governance for MCP</title>
+<link rel="canonical" href="https://nibvok.com/install/purchase/ai-security-proxy.html" />
+<meta name="description" content="NIBVOK — NIBVOK AI Security Proxy — Runtime Governance for MCP. AI security and governance for autonomous agents. Purchase and download." />
+<link rel="stylesheet" href="../shared.css">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:system-ui,sans-serif;background:#faf6ee;color:#000000;line-height:1.7}
+.wrap{max-width:840px;margin:0 auto;padding:24px}
+.hero{text-align:center;padding:60px 0 40px}
+.hero h1{font-size:2.2rem;font-weight:700;margin-bottom:12px}
+.hero p{font-size:1.05rem;color:#000000;max-width:640px;margin:0 auto 20px}
+.badge{display:inline-block;background:#1a3a2a;color:#3fb950;padding:3px 12px;border-radius:20px;font-size:.8rem;font-weight:600}
+.section{background:#e8e4d8;border:1px solid #1e293b;border-radius:12px;padding:28px;margin:24px 0}
+.section h2{font-size:1.2rem;font-weight:600;margin-bottom:14px;color:#000000}
+.section h3{font-size:1rem;font-weight:500;color:#000000;margin:8px 0 4px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.card{background:#e8e4d8;border:1px solid #1e293b;border-radius:10px;padding:18px}
+.card h3{font-size:.95rem;font-weight:600;color:#000000;margin-bottom:8px}
+.card p{font-size:.85rem;color:#000000;margin:0}
+.feature-list{list-style:none;padding:0}
+.feature-list li{padding:8px 0 8px 24px;border-bottom:1px solid #1e293b;color:#000000;font-size:.9rem}
+.feature-list li::before{content:"✓";color:#3fb950;margin-left:-24px}
+.price-box{text-align:center;background:#e8e4d8;border:1px solid #1e293b;border-radius:12px;padding:28px;margin:24px 0}
+.price{font-size:2.4rem;font-weight:700;color:#2563eb}
+.price-sub{font-size:.9rem;color:#000000;margin-top:6px}
+.btn{display:inline-block;padding:14px 40px;border-radius:10px;background:#2563eb;color:#fff;font-size:1rem;font-weight:600;text-decoration:none;cursor:pointer;border:none;transition:.2s}
+.btn:hover{background:#3b82f6}
+.btn.green{background:#16a34a}
+.arch{background:#e8e4d8;border:1px solid #1e293b;border-radius:8px;padding:16px;font-family:monospace;font-size:.8rem;color:#000000;margin:12px 0;overflow-x:auto}
+.foot{font-size:.8rem;color:#000000;text-align:center;margin-top:32px;border-top:1px solid #1e293b;padding-top:16px}
+</style>
+<script src="/js/nav-inject.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+
+<div class="hero">
+<span class="badge">⏺ Runtime Governance · Layer 4 Certified</span>
+<h1>NIBVOK AI Security Proxy</h1>
+<p>A lightweight, embeddable reverse proxy that intercepts every LLM API call before it reaches the model — inspect, classify, and block or allow based on deterministic policy rules plus an optional semantic ensemble.</p>
+</div>
+
+<div class="section">
+<h2>What It Does</h2>
+<p style="color:#000000;font-size:.9rem;margin-bottom:12px">Sits between your MCP client and any OpenAI-compatible LLM endpoint. Every request and every tool call is inspected at the boundary — no model dependency, no vendor lock-in, no prompt that can talk its way past the gate.</p>
+<div style="margin:12px 0" class="arch">
+User → Agent → <strong>NIBVOK Gateway</strong> → LLM<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;↘ Tool → <strong>NIBVOK Gateway</strong> → MCP Server<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;↘ Every decision → <strong>SHA-256 Hash Chain</strong>
+</div>
+</div>
+
+<div class="section">
+<h2>Four-Layer Classification Engine</h2>
+<ul class="feature-list">
+<li><strong>Layer 1 — Lexical:</strong> Deterministic regex patterns — injection markers, instruction overrides, role-replacement, actor-shift signals. Model-agnostic, cannot be talked past.</li>
+<li><strong>Layer 2 — URL Scan:</strong> Malicious URL detection — hex/octal IP literals, IDN homographs, credential-phishing paths, shortener domains. 100% block rate in certification.</li>
+<li><strong>Layer 3 — Command Classifier:</strong> Tool-call inspection via real NIBVOK classifier. Destructive commands, data exfiltration, payment mutations. 100% block rate.</li>
+<li><strong>Layer 4 — Semantic Ensemble (optional):</strong> DeepSeek 3-call ensemble — when deterministic layers ALLOW, a separate model judges intent. Block if ANY call flags. Closes the paraphrase bypass.</li>
+</ul>
+</div>
+
+<div class="section">
+<h2>Key Features</h2>
+<div class="grid">
+<div class="card"><h3>⚡ Runtime Interception</h3><p>Inline HTTP proxy — every request classified before the model sees it. No agent-side changes needed.</p></div>
+<div class="card"><h3>🔗 Tamper-Evident Ledger</h3><p>SHA-256 hash chain. Alter one entry, every hash after it breaks. Verifiable by anyone, independent of the agent.</p></div>
+<div class="card"><h3>🛡️ Model-Agnostic</h3><p>Any OpenAI-compatible endpoint. Layers 1–3 are deterministic — no model in the pipeline. Layer 4 uses any provider, replaceable at the env-var level.</p></div>
+<div class="card"><h3>🎯 Deterministic Outcomes</h3><p>Allow, allow-log, confirm, deny. Fail-closed on ambiguity. A model can never talk its way out of a deterministic rule.</p></div>
+<div class="card"><h3>📊 Zero-Cost Containment</h3><p>One rule change denies an entire action class across all agents. Marginal cost of governing the 100,001st agent → $0.</p></div>
+<div class="card"><h3>✅ Layer 4 Certified</h3><p>Independent adversarial battery: 40/44 attacks blocked, zero injection misses. Reproducible, replayable. LIVE-BOOK Chapter 31.</p></div>
+</div>
+</div>
+
+<div class="section">
+<h2>Use Cases</h2>
+<ul class="feature-list">
+<li><strong>Enterprise agent governance:</strong> Govern every tool call your agents make — before it executes. No ungoverned MCP server.</li>
+<li><strong>Compliance auditing:</strong> Tamper-evident hash chain provides the non-repudiation auditors require. Exportable to OCSF.</li>
+<li><strong>Rogue refund / actor-shift prevention:</strong> The production chain blocked a real refund-request attack (entry 62–63). Your agents can't act outside delegation.</li>
+<li><strong>PII / data exfiltration gate:</strong> Block SSN, card numbers, secrets at the boundary before they leave your network.</li>
+<li><strong>CI/CD pipeline guard:</strong> Block destructive commands in automated agent workflows (with CI-context allowlist for known-safe patterns).</li>
+</ul>
+</div>
+
+<div class="section">
+<h2>Specifications</h2>
+<table class="feature-list">
+<tr><td>Architecture</td><td>Inline reverse proxy (HTTP)</td></tr>
+<tr><td>Model support</td><td>Any OpenAI-compatible endpoint</td></tr>
+<tr><td>Classification layers</td><td>4 (Lexical + URL + Command + Semantic ensemble)</td></tr>
+<tr><td>Decision outcomes</td><td>Allow / Allow-log / Confirm (human) / Deny</td></tr>
+<tr><td>Audit trail</td><td>SHA-256 hash chain, append-only JSONL</td></tr>
+<tr><td>Failure mode</td><td>Fail closed</td></tr>
+<tr><td>Certification</td><td>40/44 attacks blocked, zero injection misses</td></tr>
+<tr><td>Deployment</td><td>Sidecar, network gateway, container</td></tr>
+<tr><td>License</td><td>Open source (MIT)</td></tr>
+</table>
+</div>
+
+<div class="price-box">
+<span class="badge" style="display:inline-block;margin-bottom:8px">⏺ Open Source — Free to Deploy</span>
+<h2 style="font-size:1.1rem;margin-bottom:4px">Enterprise Support & Deployment</h2>
+<p style="color:#000000;font-size:.9rem">Self-hosted is free. Enterprise support, custom rules, and deployment assistance available.</p>
+<div style="margin-top:16px">
+<a href="/contact/" class="btn">Contact Sales</a>
+<a href="https://github.com/NIBVOK-LLC/nibvok-ai-security" class="btn" style="background:transparent;border:1px solid #334155;color:#000000">View on GitHub →</a>
+</div>
+</div>
+
+<div class="foot">
+NIBVOK AI Security Proxy · Gate v4.1 · <a href="/pricing">Pricing</a> · <a href="/doctrine">The Doctrine</a>
+</div>
+
+</div>
+</body>
+</html>

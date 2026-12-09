@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script src="/js/load-nav.js"></script>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>NIBVOK – Admin Pricing Panel</title>
+<link rel="canonical" href="https://nibvok.com/admin-panel.html" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="admin-panel.css" />
+    <script>
+      document.documentElement.classList.toggle(
+        'dark',
+        window.matchMedia('(prefers-color-scheme: dark)').matches
+      );
+    </script>
+    <link rel="icon" href="favicon.ico" sizes="any" />
+    <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+    <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+<link rel="stylesheet" href="css/nibvok-theme.css" />
+<link rel="stylesheet" href="css/nibvok-topbar.css" />
+<script src="js/nibvok-topbar.js" defer></script>
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="NIBVOK" />
+    <meta property="og:title" content="NIBVOK – Admin Pricing Panel" />
+    <meta property="og:description" content="Create, grow, and monetize your content with NIBVOK. AI video, token packs and 89 digital products for creators." />
+    <meta property="og:url" content="https://nibvok.com/admin-panel.html" />
+    <meta property="og:image" content="https://nibvok.com/assets/brand/og-card.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="NIBVOK" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="NIBVOK – Admin Pricing Panel" />
+    <meta name="twitter:description" content="Create, grow, and monetize your content with NIBVOK. AI video, token packs and 89 digital products for creators." />
+    <meta name="twitter:image" content="https://nibvok.com/assets/brand/og-card.png" />
+    <link rel="manifest" href="site.webmanifest" />
+<script src="/js/nav-inject.js" defer></script>
+</head>
+<body>
+<div class="container">
+        <div class="api-key-row" style="margin:16px 0; display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+            <input id="adminApiKey" type="password" placeholder="X-API-Key" style="flex:1; min-width:180px; padding:8px 10px; border:1px solid var(--nv-line, #e5e7eb); border-radius:8px;" />
+            <button type="button" id="saveAdminKey" class="btn-refresh">Save key</button>
+        </div>
+
+
+        <!-- HEADER -->
+        <div class="header">
+            <div>
+                <div class="logo"><span class="ox">NIB</span><span class="eightyeight">VOK</span></div>
+                <h1><i class="fas fa-cog"></i> Admin Pricing Panel</h1>
+                <p style="color:var(--gray);">Manage all NIBVOK products, prices, and Stripe integration</p>
+            </div>
+            <div style="display:flex; gap:10px; flex-wrap:wrap;">
+                <button class="btn-primary" id="newProductBtn"><i class="fas fa-plus"></i> New Product</button>
+                <button class="btn-primary" id="createAllBtn"><i class="fas fa-magic"></i> Create All Products</button>
+                <button class="btn-primary" id="refreshBtn"><i class="fas fa-sync-alt"></i> Refresh</button>
+            </div>
+        </div>
+
+        <!-- STATUS BAR -->
+        <div id="statusBar" style="display:flex; gap:20px; flex-wrap:wrap; background:var(--white); padding:16px 20px; border-radius:var(--radius); border:1px solid var(--gray-light); margin-bottom:20px;">
+            <div><strong>Stripe:</strong> <span id="stripeStatus" style="color:var(--gray);">Checking...</span></div>
+            <div><strong>Products:</strong> <span id="productCount">0</span></div>
+            <div><strong>Total Revenue:</strong> <span id="totalRevenue" style="color:var(--primary);">$0.00</span></div>
+        </div>
+
+        <!-- PRODUCTS -->
+        <h2 style="margin-top:20px; font-size:20px; font-weight:700;">Products & Pricing</h2>
+        <div class="product-grid" id="productGrid">
+            <div style="text-align:center; padding:40px; color:var(--gray); grid-column:1/-1;">
+                <i class="fas fa-spinner fa-spin" style="font-size:32px;"></i>
+                <p>Loading products...</p>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- ============================================================
+    MODAL: Create Product
+    ============================================================ -->
+    <div class="modal" id="productModal">
+        <div class="modal-content">
+            <h2><i class="fas fa-plus"></i> Create New Product</h2>
+            <form id="productForm">
+                <div class="form-group">
+                    <label>Product Name *</label>
+                    <input type="text" id="prodName" placeholder="e.g., NIBVOK Growth Plan" required />
+                </div>
+                <div class="form-group">
+                    <label>Description</label>
+                    <input type="text" id="prodDesc" placeholder="Brief description" />
+                </div>
+                <div class="form-group">
+                    <label>Type *</label>
+                    <select id="prodType">
+                        <option value="subscription">Subscription</option>
+                        <option value="one_time">One-Time Purchase</option>
+                        <option value="token">Token Pack</option>
+                        <option value="add_on">Add-On Module</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Price ($) *</label>
+                    <input type="number" id="prodPrice" placeholder="49.00" step="0.01" required />
+                </div>
+                <div class="form-group">
+                    <label>Interval (for subscriptions)</label>
+                    <select id="prodInterval">
+                        <option value="month">Monthly</option>
+                        <option value="year">Yearly</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Tokens Included</label>
+                    <input type="number" id="prodTokens" placeholder="0" value="0" />
+                </div>
+                <div class="modal-actions">
+                    <button type="button" class="btn-cancel" id="closeModalBtn">Cancel</button>
+                    <button type="submit" class="btn-save"><i class="fas fa-save"></i> Create Product</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ============================================================
+    JAVASCRIPT
+    ============================================================ -->
+
+    <div id="toast" class="toast" role="status"></div>
+    <script src="admin-panel.js"></script>
+</body>
+</html>

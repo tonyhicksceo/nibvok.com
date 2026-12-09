@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>OpenClaw Security by NIBVOK — Govern Your Agent</title>
+<link rel="canonical" href="https://nibvok.com/pages/openclaw-security.html" />
+  <meta name="description" content="NIBVOK AI Security plugin for OpenClaw. One-line install. Allow, confirm, or deny every agent tool call before it executes. Tamper-evident audit logs.">
+  <link rel="stylesheet" href="../styles.css">
+<script src="/js/nav-inject.js" defer></script>
+</head>
+<body>
+  <div class="announce">
+    <a href="/whitepaper-v1">The open governance gateway is live. Read the whitepaper <span aria-hidden="true">↗</span></a>
+  </div>
+
+  <header class="nav">
+    <a class="brand" href="/">
+      <span class="mark" aria-hidden="true"></span>
+      NIBVOK
+    </a>
+    <div class="nav-cta">
+      <a class="btn light" href="#install">Free install</a>
+      <a class="btn dark" href="#demo">Get a demo</a>
+    </div>
+    <button class="burger" id="burger" aria-label="Open menu">Menu</button>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="hero-copy">
+        <h1>Govern your OpenClaw agent in one line.</h1>
+        <p>NIBVOK AI Security is a drop-in plugin for OpenClaw that inspects every tool call at runtime. Allow, confirm, or deny every request — block data leaks, prompt injections, and unauthorized actions before they happen. Every decision is written to a tamper-evident audit chain you can verify.</p>
+        <div class="hero-cta">
+          <a class="btn light" href="#demo">Get a Demo <span>↗</span></a>
+          <a class="btn dark" href="https://clawhub.ai/plugins/@nibvok-llc/nibvok-ai-security">Install Now <span>↗</span></a>
+        </div>
+      </div>
+      <div class="orb" aria-hidden="true">
+        <svg viewBox="0 0 640 640">
+          <defs>
+            <radialGradient id="glow" cx="50%" cy="42%" r="55%">
+              <stop offset="0%" stop-color="#7ec8ff"/>
+              <stop offset="55%" stop-color="#2f7fe0"/>
+              <stop offset="100%" stop-color="#0b4db5" stop-opacity="0"/>
+            </radialGradient>
+          </defs>
+          <circle cx="320" cy="250" r="210" fill="url(#glow)" opacity="0.55"/>
+          <ellipse cx="320" cy="250" rx="168" ry="168" fill="none" stroke="rgba(255,255,255,.55)" stroke-width="1.4"/>
+          <ellipse cx="320" cy="250" rx="118" ry="168" fill="none" stroke="rgba(255,255,255,.35)" stroke-width="1.2"/>
+          <ellipse cx="320" cy="250" rx="168" ry="78" fill="none" stroke="rgba(255,255,255,.35)" stroke-width="1.2"/>
+          <path d="M320 430 C 250 520, 180 600, 120 640" fill="none" stroke="rgba(255,255,255,.45)" stroke-width="1.2"/>
+          <path d="M320 430 C 390 520, 470 600, 540 640" fill="none" stroke="rgba(255,255,255,.45)" stroke-width="1.2"/>
+          <path d="M320 430 L 320 640" fill="none" stroke="rgba(255,255,255,.35)" stroke-width="1.2"/>
+          <circle cx="320" cy="250" r="46" fill="none" stroke="#fff" stroke-width="3"/>
+          <circle cx="320" cy="250" r="18" fill="none" stroke="#fff" stroke-width="3"/>
+          <g fill="#fff">
+            <circle cx="470" cy="150" r="16"/>
+            <circle cx="188" cy="168" r="13"/>
+            <circle cx="392" cy="118" r="11"/>
+            <circle cx="230" cy="330" r="14"/>
+            <circle cx="500" cy="300" r="12"/>
+            <circle cx="150" cy="280" r="10"/>
+          </g>
+        </svg>
+      </div>
+    </section>
+
+    <section style="padding:60px 24px;background:#f8fafc;border-top:1px solid var(--line);text-align:center">
+      <div style="max-width:960px;margin:0 auto">
+        <img src="/assets/img/openclaw-enforcement-infographic.png" alt="Runtime Enforcement for AI Agents — NIBVOK AI Security Plugin + MCP Security Proxy" style="width:100%;max-width:1200px;height:auto;display:block;margin:0 auto;border-radius:14px;box-shadow:0 4px 20px rgba(0,0,0,.1)">
+      </div>
+    </section>
+
+    <section class="raise" id="install" style="border-top:1px solid var(--line);padding:40px 28px">
+      <div class="raise-card">
+        <div class="raise-visual">⚡</div>
+        <div>
+          <h2>One-line install</h2>
+          <pre style="background:#f1f5f9;padding:12px 20px;border-radius:8px;font-size:14px;overflow-x:auto">openclaw plugins install @nibvok-llc/nibvok-ai-security</pre>
+          <p style="margin-top:12px">Zero config. Activates on next startup. Your agent won't execute a tool call without your policy saying yes.</p>
+          <a class="btn light" href="https://clawhub.ai/plugins/@nibvok-llc/nibvok-ai-security">View on ClawHub <span>↗</span></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="roi">
+      <h2>Three postures. One gate.</h2>
+      <div class="roi-row">
+        <div class="roi-art" aria-hidden="true"></div>
+        <article class="float-card">
+          <h3>Allow, Confirm, or Deny — on every call.</h3>
+          <p><strong>Allow</strong> — execute the tool call. Record every detail in the chain.<br>
+          <strong>Confirm</strong> — hold for a person. Every decision is chained.<br>
+          <strong>Deny</strong> — block the tool call. Return the reason to the agent.</p>
+          <p>No more hoping your agent stays in bounds. The gate enforces it.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="platform" id="features">
+      <h2>What you get</h2>
+      <p class="sub">Runtime enforcement that works the moment you install it.</p>
+      <div class="cards">
+        <a href="#install"><strong>Runtime<br>interception</strong><span>Every tool call inspected before execution</span></a>
+        <a href="https://github.com/NIBVOK-LLC/nibvok-ai-security"><strong>Tamper-evident<br>ledger</strong><span>SHA-256 chained audit trail</span></a>
+        <a href="#install"><strong>Allow, confirm,<br>or deny</strong><span>Three postures per call</span></a>
+        <a href="/#doctrine"><strong>Doctrine<br>R-1 to R-22</strong><span>Governed by the same rules we use</span></a>
+        <a href="https://github.com/NIBVOK-LLC/nibvok-ai-security"><strong>Open<br>test suite</strong><span>236 passing tests, all verifiable</span></a>
+        <a href="#install"><strong>Instant<br>containment</strong><span>Block data exfiltration in real-time</span></a>
+      </div>
+    </section>
+
+    <section class="stats" id="proof">
+      <div class="stats-head">
+        <h2>Proof you can check</h2>
+        <a class="btn light" href="https://github.com/NIBVOK-LLC/nibvok-ai-security">Open the repo <span>↗</span></a>
+      </div>
+      <div class="stat-grid">
+        <div><strong>Open source</strong><span>MIT-0. Audit it yourself. No black boxes.</span></div>
+        <div><strong>No training data</strong><span>Your prompts and tool calls never train a model.</span></div>
+        <div><strong>On-device scanning</strong><span>PII, credit cards, injection attacks — blocked before they reach the model.</span></div>
+      </div>
+      <p class="fine">Every Allow, Confirm, and Deny is written to a tamper-evident chain. Current counts available in the public repo — verified per R-18, no invented numbers.</p>
+    </section>
+
+    <section class="close" id="demo">
+      <h2>Ready to govern your agent?</h2>
+      <form id="lead">
+        <label>Work email
+          <input type="email" name="email" required placeholder="you@company.com">
+        </label>
+        <label>Name
+          <input type="text" name="name" required placeholder="Your name">
+        </label>
+        <button class="btn dark" type="submit">Get a Demo</button>
+        <p class="form-note" id="note" hidden>We'll follow up within one business day. No sales scripts — just a walkthrough of the gate.</p>
+      </form>
+    </section>
+  </main>
+
+  <footer>
+    <div class="foot">
+      <strong>NIBVOK</strong>
+      <div>
+        <a href="/#platform">Platform</a>
+        <a href="/safechat">NIBVOK SafeChat</a>
+        <a href="/#proof">Proof</a>
+        <a href="/#doctrine">Doctrine</a>
+        <a href="https://github.com/NIBVOK-LLC/nibvok-ai-security">GitHub</a>
+      </div>
+    </div>
+    <p class="fine">NIBVOK is open-source, model-agnostic, and governed by the Doctrine. MIT-0. Free to adopt.</p>
+  </footer>
+  <script src="../app.js"></script>
+</body>
+</html>

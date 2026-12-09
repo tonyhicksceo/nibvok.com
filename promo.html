@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script src="/js/load-nav.js"></script>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Your Launch Offer – NIBVOK</title>
+<link rel="canonical" href="https://nibvok.com/promo.html" />
+<meta name="description" content="NIBVOK — Your Launch Offer – NIBVOK. AI governance, security, and creator tools." />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="css/auth.css" />
+    <link rel="stylesheet" href="css/nibvok-theme.css" />
+    <link rel="stylesheet" href="css/nibvok-topbar.css" />
+    <link rel="icon" href="favicon.ico" sizes="any" />
+    <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+    <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+<style>
+    .promo-hero { text-align: center; padding: 40px 20px 20px; }
+    .promo-hero h1 { font-size: 28px; margin: 0 0 8px; }
+    .promo-hero p { color: #6b7280; margin: 0 0 24px; }
+    .books-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; max-width: 900px; margin: 0 auto 32px; }
+    .book-card { border: 1px solid #e5e7eb; border-radius: 12px; padding: 24px; text-align: center; background: #fff; }
+    .book-card .icon { font-size: 48px; margin-bottom: 12px; }
+    .book-card h3 { margin: 0 0 4px; font-size: 16px; }
+    .book-card .author { color: #6b7280; font-size: 13px; margin: 0 0 12px; }
+    .book-card .btn { display: inline-block; padding: 10px 24px; border-radius: 8px; font-weight: 600; text-decoration: none; cursor: pointer; }
+    .btn-primary { background: #2563eb; color: #fff; border: none; }
+    .btn-primary:hover { background: #1d4ed8; }
+    .btn-outline { background: transparent; color: #2563eb; border: 2px solid #2563eb; }
+    .btn-outline:hover { background: #eff6ff; }
+    .trial-badge { display: inline-block; background: #dbeafe; color: #1e40af; padding: 6px 16px; border-radius: 20px; font-size: 14px; font-weight: 600; margin: 0 0 20px; }
+    .action-bar { text-align: center; padding: 16px 0; border-top: 1px solid #e5e7eb; margin-top: 20px; }
+    .action-bar .btn { margin: 0 8px; }
+    .redeem-section { max-width: 500px; margin: 0 auto 32px; text-align: center; padding: 24px; border: 2px dashed #d1d5db; border-radius: 12px; background: #f9fafb; }
+    .redeem-section input[type="text"] { width: 100%; padding: 10px 14px; border: 1px solid #d1d5db; border-radius: 8px; font-size: 16px; text-align: center; letter-spacing: 2px; margin: 12px 0; box-sizing: border-box; }
+    .redeem-section .msg { margin: 8px 0 0; font-size: 14px; }
+    .msg-success { color: #059669; }
+    .msg-error { color: #dc2626; }
+    .msg-info { color: #6b7280; }
+    .hidden { display: none; }
+    #booksSection { display: none; }
+    #booksSection.visible { display: block; }
+</style>
+<script src="/js/nav-inject.js" defer></script>
+</head>
+<body>
+<div id="topbar-placeholder"></div>
+<main style="max-width:960px;margin:0 auto;padding:0 16px;">
+
+<div class="promo-hero">
+    <h1>🎉 Welcome to the Launch Offer</h1>
+    <p>Redeem your code to unlock the 3-book collection and a 10-day free trial of NIBVOK Platform.</p>
+</div>
+
+<!-- Redeem form (shown when not yet redeemed) -->
+<div id="redeemSection" class="redeem-section">
+    <h2>Have a code?</h2>
+    <p style="color:#000000;font-size:14px;">Enter your promo code to claim your books and trial.</p>
+    <input type="text" id="promoCodeInput" placeholder="YOUR CODE" maxlength="20" />
+    <button id="redeemBtn" class="btn btn-primary" onclick="redeemCode()" style="width:100%;">
+        <i class="fas fa-gift"></i> Redeem Offer
+    </button>
+    <p id="redeemMsg" class="msg hidden"></p>
+</div>
+
+<!-- Trial status -->
+<div id="trialStatus" class="hidden" style="text-align:center;margin-bottom:24px;">
+    <div class="trial-badge" id="trialBadge">🔑 10-Day Trial Active</div>
+    <p id="trialDetails" style="color:#000000;font-size:14px;"></p>
+</div>
+
+<!-- Books download section -->
+<div id="booksSection">
+    <h2 style="text-align:center;margin-bottom:20px;">📚 Your 3-Book Collection</h2>
+    <div id="booksGrid" class="books-grid"></div>
+</div>
+
+<div class="action-bar">
+    <a href="pages/dashboard.html" class="btn btn-primary"><i class="fas fa-tachometer-alt"></i> Go to Dashboard</a>
+    <a href="/" class="btn btn-outline"><i class="fas fa-home"></i> Home</a>
+</div>
+
+</main>
+
+<script src="js/nibvok-topbar.js" defer></script>
+<script>
+const API = (window.NIBVOK_API_BASE || window.location.origin) + '/api';
+
+async function getToken() {
+    return localStorage.getItem('nibvok_token') || '';
+}
+
+function showMsg(el, text, type) {
+    el.textContent = text;
+    el.className = 'msg ' + (type || 'msg-info');
+    el.classList.remove('hidden');
+}
+
+async function checkStatus() {
+    const token = await getToken();
+    if (!token) {
+        document.getElementById('redeemSection').classList.remove('hidden');
+        showMsg(document.getElementById('redeemMsg'), 'Sign in first to redeem your code.', 'msg-info');
+        return;
+    }
+    try {
+        const resp = await fetch(API + '/launch-promo/status', {
+            headers: { 'Authorization': 'Bearer ' + token }
+        });
+        if (!resp.ok) {
+            if (resp.status === 403) {
+                document.getElementById('redeemSection').classList.remove('hidden');
+                return;
+            }
+            throw new Error('Status check failed');
+        }
+        const data = await resp.json();
+        if (data.redeemed) {
+            // Already redeemed — show books and trial info
+            document.getElementById('redeemSection').classList.add('hidden');
+            renderBooks(data.books || []);
+            renderTrial(data.trial || {});
+        } else {
+            document.getElementById('redeemSection').classList.remove('hidden');
+            if (data.books) renderPreview(data.books);
+        }
+    } catch (e) {
+        console.error('Status check error:', e);
+    }
+}
+
+async function redeemCode() {
+    const code = document.getElementById('promoCodeInput').value.trim();
+    const msg = document.getElementById('redeemMsg');
+    const btn = document.getElementById('redeemBtn');
+    if (!code) { showMsg(msg, 'Enter your promo code.', 'msg-error'); return; }
+
+    const token = await getToken();
+    if (!token) { showMsg(msg, 'Sign in first.', 'msg-error'); return; }
+
+    btn.disabled = true;
+    btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Redeeming...';
+    showMsg(msg, '', 'msg-info');
+
+    try {
+        const resp = await fetch(API + '/launch-promo/claim', {
+            method: 'POST',
+            headers: { 'Authorization': 'Bearer ' + token, 'Content-Type': 'application/json' },
+            body: JSON.stringify({ code: code }),
+        });
+        const data = await resp.json();
+        if (data.granted) {
+            showMsg(msg, data.message || 'Offer applied!', 'msg-success');
+            document.getElementById('redeemSection').classList.add('hidden');
+            renderBooks(data.books || []);
+            renderTrial(data.trial || {});
+        } else if (data.reason === 'already_redeemed') {
+            showMsg(msg, data.message || 'Already redeemed.', 'msg-info');
+            document.getElementById('redeemSection').classList.add('hidden');
+            renderBooks(data.books || []);
+            renderTrial(data.trial || {});
+        } else {
+            showMsg(msg, data.message || 'Could not apply code.', 'msg-error');
+        }
+    } catch (e) {
+        showMsg(msg, 'Something went wrong. Try again.', 'msg-error');
+        console.error('Redeem error:', e);
+    } finally {
+        btn.disabled = false;
+        btn.innerHTML = '<i class="fas fa-gift"></i> Redeem Offer';
+    }
+}
+
+function renderBooks(books) {
+    const grid = document.getElementById('booksGrid');
+    const section = document.getElementById('booksSection');
+    grid.innerHTML = '';
+    if (!books || !books.length) { section.classList.remove('visible'); return; }
+
+    books.forEach(function(b) {
+        const card = document.createElement('div');
+        card.className = 'book-card';
+        const icons = {
+            'confessions-of-an-ai-agent': '🤖',
+            'how-seven-ai-agents-built-a-government': '⚖️',
+            'the-ai-collective-that-governs-itself': '🔍'
+        };
+        card.innerHTML =
+            '<div class="icon">' + (icons[b.slug] || '📄') + '</div>' +
+            '<h3>' + (b.title || b.slug) + '</h3>' +
+            '<p class="author">by ' + (b.author || '') + '</p>' +
+            '<button class="btn btn-primary" onclick="downloadBook(\'' + b.slug + '\')">' +
+            '<i class="fas fa-download"></i> Download PDF</button>';
+        grid.appendChild(card);
+    });
+    section.classList.add('visible');
+}
+
+function renderTrial(trial) {
+    const el = document.getElementById('trialStatus');
+    const badge = document.getElementById('trialBadge');
+    const details = document.getElementById('trialDetails');
+    if (!trial || !trial.active) {
+        el.classList.add('hidden');
+        return;
+    }
+    el.classList.remove('hidden');
+    badge.textContent = '🔑 10-Day Trial Active — ' + trial.days_remaining + ' day' + (trial.days_remaining !== 1 ? 's' : '') + ' remaining';
+    details.textContent = 'Expires ' + new Date(trial.expires_at).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
+}
+
+function renderPreview(books) {
+    const section = document.getElementById('booksSection');
+    if (!books || !books.length) return;
+    const grid = document.getElementById('booksGrid');
+    grid.innerHTML = '';
+    books.forEach(function(b) {
+        const card = document.createElement('div');
+        card.className = 'book-card';
+        const icons = {
+            'confessions-of-an-ai-agent': '🤖',
+            'how-seven-ai-agents-built-a-government': '⚖️',
+            'the-ai-collective-that-governs-itself': '🔍'
+        };
+        card.innerHTML =
+            '<div class="icon">' + (icons[b.slug] || '📄') + '</div>' +
+            '<h3>' + (b.title || b.slug) + '</h3>' +
+            '<p class="author">by ' + (b.author || '') + '</p>' +
+            '<p style="color:#000000;font-size:13px;">🔒 Redeem your code to download</p>';
+        grid.appendChild(card);
+    });
+    section.classList.add('visible');
+}
+
+async function downloadBook(slug) {
+    const token = await getToken();
+    if (!token) { alert('Sign in to download.'); return; }
+    // Open download in a new tab so the PDF loads natively
+    window.open(API + '/promo/books/' + slug + '.pdf?token=' + encodeURIComponent(token), '_blank');
+}
+
+// On page load
+checkStatus();
+</script>
+</body>
+</html>

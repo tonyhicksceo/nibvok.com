@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Batching Blueprint — Film 30 in One Day — NIBVOK Store</title>
+<link rel="canonical" href="https://nibvok.com/p/products/batching-blueprint.html" />
+<meta name="description" content="NIBVOK Store — Batching Blueprint — Film 30 in One Day — NIBVOK Store. AI-powered creator tools and templates. Instant download." />
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,sans-serif;background:#faf6ee;color:#000000;line-height:1.6}
+.w{max-width:960px;margin:0 auto;padding:32px 24px}
+nav{display:flex;gap:20px;padding:14px 24px;border-bottom:1px solid #1e293b;align-items:center;background:#0a0f1e;flex-wrap:wrap}
+nav a{color:#000000;text-decoration:none;font-size:.82rem;transition:color .2s}
+nav a:hover{color:#000000}
+
+.breadcrumb{color:#000000;font-size:.75rem;margin-bottom:1rem;font-family:monospace}
+.breadcrumb a{color:#60a5fa;text-decoration:none}
+.grid{display:grid;grid-template-columns:1fr 340px;gap:32px;align-items:start}
+@media(max-width:720px){.grid{grid-template-columns:1fr}}
+.cat{display:inline-block;padding:4px 10px;border-radius:6px;font-size:.7rem;font-weight:700;background:#ddd8c5;color:#60a5fa;margin-bottom:12px}
+h1{font-size:1.8rem;font-weight:800;line-height:1.1;margin-bottom:10px;letter-spacing:-.5px}
+.lede{color:#000000;font-size:1rem;line-height:1.6;margin-bottom:1rem}
+h2{font-size:1.1rem;font-weight:700;margin:1.5rem 0 .5rem}
+h3{font-size:.9rem;font-weight:600;margin:1rem 0 .3rem;color:#000000}
+.desc{color:#000000;font-size:.85rem;line-height:1.7}
+.desc strong{color:#000000}
+ul{list-style:none;padding:0}
+ul li{padding:6px 0;color:#000000;font-size:.85rem;display:flex;gap:8px}
+ul li::before{content:"✓";color:#22c55e;font-weight:700}
+.sidebar{background:#e8e4d8;border:1px solid #1e293b;border-radius:12px;padding:1.5rem;position:sticky;top:80px}
+.price{font-size:2rem;font-weight:800;color:#22c55e;margin-bottom:.5rem}
+.price small{color:#000000;font-size:.85rem;font-weight:400}
+.btn{display:block;width:100%;padding:.8rem;border-radius:10px;border:none;background:#2563eb;color:#fff;font-size:.9rem;font-weight:600;cursor:pointer;text-decoration:none;text-align:center;transition:background .2s}
+.btn:hover{background:#3b82f6}
+.btn.ghost{background:transparent;border:1px solid #334155;color:#000000;margin-top:8px}
+.sku-info{color:#000000;font-size:.72rem;margin:.5rem 0;font-family:monospace}
+.back{display:inline-block;margin-top:1.5rem;color:#000000;font-size:.82rem;text-decoration:none}
+</style><script src="/js/nav-inject.js" defer></script>
+</head>
+<body>
+<div class="w">
+<div class="breadcrumb"><a href="/ai-products.html">AI Products</a> / <a href="/ai-products.html?cat=planning">Planning & Systems</a> / Batching Blueprint — Film 30 in One Day</div>
+
+<div class="grid">
+<div>
+<div class="cat">Planning & Systems</div>
+<h1>Batching Blueprint — Film 30 in One Day</h1>
+<p class="lede">Plan and shoot a month of short videos in one session</p>
+<div class="desc">
+<p>A batching plan for filming a large number of short videos in a single session: how to group scripts by set and outfit, a run-of-show order that limits setup changes, and a capture sheet to tick off each take. Includes a pre-shoot checklist and a post-shoot naming convention so footage lands in the edit already sorted.</p>
+</div>
+</div>
+
+<div class="sidebar">
+<div class="price">$21 <small>one-time</small></div>
+<div class="sku-info">SKU: batching-blueprint</div>
+<button class="btn" onclick="buyProduct()">Buy Now — $21</button>
+<button class="btn ghost" onclick="alert('Sample download coming soon')">Download Free Sample</button>
+<div style="margin-top:1rem;font-size:.75rem;color:#000000;line-height:1.5">
+✓ Instant digital delivery<br>
+✓ Lifetime access<br>
+✓ PDF + editable files<br>
+✓ Updates included
+</div>
+</div>
+</div>
+
+<a href="/ai-products.html" class="back">← Back to all products</a>
+</div>
+
+<script>
+function buyProduct() {
+var btn = event.target;
+btn.textContent = 'Processing...';
+btn.disabled = true;
+fetch('/api/payments/checkout', {
+method: 'POST',
+headers: {'Content-Type': 'application/json'},
+body: JSON.stringify({email: 'buyer@example.com', product_id: 'batching-blueprint'})
+})
+.then(function(r){return r.json()})
+.then(function(d){
+if (d.url) { window.location.href = d.url; }
+else { alert('Checkout error: ' + JSON.stringify(d)); btn.textContent = 'Buy Now — $21'; btn.disabled = false; }
+})
+.catch(function(){alert('Connection error. Please try again.'); btn.textContent = 'Buy Now — $21'; btn.disabled = false;});
+}
+</script>
+</body>
+</html>

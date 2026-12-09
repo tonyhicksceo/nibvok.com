@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1"><title>48 Rules — All AI Agents Should Adhere To — Purchase</title>
+<link rel="canonical" href="https://nibvok.com/purchase/48-rules-all-ai-agents.html" />
+<meta name="description" content="NIBVOK — 48 Rules — All AI Agents Should Adhere To — Purchase. AI security and governance for autonomous agents. Purchase and download." />
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,sans-serif;background:#faf6ee;color:#000000;margin:0;padding:0 1rem 2rem}
+.card{background:#e8e4d8;padding:3rem;border-radius:12px;max-width:520px;width:100%;margin:0 auto;border:1px solid #1e293b;text-align:center}
+h1{font-size:1.4rem;margin-bottom:.5rem;color:#000000}
+.price{font-size:2rem;font-weight:700;color:#2563eb;margin:1rem 0}
+.desc{color:#000000;font-size:.9rem;line-height:1.5;margin-bottom:1.5rem}
+#detail-popup{display:none;position:fixed;z-index:9999;background:#d4cdbc;border:1px solid #334155;border-radius:12px;padding:20px;max-width:400px;width:90vw;box-shadow:0 16px 48px rgba(0,0,0,.5);left:50%;top:50%;transform:translate(-50%,-50%)}.btn{width:100%;padding:.85rem;border-radius:8px;border:none;background:#2563eb;color:#fff;font-size:1rem;font-weight:600;cursor:pointer;transition:background .2s}
+.btn:hover{background:#3b82f6}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.status{color:#000000;font-size:.85rem;margin-top:1rem;min-height:1.5rem}
+.back{display:inline-block;margin-top:1.5rem;color:#000000;font-size:.85rem;text-decoration:none}
+.back:hover{color:#000000}
+</style><script src="/js/nav-inject.js" defer></script>
+</head>
+<body>
+<div class="card">
+<h1>48 Rules — All AI Agents Should Adhere To</h1>
+<p class="desc" style="cursor:pointer" title="Click to see full description" id="bookDesc">The complete rulebook for the NIBVOK AI Collective</p>
+<div class="price">$5.99</div>
+<p class="desc" style="font-size:.8rem;color:#000000">Secure payment via Stripe. PDF delivered immediately after purchase.</p>
+<div style="font-size:.7rem;color:#000000;margin-top:.75rem;text-align:center;line-height:1.6">
+  By purchasing you agree to the <a href="/pages/terms.html" style="color:#60a5fa">Terms of Service</a>
+  and <a href="/pages/privacy.html" style="color:#60a5fa">Privacy Policy</a>.
+  See <a href="/pages/refund.html" style="color:#60a5fa">Refund Policy</a>.
+</div>
+<button class="btn" id="buyBtn" onclick="buy()">Buy Now — $5.99</button>
+<div class="status" id="status"></div>
+<a href="/" class="back">← Back to homepage</a>
+</div>
+<script>
+function buy() {
+  const btn = document.getElementById('buyBtn');
+  const status = document.getElementById('status');
+  btn.disabled = true;
+  btn.textContent = 'Redirecting to Stripe...';
+  status.textContent = 'Creating checkout session...';
+  fetch('/api/create-checkout', {
+    method: 'POST',
+    headers: {'Content-Type': 'application/json'},
+    body: JSON.stringify({product_id: 'book_42-rules-all-ai-agents', price_key: 'book_42-rules-all-ai-agents'})
+  })
+  .then(r => r.json())
+  .then(d => {
+    if (d.url) { window.location.href = d.url; }
+    else { status.textContent = d.error || 'Checkout failed'; btn.disabled = false; btn.textContent = 'Try Again'; }
+  })
+  .catch(() => { status.textContent = 'Connection error'; btn.disabled = false; btn.textContent = 'Try Again'; });
+}
+</script>
+<div id="detail-popup" style="display:none"><span style="float:right;cursor:pointer;font-size:1.2rem;color:#000000;line-height:1" onclick="this.parentNode.style.display=\'none\'">✕</span>
+<h3 style="font-size:1.1rem;font-weight:700;color:#000000;margin:0 0 4px">48 Rules for All AI Agents</h3>
+<div style="font-size:.82rem;color:#60a5fa;margin-bottom:8px">The complete governance framework</div>
+<div style="font-size:.88rem;color:#000000;line-height:1.6;margin-bottom:10px">From R-1 to R-42, every rule is written in plain language with legal commentary and implementation guidance. Covers delegation limits, tool authorization, data handling, escalation chains, and audit requirements. Serves as both a policy template and a reference architecture.</div>
+<div style="background:rgba(37,99,235,.07);border:1px solid rgba(37,99,235,.2);border-radius:8px;padding:10px 12px;margin-bottom:10px">
+<div style="font-size:.82rem;font-weight:700;color:#60a5fa;margin-bottom:4px;text-transform:uppercase;letter-spacing:.4px">Real-world example</div>
+<div style="font-size:.87rem;color:#000000;line-height:1.55">Your compliance officer needs to document what rules your AI agents follow. Hand them this book: 42 plain-language rules with commentary and implementation guidance. Every rule includes the exact policy text, the rationale, and the implementation checklist.</div>
+</div>
+<a href="/purchase/48-rules-all-ai-agents.html" style="display:inline-block;padding:.4rem 1rem;border-radius:6px;background:#2563eb;color:#fff;font-size:.75rem;font-weight:600;text-decoration:none">Buy Now — $5.99</a>
+</div>
+<script>
+(function(){
+  var popup = document.getElementById("detail-popup");
+  document.getElementById("bookDesc").addEventListener("mouseover", function(){ popup.style.display = "block"; });
+  document.addEventListener("mouseout", function(e){
+    if(!e.target.closest("#detail-popup") && e.target.id !== "bookDesc" && e.target.id !== "bookDesc"){ 
+      setTimeout(function(){ popup.style.display = "none"; }, 300);
+    }
+  });
+  popup.addEventListener("mouseover", function(){ popup.style.display = "block"; });
+})();
+</script>
+
+<script src="/js/nav-inject.js"></script>
+
+<!-- Product Disclaimer -->
+<div class="rounded-md bg-amber-50 border border-amber-200 p-3 mt-6"><p class="text-xs leading-relaxed text-amber-800"><strong>⚠️ Disclaimer:</strong> NIBVOK reduces the risk of agent errors. No security system is 100% effective. Deployers are responsible for supervision and compliance.</p></div>
+
+</body>
+</html>

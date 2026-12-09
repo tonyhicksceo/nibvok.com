@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 115" width="240" height="115">
+  <!-- Electric vehicle silhouette — smooth, futuristic, no plate -->
+  <path d="M10,72 L18,65 L35,58 L50,50 L70,42 L100,38 L130,40 L155,48 L175,55 L195,62 L210,70 L225,78 L235,85 L240,92" fill="none" stroke="#475569" stroke-width="2.5"/>
+  <path d="M18,62 Q45,52 65,43 Q105,38 145,45 Q175,55 200,68 Q225,82 240,92" fill="#475569" opacity="0.2"/>
+  <!-- Smooth cabin -->
+  <path d="M68,48 Q85,42 105,38 Q130,42 152,50" fill="#64748b" opacity="0.6"/>
+  <!-- Closed wheel arches -->
+  <circle cx="58" cy="88" r="13" fill="#1e293b"/><circle cx="58" cy="88" r="7" fill="#334155"/>
+  <circle cx="195" cy="88" r="13" fill="#1e293b"/><circle cx="195" cy="88" r="7" fill="#334155"/>
+  <!-- Window -->
+  <rect x="72" y="50" rx="3" ry="3" width="42" height="16" fill="#64748b" opacity="0.4"/>
+  <rect x="125" y="50" rx="3" ry="3" width="28" height="16" fill="#64748b" opacity="0.4"/>
+  <!-- Glow hint (blue) -->
+  <circle cx="215" cy="72" r="5" fill="#3b82f6" opacity="0.2"/>
+  <line x1="218" y1="72" x2="230" y2="72" stroke="#3b82f6" stroke-width="1" opacity="0.2"/>
+</svg>

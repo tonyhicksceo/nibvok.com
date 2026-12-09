@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 135" width="340" height="135">
+  <!-- Auto transport/car hauler trailer — no plate -->
+  <line x1="15" y1="68" x2="25" y2="68" stroke="#475569" stroke-width="3"/>
+  <circle cx="12" cy="66" r="4.5" fill="#475569"/>
+  <!-- Main deck/frame -->
+  <rect x="25" y="48" rx="3" ry="3" width="290" height="20" fill="#475569" opacity="0.2" stroke="#475569" stroke-width="2"/>
+  <line x1="28" y1="50" x2="312" y2="50" stroke="#475569" stroke-width="2.5"/>
+  <!-- Loading ramps (tilt-down rear) -->
+  <line x1="310" y1="50" x2="335" y2="85" stroke="#64748b" stroke-width="2"/>
+  <line x1="310" y1="55" x2="335" y2="90" stroke="#64748b" stroke-width="2"/>
+  <!-- Tie-down points -->
+  <circle cx="60" cy="60" r="3" fill="#94a3b8" opacity="0.4"/>
+  <circle cx="120" cy="60" r="3" fill="#94a3b8" opacity="0.4"/>
+  <circle cx="200" cy="60" r="3" fill="#94a3b8" opacity="0.4"/>
+  <circle cx="280" cy="60" r="3" fill="#94a3b8" opacity="0.4"/>
+  <!-- Wheel guides -->
+  <line x1="55" y1="62" x2="55" y2="78" stroke="#64748b" stroke-width="1.5" opacity="0.4"/>
+  <line x1="130" y1="62" x2="130" y2="78" stroke="#64748b" stroke-width="1.5" opacity="0.4"/>
+  <line x1="210" y1="62" x2="210" y2="78" stroke="#64748b" stroke-width="1.5" opacity="0.4"/>
+  <line x1="285" y1="62" x2="285" y2="78" stroke="#64748b" stroke-width="1.5" opacity="0.4"/>
+  <!-- Wheels -->
+  <circle cx="100" cy="115" r="18" fill="#1e293b"/><circle cx="100" cy="115" r="10" fill="#334155"/>
+  <circle cx="270" cy="115" r="18" fill="#1e293b"/><circle cx="270" cy="115" r="10" fill="#334155"/>
+  <!-- Fender -->
+  <path d="M80,100 Q100,92 125,95 Q150,92 175,100" fill="#475569" opacity="0.15"/>
+  <path d="M250,100 Q270,92 290,95 Q310,92 325,100" fill="#475569" opacity="0.15"/>
+</svg>

@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NIBVOK AI Governance — $299/mo</title>
+<link rel="canonical" href="https://nibvok.com/purchase/ai-governance.html" />
+<meta name="description" content="Purchase NIBVOK AI Governance — $299/mo flat. Per-agent classification, audit trail, human confirm, tamper-evident logging." />
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;font-size:16px;line-height:1.6;color:#1a1a2e;background:#faf6ee}
+.c{max-width:680px;margin:0 auto;padding:0 20px}
+h1{font-size:32px;font-weight:700;margin:40px 0 8px;color:#1a1a2e}
+h2{font-size:20px;font-weight:600;margin:24px 0 12px;color:#1a1a2e}
+p{margin:0 0 16px;color:#333}
+.price{font-size:48px;font-weight:800;color:#0B57D0}
+.price span{font-size:20px;color:#666}
+.btn{display:inline-block;background:#0B57D0;color:#fff;padding:14px 32px;border-radius:8px;font-size:18px;font-weight:700;text-decoration:none;cursor:pointer;border:none;margin:8px 0}
+.btn:hover{background:#0A4AB8}
+.features{list-style:none;padding:0}
+.features li{padding:10px 14px;margin:4px 0;background:#f0ebe0;border-radius:6px;border-left:3px solid #0B57D0;font-size:14px}
+.legal{font-size:11px;color:#888;margin-top:24px;border-top:1px solid #ddd;padding-top:12px}
+</style>
+</head>
+<body><div style="background:#0B57D0;color:#fff;text-align:center;padding:6px 12px;font-size:13px;font-weight:500"></div>
+<div class="c"><div style="background:linear-gradient(135deg,#0B57D0,#0A4AB8);color:#fff;text-align:center;padding:10px 16px;border-radius:8px;font-size:15px;font-weight:600;margin:8px 0">🎉 Introductory offer — First month just 9 · then 99/mo</div>
+<h1>NIBVOK AI Governance</h1>
+
+<div style="background:#e8dcc8;border:2px solid #0B57D0;border-radius:12px;padding:16px 20px;margin:12px 0;text-align:center">
+<p style="font-size:14px;font-weight:600;color:#0B57D0;margin:0 0 4px">👤 Individual Developer</p>
+<p class="price" id="mainPrice" style="font-size:42px">$19.99<span id="pricePeriod" style="font-size:18px">/mo</span></p>
+<p style="font-size:13px;color:#555;margin:4px 0">For solo devs and individual users. Full governance, single seat.</p>
+</div>
+
+<div style="display:flex;align-items:center;gap:8px;margin:12px 0;font-size:14px">
+<span style="color:#666">Individual</span>
+<label style="position:relative;display:inline-block;width:48px;height:24px;cursor:pointer">
+<input type="checkbox" id="priceToggle" onchange="togglePrice()" style="opacity:0;width:0;height:0">
+<span style="position:absolute;top:0;left:0;width:48px;height:24px;border-radius:12px;background:#ccc;transition:.3s"></span>
+<span style="position:absolute;top:2px;left:2px;width:20px;height:20px;border-radius:50%;background:#fff;transition:.3s" id="toggleKnob"></span>
+</label>
+<span style="color:#0B57D0;font-weight:600">Organization <span style="font-size:11px;color:#666">$299/mo</span></span>
+</div>
+
+
+
+<button class="btn" onclick="buy()">Buy Now — $299/mo</button>
+<p style="font-size:13px;color:#888">Secure payment via Stripe. Instant access.</p>
+
+<h2>What's included</h2>
+<ul class="features">
+<li>✅ Every tool call classified, scored and logged — no exceptions</li>
+<li>✅ DENY executes before data leaves the network, not after</li>
+<li>✅ 3-lane delivery (Email · SMS · Overlay) + auto-deny escalation</li>
+<li>✅ Tamper-evident SHA-256 ledger, verifiable without trusting the agent</li>
+<li>✅ Per-agent Audit Trail with 90-day retention</li>
+<li>✅ 48 Rules governance framework included</li>
+<li>✅ Marginal cost of governing the 100,001st agent → $0</li>
+</ul>
+
+<h2>Industries</h2>
+<p style="font-size:14px;color:#555">🏥 Healthcare · 💰 Finance · ⚖️ Legal · 🛒 E-commerce · 🎓 Education · 🏠 Real Estate · 👥 HR · 🚚 Logistics · 🚗 Transportation · ✈️ Airlines · 🏗️ Construction</p>
+
+<h2>🎓 Students — Free</h2>
+<div style="background:#e8dcc8;border:2px solid #0B57D0;border-radius:8px;padding:16px 20px;margin:16px 0">
+<p style="font-size:15px;font-weight:600;color:#0B57D0">1st month free — $35/mo after</p>
+<p style="font-size:14px;margin:8px 0">Currently enrolled students get <strong>month one free</strong>, then just <strong>$35/month</strong>. Submit your current student ID — we'll verify and send your custom link.</p>
+<form id="studform" onsubmit="return submitStudent(event)" style="margin:12px 0">
+<input type="text" name="name" placeholder="Full name" required style="width:100%;padding:10px;border-radius:6px;border:1px solid #ddd;margin:4px 0;font-size:14px">
+<input type="email" name="email" placeholder=".edu email" required style="width:100%;padding:10px;border-radius:6px;border:1px solid #ddd;margin:4px 0;font-size:14px">
+<input type="text" name="school" placeholder="School / University" required style="width:100%;padding:10px;border-radius:6px;border:1px solid #ddd;margin:4px 0;font-size:14px">
+<p style="font-size:12px;color:#666;margin:4px 0">🎓 Email a photo of your current student ID to <a href="mailto:data@nibvok.com">data@nibvok.com</a> after submitting.</p>
+<button type="submit" style="background:#0B57D0;color:#fff;padding:12px 24px;border-radius:6px;border:none;font-size:15px;font-weight:600;cursor:pointer;margin:8px 0">Get Free Student Access →</button>
+<p id="studmsg" style="font-size:13px;color:#666;margin:4px 0"></p>
+</form>
+</div>
+
+<script>
+function submitStudent(e) {
+  e.preventDefault();
+  var btn = document.querySelector('#studform button');
+  var msg = document.getElementById('studmsg');
+  btn.disabled = true;
+  btn.textContent = 'Sending...';
+  var f = document.getElementById('studform');
+  var data = {name:f.querySelector('[name="name"]').value, email:f.querySelector('[name="email"]').value, school:f.querySelector('[name="school"]').value, subject:'Student Free Access Request'};
+  fetch('/api/contact', {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(data)})
+  .then(function(r){return r.json()}).then(function(d){
+    if(d.ok || d.status === 'ok') { msg.style.color = '#22c55e'; msg.textContent = '✓ Received! Email your student ID to data@nibvok.com — we\'ll send your free access link within 48h.'; btn.textContent = 'Submitted'; }
+    else { msg.style.color = '#c44'; msg.textContent = 'Error. Email us at data@nibvok.com'; btn.disabled = false; btn.textContent = 'Try Again'; }
+  }).catch(function(){ msg.style.color = '#c44'; msg.textContent = 'Network error. Email data@nibvok.com'; btn.disabled = false; btn.textContent = 'Try Again'; });
+  return false;
+}
+</script>
+
+<h2>🏪 Small Business — 1st Month Free</h2>
+<div style="background:#e8dcc8;border:2px solid #0B57D0;border-radius:8px;padding:16px 20px;margin:16px 0">
+<p style="font-size:15px;font-weight:600;color:#0B57D0">First month free for qualified small businesses</p>
+<p style="font-size:14px;margin:8px 0">Small businesses (under 50 employees) get <strong>month one free</strong> ($0 instead of $299). Submit your city business license, lease agreement, and a recent utility bill — we'll verify and send a custom checkout link.</p>
+<form id="sbform" onsubmit="return submitSmallBiz(event)" style="margin:12px 0">
+<input type="text" name="org" placeholder="Business name" required style="width:100%;padding:10px;border-radius:6px;border:1px solid #ddd;margin:4px 0;font-size:14px">
+<input type="email" name="email" placeholder="Email" required style="width:100%;padding:10px;border-radius:6px;border:1px solid #ddd;margin:4px 0;font-size:14px">
+<input type="text" name="ein" placeholder="EIN / Tax ID" required style="width:100%;padding:10px;border-radius:6px;border:1px solid #ddd;margin:4px 0;font-size:14px">
+<p style="font-size:12px;color:#666;margin:4px 0">📄 Attach your city business license, lease agreement, and utility bill via email to <a href="mailto:data@nibvok.com">data@nibvok.com</a> after submitting.</p>
+<textarea name="notes" placeholder="Number of employees, city/state" rows="2" style="width:100%;padding:10px;border-radius:6px;border:1px solid #ddd;margin:4px 0;font-size:14px"></textarea>
+<button type="submit" style="background:#0B57D0;color:#fff;padding:12px 24px;border-radius:6px;border:none;font-size:15px;font-weight:600;cursor:pointer;margin:8px 0">Submit for Small Business Offer →</button>
+<p id="sbmsg" style="font-size:13px;color:#666;margin:4px 0"></p>
+</form>
+</div>
+
+<script>
+function submitSmallBiz(e) {
+  e.preventDefault();
+  var btn = document.querySelector('#sbform button');
+  var msg = document.getElementById('sbmsg');
+  btn.disabled = true;
+  btn.textContent = 'Sending...';
+  var data = {name:document.querySelector('#sbform [name="org"]').value, email:document.querySelector('#sbform [name="email"]').value, ein:document.querySelector('#sbform [name="ein"]').value, notes:document.querySelector('#sbform [name="notes"]').value, subject:'Small Business Offer Request'};
+  fetch('/api/contact', {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(data)})
+  .then(function(r){return r.json()}).then(function(d){
+    if(d.ok || d.status === 'ok') { msg.style.color = '#22c55e'; msg.textContent = '✓ Received! Email your docs to data@nibvok.com — we\'ll send your free-month link within 48h.'; btn.textContent = 'Submitted'; }
+    else { msg.style.color = '#c44'; msg.textContent = 'Error. Email us at data@nibvok.com'; btn.disabled = false; btn.textContent = 'Try Again'; }
+  }).catch(function(){ msg.style.color = '#c44'; msg.textContent = 'Network error. Email data@nibvok.com'; btn.disabled = false; btn.textContent = 'Try Again'; });
+  return false;
+}
+</script>
+
+<h2>🏢 Nonprofit Discount</h2>
+<div style="background:#e8dcc8;border:2px solid #0B57D0;border-radius:8px;padding:16px 20px;margin:16px 0">
+<p style="font-size:15px;font-weight:600;color:#0B57D0">50% off your first 3 months</p>
+<p style="font-size:14px;margin:8px 0">Qualified nonprofits pay <strong>$149.50/mo</strong> instead of $299/mo for the first quarter. Send your 501(c)(3) determination letter or equivalent nonprofit documentation — we'll verify and send a custom checkout link.</p>
+<form id="npform" onsubmit="return submitNonprofit(event)" style="margin:12px 0">
+<input type="text" name="org" placeholder="Organization name" required style="width:100%;padding:10px;border-radius:6px;border:1px solid #ddd;margin:4px 0;font-size:14px">
+<input type="email" name="email" placeholder="Email" required style="width:100%;padding:10px;border-radius:6px;border:1px solid #ddd;margin:4px 0;font-size:14px">
+<input type="text" name="ein" placeholder="EIN / Tax ID" required style="width:100%;padding:10px;border-radius:6px;border:1px solid #ddd;margin:4px 0;font-size:14px">
+<textarea name="notes" placeholder="Tell us about your organization" rows="2" style="width:100%;padding:10px;border-radius:6px;border:1px solid #ddd;margin:4px 0;font-size:14px"></textarea>
+<button type="submit" style="background:#0B57D0;color:#fff;padding:12px 24px;border-radius:6px;border:none;font-size:15px;font-weight:600;cursor:pointer;margin:8px 0">Submit for Nonprofit Pricing →</button>
+<p id="npmsg" style="font-size:13px;color:#666;margin:4px 0"></p>
+</form>
+</div>
+
+<script>
+function submitNonprofit(e) {
+  e.preventDefault();
+  var btn = document.querySelector('#npform button');
+  var msg = document.getElementById('npmsg');
+  btn.disabled = true;
+  btn.textContent = 'Sending...';
+  var f = document.getElementById('npform');
+  var data = {name:f.querySelector('[name="org"]').value, email:f.querySelector('[name="email"]').value, ein:f.querySelector('[name="ein"]').value, notes:f.querySelector('[name="notes"]').value, subject:'Nonprofit Discount Request'};
+  fetch('/api/contact', {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(data)})
+  .then(function(r){return r.json()}).then(function(d){
+    if(d.ok || d.status === 'ok') { msg.style.color = '#22c55e'; msg.textContent = '✓ Received! We\'ll review your documents and send a discount link within 48h.'; btn.textContent = 'Submitted'; }
+    else { msg.style.color = '#c44'; msg.textContent = 'Error submitting. Email us at data@nibvok.com'; btn.disabled = false; btn.textContent = 'Try Again'; }
+  }).catch(function(){ msg.style.color = '#c44'; msg.textContent = 'Network error. Email us at data@nibvok.com'; btn.disabled = false; btn.textContent = 'Try Again'; });
+  return false;
+}
+</script>
+
+<h2>After your purchase</h2>
+<div style="background:#f0ebe0;border-radius:8px;padding:16px 20px;margin:16px 0">
+<p style="font-size:14px;font-weight:600;margin:0 0 8px">You'll get:</p>
+<p style="font-size:14px;margin:4px 0">📥 <strong>Download:</strong> Your software and license key at <a href="/downloads/" style="color:#0B57D0">/downloads/</a></p>
+<p style="font-size:14px;margin:4px 0">📖 <strong>Manual & Guide:</strong> Deployment walkthrough, API reference, best practices at <a href="/downloads/" style="color:#0B57D0">/downloads/</a></p>
+<p style="font-size:14px;margin:4px 0">📧 <strong>Support:</strong> <a href="mailto:data@nibvok.com" style="color:#0B57D0">data@nibvok.com</a> — we respond within 24h</p>
+<p style="font-size:14px;margin:4px 0">🤖 <strong>AI Setup Agent:</strong> Need help deploying? Our <a href="/chat/" style="color:#0B57D0">AI deployment agent</a> walks you through installation, configuration, and integration step by step.</p>
+</div>
+
+<div class="legal">
+<p><strong>⚠️ Disclaimer:</strong> NIBVOK reduces the risk of agent errors. No security system is 100% effective. Deployers are responsible for supervision and compliance.</p>
+<p><a href="/terms">Terms</a> · <a href="/privacy">Privacy</a> · <a href="/refund">Refund Policy</a></p>
+</div>
+</div>
+
+<script>
+function buy() {
+  var b = document.querySelector('.btn');
+  b.textContent = 'Redirecting to Stripe...';
+  b.disabled = true;
+  fetch('/api/create-checkout', {
+    method: 'POST',
+    headers: {'Content-Type':'application/json'},
+    body: JSON.stringify({priceId:'governance-annual', successUrl:window.location.href.replace('/purchase/ai-governance.html','/purchase/success.html'), cancelUrl:window.location.href})
+  }).then(function(r){return r.json()}).then(function(d){
+    if(d.url) window.location.href = d.url;
+    else { b.textContent = 'Try Again'; b.disabled = false; alert('Checkout error: '+d.error); }
+  }).catch(function(e){ b.textContent = 'Try Again'; b.disabled = false; alert('Network error'); });
+}
+</script>
+</body></html>

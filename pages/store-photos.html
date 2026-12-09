@@ -1,0 +1,707 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script src="/js/load-nav.js"></script>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>NIBVOK Store — Photo Review</title>
+  <meta name="description" content="Review and approve photos in NIBVOK. Keep your visual content on-brand and ready to publish." />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet" />
+<style>
+  :root { /* Page-local palette, re-pointed at the shared NIBVOK theme (css/nibvok-theme.css). */
+    --bg:var(--nv-ink-2); --fg:var(--nv-on-dark); --mut:var(--nv-on-dark-2); --acc:var(--nv-accent); --card:var(--nv-ink-soft); --line:var(--nv-ink-line); }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--fg); font-family:Inter,system-ui,sans-serif; }
+  header { padding:28px 24px 8px; max-width:1200px; margin:0 auto; }
+  h1 { margin:0 0 6px; font-size:1.6rem; font-weight:800; letter-spacing:-.02em; }
+  h1 .ox { color:var(--acc); }
+  .lede { color:var(--mut); font-size:.94rem; margin:0 0 4px; }
+  .stats { color:var(--mut); font-size:.85rem; margin-top:10px; }
+  .stats b { color:var(--fg); }
+  .grid { max-width:1200px; margin:18px auto 60px; padding:0 24px;
+           display:grid; grid-template-columns:repeat(auto-fill,minmax(320px,1fr)); gap:16px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:0; padding:16px 18px; }
+  .card-head { display:flex; gap:10px; align-items:flex-start; justify-content:space-between; }
+  .ttl { font-weight:600; font-size:.97rem; line-height:1.3; }
+  .pill { font-size:.7rem; font-weight:600; padding:3px 8px; border-radius:0; white-space:nowrap; }
+  .pill.ok { background:rgb(var(--nv-accent-rgb) / 18%); color:var(--nv-accent-light); border:1px solid rgb(var(--nv-accent-rgb) / 35%); }
+  .pill.todo { background:rgb(var(--nv-danger-rgb) / 12%); color:var(--nv-danger-bright); border:1px solid rgb(var(--nv-danger-rgb) / 30%); }
+  .meta { color:var(--mut); font-size:.78rem; margin:8px 0 4px; }
+  .meta .price { color:var(--fg); font-weight:600; }
+  .sku { font-family:ui-monospace,monospace; font-size:.74rem; }
+  .sub { color:var(--mut); font-size:.82rem; line-height:1.4; margin-bottom:10px; }
+  .shots { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; }
+  .shots.empty { grid-template-columns:1fr; }
+  .shot { display:block; text-decoration:none; }
+  .shot img { width:100%; aspect-ratio:1; object-fit:cover; border-radius:0;
+               border:1px solid var(--line); background:var(--nv-ink-2); display:block; }
+  .shot .src { display:block; color:var(--mut); font-size:.66rem; margin-top:4px; text-align:center;
+                overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .ph { border:1px dashed var(--line); border-radius:0; padding:22px; text-align:center;
+         color:var(--mut); font-size:.8rem; }
+  .note { max-width:1200px; margin:0 auto; padding:12px 24px 0; color:var(--mut); font-size:.82rem; }
+</style>
+    <link rel="icon" href="../favicon.ico" sizes="any" />
+    <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+    <link rel="apple-touch-icon" href="../apple-touch-icon.png" />
+<link rel="stylesheet" href="../css/nibvok-theme.css" />
+  <link rel="canonical" href="https://nibvok.com/pages/store-photos.html" />
+<link rel="stylesheet" href="../css/nibvok-topbar.css" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="NIBVOK" />
+  <meta property="og:title" content="NIBVOK Store — Photo Review" />
+  <meta property="og:description" content="Review and approve photos in NIBVOK. Keep your visual content on-brand and ready to publish." />
+  <meta property="og:url" content="https://nibvok.com/pages/store-photos.html" />
+  <meta property="og:image" content="https://nibvok.com/assets/brand/og-card.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="NIBVOK" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="NIBVOK Store — Photo Review" />
+  <meta name="twitter:description" content="Review and approve photos in NIBVOK. Keep your visual content on-brand and ready to publish." />
+  <meta name="twitter:image" content="https://nibvok.com/assets/brand/og-card.png" />
+  <link rel="manifest" href="../site.webmanifest" />
+  <link src="https://cdn.tailwindcss.com?plugins=forms,typography" />
+<link rel="stylesheet" href="../assets/css/styles.css" />
+<style>
+.nav-header{background:#ffffff;border-bottom:1px solid #e2e8f0}
+.nav-link{color:#4f46e5!important}
+.nav-link:hover{color:#3730a3!important;background:rgba(79,70,229,.08)}
+.nav-link-home{background:#4f46e5;color:#ffffff!important}
+.nav-link-home:hover{background:#3730a3}
+.btn-nav-ghost{color:#000000!important;border:1px solid #e2e8f0}
+.btn-nav-ghost:hover{color:#4f46e5!important;border-color:#4f46e5}
+.product-dd-wrap{position:relative}
+.nav-dd-panel{display:none;position:absolute;top:calc(100% + 10px);left:50%;transform:translateX(-50%);min-width:580px;background:#ffffff;border:1px solid #e2e8f0;border-radius:16px;padding:14px 16px;box-shadow:0 8px 30px rgba(0,0,0,.12);z-index:999}
+.nav-dd-panel.is-open{display:grid;grid-template-columns:1fr 1fr;gap:10px 16px}
+.nav-dd-panel.show{display:grid;grid-template-columns:1fr 1fr;gap:10px 16px}
+.product-dd-panel{color:#000000!important;font-size:14px!important}
+.product-dd-panel.show{display:grid;grid-template-columns:1fr 1fr;gap:10px 16px}
+.dd-grid{display:flex;gap:10px 16px;flex-direction:row}
+.dd-col{flex:1}
+.product-dd-panel .nav-dd-item{color:#4f46e5!important;font-size:14px!important;font-weight:400!important;line-height:1.5;padding:7px 12px;white-space:nowrap}
+.product-dd-panel .nav-dd-item:hover{color:#4f46e5!important;background:rgba(79,70,229,.06)}
+.product-dd-panel .nav-dd-num{background:rgba(79,70,229,.08);color:#818cf8;font-size:12px!important}
+.product-dd-panel .nav-dd-item:hover .nav-dd-num{background:#4f46e5;color:#ffffff!important}
+.product-dd-overlay{display:none;position:fixed;inset:0;z-index:998}
+.product-dd-overlay.show{display:block}
+</style><script src="/js/nav-inject.js" defer></script>
+</head>
+<body style="padding-top:120px">
+<div class="announce">
+    <!-- removed -->
+  </div>
+
+  <header class="nav">
+    <a class="brand" href="#top">
+      <span class="mark" aria-hidden="true"></span>
+      NIBVOK
+    </a>
+    <div class="nav-cta">
+      <a class="btn light" href="#install">Free install</a>
+      <a class="btn dark" href="#demo">Get a demo</a>
+    </div>
+    <button class="burger" id="burger" aria-label="Open menu">Menu</button>
+  </header>
+
+<header>
+  <h1><span class="ox">NIB</span>VOKStore — Photo Review</h1>
+  <p class="lede">Retail catalogue at <code>bigsale-1f1p9n5ld.genmystore.com</code> — separate property from the <code>nibvok.com</code> app.</p>
+  <div class="stats"><b>30</b> products · <b>30</b> with candidate images · <b>0</b> still needing photos</div>
+</header>
+<p class="note">Every product currently renders a placeholder in the live store. Candidates below are proposed stand-ins for review — real supplier photos are still owed before launch. Detailed view (with match-quality warnings): <a href="contact-sheet.html" style="color:var(--acc)">open the contact sheet</a>.</p>
+<div class="grid">
+<article class="card">
+      <div class="card-head">
+        <div class="ttl">Rose Quartz Facial Roller &amp; Gua Sha Set</div>
+        <span class="pill ok">3 candidates</span>
+      </div>
+      <div class="meta"><span class="price">$24.00</span> · <span class="sku">NIBVOK-BEAUTY-001</span> · <span class="cat">Beauty &amp; Personal Care</span></div>
+      <div class="sub">Cooling face roller + gua sha to de-puff</div>
+      <div class="shots"><a class="shot" href="https://plus.unsplash.com/premium_photo-1661440281560-b10be8e2ee70?w=1200&amp;h=1200&amp;fit=crop&amp;auto=format" target="_blank" rel="noopener">
+              <img src="https://plus.unsplash.com/premium_photo-1661440281560-b10be8e2ee70?w=1200&amp;h=1200&amp;fit=crop&amp;auto=format" alt="Rose Quartz Facial Roller &amp; Gua Sha Set" loading="lazy" />
+              <span class="src">unsplash.com</span>
+            </a><a class="shot" href="https://plus.unsplash.com/premium_photo-1661490890132-ad095c334e85?w=1200&amp;h=1200&amp;fit=crop&amp;auto=format" target="_blank" rel="noopener">
+              <img src="https://plus.unsplash.com/premium_photo-1661490890132-ad095c334e85?w=1200&amp;h=1200&amp;fit=crop&amp;auto=format" alt="Rose Quartz Facial Roller &amp; Gua Sha Set" loading="lazy" />
+              <span class="src">unsplash.com</span>
+            </a><a class="shot" href="https://images.pexels.com/photos/6663677/pexels-photo-6663677.jpeg?w=1200&amp;h=1200&amp;fit=crop" target="_blank" rel="noopener">
+              <img src="https://images.pexels.com/photos/6663677/pexels-photo-6663677.jpeg?w=1200&amp;h=1200&amp;fit=crop" alt="Rose Quartz Facial Roller &amp; Gua Sha Set" loading="lazy" />
+              <span class="src">pexels.com</span>
+            </a></div>
+    </article>
+<article class="card">
+      <div class="card-head">
+        <div class="ttl">Ice Roller for Face &amp; Eyes</div>
+        <span class="pill ok">3 candidates</span>
+      </div>
+      <div class="meta"><span class="price">$16.00</span> · <span class="sku">NIBVOK-BEAUTY-002</span> · <span class="cat">Beauty &amp; Personal Care</span></div>
+      <div class="sub">Cooling stainless roller for puffiness</div>
+      <div class="shots"><a class="shot" href="https://images.pexels.com/photos/9496230/pexels-photo-9496230.jpeg?w=1200&amp;h=1200&amp;fit=crop" target="_blank" rel="noopener">
+              <img src="https://images.pexels.com/photos/9496230/pexels-photo-9496230.jpeg?w=1200&amp;h=1200&amp;fit=crop" alt="Ice Roller for Face &amp; Eyes" loading="lazy" />
+              <span class="src">pexels.com</span>
+            </a><a class="shot" href="https://images.pexels.com/photos/9219039/pexels-photo-9219039.jpeg?w=1200&amp;h=1200&amp;fit=crop" target="_blank" rel="noopener">
+              <img src="https://images.pexels.com/photos/9219039/pexels-photo-9219039.jpeg?w=1200&amp;h=1200&amp;fit=crop" alt="Ice Roller for Face &amp; Eyes" loading="lazy" />
+              <span class="src">pexels.com</span>
+            </a><a class="shot" href="https://images.pexels.com/photos/5927933/pexels-photo-5927933.jpeg?w=1200&amp;h=1200&amp;fit=crop" target="_blank" rel="noopener">
+              <img src="https://images.pexels.com/photos/5927933/pexels-photo-5927933.jpeg?w=1200&amp;h=1200&amp;fit=crop" alt="Ice Roller for Face &amp; Eyes" loading="lazy" />
+              <span class="src">pexels.com</span>
+            </a></div>
+    </article>
+<article class="card">
+      <div class="card-head">
+        <div class="ttl">Satin Pillowcase + Scrunchie Set</div>
+        <span class="pill ok">3 candidates</span>
+      </div>
+      <div class="meta"><span class="price">$22.00</span> · <span class="sku">NIBVOK-BEAUTY-003</span> · <span class="cat">Beauty &amp; Personal Care</span></div>
+      <div class="sub">Silky satin for hair and skin overnight</div>
+      <div class="shots"><a class="shot" href="https://images.unsplash.com/photo-1606772016409-d4a55e32be6e?w=1200&amp;h=1200&amp;fit=crop&amp;auto=format" target="_blank" rel="noopener">
+              <img src="https://images.unsplash.com/photo-1606772016409-d4a55e32be6e?w=1200&amp;h=1200&amp;fit=crop&amp;auto=format" alt="Satin Pillowcase + Scrunchie Set" loading="lazy" />
+              <span class="src">unsplash.com</span>
+            </a><a class="shot" href="https://images.pexels.com/photos/37195186/pexels-photo-37195186.jpeg?w=1200&amp;h=1200&amp;fit=crop" target="_blank" rel="noopener">
+              <img src="https://images.pexels.com/photos/37195186/pexels-photo-37195186.jpeg?w=1200&amp;h=1200&amp;fit=crop" alt="Satin Pillowcase + Scrunchie Set" loading="lazy" />
+              <span class="src">pexels.com</span>
+            </a><a class="shot" href="https://images.pexels.com/photos/37195189/pexels-photo-37195189.jpeg?w=1200&amp;h=1200&amp;fit=crop" target="_blank" rel="noopener">
+              <img src="https://images.pexels.com/photos/37195189/pexels-photo-37195189.jpeg?w=1200&amp;h=1200&amp;fit=crop" alt="Satin Pillowcase + Scrunchie Set" loading="lazy" />
+              <span class="src">pexels.com</span>
+            </a></div>
+    </article>
+<article class="card">
+      <div class="card-head">
+        <div class="ttl">Rechargeable LED Makeup Mirror</div>
+        <span class="pill ok">3 candidates</span>
+      </div>
+      <div class="meta"><span class="price">$32.00</span> · <span class="sku">NIBVOK-BEAUTY-004</span> · <span class="cat">Beauty &amp; Personal Care</span></div>
+      <div class="sub">Bright even light, 3 color modes</div>
+      <div class="shots"><a class="shot" href="https://images.unsplash.com/photo-1551723454-7565a1f5b161?w=1200&amp;h=1200&amp;fit=crop&amp;auto=format" target="_blank" rel="noopener">
+              <img src="https://images.unsplash.com/photo-1551723454-7565a1f5b161?w=1200&amp;h=1200&amp;fit=crop&amp;auto=format" alt="Rechargeable LED Makeup Mirror" loading="lazy" />
+              <span class="src">unsplash.com</span>
+            </a><a class="shot" href="https://images.pexels.com/photos/29692112/pexels-photo-29692112.jpeg?w=1200&amp;h=1200&amp;fit=crop" target="_blank" rel="noopener">
+              <img src="https://images.pexels.com/photos/29692112/pexels-photo-29692112.jpeg?w=1200&amp;h=1200&amp;fit=crop" alt="Rechargeable LED Makeup Mirror" loading="lazy" />
+              <span class="src">pexels.com</span>
+            </a><a class="shot" href="https://images.pexels.com/photos/4965862/pexels-photo-4965862.jpeg?w=1200&amp;h=1200&amp;fit=crop" target="_blank" rel="noopener">
+              <img src="https://images.pexels.com/photos/4965862/pexels-photo-4965862.jpeg?w=1200&amp;h=1200&amp;fit=crop" alt="Rechargeable LED Makeup Mirror" loading="lazy" />
+              <span class="src">pexels.com</span>
+            </a></div>
+    </article>
+<article class="card">
+      <div class="card-head">
+        <div class="ttl">Silicone Facial Cleansing Brush</div>
+        <span class="pill ok">3 candidates</span>
+      </div>
+      <div class="meta"><span class="price">$14.00</span> · <span class="sku">NIBVOK-BEAUTY-005</span> · <span class="cat">Beauty &amp; Personal Care</span></div>
+      <div class="sub">Soft silicone for a gentle deep clean</div>
+      <div class="shots"><a class="shot" href="https://images.unsplash.com/photo-1751606802206-1b370a3fd6f4?w=1200&amp;h=1200&amp;fit=crop&amp;auto=format" target="_blank" rel="noopener">
+              <img src="https://images.unsplash.com/photo-1751606802206-1b370a3fd6f4?w=1200&amp;h=1200&amp;fit=crop&amp;auto=format" alt="Silicone Facial Cleansing Brush" loading="lazy" />
+              <span class="src">unsplash.com</span>
+            </a><a class="shot" href="https://images.pexels.com/photos/9775068/pexels-photo-9775068.jpeg?w=1200&amp;h=1200&amp;fit=crop" target="_blank" rel="noopener">
+              <img src="https://images.pexels.com/photos/9775068/pexels-photo-9775068.jpeg?w=1200&amp;h=1200&amp;fit=crop" alt="Silicone Facial Cleansing Brush" loading="lazy" />
+              <span class="src">pexels.com</span>
+            </a><a class="shot" href="https://images.pexels.com/photos/17935141/pexels-photo-17935141.jpeg?w=1200&amp;h=1200&amp;fit=crop" target="_blank" rel="noopener">
+              <img src="https://images.pexels.com/photos/17935141/pexels-photo-17935141.jpeg?w=1200&amp;h=1200&amp;fit=crop" alt="Silicone Facial Cleansing Brush" loading="lazy" />
+              <span class="src">pexels.com</span>
+            </a></div>
+    </article>
+<article class="card">
+      <div class="card-head">
+        <div class="ttl">Spa Headband + Wristband Set</div>
+        <span class="pill ok">3 candidates</span>
+      </div>
+      <div class="meta"><span class="price">$12.00</span> · <span class="sku">NIBVOK-BEAUTY-006</span> · <span class="cat">Beauty &amp; Personal Care</span></div>
+      <div class="sub">Fluffy microfiber, keeps you dry</div>
+      <div class="shots"><a class="shot" href="https://images.pexels.com/photos/5308669/pexels-photo-5308669.jpeg?w=1200&amp;h=1200&amp;fit=crop" target="_blank" rel="noopener">
+              <img src="https://images.pexels.com/photos/5308669/pexels-photo-5308669.jpeg?w=1200&amp;h=1200&amp;fit=crop" alt="Spa Headband + Wristband Set" loading="lazy" />
+              <span class="src">pexels.com</span>
+            </a><a class="shot" href="https://images.pexels.com/photos/6663432/pexels-photo-6663432.jpeg?w=1200&amp;h=1200&amp;fit=crop" target="_blank" rel="noopener">
+              <img src="https://images.pexels.com/photos/6663432/pexels-photo-6663432.jpeg?w=1200&amp;h=1200&amp;fit=crop" alt="Spa Headband + Wristband Set" loading="lazy" />
+              <span class="src">pexels.com</span>
+            </a><a class="shot" href="https://images.pexels.com/photos/6443280/pexels-photo-6443280.jpeg?w=1200&amp;h=1200&amp;fit=crop" target="_blank" rel="noopener">
+              <img src="https://images.pexels.com/photos/6443280/pexels-photo-6443280.jpeg?w=1200&amp;h=1200&amp;fit=crop" alt="Spa Headband + Wristband Set" loading="lazy" />
+              <span class="src">pexels.com</span>
+            </a></div>
+    </article>
+<article class="card">
+      <div class="card-head">
+        <div class="ttl">Cuticle Oil Pen + Nail Care Kit</div>
+        <span class="pill ok">3 candidates</span>
+      </div>
+      <div class="meta"><span class="price">$13.00</span> · <span class="sku">NIBVOK-BEAUTY-007</span> · <span class="cat">Beauty &amp; Personal Care</span></div>
+      <div class="sub">Hydrating oil, no-mess pen tip</div>
+      <div class="shots"><a class="shot" href="https://images.pexels.com/photos/16846917/pexels-photo-16846917.jpeg?w=1200&amp;h=1200&amp;fit=crop" target="_blank" rel="noopener">
+              <img src="https://images.pexels.com/photos/16846917/pexels-photo-16846917.jpeg?w=1200&amp;h=1200&amp;fit=crop" alt="Cuticle Oil Pen + Nail Care Kit" loading="lazy" />
+              <span class="src">pexels.com</span>
+            </a><a class="shot" href="https://images.pexels.com/photos/34930141/pexels-photo-34930141.jpeg?w=1200&amp;h=1200&amp;fit=crop" target="_blank" rel="noopener">
+              <img src="https://images.pexels.com/photos/34930141/pexels-photo-34930141.jpeg?w=1200&amp;h=1200&amp;fit=crop" alt="Cuticle Oil Pen + Nail Care Kit" loading="lazy" />
+              <span class="src">pexels.com</span>
+            </a><a class="shot" href="https://images.pexels.com/photos/37033371/pexels-photo-37033371.jpeg?w=1200&amp;h=1200&amp;fit=crop" target="_blank" rel="noopener">
+              <img src="https://images.pexels.com/photos/37033371/pexels-photo-37033371.jpeg?w=1200&amp;h=1200&amp;fit=crop" alt="Cuticle Oil Pen + Nail Care Kit" loading="lazy" />
+              <span class="src">pexels.com</span>
+            </a></div>
+    </article>
+<article class="card">
+      <div class="card-head">
+        <div class="ttl">Jade Facial Roller</div>
+        <span class="pill ok">3 candidates</span>
+      </div>
+      <div class="meta"><span class="price">$19.00</span> · <span class="sku">NIBVOK-BEAUTY-008</span> · <span class="cat">Beauty &amp; Personal Care</span></div>
+      <div class="sub">Classic jade roller for daily massage</div>
+      <div class="shots"><a class="shot" href="https://plus.unsplash.com/premium_photo-1661576924581-a2a6c614f53b?w=1200&amp;h=1200&amp;fit=crop&amp;auto=format" target="_blank" rel="noopener">
+              <img src="https://plus.unsplash.com/premium_photo-1661576924581-a2a6c614f53b?w=1200&amp;h=1200&amp;fit=crop&amp;auto=format" alt="Jade Facial Roller" loading="lazy" />
+              <span class="src">unsplash.com</span>
+            </a><a class="shot" href="https://plus.unsplash.com/premium_photo-1755174522056-c216c9e01f3c?w=1200&amp;h=1200&amp;fit=crop&amp;auto=format" target="_blank" rel="noopener">
+              <img src="https://plus.unsplash.com/premium_photo-1755174522056-c216c9e01f3c?w=1200&amp;h=1200&amp;fit=crop&amp;auto=format" alt="Jade Facial Roller" loading="lazy" />
+              <span class="src">unsplash.com</span>
+            </a><a class="shot" href="https://plus.unsplash.com/premium_photo-1661440253176-85109bfcdf86?w=1200&amp;h=1200&amp;fit=crop&amp;auto=format" target="_blank" rel="noopener">
+              <img src="https://plus.unsplash.com/premium_photo-1661440253176-85109bfcdf86?w=1200&amp;h=1200&amp;fit=crop&amp;auto=format" alt="Jade Facial Roller" loading="lazy" />
+              <span class="src">unsplash.com</span>
+            </a></div>
+    </article>
+<article class="card">
+      <div class="card-head">
+        <div class="ttl">Dermaplaning Tool Set (3pc)</div>
+        <span class="pill ok">3 candidates</span>
+      </div>
+      <div class="meta"><span class="price">$11.00</span> · <span class="sku">NIBVOK-BEAUTY-009</span> · <span class="cat">Beauty &amp; Personal Care</span></div>
+      <div class="sub">Smooth at-home face razors</div>
+      <div class="shots"><a class="shot" href="https://images.pexels.com/photos/18298040/pexels-photo-18298040.jpeg?w=1200&amp;h=1200&amp;fit=crop" target="_blank" rel="noopener">
+              <img src="https://images.pexels.com/photos/18298040/pexels-photo-18298040.jpeg?w=1200&amp;h=1200&amp;fit=crop" alt="Dermaplaning Tool Set (3pc)" loading="lazy" />
+              <span class="src">pexels.com</span>
+            </a><a class="shot" href="https://images.pexels.com/photos/20092129/pexels-photo-20092129.jpeg?w=1200&amp;h=1200&amp;fit=crop" target="_blank" rel="noopener">
+              <img src="https://images.pexels.com/photos/20092129/pexels-photo-20092129.jpeg?w=1200&amp;h=1200&amp;fit=crop" alt="Dermaplaning Tool Set (3pc)" loading="lazy" />
+              <span class="src">pexels.com</span>
+            </a><a class="shot" href="https://images.pexels.com/photos/8385306/pexels-photo-8385306.jpeg?w=1200&amp;h=1200&amp;fit=crop" target="_blank" rel="noopener">
+              <img src="https://images.pexels.com/photos/8385306/pexels-photo-8385306.jpeg?w=1200&amp;h=1200&amp;fit=crop" alt="Dermaplaning Tool Set (3pc)" loading="lazy" />
+              <span class="src">pexels.com</span>
+            </a></div>
+    </article>
+<article class="card">
+      <div class="card-head">
+        <div class="ttl">Microfiber Hair Towel Wrap</div>
+        <span class="pill ok">3 candidates</span>
+      </div>
+      <div class="meta"><span class="price">$12.00</span> · <span class="sku">NIBVOK-BEAUTY-010</span> · <span class="cat">Beauty &amp; Personal Care</span></div>
+      <div class="sub">Fast-drying hair wrap, button closure</div>
+      <div class="shots"><a class="shot" href="https://images.pexels.com/photos/4946936/pexels-photo-4946936.jpeg?w=1200&amp;h=1200&amp;fit=crop" target="_blank" rel="noopener">
+              <img src="https://images.pexels.com/photos/4946936/pexels-photo-4946936.jpeg?w=1200&amp;h=1200&amp;fit=crop" alt="Microfiber Hair Towel Wrap" loading="lazy" />
+              <span class="src">pexels.com</span>
+            </a><a class="shot" href="https://images.pexels.com/photos/31643552/pexels-photo-31643552.jpeg?w=1200&amp;h=1200&amp;fit=crop" target="_blank" rel="noopener">
+              <img src="https://images.pexels.com/photos/31643552/pexels-photo-31643552.jpeg?w=1200&amp;h=1200&amp;fit=crop" alt="Microfiber Hair Towel Wrap" loading="lazy" />
+              <span class="src">pexels.com</span>
+            </a><a class="shot" href="https://images.pexels.com/photos/3851531/pexels-photo-3851531.jpeg?w=1200&amp;h=1200&amp;fit=crop" target="_blank" rel="noopener">
+              <img src="https://images.pexels.com/photos/3851531/pexels-photo-3851531.jpeg?w=1200&amp;h=1200&amp;fit=crop" alt="Microfiber Hair Towel Wrap" loading="lazy" />
+              <span class="src">pexels.com</span>
+            </a></div>
+    </article>
+<article class="card">
+      <div class="card-head">
+        <div class="ttl">Makeup Brush Set (12pc)</div>
+        <span class="pill ok">3 candidates</span>
+      </div>
+      <div class="meta"><span class="price">$24.00</span> · <span class="sku">NIBVOK-BEAUTY-011</span> · <span class="cat">Beauty &amp; Personal Care</span></div>
+      <div class="sub">Full brush set with travel case</div>
+      <div class="shots"><a class="shot" href="https://images.pexels.com/photos/3789770/pexels-photo-3789770.jpeg?w=1200&amp;h=1200&amp;fit=crop" target="_blank" rel="noopener">
+              <img src="https://images.pexels.com/photos/3789770/pexels-photo-3789770.jpeg?w=1200&amp;h=1200&amp;fit=crop" alt="Makeup Brush Set (12pc)" loading="lazy" />
+              <span class="src">pexels.com</span>
+            </a><a class="shot" href="https://images.pexels.com/photos/28752010/pexels-photo-28752010.jpeg?w=1200&amp;h=1200&amp;fit=crop" target="_blank" rel="noopener">
+              <img src="https://images.pexels.com/photos/28752010/pexels-photo-28752010.jpeg?w=1200&amp;h=1200&amp;fit=crop" alt="Makeup Brush Set (12pc)" loading="lazy" />
+              <span class="src">pexels.com</span>
+            </a><a class="shot" href="https://images.pexels.com/photos/5128181/pexels-photo-5128181.jpeg?w=1200&amp;h=1200&amp;fit=crop" target="_blank" rel="noopener">
+              <img src="https://images.pexels.com/photos/5128181/pexels-photo-5128181.jpeg?w=1200&amp;h=1200&amp;fit=crop" alt="Makeup Brush Set (12pc)" loading="lazy" />
+              <span class="src">pexels.com</span>
+            </a></div>
+    </article>
+<article class="card">
+      <div class="card-head">
+        <div class="ttl">Eyelash Curler</div>
+        <span class="pill ok">3 candidates</span>
+      </div>
+      <div class="meta"><span class="price">$9.00</span> · <span class="sku">NIBVOK-BEAUTY-012</span> · <span class="cat">Beauty &amp; Personal Care</span></div>
+      <div class="sub">Lifted lashes in one squeeze</div>
+      <div class="shots"><a class="shot" href="https://images.pexels.com/photos/2237211/pexels-photo-2237211.jpeg?w=1200&amp;h=1200&amp;fit=crop" target="_blank" rel="noopener">
+              <img src="https://images.pexels.com/photos/2237211/pexels-photo-2237211.jpeg?w=1200&amp;h=1200&amp;fit=crop" alt="Eyelash Curler" loading="lazy" />
+              <span class="src">pexels.com</span>
+            </a><a class="shot" href="https://images.pexels.com/photos/1435821/pexels-photo-1435821.jpeg?w=1200&amp;h=1200&amp;fit=crop" target="_blank" rel="noopener">
+              <img src="https://images.pexels.com/photos/1435821/pexels-photo-1435821.jpeg?w=1200&amp;h=1200&amp;fit=crop" alt="Eyelash Curler" loading="lazy" />
+              <span class="src">pexels.com</span>
+            </a><a class="shot" href="https://images.pexels.com/photos/7588622/pexels-photo-7588622.jpeg?w=1200&amp;h=1200&amp;fit=crop" target="_blank" rel="noopener">
+              <img src="https://images.pexels.com/photos/7588622/pexels-photo-7588622.jpeg?w=1200&amp;h=1200&amp;fit=crop" alt="Eyelash Curler" loading="lazy" />
+              <span class="src">pexels.com</span>
+            </a></div>
+    </article>
+<article class="card">
+      <div class="card-head">
+        <div class="ttl">Facial Steamer</div>
+        <span class="pill ok">3 candidates</span>
+      </div>
+      <div class="meta"><span class="price">$28.00</span> · <span class="sku">NIBVOK-BEAUTY-013</span> · <span class="cat">Beauty &amp; Personal Care</span></div>
+      <div class="sub">At-home spa facial steamer</div>
+      <div class="shots"><a class="shot" href="https://images.pexels.com/photos/3736521/pexels-photo-3736521.jpeg?w=1200&amp;h=1200&amp;fit=crop" target="_blank" rel="noopener">
+              <img src="https://images.pexels.com/photos/3736521/pexels-photo-3736521.jpeg?w=1200&amp;h=1200&amp;fit=crop" alt="Facial Steamer" loading="lazy" />
+              <span class="src">pexels.com</span>
+            </a><a class="shot" href="https://images.pexels.com/photos/15866050/pexels-photo-15866050.jpeg?w=1200&amp;h=1200&amp;fit=crop" target="_blank" rel="noopener">
+              <img src="https://images.pexels.com/photos/15866050/pexels-photo-15866050.jpeg?w=1200&amp;h=1200&amp;fit=crop" alt="Facial Steamer" loading="lazy" />
+              <span class="src">pexels.com</span>
+            </a><a class="shot" href="https://images.pexels.com/photos/29908196/pexels-photo-29908196.jpeg?w=1200&amp;h=1200&amp;fit=crop" target="_blank" rel="noopener">
+              <img src="https://images.pexels.com/photos/29908196/pexels-photo-29908196.jpeg?w=1200&amp;h=1200&amp;fit=crop" alt="Facial Steamer" loading="lazy" />
+              <span class="src">pexels.com</span>
+            </a></div>
+    </article>
+<article class="card">
+      <div class="card-head">
+        <div class="ttl">Foot File / Callus Remover</div>
+        <span class="pill ok">3 candidates</span>
+      </div>
+      <div class="meta"><span class="price">$10.00</span> · <span class="sku">NIBVOK-BEAUTY-014</span> · <span class="cat">Beauty &amp; Personal Care</span></div>
+      <div class="sub">Smooth feet, salon results at home</div>
+      <div class="shots"><a class="shot" href="https://images.pexels.com/photos/8015835/pexels-photo-8015835.jpeg?w=1200&amp;h=1200&amp;fit=crop" target="_blank" rel="noopener">
+              <img src="https://images.pexels.com/photos/8015835/pexels-photo-8015835.jpeg?w=1200&amp;h=1200&amp;fit=crop" alt="Foot File / Callus Remover" loading="lazy" />
+              <span class="src">pexels.com</span>
+            </a><a class="shot" href="https://images.pexels.com/photos/5619449/pexels-photo-5619449.jpeg?w=1200&amp;h=1200&amp;fit=crop" target="_blank" rel="noopener">
+              <img src="https://images.pexels.com/photos/5619449/pexels-photo-5619449.jpeg?w=1200&amp;h=1200&amp;fit=crop" alt="Foot File / Callus Remover" loading="lazy" />
+              <span class="src">pexels.com</span>
+            </a><a class="shot" href="https://images.pexels.com/photos/6660631/pexels-photo-6660631.jpeg?w=1200&amp;h=1200&amp;fit=crop" target="_blank" rel="noopener">
+              <img src="https://images.pexels.com/photos/6660631/pexels-photo-6660631.jpeg?w=1200&amp;h=1200&amp;fit=crop" alt="Foot File / Callus Remover" loading="lazy" />
+              <span class="src">pexels.com</span>
+            </a></div>
+    </article>
+<article class="card">
+      <div class="card-head">
+        <div class="ttl">Scalp Massager</div>
+        <span class="pill ok">3 candidates</span>
+      </div>
+      <div class="meta"><span class="price">$9.00</span> · <span class="sku">NIBVOK-BEAUTY-015</span> · <span class="cat">Beauty &amp; Personal Care</span></div>
+      <div class="sub">Relaxing scalp massage in the shower</div>
+      <div class="shots"><a class="shot" href="https://images.unsplash.com/photo-1767953829433-1e405b6889de?w=1200&amp;h=1200&amp;fit=crop" target="_blank" rel="noopener">
+              <img src="https://images.unsplash.com/photo-1767953829433-1e405b6889de?w=1200&amp;h=1200&amp;fit=crop" alt="Scalp Massager" loading="lazy" />
+              <span class="src">unsplash.com</span>
+            </a><a class="shot" href="https://images.pexels.com/photos/6628481/pexels-photo-6628481.jpeg?w=1200&amp;h=1200&amp;fit=crop" target="_blank" rel="noopener">
+              <img src="https://images.pexels.com/photos/6628481/pexels-photo-6628481.jpeg?w=1200&amp;h=1200&amp;fit=crop" alt="Scalp Massager" loading="lazy" />
+              <span class="src">pexels.com</span>
+            </a><a class="shot" href="https://images.pexels.com/photos/6628689/pexels-photo-6628689.jpeg?w=1200&amp;h=1200&amp;fit=crop" target="_blank" rel="noopener">
+              <img src="https://images.pexels.com/photos/6628689/pexels-photo-6628689.jpeg?w=1200&amp;h=1200&amp;fit=crop" alt="Scalp Massager" loading="lazy" />
+              <span class="src">pexels.com</span>
+            </a></div>
+    </article>
+<article class="card">
+      <div class="card-head">
+        <div class="ttl">Silk Sleep Mask</div>
+        <span class="pill ok">3 candidates</span>
+      </div>
+      <div class="meta"><span class="price">$11.00</span> · <span class="sku">NIBVOK-BEAUTY-016</span> · <span class="cat">Beauty &amp; Personal Care</span></div>
+      <div class="sub">Soft blackout silk eye mask</div>
+      <div class="shots"><a class="shot" href="https://images.pexels.com/photos/6977868/pexels-photo-6977868.jpeg?w=1200&amp;h=1200&amp;fit=crop" target="_blank" rel="noopener">
+              <img src="https://images.pexels.com/photos/6977868/pexels-photo-6977868.jpeg?w=1200&amp;h=1200&amp;fit=crop" alt="Silk Sleep Mask" loading="lazy" />
+              <span class="src">pexels.com</span>
+            </a><a class="shot" href="https://images.pexels.com/photos/7445266/pexels-photo-7445266.jpeg?w=1200&amp;h=1200&amp;fit=crop" target="_blank" rel="noopener">
+              <img src="https://images.pexels.com/photos/7445266/pexels-photo-7445266.jpeg?w=1200&amp;h=1200&amp;fit=crop" alt="Silk Sleep Mask" loading="lazy" />
+              <span class="src">pexels.com</span>
+            </a><a class="shot" href="https://images.pexels.com/photos/6541168/pexels-photo-6541168.jpeg?w=1200&amp;h=1200&amp;fit=crop" target="_blank" rel="noopener">
+              <img src="https://images.pexels.com/photos/6541168/pexels-photo-6541168.jpeg?w=1200&amp;h=1200&amp;fit=crop" alt="Silk Sleep Mask" loading="lazy" />
+              <span class="src">pexels.com</span>
+            </a></div>
+    </article>
+<article class="card">
+      <div class="card-head">
+        <div class="ttl">Hair Claw Clips Set (6pc)</div>
+        <span class="pill ok">3 candidates</span>
+      </div>
+      <div class="meta"><span class="price">$10.00</span> · <span class="sku">NIBVOK-BEAUTY-017</span> · <span class="cat">Beauty &amp; Personal Care</span></div>
+      <div class="sub">Trendy no-crease claw clips</div>
+      <div class="shots"><a class="shot" href="https://images.unsplash.com/photo-1744177762258-c98418b7a4eb?w=1200&amp;h=1200&amp;fit=crop&amp;auto=format&amp;q=80" target="_blank" rel="noopener">
+              <img src="https://images.unsplash.com/photo-1744177762258-c98418b7a4eb?w=1200&amp;h=1200&amp;fit=crop&amp;auto=format&amp;q=80" alt="Hair Claw Clips Set (6pc)" loading="lazy" />
+              <span class="src">unsplash.com</span>
+            </a><a class="shot" href="https://images.unsplash.com/photo-1640890588995-8ad8c4678dba?w=1200&amp;h=1200&amp;fit=crop&amp;auto=format&amp;q=80" target="_blank" rel="noopener">
+              <img src="https://images.unsplash.com/photo-1640890588995-8ad8c4678dba?w=1200&amp;h=1200&amp;fit=crop&amp;auto=format&amp;q=80" alt="Hair Claw Clips Set (6pc)" loading="lazy" />
+              <span class="src">unsplash.com</span>
+            </a><a class="shot" href="https://upload.wikimedia.org/wikipedia/commons/1/1e/3_big_claw_clips_for_thick_long_hair.png" target="_blank" rel="noopener">
+              <img src="https://upload.wikimedia.org/wikipedia/commons/1/1e/3_big_claw_clips_for_thick_long_hair.png" alt="Hair Claw Clips Set (6pc)" loading="lazy" />
+              <span class="src">commons.wikimedia.org</span>
+            </a></div>
+    </article>
+<article class="card">
+      <div class="card-head">
+        <div class="ttl">Makeup Sponge Set (5pc)</div>
+        <span class="pill ok">3 candidates</span>
+      </div>
+      <div class="meta"><span class="price">$9.00</span> · <span class="sku">NIBVOK-BEAUTY-018</span> · <span class="cat">Beauty &amp; Personal Care</span></div>
+      <div class="sub">Blend sponges for a smooth finish</div>
+      <div class="shots"><a class="shot" href="https://thumb.wikimedia.org/wikipedia/commons/thumb/0/00/Beauty_sponge.jpg/1280px-Beauty_sponge.jpg" target="_blank" rel="noopener">
+              <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/0/00/Beauty_sponge.jpg/1280px-Beauty_sponge.jpg" alt="Makeup Sponge Set (5pc)" loading="lazy" />
+              <span class="src">commons.wikimedia.org</span>
+            </a><a class="shot" href="https://thumb.wikimedia.org/wikipedia/commons/thumb/5/57/Triangle_latex_makeup_sponges_-_%CE%A4%CF%81%CE%B9%CE%B3%CF%89%CE%BD%CE%B9%CE%BA%CE%AC_%CE%BB%CE%AC%CF%84%CE%B5%CE%BE_%CF%83%CF%86%CE%BF%CF%85%CE%B3%CE%B3%CE%B1%CF%81%CE%AC%CE%BA%CE%B9%CE%B1_%CE%BC%CE%B1%CE%BA%CE%B9%CE%B3%CE%B9%CE%AC%CE%B6.JPG/1280px-Triangle_latex_makeup_sponges_-_%CE%A4%CF%81%CE%B9%CE%B3%CF%89%CE%BD%CE%B9%CE%BA%CE%AC_%CE%BB%CE%AC%CF%84%CE%B5%CE%BE_%CF%83%CF%86%CE%BF%CF%85%CE%B3%CE%B3%CE%B1%CF%81%CE%AC%CE%BA%CE%B9%CE%B1_%CE%BC%CE%B1%CE%BA%CE%B9%CE%B3%CE%B9%CE%AC%CE%B6.JPG" target="_blank" rel="noopener">
+              <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/5/57/Triangle_latex_makeup_sponges_-_%CE%A4%CF%81%CE%B9%CE%B3%CF%89%CE%BD%CE%B9%CE%BA%CE%AC_%CE%BB%CE%AC%CF%84%CE%B5%CE%BE_%CF%83%CF%86%CE%BF%CF%85%CE%B3%CE%B3%CE%B1%CF%81%CE%AC%CE%BA%CE%B9%CE%B1_%CE%BC%CE%B1%CE%BA%CE%B9%CE%B3%CE%B9%CE%AC%CE%B6.JPG/1280px-Triangle_latex_makeup_sponges_-_%CE%A4%CF%81%CE%B9%CE%B3%CF%89%CE%BD%CE%B9%CE%BA%CE%AC_%CE%BB%CE%AC%CF%84%CE%B5%CE%BE_%CF%83%CF%86%CE%BF%CF%85%CE%B3%CE%B3%CE%B1%CF%81%CE%AC%CE%BA%CE%B9%CE%B1_%CE%BC%CE%B1%CE%BA%CE%B9%CE%B3%CE%B9%CE%AC%CE%B6.JPG" alt="Makeup Sponge Set (5pc)" loading="lazy" />
+              <span class="src">commons.wikimedia.org</span>
+            </a><a class="shot" href="https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6b/Silicone_makeup_sponge_being_held_by_a_person_in_a_well-lit_indoor_setting.jpg/1280px-Silicone_makeup_sponge_being_held_by_a_person_in_a_well-lit_indoor_setting.jpg" target="_blank" rel="noopener">
+              <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6b/Silicone_makeup_sponge_being_held_by_a_person_in_a_well-lit_indoor_setting.jpg/1280px-Silicone_makeup_sponge_being_held_by_a_person_in_a_well-lit_indoor_setting.jpg" alt="Makeup Sponge Set (5pc)" loading="lazy" />
+              <span class="src">commons.wikimedia.org</span>
+            </a></div>
+    </article>
+<article class="card">
+      <div class="card-head">
+        <div class="ttl">Facial Razors + Brow Set</div>
+        <span class="pill ok">3 candidates</span>
+      </div>
+      <div class="meta"><span class="price">$8.00</span> · <span class="sku">NIBVOK-BEAUTY-019</span> · <span class="cat">Beauty &amp; Personal Care</span></div>
+      <div class="sub">Precision shaping razors</div>
+      <div class="shots"><a class="shot" href="https://images.unsplash.com/photo-1758665707514-f817b430af5e?w=1200&amp;h=1200&amp;fit=crop&amp;auto=format&amp;q=80" target="_blank" rel="noopener">
+              <img src="https://images.unsplash.com/photo-1758665707514-f817b430af5e?w=1200&amp;h=1200&amp;fit=crop&amp;auto=format&amp;q=80" alt="Facial Razors + Brow Set" loading="lazy" />
+              <span class="src">unsplash.com</span>
+            </a><a class="shot" href="https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5b/Razor_for_eyebrow_shaving_in_Japan_-_2024_March_16.jpeg/1280px-Razor_for_eyebrow_shaving_in_Japan_-_2024_March_16.jpeg" target="_blank" rel="noopener">
+              <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5b/Razor_for_eyebrow_shaving_in_Japan_-_2024_March_16.jpeg/1280px-Razor_for_eyebrow_shaving_in_Japan_-_2024_March_16.jpeg" alt="Facial Razors + Brow Set" loading="lazy" />
+              <span class="src">commons.wikimedia.org</span>
+            </a><a class="shot" href="https://upload.wikimedia.org/wikipedia/commons/3/3c/Exfoliation_tools.jpeg" target="_blank" rel="noopener">
+              <img src="https://upload.wikimedia.org/wikipedia/commons/3/3c/Exfoliation_tools.jpeg" alt="Facial Razors + Brow Set" loading="lazy" />
+              <span class="src">commons.wikimedia.org</span>
+            </a></div>
+    </article>
+<article class="card">
+      <div class="card-head">
+        <div class="ttl">Lip Scrub + Mask Set</div>
+        <span class="pill ok">3 candidates</span>
+      </div>
+      <div class="meta"><span class="price">$11.00</span> · <span class="sku">NIBVOK-BEAUTY-020</span> · <span class="cat">Beauty &amp; Personal Care</span></div>
+      <div class="sub">Soft, smooth lips overnight</div>
+      <div class="shots"><a class="shot" href="https://images.unsplash.com/photo-1704297004772-a33f3cf6d901?w=1200&amp;h=1200&amp;fit=crop&amp;auto=format&amp;q=80" target="_blank" rel="noopener">
+              <img src="https://images.unsplash.com/photo-1704297004772-a33f3cf6d901?w=1200&amp;h=1200&amp;fit=crop&amp;auto=format&amp;q=80" alt="Lip Scrub + Mask Set" loading="lazy" />
+              <span class="src">unsplash.com</span>
+            </a><a class="shot" href="https://images.unsplash.com/photo-1742104133429-ac9a7b35a692?w=1200&amp;h=1200&amp;fit=crop&amp;auto=format&amp;q=80" target="_blank" rel="noopener">
+              <img src="https://images.unsplash.com/photo-1742104133429-ac9a7b35a692?w=1200&amp;h=1200&amp;fit=crop&amp;auto=format&amp;q=80" alt="Lip Scrub + Mask Set" loading="lazy" />
+              <span class="src">unsplash.com</span>
+            </a><a class="shot" href="https://images.unsplash.com/photo-1688588161863-d3384a00c219?w=1200&amp;h=1200&amp;fit=crop&amp;auto=format&amp;q=80" target="_blank" rel="noopener">
+              <img src="https://images.unsplash.com/photo-1688588161863-d3384a00c219?w=1200&amp;h=1200&amp;fit=crop&amp;auto=format&amp;q=80" alt="Lip Scrub + Mask Set" loading="lazy" />
+              <span class="src">unsplash.com</span>
+            </a></div>
+    </article>
+<article class="card">
+      <div class="card-head">
+        <div class="ttl">Magnetic Building Tiles Starter Set (40pc)</div>
+        <span class="pill ok">3 candidates</span>
+      </div>
+      <div class="meta"><span class="price">$38.00</span> · <span class="sku">NIBVOK-TOYS-001</span> · <span class="cat">Toys &amp; Games</span></div>
+      <div class="sub">Snap-together STEM building tiles</div>
+      <div class="shots"><a class="shot" href="https://images.unsplash.com/photo-1765403256661-c60b291c38ba?w=1200&amp;h=1200&amp;fit=crop&amp;auto=format&amp;q=80" target="_blank" rel="noopener">
+              <img src="https://images.unsplash.com/photo-1765403256661-c60b291c38ba?w=1200&amp;h=1200&amp;fit=crop&amp;auto=format&amp;q=80" alt="Magnetic Building Tiles Starter Set (40pc)" loading="lazy" />
+              <span class="src">unsplash.com</span>
+            </a><a class="shot" href="https://images.unsplash.com/photo-1759523062945-9ff5ab077dbe?w=1200&amp;h=1200&amp;fit=crop&amp;auto=format&amp;q=80" target="_blank" rel="noopener">
+              <img src="https://images.unsplash.com/photo-1759523062945-9ff5ab077dbe?w=1200&amp;h=1200&amp;fit=crop&amp;auto=format&amp;q=80" alt="Magnetic Building Tiles Starter Set (40pc)" loading="lazy" />
+              <span class="src">unsplash.com</span>
+            </a><a class="shot" href="https://images.unsplash.com/photo-1769700016169-a3aff2356663?w=1200&amp;h=1200&amp;fit=crop&amp;auto=format&amp;q=80" target="_blank" rel="noopener">
+              <img src="https://images.unsplash.com/photo-1769700016169-a3aff2356663?w=1200&amp;h=1200&amp;fit=crop&amp;auto=format&amp;q=80" alt="Magnetic Building Tiles Starter Set (40pc)" loading="lazy" />
+              <span class="src">unsplash.com</span>
+            </a></div>
+    </article>
+<article class="card">
+      <div class="card-head">
+        <div class="ttl">Rechargeable Bubble Machine</div>
+        <span class="pill ok">3 candidates</span>
+      </div>
+      <div class="meta"><span class="price">$29.00</span> · <span class="sku">NIBVOK-TOYS-002</span> · <span class="cat">Toys &amp; Games</span></div>
+      <div class="sub">Continuous bubbles, USB rechargeable</div>
+      <div class="shots"><a class="shot" href="https://images.unsplash.com/photo-1531254899491-f208d3a706d9?w=1200&amp;h=1200&amp;fit=crop&amp;auto=format&amp;q=80" target="_blank" rel="noopener">
+              <img src="https://images.unsplash.com/photo-1531254899491-f208d3a706d9?w=1200&amp;h=1200&amp;fit=crop&amp;auto=format&amp;q=80" alt="Rechargeable Bubble Machine" loading="lazy" />
+              <span class="src">unsplash.com</span>
+            </a><a class="shot" href="https://images.unsplash.com/photo-1526992430293-51554a151122?w=1200&amp;h=1200&amp;fit=crop&amp;auto=format&amp;q=80" target="_blank" rel="noopener">
+              <img src="https://images.unsplash.com/photo-1526992430293-51554a151122?w=1200&amp;h=1200&amp;fit=crop&amp;auto=format&amp;q=80" alt="Rechargeable Bubble Machine" loading="lazy" />
+              <span class="src">unsplash.com</span>
+            </a><a class="shot" href="https://images.unsplash.com/photo-1766389046427-9fedc679fe02?w=1200&amp;h=1200&amp;fit=crop&amp;auto=format&amp;q=80" target="_blank" rel="noopener">
+              <img src="https://images.unsplash.com/photo-1766389046427-9fedc679fe02?w=1200&amp;h=1200&amp;fit=crop&amp;auto=format&amp;q=80" alt="Rechargeable Bubble Machine" loading="lazy" />
+              <span class="src">unsplash.com</span>
+            </a></div>
+    </article>
+<article class="card">
+      <div class="card-head">
+        <div class="ttl">Kinetic Sand Play Kit</div>
+        <span class="pill ok">3 candidates</span>
+      </div>
+      <div class="meta"><span class="price">$18.00</span> · <span class="sku">NIBVOK-TOYS-003</span> · <span class="cat">Toys &amp; Games</span></div>
+      <div class="sub">Moldable sensory sand, never dries out</div>
+      <div class="shots"><a class="shot" href="https://images.unsplash.com/photo-1758883189606-350af5423160?w=1200&amp;h=1200&amp;fit=crop&amp;auto=format&amp;q=80" target="_blank" rel="noopener">
+              <img src="https://images.unsplash.com/photo-1758883189606-350af5423160?w=1200&amp;h=1200&amp;fit=crop&amp;auto=format&amp;q=80" alt="Kinetic Sand Play Kit" loading="lazy" />
+              <span class="src">unsplash.com</span>
+            </a><a class="shot" href="https://images.unsplash.com/photo-1761208663281-619e6532aff3?w=1200&amp;h=1200&amp;fit=crop&amp;auto=format&amp;q=80" target="_blank" rel="noopener">
+              <img src="https://images.unsplash.com/photo-1761208663281-619e6532aff3?w=1200&amp;h=1200&amp;fit=crop&amp;auto=format&amp;q=80" alt="Kinetic Sand Play Kit" loading="lazy" />
+              <span class="src">unsplash.com</span>
+            </a><a class="shot" href="https://images.unsplash.com/photo-1579018024219-fa9694ca5698?w=1200&amp;h=1200&amp;fit=crop&amp;auto=format&amp;q=80" target="_blank" rel="noopener">
+              <img src="https://images.unsplash.com/photo-1579018024219-fa9694ca5698?w=1200&amp;h=1200&amp;fit=crop&amp;auto=format&amp;q=80" alt="Kinetic Sand Play Kit" loading="lazy" />
+              <span class="src">unsplash.com</span>
+            </a></div>
+    </article>
+<article class="card">
+      <div class="card-head">
+        <div class="ttl">Stacking Cups Set (8pc)</div>
+        <span class="pill ok">3 candidates</span>
+      </div>
+      <div class="meta"><span class="price">$9.00</span> · <span class="sku">NIBVOK-TOYS-004</span> · <span class="cat">Toys &amp; Games</span></div>
+      <div class="sub">Classic nesting cups for toddlers</div>
+      <div class="shots"><a class="shot" href="https://images.unsplash.com/photo-1617133270228-e210f2d3046e?w=1200&amp;h=1200&amp;fit=crop&amp;auto=format&amp;q=80" target="_blank" rel="noopener">
+              <img src="https://images.unsplash.com/photo-1617133270228-e210f2d3046e?w=1200&amp;h=1200&amp;fit=crop&amp;auto=format&amp;q=80" alt="Stacking Cups Set (8pc)" loading="lazy" />
+              <span class="src">unsplash.com</span>
+            </a><a class="shot" href="https://images.unsplash.com/photo-1674830608512-0ba4b5941b1d?w=1200&amp;h=1200&amp;fit=crop&amp;auto=format&amp;q=80" target="_blank" rel="noopener">
+              <img src="https://images.unsplash.com/photo-1674830608512-0ba4b5941b1d?w=1200&amp;h=1200&amp;fit=crop&amp;auto=format&amp;q=80" alt="Stacking Cups Set (8pc)" loading="lazy" />
+              <span class="src">unsplash.com</span>
+            </a><a class="shot" href="https://images.unsplash.com/photo-1676919396535-0c0768eb23ac?w=1200&amp;h=1200&amp;fit=crop&amp;auto=format&amp;q=80" target="_blank" rel="noopener">
+              <img src="https://images.unsplash.com/photo-1676919396535-0c0768eb23ac?w=1200&amp;h=1200&amp;fit=crop&amp;auto=format&amp;q=80" alt="Stacking Cups Set (8pc)" loading="lazy" />
+              <span class="src">unsplash.com</span>
+            </a></div>
+    </article>
+<article class="card">
+      <div class="card-head">
+        <div class="ttl">Fidget Popper Toy</div>
+        <span class="pill ok">3 candidates</span>
+      </div>
+      <div class="meta"><span class="price">$7.00</span> · <span class="sku">NIBVOK-TOYS-005</span> · <span class="cat">Toys &amp; Games</span></div>
+      <div class="sub">Satisfying pop fidget toy</div>
+      <div class="shots"><a class="shot" href="https://upload.wikimedia.org/wikipedia/commons/e/e8/Pop_It_Fidget_Toy.jpg" target="_blank" rel="noopener">
+              <img src="https://upload.wikimedia.org/wikipedia/commons/e/e8/Pop_It_Fidget_Toy.jpg" alt="Fidget Popper Toy" loading="lazy" />
+              <span class="src">commons.wikimedia.org</span>
+            </a><a class="shot" href="https://images.pexels.com/photos/8638841/pexels-photo-8638841.jpeg?w=1200&amp;h=1200&amp;fit=crop" target="_blank" rel="noopener">
+              <img src="https://images.pexels.com/photos/8638841/pexels-photo-8638841.jpeg?w=1200&amp;h=1200&amp;fit=crop" alt="Fidget Popper Toy" loading="lazy" />
+              <span class="src">pexels.com</span>
+            </a><a class="shot" href="https://upload.wikimedia.org/wikipedia/commons/d/dd/%D0%9F%D0%BE%D0%BF-%D0%B8%D1%82.jpg" target="_blank" rel="noopener">
+              <img src="https://upload.wikimedia.org/wikipedia/commons/d/dd/%D0%9F%D0%BE%D0%BF-%D0%B8%D1%82.jpg" alt="Fidget Popper Toy" loading="lazy" />
+              <span class="src">commons.wikimedia.org</span>
+            </a></div>
+    </article>
+<article class="card">
+      <div class="card-head">
+        <div class="ttl">Rechargeable RC Car</div>
+        <span class="pill ok">3 candidates</span>
+      </div>
+      <div class="meta"><span class="price">$26.00</span> · <span class="sku">NIBVOK-TOYS-006</span> · <span class="cat">Toys &amp; Games</span></div>
+      <div class="sub">Fast remote control stunt car</div>
+      <div class="shots"><a class="shot" href="https://images.pexels.com/photos/13047778/pexels-photo-13047778.jpeg?w=1200&amp;h=1200&amp;fit=crop" target="_blank" rel="noopener">
+              <img src="https://images.pexels.com/photos/13047778/pexels-photo-13047778.jpeg?w=1200&amp;h=1200&amp;fit=crop" alt="Rechargeable RC Car" loading="lazy" />
+              <span class="src">pexels.com</span>
+            </a><a class="shot" href="https://images.pexels.com/photos/10387756/pexels-photo-10387756.jpeg?w=1200&amp;h=1200&amp;fit=crop" target="_blank" rel="noopener">
+              <img src="https://images.pexels.com/photos/10387756/pexels-photo-10387756.jpeg?w=1200&amp;h=1200&amp;fit=crop" alt="Rechargeable RC Car" loading="lazy" />
+              <span class="src">pexels.com</span>
+            </a><a class="shot" href="https://images.pexels.com/photos/7868838/pexels-photo-7868838.jpeg?w=1200&amp;h=1200&amp;fit=crop" target="_blank" rel="noopener">
+              <img src="https://images.pexels.com/photos/7868838/pexels-photo-7868838.jpeg?w=1200&amp;h=1200&amp;fit=crop" alt="Rechargeable RC Car" loading="lazy" />
+              <span class="src">pexels.com</span>
+            </a></div>
+    </article>
+<article class="card">
+      <div class="card-head">
+        <div class="ttl">Wooden Puzzle Set (4pc)</div>
+        <span class="pill ok">3 candidates</span>
+      </div>
+      <div class="meta"><span class="price">$14.00</span> · <span class="sku">NIBVOK-TOYS-007</span> · <span class="cat">Toys &amp; Games</span></div>
+      <div class="sub">Chunky wooden puzzles for little hands</div>
+      <div class="shots"><a class="shot" href="https://images.pexels.com/photos/6692927/pexels-photo-6692927.jpeg?w=1200&amp;h=1200&amp;fit=crop" target="_blank" rel="noopener">
+              <img src="https://images.pexels.com/photos/6692927/pexels-photo-6692927.jpeg?w=1200&amp;h=1200&amp;fit=crop" alt="Wooden Puzzle Set (4pc)" loading="lazy" />
+              <span class="src">pexels.com</span>
+            </a><a class="shot" href="https://images.pexels.com/photos/6692948/pexels-photo-6692948.jpeg?w=1200&amp;h=1200&amp;fit=crop" target="_blank" rel="noopener">
+              <img src="https://images.pexels.com/photos/6692948/pexels-photo-6692948.jpeg?w=1200&amp;h=1200&amp;fit=crop" alt="Wooden Puzzle Set (4pc)" loading="lazy" />
+              <span class="src">pexels.com</span>
+            </a><a class="shot" href="https://images.pexels.com/photos/7296640/pexels-photo-7296640.jpeg?w=1200&amp;h=1200&amp;fit=crop" target="_blank" rel="noopener">
+              <img src="https://images.pexels.com/photos/7296640/pexels-photo-7296640.jpeg?w=1200&amp;h=1200&amp;fit=crop" alt="Wooden Puzzle Set (4pc)" loading="lazy" />
+              <span class="src">pexels.com</span>
+            </a></div>
+    </article>
+<article class="card">
+      <div class="card-head">
+        <div class="ttl">Squishy Toys Set (12pc)</div>
+        <span class="pill ok">3 candidates</span>
+      </div>
+      <div class="meta"><span class="price">$11.00</span> · <span class="sku">NIBVOK-TOYS-008</span> · <span class="cat">Toys &amp; Games</span></div>
+      <div class="sub">Slow-rise squishies for kids</div>
+      <div class="shots"><a class="shot" href="https://images.pexels.com/photos/7313320/pexels-photo-7313320.jpeg?w=1200&amp;h=1200&amp;fit=crop" target="_blank" rel="noopener">
+              <img src="https://images.pexels.com/photos/7313320/pexels-photo-7313320.jpeg?w=1200&amp;h=1200&amp;fit=crop" alt="Squishy Toys Set (12pc)" loading="lazy" />
+              <span class="src">pexels.com</span>
+            </a><a class="shot" href="https://images.pexels.com/photos/32794995/pexels-photo-32794995.jpeg?w=1200&amp;h=1200&amp;fit=crop" target="_blank" rel="noopener">
+              <img src="https://images.pexels.com/photos/32794995/pexels-photo-32794995.jpeg?w=1200&amp;h=1200&amp;fit=crop" alt="Squishy Toys Set (12pc)" loading="lazy" />
+              <span class="src">pexels.com</span>
+            </a><a class="shot" href="https://images.pexels.com/photos/4887113/pexels-photo-4887113.jpeg?w=1200&amp;h=1200&amp;fit=crop" target="_blank" rel="noopener">
+              <img src="https://images.pexels.com/photos/4887113/pexels-photo-4887113.jpeg?w=1200&amp;h=1200&amp;fit=crop" alt="Squishy Toys Set (12pc)" loading="lazy" />
+              <span class="src">pexels.com</span>
+            </a></div>
+    </article>
+<article class="card">
+      <div class="card-head">
+        <div class="ttl">Water Beads Sensory Kit</div>
+        <span class="pill ok">3 candidates</span>
+      </div>
+      <div class="meta"><span class="price">$10.00</span> · <span class="sku">NIBVOK-TOYS-009</span> · <span class="cat">Toys &amp; Games</span></div>
+      <div class="sub">Colorful expanding water beads</div>
+      <div class="shots"><a class="shot" href="https://images.unsplash.com/photo-1631013002435-cad13fcf3603?w=1200&amp;h=1200&amp;fit=crop" target="_blank" rel="noopener">
+              <img src="https://images.unsplash.com/photo-1631013002435-cad13fcf3603?w=1200&amp;h=1200&amp;fit=crop" alt="Water Beads Sensory Kit" loading="lazy" />
+              <span class="src">unsplash.com</span>
+            </a><a class="shot" href="https://images.pexels.com/photos/15791606/pexels-photo-15791606.jpeg?w=1200&amp;h=1200&amp;fit=crop" target="_blank" rel="noopener">
+              <img src="https://images.pexels.com/photos/15791606/pexels-photo-15791606.jpeg?w=1200&amp;h=1200&amp;fit=crop" alt="Water Beads Sensory Kit" loading="lazy" />
+              <span class="src">pexels.com</span>
+            </a><a class="shot" href="https://images.pexels.com/photos/5152525/pexels-photo-5152525.jpeg?w=1200&amp;h=1200&amp;fit=crop" target="_blank" rel="noopener">
+              <img src="https://images.pexels.com/photos/5152525/pexels-photo-5152525.jpeg?w=1200&amp;h=1200&amp;fit=crop" alt="Water Beads Sensory Kit" loading="lazy" />
+              <span class="src">pexels.com</span>
+            </a></div>
+    </article>
+<article class="card">
+      <div class="card-head">
+        <div class="ttl">Magic Cube Puzzle</div>
+        <span class="pill ok">3 candidates</span>
+      </div>
+      <div class="meta"><span class="price">$9.00</span> · <span class="sku">NIBVOK-TOYS-010</span> · <span class="cat">Toys &amp; Games</span></div>
+      <div class="sub">Classic speed cube</div>
+      <div class="shots"><a class="shot" href="https://images.pexels.com/photos/8899994/pexels-photo-8899994.jpeg?w=1200&amp;h=1200&amp;fit=crop" target="_blank" rel="noopener">
+              <img src="https://images.pexels.com/photos/8899994/pexels-photo-8899994.jpeg?w=1200&amp;h=1200&amp;fit=crop" alt="Magic Cube Puzzle" loading="lazy" />
+              <span class="src">pexels.com</span>
+            </a><a class="shot" href="https://images.pexels.com/photos/7776206/pexels-photo-7776206.jpeg?w=1200&amp;h=1200&amp;fit=crop" target="_blank" rel="noopener">
+              <img src="https://images.pexels.com/photos/7776206/pexels-photo-7776206.jpeg?w=1200&amp;h=1200&amp;fit=crop" alt="Magic Cube Puzzle" loading="lazy" />
+              <span class="src">pexels.com</span>
+            </a><a class="shot" href="https://images.pexels.com/photos/5214194/pexels-photo-5214194.jpeg?w=1200&amp;h=1200&amp;fit=crop" target="_blank" rel="noopener">
+              <img src="https://images.pexels.com/photos/5214194/pexels-photo-5214194.jpeg?w=1200&amp;h=1200&amp;fit=crop" alt="Magic Cube Puzzle" loading="lazy" />
+              <span class="src">pexels.com</span>
+            </a></div>
+    </article>
+</div>
+<script src="../js/nibvok-topbar.js" defer></script>
+
+<script>
+(function(){ if(document.querySelector(".product-dd-wrap")){
+  var dd=document.querySelectorAll(".product-dd-wrap");
+  dd.forEach(function(w){
+    var label=w.querySelector(".dd-label"), panel=w.querySelector(".product-dd-panel"), overlay=w.querySelector(".product-dd-overlay");
+    if(!label||!panel) return;
+    function show(){ panel.classList.add("show"); if(overlay) overlay.classList.add("show"); }
+    function hide(){ panel.classList.remove("show"); if(overlay) overlay.classList.remove("show"); }
+    label.addEventListener("click",function(e){ e.preventDefault();
+      if(panel.classList.contains("show")){ hide(); }else{ show(); }
+    });
+        w.addEventListener("mouseleave",function(e){ setTimeout(function(){
+      var hover=w.matches(":hover"); if(!hover) hide();
+    },150); });
+    if(overlay) overlay.addEventListener("click",hide);
+  });
+  document.addEventListener("click",function(e){
+    var t=e.target; var inDropdown=false;
+    dd.forEach(function(w){ if(w.contains(t)) inDropdown=true; });
+    if(!inDropdown) dd.forEach(function(w){
+      var p=w.querySelector(".product-dd-panel");
+      if(p) p.classList.remove("show");
+      var o=w.querySelector(".product-dd-overlay");
+      if(o) o.classList.remove("show");
+    });
+  });
+}}());
+
+
+<script>
+document.querySelectorAll(".drop > button").forEach(function(btn) {
+  btn.addEventListener("pointerdown", function(e) {
+    var menu = this.parentElement.querySelector(".menu");
+    if (!menu) return;
+    document.querySelectorAll(".drop .menu").forEach(function(m) {
+      if (m !== menu && m.style.display === "grid") m.style.display = "";
+    });
+    menu.style.display = (menu.style.display === "grid") ? "" : "grid";
+    e.preventDefault();
+  });
+});
+document.addEventListener("pointerdown", function(e) {
+  if (!e.target.closest(".drop")) {
+    document.querySelectorAll(".drop .menu").forEach(function(m) {
+      m.style.display = "";
+    });
+  }
+});
+</script>
+</body>
+</html>

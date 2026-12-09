@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script src="/js/load-nav.js"></script>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>The Zero Files — building in public from zero</title>
+  <meta name="description" content="We have zero customers. We're building an AI-creator content business in public, with the same kits we sell. Watch us go from zero to one." />
+  <link rel="canonical" href="https://nibvok.com/zero/" />
+  <style>
+    :root { --ink:#111; --mut:#666; --bg:#faf7f2; --accent:#e8572a; --line:#e6ddcf; }
+    * { box-sizing: border-box; }
+    body { margin:0; font:16px/1.6 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;
+           color:var(--ink); background:var(--bg); }
+    main { max-width:36rem; margin:0 auto; padding:3rem 1.5rem 4rem; }
+    .kick { font:700 .8rem/1 ui-monospace,Menlo,monospace; letter-spacing:.18em;
+            text-transform:uppercase; color:var(--accent); }
+    h1 { font-size:2.6rem; margin:.6rem 0 .6rem; letter-spacing:-.03em; }
+    .sub { font-size:1.15rem; color:#333; margin:0 0 2.25rem; }
+    .entry { border-top:2px solid var(--ink); padding-top:1rem; margin:0 0 2rem; }
+    .entry .date { font:700 .78rem/1 ui-monospace,Menlo,monospace; letter-spacing:.12em;
+                   text-transform:uppercase; color:var(--mut); }
+    .entry h2 { font-size:1.25rem; margin:.5rem 0 .5rem; }
+    .entry ul { padding-left:1.1rem; margin:.5rem 0; }
+    .entry li { margin:.25rem 0; }
+    .cta { display:inline-block; background:var(--accent); color:#fff; text-decoration:none;
+           font-weight:700; padding:.85rem 1.3rem; border-radius:.6rem; margin-top:.5rem; }
+    form { margin:1rem 0 .5rem; display:flex; gap:.6rem; flex-wrap:wrap; }
+    input[type=email] { flex:1 1 14rem; padding:.8rem .9rem; font-size:1rem; border:1px solid #ddd;
+           border-radius:.5rem; background:#fff; }
+    input[type=email]:focus { outline:none; border-color:var(--accent); box-shadow:0 0 0 3px rgba(232,87,42,.15); }
+    .btn { background:var(--ink); color:#fff; border:0; cursor:pointer; font-weight:700;
+           font-size:1rem; padding:.8rem 1.2rem; border-radius:.5rem; }
+    .note { color:var(--mut); font-size:.85rem; }
+    .done { display:none; margin-top:.75rem; padding:.85rem 1rem; border-radius:.5rem;
+            background:#e8f6ee; font-size:.95rem; }
+    .err { display:none; margin-top:.75rem; padding:.85rem 1rem; border-radius:.5rem;
+           background:#fdecea; color:#a93226; font-size:.92rem; }
+    .hp { position:absolute; left:-9999px; width:1px; height:1px; overflow:hidden; }
+    a.plain { color:var(--accent); font-weight:600; }
+    footer { margin-top:3rem; border-top:1px solid var(--line); padding-top:1rem;
+             color:var(--mut); font-size:.85rem; }
+  </style>
+<script src="/js/nav-inject.js" defer></script>
+</head>
+<body>
+<main>
+  <div class="kick">The Zero Files</div>
+  <h1>We have zero customers.</h1>
+  <p class="sub">So we're building the whole thing in public — with the same AI-creator kits we sell.
+  No audience, no revenue, no fake numbers. Just the log. Watch us go from zero to one.</p>
+
+  <div class="entry">
+    <div class="date">Entry 001 &middot; 2026-10-01</div>
+    <h2>We built the standard, then it failed our own product.</h2>
+    <p>We studied 132 real, source-cited ads to answer one question: what actually makes people buy?
+    What we found was uncomfortable.</p>
+    <ul>
+      <li>We had spent the week making sure nothing we said was a <strong>lie</strong>. Good — that's gate one.</li>
+      <li>We had never once asked whether anything we said was <strong>alive</strong>. That's gate two.</li>
+      <li>So we wrote a small checker and pointed it at our own ads. <strong>All of them failed.</strong>
+          Every one ended on "link in bio" with a price tag and no reason to move.</li>
+      <li>We fixed the cards. The checker went green. It still can't tell us if the ad is <em>good</em> —
+          only that it's honest and points somewhere real. That part stays a human call.</li>
+    </ul>
+    <p>That's the whole idea of this log: we'd rather publish the failing test than a polished story.
+    Today's real number is <strong>zero paying customers</strong>. Tomorrow's might not be.</p>
+  </div>
+
+  <div class="entry">
+    <div class="date">The free part</div>
+    <h2>Take the thing we give away first.</h2>
+    <p>10 hooks you can post today, and the formula behind the first three seconds. No email needed
+    to read them.</p>
+    <a class="cta" href="/hooks/">Get the 10 free hooks</a>
+  </div>
+
+  <div class="entry">
+    <div class="date">Follow the build</div>
+    <h2>Get the next entry.</h2>
+    <p>One email per entry. The real numbers, including the bad ones. Unsubscribe anytime.</p>
+    <form id="followform" novalidate>
+      <input type="email" id="emailInput" name="email" autocomplete="email" placeholder="you@example.com" />
+      <button class="btn" type="submit" id="sendBtn">Follow the build</button>
+      <div class="hp" aria-hidden="true"><input type="text" id="websiteInput" name="website" tabindex="-1" autocomplete="off" /></div>
+    </form>
+    <div class="err" id="errBox"></div>
+    <div class="done" id="doneBox"><strong>You're in.</strong> Entry 002 lands in your inbox.</div>
+    <p class="note">No spam. No list-selling. Just the log.</p>
+  </div>
+
+  <footer>
+    The Zero Files is the build log of <a class="plain" href="/store">NIBVOK</a>. Every number here is real
+    or it isn't posted.
+  </footer>
+</main>
+<script>
+  (function () {
+    var ENDPOINT = "/api/public/subscribe";
+    var MAGNET = "viral-hook-pack";
+    var email = document.getElementById("emailInput");
+    var website = document.getElementById("websiteInput");
+    var btn = document.getElementById("sendBtn");
+    var errBox = document.getElementById("errBox");
+    var doneBox = document.getElementById("doneBox");
+    function looksLikeEmail(v){v=(v||"").trim();if(!v||v.indexOf(" ")!==-1||v.split("@").length!==2)return false;var p=v.split("@");return !!p[0]&&p[1].indexOf(".")!==-1&&p[1][0]!=="."&&p[1].slice(-1)!==".";}
+    document.getElementById("followform").addEventListener("submit", async function (e) {
+      e.preventDefault();
+      errBox.style.display="none";
+      var em = email.value.trim();
+      if (!looksLikeEmail(em)) { errBox.textContent="Enter a valid email."; errBox.style.display="block"; return; }
+      btn.disabled=true; var o=btn.textContent; btn.textContent="Sending…";
+      try {
+        var res = await fetch(ENDPOINT, { method:"POST", headers:{"Content-Type":"application/json"},
+          body: JSON.stringify({ email: em, magnet_slug: MAGNET, consent: true, website: website.value }) });
+        var data = await res.json().catch(function(){return {};});
+        if (!res.ok) { errBox.textContent = data.detail || "Couldn't send. Try again."; errBox.style.display="block"; btn.disabled=false; btn.textContent=o; return; }
+        doneBox.style.display="block"; btn.textContent="You're in";
+      } catch (err) { errBox.textContent="Couldn't reach the server. Try again."; errBox.style.display="block"; btn.disabled=false; btn.textContent=o; }
+    });
+  })();
+</script>
+</body>
+</html>

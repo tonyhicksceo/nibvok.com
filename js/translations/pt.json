@@ -1,0 +1,30 @@
+{
+  "nav": {
+    "home": "In\u00edcio",
+    "products": "Produtos de Seguran\u00e7a IA",
+    "siteDefender": "SiteDefender Gr\u00e1tis",
+    "about": "Sobre",
+    "whitepaper": "Whitepaper",
+    "books": "Recursos de IA",
+    "suite": "AI Suite",
+    "contact": "Contato",
+    "signIn": "Entrar →"
+  },
+  "homepage": {
+    "title": "O mercado est\u00e1 explodindo.\nNingu\u00e9m est\u00e1 usando cinto de seguran\u00e7a.",
+    "subtitle": "96% das empresas acreditam que governam seus agentes de IA. 34% realmente aplicam controles. 2% s\u00e3o verificadamente governados.",
+    "deploy": "Implantar o Gateway — Gr\u00e1tis →",
+    "demo": "Instalar Demo Gr\u00e1tis →",
+    "whitepaper": "Ler o Whitepaper →",
+    "stats_confident": "Confiante",
+    "stats_apply": "Aplica Controles",
+    "stats_governed": "Verificadamente Governado"
+  },
+  "common": {
+    "learnMore": "Saiba mais",
+    "getStarted": "Come\u00e7ar",
+    "free": "Gr\u00e1tis",
+    "comingSoon": "Em Breve",
+    "beta": "BETA"
+  }
+}

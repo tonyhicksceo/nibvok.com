@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dashboard — NIBVOK</title>
+<style>
+:root{--bg:#f4f4f4;--surface:#ebebeb;--border:#d1d1d1;--text:#202020;--muted:#5e5e5e;--accent:#d13c3c;--green:#16a34a;--amber:#d97706;--font:system-ui,-apple-system,sans-serif}
+*{margin:0;padding:0;box-sizing:border-box}
+html{background:var(--bg);color:var(--text);font:14px/1.5 var(--font)}
+body{display:flex;min-height:100vh}
+/* sidebar */
+.sidebar{width:220px;background:var(--surface);border-right:1px solid var(--border);padding:20px 16px;position:sticky;top:0;height:100vh;overflow-y:auto}
+.sidebar .logo{font-size:16px;font-weight:700;color:var(--accent);margin-bottom:20px}
+.sidebar .logo span{color:var(--muted);font-size:11px}
+.sidebar nav{display:flex;flex-direction:column;gap:4px}
+.sidebar nav a{display:flex;align-items:center;gap:8px;padding:8px 12px;font-size:13px;border-radius:8px;color:var(--muted);text-decoration:none;transition:all .15s}
+.sidebar nav a:hover,.sidebar nav a.active{background:rgba(209,60,60,.08);color:var(--text)}
+.sidebar nav a.active{background:rgba(209,60,60,.12);border-left:2px solid var(--accent)}
+/* main */
+.main{flex:1;padding:24px 32px;max-width:1100px;margin:0 auto}
+.main h1{font-size:22px;font-weight:700;margin-bottom:6px;color:var(--text)}
+.main .sub{color:var(--muted);font-size:13px;margin-bottom:24px}
+/* kpi row */
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:28px}
+.kpi{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:18px 16px}
+.kpi .label{font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);margin-bottom:6px}
+.kpi .value{font-size:26px;font-weight:700;color:var(--text)}
+.kpi .change{font-size:11px;color:var(--green);margin-top:4px}
+/* panels */
+.panels{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+.panel{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:20px}
+.panel h3{font-size:15px;font-weight:600;margin-bottom:14px;color:var(--text)}
+.panel p{font-size:13px;color:var(--muted);line-height:1.5}
+.panel ul{list-style:none;padding:0}
+.panel ul li{display:flex;align-items:center;gap:8px;padding:8px 0;font-size:13px;color:var(--text);border-bottom:1px solid rgba(30,42,69,.3)}
+.panel ul li:last-child{border-bottom:none}
+.panel ul li .badge{font-size:11px;background:rgba(22,163,74,.12);color:var(--green);padding:2px 10px;border-radius:10px}
+.panel .action-link{display:inline-block;margin-top:12px;font-size:13px;color:var(--accent);text-decoration:none}
+.panel .action-link:hover{color:#ff5c5c}
+.empty-state{text-align:center;padding:32px 16px;color:var(--muted)}
+.empty-state .icon{font-size:36px;margin-bottom:12px}
+.empty-state p{margin-bottom:16px}
+.empty-state .btn{display:inline-block;padding:10px 24px;background:var(--accent);color:#fff;border-radius:8px;text-decoration:none;font-size:14px;font-weight:600}
+</style>
+</head>
+<body>
+
+<div class="sidebar">
+<div class="logo">NIBVOK <span>dashboard</span></div>
+<nav>
+<a href="/pat/index.html">← Home</a>
+<a href="/pat/dashboard.html" class="active">📊 Dashboard</a>
+<a href="/pat/ask.html">🔍 Ask Anything</a>
+<a href="/pat/chat.html">💬 Chat</a>
+<a href="/pat/ai-store.html">🏪 AI Store</a>
+<a href="/pat/downloads.html">📥 Downloads</a>
+<a href="/pat/blog/">📝 Blog</a>
+<a href="/pat/contact.html">✉️ Contact</a>
+</nav>
+</div>
+
+<div class="main">
+<h1>Welcome back</h1>
+<p class="sub">Your governed AI platform overview. Start chatting, browse the store, or download free resources.</p>
+
+<div class="kpis">
+<div class="kpi"><div class="label">Chat Credits</div><div class="value">3</div><div class="change">free</div></div>
+<div class="kpi"><div class="label">Downloads</div><div class="value">2</div><div class="change">available</div></div>
+<div class="kpi"><div class="label">AI Store</div><div class="value">12</div><div class="change">products</div></div>
+<div class="kpi"><div class="label">Status</div><div class="value">✓</div><div class="change">active</div></div>
+</div>
+
+<div class="panels">
+<div class="panel">
+<h3>🤖 Recent Chat Activity</h3>
+<ul>
+<li><span>Lex · Governance Rules Review</span> <span class="badge">2m ago</span></li>
+<li><span>Tally · Cost Analysis</span> <span class="badge">1h ago</span></li>
+<li style="color:var(--muted);font-size:12px;padding:12px 0;border-bottom:none">Start a new conversation →</li>
+</ul>
+<a href="/pat/chat.html" class="action-link">Open Chat →</a>
+</div>
+<div class="panel">
+<h3>📥 Free Resources</h3>
+<ul>
+<li><span>AI Security Whitepaper</span> <span class="badge">new</span></li>
+<li><span>MCP Server Toolkit</span> <span class="badge">new</span></li>
+<li><span>Audit Framework Guide</span> <span class="badge">popular</span></li>
+</ul>
+<a href="/pat/downloads.html" class="action-link">Browse Downloads →</a>
+</div>
+<div class="panel">
+<h3>🏪 AI Store</h3>
+<div class="empty-state">
+<div class="icon">🔌</div>
+<p>Browse AI products, plugins, and integrations available for your platform.</p>
+<a href="/pat/ai-store.html" class="btn">Browse Store</a>
+</div>
+</div>
+<div class="panel">
+<h3>📝 Latest from the Blog</h3>
+<ul>
+<li><span>What is Governed AI?</span> <span class="badge">new</span></li>
+<li><span>AI Court System Explained</span> <span class="badge">guide</span></li>
+<li><span>MCP Security Deep Dive</span> <span class="badge">technical</span></li>
+</ul>
+<a href="/pat/blog/" class="action-link">Read Blog →</a>
+</div>
+</div>
+</div>
+</body>
+</html>

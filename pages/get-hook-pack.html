@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="en" data-nv-site="creator">
+<head>
+<script src="/js/load-nav.js"></script>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Free Viral Hook Pack — 600 Hooks by NIBVOK</title>
+    <meta name="description" content="Get the free 600-hook pack: 600 opening lines across 10 niches and 12 frameworks, plus the framework reference and a rewriting worksheet." />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&family=Golos+Text:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="landing.css" />
+    <link rel="icon" href="../favicon.ico" sizes="any" />
+    <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+    <link rel="apple-touch-icon" href="../apple-touch-icon.png" />
+    <link rel="stylesheet" href="../css/nibvok-theme.css" />
+    <link rel="canonical" href="https://nibvok.com/pages/get-hook-pack.html" />
+    <style>
+        /* ---- Page-specific: the free hook pack delivery --------------------
+           Structure, buttons, type scale and the footer come from
+           nibvok-theme.css + landing.css. This block styles only what is unique
+           to this page, so it cannot drift from the rest of the site's look. */
+
+        .ox-pack { padding: 132px 40px 60px; max-width: 1080px; margin: 0 auto; }
+
+        .ox-pack-head { max-width: 780px; margin-bottom: 32px; }
+        .ox-pack-head h1 {
+            font-family: var(--nv-font-display);
+            font-weight: 900; letter-spacing: -0.02em;
+            font-size: clamp(2rem, 4.4vw, 3.25rem); line-height: 1.06;
+            margin: 14px 0 16px;
+        }
+        .ox-pack-head h1 .highlight { color: var(--nv-accent); }
+        .ox-pack-head p { font-size: var(--nv-body-lg); color: var(--nv-body); line-height: 1.55; }
+
+        .ox-grid { display: grid; grid-template-columns: 1.35fr 1fr; gap: 26px; align-items: start; }
+
+        .ox-card {
+            background: var(--nv-surface);
+            border: 1px solid var(--nv-line);
+            border-radius: var(--nv-radius-lg);
+            box-shadow: var(--nv-shadow);
+            padding: 28px;
+        }
+
+        .ox-field-label {
+            font-family: var(--nv-font-mono); font-size: var(--nv-eyebrow);
+            text-transform: uppercase; letter-spacing: 0.08em;
+            color: var(--nv-body); display: block; margin-bottom: 8px;
+        }
+
+        #emailInput {
+            width: 100%; padding: 13px 15px;
+            border: 1px solid var(--nv-line); border-radius: var(--nv-radius);
+            font-family: var(--nv-font-body); font-size: 16px; color: var(--nv-text);
+            background: var(--nv-surface);
+        }
+        #emailInput:focus { outline: none; border-color: var(--nv-accent); box-shadow: 0 0 0 3px var(--nv-accent-soft); }
+        #emailInput.invalid { border-color: var(--nv-danger); }
+
+        .ox-consent {
+            display: flex; gap: 10px; align-items: flex-start;
+            margin-top: 18px; font-size: 14px; line-height: 1.5; color: var(--nv-text);
+            cursor: pointer;
+        }
+        .ox-consent input[type="checkbox"] {
+            width: 18px; height: 18px; margin: 2px 0 0; flex: 0 0 auto;
+            accent-color: var(--nv-accent); cursor: pointer;
+        }
+
+        .ox-submit { margin-top: 20px; width: 100%; }
+
+        #packError {
+            display: none; margin-top: 14px; padding: 12px 14px;
+            background: var(--nv-danger-soft); border-radius: var(--nv-radius);
+            color: var(--nv-danger-dark); font-size: 14.5px; line-height: 1.5;
+        }
+
+        #packDone { display: none; margin-top: 16px; padding: 16px 18px;
+            background: var(--nv-success-soft); border-radius: var(--nv-radius);
+            color: var(--nv-text); font-size: 15px; line-height: 1.55; }
+        #packDone strong { display: block; margin-bottom: 5px; font-family: var(--nv-font-display); }
+
+        /* What's inside */
+        .ox-contents { list-style: none; padding: 0; margin: 0; display: grid; gap: 11px; }
+        .ox-contents li { display: flex; gap: 10px; font-size: 15px; line-height: 1.5; color: var(--nv-text); }
+        .ox-contents li i { color: var(--nv-accent); margin-top: 3px; }
+
+        /* One-click links to the other free reading assets */
+        .ox-freelinks { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+        .ox-freelink {
+            display: inline-flex; align-items: center; gap: 8px;
+            padding: 10px 15px; border-radius: 999px;
+            border: 1px solid var(--nv-line); background: var(--nv-surface);
+            color: var(--nv-text); text-decoration: none;
+            font-size: 14px; font-weight: 600;
+        }
+        .ox-freelink:hover { border-color: var(--nv-accent); color: var(--nv-accent-dark); }
+        .ox-freelink i { color: var(--nv-accent); }
+
+        .ox-honest {
+            border-left: 4px solid var(--nv-warning);
+            background: var(--nv-warning-soft);
+            border-radius: var(--nv-radius); padding: 16px 18px; margin-top: 26px;
+        }
+        .ox-honest h3 { font-family: var(--nv-font-display); font-size: 16px; font-weight: 800; margin: 0 0 8px; color: var(--nv-warning-dark); }
+        .ox-honest p { font-size: 14.5px; line-height: 1.55; color: var(--nv-text); margin: 0 0 8px; }
+        .ox-honest p:last-child { margin-bottom: 0; }
+
+        .ox-hp {
+            position: absolute; left: -9999px; width: 1px; height: 1px;
+            overflow: hidden;
+        }
+
+        @media (max-width: 860px) {
+            .ox-grid { grid-template-columns: 1fr; }
+        }
+        @media (max-width: 720px) {
+            .ox-pack { padding: 116px 20px 40px; }
+        }
+    </style>
+<link rel="stylesheet" href="../css/nibvok-topbar.css" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="NIBVOK" />
+    <meta property="og:title" content="Free Viral Hook Pack — 600 Hooks by NIBVOK" />
+    <meta property="og:description" content="Get the free 600-hook pack: 600 opening lines across 10 niches and 12 frameworks, plus the framework reference and a rewriting worksheet." />
+    <meta property="og:url" content="https://nibvok.com/pages/get-hook-pack.html" />
+    <meta property="og:image" content="https://nibvok.com/assets/brand/og-card.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="NIBVOK" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Free Viral Hook Pack — 600 Hooks by NIBVOK" />
+    <meta name="twitter:description" content="Get the free 600-hook pack: 600 opening lines across 10 niches and 12 frameworks, plus the framework reference and a rewriting worksheet." />
+    <meta name="twitter:image" content="https://nibvok.com/assets/brand/og-card.png" />
+    <link rel="manifest" href="../site.webmanifest" />
+  <link src="https://cdn.tailwindcss.com?plugins=forms,typography" />
+<link rel="stylesheet" href="../assets/css/styles.css" />
+<style>
+.nav-header{background:#ffffff;border-bottom:1px solid #e2e8f0}
+.nav-link{color:#4f46e5!important}
+.nav-link:hover{color:#3730a3!important;background:rgba(79,70,229,.08)}
+.nav-link-home{background:#4f46e5;color:#ffffff!important}
+.nav-link-home:hover{background:#3730a3}
+.btn-nav-ghost{color:#000000!important;border:1px solid #e2e8f0}
+.btn-nav-ghost:hover{color:#4f46e5!important;border-color:#4f46e5}
+.product-dd-wrap{position:relative}
+.nav-dd-panel{display:none;position:absolute;top:calc(100% + 10px);left:50%;transform:translateX(-50%);min-width:580px;background:#ffffff;border:1px solid #e2e8f0;border-radius:16px;padding:14px 16px;box-shadow:0 8px 30px rgba(0,0,0,.12);z-index:999}
+.nav-dd-panel.is-open{display:grid;grid-template-columns:1fr 1fr;gap:10px 16px}
+.nav-dd-panel.show{display:grid;grid-template-columns:1fr 1fr;gap:10px 16px}
+.product-dd-panel{color:#000000!important;font-size:14px!important}
+.product-dd-panel.show{display:grid;grid-template-columns:1fr 1fr;gap:10px 16px}
+.dd-grid{display:flex;gap:10px 16px;flex-direction:row}
+.dd-col{flex:1}
+.product-dd-panel .nav-dd-item{color:#4f46e5!important;font-size:14px!important;font-weight:400!important;line-height:1.5;padding:7px 12px;white-space:nowrap}
+.product-dd-panel .nav-dd-item:hover{color:#4f46e5!important;background:rgba(79,70,229,.06)}
+.product-dd-panel .nav-dd-num{background:rgba(79,70,229,.08);color:#818cf8;font-size:12px!important}
+.product-dd-panel .nav-dd-item:hover .nav-dd-num{background:#4f46e5;color:#ffffff!important}
+.product-dd-overlay{display:none;position:fixed;inset:0;z-index:998}
+.product-dd-overlay.show{display:block}
+</style><script src="/js/nav-inject.js" defer></script>
+</head>
+<body style="padding-top:120px">
+<div class="announce">
+    <!-- removed -->
+  </div>
+
+  <header class="nav">
+    <a class="brand" href="#top">
+      <span class="mark" aria-hidden="true"></span>
+      NIBVOK
+    </a>
+    <div class="nav-cta">
+      <a class="btn light" href="#install">Free install</a>
+      <a class="btn dark" href="#demo">Get a demo</a>
+    </div>
+    <button class="burger" id="burger" aria-label="Open menu">Menu</button>
+  </header>
+
+
+    <div class="navbar-wrap">
+        </div>
+
+    <main>
+        <section class="ox-pack">
+            <div class="ox-pack-head">
+                <span class="ox-eyebrow">→ Free download · no purchase</span>
+                <h1>Get the free <span class="highlight">600-hook</span> pack</h1>
+                <p>
+                    Every hook the Hook Strength Checker measures against — 600 opening lines
+                    across 10 niches and 12 frameworks — plus the framework reference, the
+                    rewriting worksheet and a print-ready PDF. Free.
+                </p>
+            </div>
+
+            <div class="ox-grid">
+                <!-- ============ capture card ============ -->
+                <div class="ox-card">
+                    <label class="ox-field-label" for="emailInput">Your email</label>
+                    <input type="email" id="emailInput" autocomplete="email" placeholder="you@example.com" />
+
+                    <!-- Delivery consent: this is consent to SEND THE DOWNLOAD, not
+                         a marketing opt-in. The endpoint refuses the request without
+                         it, so it must be an explicit tick — never pre-checked. -->
+                    <label class="ox-consent" for="consentInput">
+                        <input type="checkbox" id="consentInput" />
+                        <span>Email me the download link for the free hook pack.</span>
+                    </label>
+
+                    <!-- Honeypot: hidden from humans, filled by bots. -->
+                    <div class="ox-hp" aria-hidden="true">
+                        <label for="websiteInput">Website</label>
+                        <input type="text" id="websiteInput" name="website" tabindex="-1" autocomplete="off" />
+                    </div>
+
+                    <button class="btn-primary ox-submit" id="packBtn">
+                        <i class="fas fa-paper-plane"></i> Send me the free pack
+                    </button>
+
+                    <div id="packError"></div>
+                    <div id="packDone">
+                        <strong>Check your inbox.</strong>
+                        If the details are correct, your download link is on its way.
+                    </div>
+
+                    <div class="ox-freelinks">
+                        <a class="ox-freelink" href="/pages/landing.html#products">
+                            <i class="fas fa-book-open"></i> The full book — $5.99
+                        </a>
+                        <a class="ox-freelink" href="10-pager.html">
+                            <i class="fas fa-file-lines"></i> The 10-page starter kit
+                        </a>
+                        <a class="ox-freelink" href="hook-strength-checker.html">
+                            <i class="fas fa-bolt"></i> Check a hook free
+                        </a>
+                    </div>
+                </div>
+
+                <!-- ============ what is inside ============ -->
+                <div class="ox-card">
+                    <h3 style="font-family:var(--nv-font-display);font-size:17px;font-weight:800;margin:0 0 14px;">
+                        What you get
+                    </h3>
+                    <ul class="ox-contents">
+                        <li><i class="fas fa-check"></i><span>600 opening lines, grouped by niche and by framework</span></li>
+                        <li><i class="fas fa-check"></i><span>A CSV that opens in Notion, Sheets or Airtable for sorting</span></li>
+                        <li><i class="fas fa-check"></i><span>The framework reference sheet (what shape suits which format)</span></li>
+                        <li><i class="fas fa-check"></i><span>A rewriting worksheet to adapt any line to your topic</span></li>
+                        <li><i class="fas fa-check"></i><span>A print-ready PDF</span></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="ox-honest">
+                <h3><i class="fas fa-triangle-exclamation"></i> What this pack is — and is not</h3>
+                <p>
+                    <strong>These are opening lines only.</strong> Real, editable starting points —
+                    not finished posts, and not a performance claim. The pack has no engagement
+                    data behind it, so it cannot tell you any line will go viral or convert.
+                </p>
+                <p>
+                    <strong>It is the same corpus the checker scores against.</strong> If you have
+                    used the Hook Strength Checker, you have already been measured against these
+                    600 hooks — this is that collection, in a form you can keep and sort.
+                </p>
+            </div>
+        </section>
+    </main>
+
+    <!-- ============================================================
+    FOOTER (same as pages/landing.html)
+    ============================================================ -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-brand">
+                <div class="logo"><span class="ox">NIB</span><span class="eightyeight">VOK</span></div>
+                <p>All-in-one platform for creators to build, launch, and scale their business.</p>
+            </div>
+            <div>
+                <h4>Free tools</h4>
+                <a href="hook-strength-checker.html">Hook Strength Checker</a>
+            </div>
+            <div>
+                <h4>Products</h4>
+                <a href="pricing-dashboard.html">Store</a>
+                <a href="pricing-dashboard.html">Plans &amp; Pricing</a>
+            </div>
+            <div>
+                <h4>Company</h4>
+                <a href="contact.html">Contact</a>
+                <a href="privacy.html">Privacy Policy</a>
+                <a href="terms.html">Terms of Service</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <span>&copy; 2026 NIBVOK. All rights reserved.</span>
+            <div class="footer-social">
+                <a href="mailto:data@nibvok.com" aria-label="Email NIBVOK support"><i class="fas fa-envelope"></i></a>
+                <a href="contact.html" aria-label="Contact NIBVOK"><i class="fas fa-life-ring"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+    (function () {
+        'use strict';
+
+        // The pack is delivered by email, so this page posts to the existing
+        // public subscribe endpoint with the magnet slug. The endpoint requires
+        // explicit consent (an unticked box is a 400), which is why the tick is
+        // separate from the marketing opt-in on the checker page: agreeing to
+        // receive a download is NOT the same as agreeing to be marketed to.
+        var MAGNET = 'viral-hook-pack';
+
+        var input = document.getElementById('emailInput');
+        var consent = document.getElementById('consentInput');
+        var button = document.getElementById('packBtn');
+        var errorBox = document.getElementById('packError');
+        var doneBox = document.getElementById('packDone');
+        var website = document.getElementById('websiteInput');
+
+        function showError(msg) {
+            errorBox.textContent = msg;
+            errorBox.style.display = 'block';
+        }
+        function clearError() {
+            errorBox.textContent = '';
+            errorBox.style.display = 'none';
+        }
+
+        // Cheap client-side sanity check ONLY. The server re-validates and is the
+        // authority, and it answers with ONE generic message for every failure so
+        // a caller cannot probe which rule fired.
+        function looksLikeEmail(v) {
+            v = (v || '').trim();
+            if (!v || v.indexOf(' ') !== -1 || v.split('@').length !== 2) return false;
+            var parts = v.split('@');
+            return !!parts[0] && parts[1].indexOf('.') !== -1 &&
+                   parts[1][0] !== '.' && parts[1].slice(-1) !== '.';
+        }
+
+        button.addEventListener('click', async function () {
+            clearError();
+            var email = input.value.trim();
+
+            input.classList.toggle('invalid', !looksLikeEmail(email));
+            if (!looksLikeEmail(email)) {
+                showError('Enter a valid email address so we can send your download.');
+                return;
+            }
+            if (consent.checked !== true) {
+                showError('Please tick the box to confirm we can email you the download.');
+                return;
+            }
+
+            button.disabled = true;
+            var original = button.innerHTML;
+            button.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Sending…';
+
+            try {
+                var res = await fetch('/api/public/subscribe', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        email: email,
+                        magnet_slug: MAGNET,
+                        consent: true,
+                        website: website.value
+                    })
+                });
+                var data = await res.json().catch(function () { return {}; });
+                if (!res.ok) {
+                    // A 429 carries a plain human message; anything else uses the
+                    // endpoint's own generic refusal. Never surface a status code.
+                    showError(data.detail || 'That could not be sent. Please try again.');
+                    return;
+                }
+                // The endpoint's reply is deliberately byte-identical for every
+                // accepted address, so it cannot be used to discover who is
+                // already on the list. Show that reply, not a "you are subscribed".
+                doneBox.style.display = 'block';
+                button.innerHTML = '<i class="fas fa-check"></i> Sent';
+                button.disabled = true;
+                return;
+            } catch (err) {
+                showError('Could not reach the server. Please try again in a moment.');
+            } finally {
+                if (!button.disabled) {
+                    button.innerHTML = original;
+                }
+            }
+
+            button.disabled = false;
+            button.innerHTML = original;
+        });
+    })();
+    </script>
+<script src="../js/nibvok-topbar.js" defer></script>
+
+<script>
+(function(){ if(document.querySelector(".product-dd-wrap")){
+  var dd=document.querySelectorAll(".product-dd-wrap");
+  dd.forEach(function(w){
+    var label=w.querySelector(".dd-label"), panel=w.querySelector(".product-dd-panel"), overlay=w.querySelector(".product-dd-overlay");
+    if(!label||!panel) return;
+    function show(){ panel.classList.add("show"); if(overlay) overlay.classList.add("show"); }
+    function hide(){ panel.classList.remove("show"); if(overlay) overlay.classList.remove("show"); }
+    label.addEventListener("click",function(e){ e.preventDefault();
+      if(panel.classList.contains("show")){ hide(); }else{ show(); }
+    });
+        w.addEventListener("mouseleave",function(e){ setTimeout(function(){
+      var hover=w.matches(":hover"); if(!hover) hide();
+    },150); });
+    if(overlay) overlay.addEventListener("click",hide);
+  });
+  document.addEventListener("click",function(e){
+    var t=e.target; var inDropdown=false;
+    dd.forEach(function(w){ if(w.contains(t)) inDropdown=true; });
+    if(!inDropdown) dd.forEach(function(w){
+      var p=w.querySelector(".product-dd-panel");
+      if(p) p.classList.remove("show");
+      var o=w.querySelector(".product-dd-overlay");
+      if(o) o.classList.remove("show");
+    });
+  });
+}}());
+
+
+<script>
+document.querySelectorAll(".drop > button").forEach(function(btn) {
+  btn.addEventListener("pointerdown", function(e) {
+    var menu = this.parentElement.querySelector(".menu");
+    if (!menu) return;
+    document.querySelectorAll(".drop .menu").forEach(function(m) {
+      if (m !== menu && m.style.display === "grid") m.style.display = "";
+    });
+    menu.style.display = (menu.style.display === "grid") ? "" : "grid";
+    e.preventDefault();
+  });
+});
+document.addEventListener("pointerdown", function(e) {
+  if (!e.target.closest(".drop")) {
+    document.querySelectorAll(".drop .menu").forEach(function(m) {
+      m.style.display = "";
+    });
+  }
+});
+</script>
+</body>
+</html>

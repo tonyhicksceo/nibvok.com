@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script src="/js/load-nav.js"></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Plugins &amp; Connectors – NIBVOK</title>
+<link rel="canonical" href="https://nibvok.com/pages/plugins.html" />
+  <meta name="description" content="Every plugin NIBVOK ships — free plugs, read-only connectors and metered tools — plus the providers you can connect yourself with a signup and an API key, and how to plug each one into the chat." />
+  <link rel="icon" href="../favicon.ico" sizes="any" />
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+  <style>
+    :root{ --bg:#fff; --bg2:#fafafa; --ink:#111827; --body:#374151; --mut:#6b7280; --faint:#9ca3af;
+           --line:#b9c2d0; --accent:#3034F4; --accent-soft:#EEF0FF; --ok:#0f9d58; --warn:#b45309;
+           --chip:#eef1f6; }
+    *{box-sizing:border-box}
+    body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Inter",system-ui,"Segoe UI",Roboto,sans-serif;
+         background:var(--bg);color:var(--ink);line-height:1.6}
+    a{color:inherit}
+    header{display:flex;align-items:center;gap:12px;padding:18px 24px;border-bottom:2px solid var(--line)}
+    .mk{width:30px;height:30px;border-radius:9px;background:var(--accent);color:#fff;display:inline-flex;
+        align-items:center;justify-content:center;font-weight:700}
+    .brand{font-weight:800;font-size:18px}
+    .brand span{color:var(--mut);font-weight:600}
+    header .back{margin-left:auto;color:var(--accent);font-weight:700;text-decoration:none}
+    main{max-width:980px;margin:0 auto;padding:48px 24px 90px}
+    h1{font-size:clamp(30px,5vw,50px);font-weight:900;letter-spacing:-.03em;margin:0 0 10px;line-height:1.06}
+    .sub{color:var(--body);font-size:18px;margin:0 0 12px;max-width:66ch}
+    .tallyline{color:var(--body);font-size:14.5px;margin:0 0 30px;max-width:72ch}
+    h2{font-size:14px;text-transform:uppercase;letter-spacing:.08em;color:var(--mut);
+       margin:40px 0 14px;font-weight:800}
+    section{scroll-margin-top:20px}
+    .guide{border:2px solid var(--line);border-radius:14px;padding:20px 22px;background:var(--bg2)}
+    .guide h3{margin:0 0 10px;font-size:16px}
+    .guide ol{margin:0;padding-left:22px}
+    .guide li{margin:0 0 7px;color:var(--body);font-size:14.5px}
+    .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:14px}
+    .card{border:2px solid var(--line);border-radius:14px;padding:18px;background:#fff;display:flex;
+          flex-direction:column;gap:8px}
+    .card h3{margin:0;font-size:16.5px;font-weight:800}
+    .card .what{margin:0;color:var(--body);font-size:14.5px}
+    .card .note{margin:0;color:var(--warn);font-size:13px}
+    .card .plug{margin:6px 0 0;border-top:1px dashed var(--line);padding-top:8px}
+    .card .plug b{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--mut)}
+    .card .plug ol{margin:6px 0 0;padding-left:20px}
+    .card .plug li{margin:0 0 3px;color:var(--body);font-size:13.5px}
+    .row{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding-top:4px}
+    .row.actions{margin-top:auto}
+    .chip{background:var(--chip);color:var(--body);border-radius:999px;padding:3px 10px;font-size:12px;
+          font-weight:700;letter-spacing:.02em}
+    .chip.free{background:#e7f6ec;color:#0f7a45}
+    .chip.tokens{background:#fdf0e3;color:#a1541a}
+    .chip.prov{background:var(--accent-soft);color:var(--accent)}
+    .chip.ok{background:#e7f6ec;color:#0f7a45}
+    .chip.off{background:#f1f2f6;color:var(--mut)}
+    button,a.btn{border:0;cursor:pointer;font-weight:700;font-size:14px;border-radius:10px;padding:10px 16px;
+          text-decoration:none;display:inline-block}
+    .btn{background:var(--accent);color:#fff}
+    .btn.ghost{background:#fff;color:var(--ink);border:2px solid var(--line)}
+    .btn.small{padding:8px 13px;font-size:13.5px}
+    .muted{color:var(--mut);font-size:13.5px}
+    .status{border:2px solid var(--line);border-radius:12px;padding:12px 14px;background:var(--bg2);
+            font-size:14px;color:var(--body);margin-bottom:22px}
+    .conn-box{display:none;margin-top:10px}
+    .conn-box.open{display:block}
+    .conn-box input{width:100%;padding:11px 12px;border:2px solid var(--line);border-radius:10px;
+                    font-size:14px;margin-bottom:8px;font-family:ui-monospace,Menlo,monospace}
+    .err{color:#b91c1c;font-size:13px}
+    .devnote{margin-top:44px;border:2px dashed var(--line);border-radius:12px;padding:16px 18px;
+             background:var(--bg2);color:var(--body);font-size:13.5px}
+    code{background:var(--chip);padding:1px 5px;border-radius:5px;font-size:12.5px}
+    footer{margin-top:34px;color:var(--faint);font-size:13px;border-top:2px solid var(--line);padding-top:18px}
+  </style>
+  <link src="https://cdn.tailwindcss.com?plugins=forms,typography" />
+<link rel="stylesheet" href="../assets/css/styles.css" />
+<style>
+.nav-header{background:#ffffff;border-bottom:1px solid #e2e8f0}
+.nav-link{color:#4f46e5!important}
+.nav-link:hover{color:#3730a3!important;background:rgba(79,70,229,.08)}
+.nav-link-home{background:#4f46e5;color:#ffffff!important}
+.nav-link-home:hover{background:#3730a3}
+.btn-nav-ghost{color:#000000!important;border:1px solid #e2e8f0}
+.btn-nav-ghost:hover{color:#4f46e5!important;border-color:#4f46e5}
+.product-dd-wrap{position:relative}
+.nav-dd-panel{display:none;position:absolute;top:calc(100% + 10px);left:50%;transform:translateX(-50%);min-width:580px;background:#ffffff;border:1px solid #e2e8f0;border-radius:16px;padding:14px 16px;box-shadow:0 8px 30px rgba(0,0,0,.12);z-index:999}
+.nav-dd-panel.is-open{display:grid;grid-template-columns:1fr 1fr;gap:10px 16px}
+.nav-dd-panel.show{display:grid;grid-template-columns:1fr 1fr;gap:10px 16px}
+.product-dd-panel{color:#000000!important;font-size:14px!important}
+.product-dd-panel.show{display:grid;grid-template-columns:1fr 1fr;gap:10px 16px}
+.dd-grid{display:flex;gap:10px 16px;flex-direction:row}
+.dd-col{flex:1}
+.product-dd-panel .nav-dd-item{color:#4f46e5!important;font-size:14px!important;font-weight:400!important;line-height:1.5;padding:7px 12px;white-space:nowrap}
+.product-dd-panel .nav-dd-item:hover{color:#4f46e5!important;background:rgba(79,70,229,.06)}
+.product-dd-panel .nav-dd-num{background:rgba(79,70,229,.08);color:#818cf8;font-size:12px!important}
+.product-dd-panel .nav-dd-item:hover .nav-dd-num{background:#4f46e5;color:#ffffff!important}
+.product-dd-overlay{display:none;position:fixed;inset:0;z-index:998}
+.product-dd-overlay.show{display:block}
+</style><script src="/js/nav-inject.js" defer></script>
+</head>
+<body style="padding-top:120px">
+<div class="announce">
+    <!-- removed -->
+  </div>
+
+  <header class="nav">
+    <a class="brand" href="#top">
+      <span class="mark" aria-hidden="true"></span>
+      NIBVOK
+    </a>
+    <div class="nav-cta">
+      <a class="btn light" href="#install">Free install</a>
+      <a class="btn dark" href="#demo">Get a demo</a>
+    </div>
+    <button class="burger" id="burger" aria-label="Open menu">Menu</button>
+  </header>
+
+  <header>
+    <span class="mk">◈</span>
+    <span class="brand">NIBVOK <span>Plugins</span></span>
+    <a class="back" href="nibvok-chat.html">← Back to Chat</a>
+  </header>
+
+  <main>
+    <h1>Plugins &amp; Connectors</h1>
+    <p class="sub">Everything NIBVOK can do for you — the free plugs, the read-only connectors, and the
+       metered tools. Bring your own provider with a signup and an API key, and it plugs straight into the chat.</p>
+    <p class="tallyline"><b>Connecting a provider is free — to you and to us.</b> You bring your own account and
+       key; we never bill a provider on our own account. <b>Using</b> a plugin is token-metered — that is the only
+       cost, and the free plugs and read-only connectors stay at zero. Costs show as <b>Free</b> or <b>Tokens</b>;
+       where a token price is not set yet it reads <b>[TBC&nbsp;—&nbsp;Tally]</b> — no price is invented here.</p>
+
+    <section class="guide" id="guide">
+      <h3>How plugins work in NIBVOK Chat</h3>
+      <ol>
+        <li>Open <a href="nibvok-chat.html">NIBVOK Chat</a> and tap the <b>“Free plugins”</b> button beside the
+            composer, <i>or</i> just ask in plain English — NIBVOK picks the right plugin for you.</li>
+        <li><b>Free</b> plugins and read-only connectors cost nothing to run. The <b>Premium</b> plugins are
+            <b>token-metered</b> and spend tokens from your balance — that is the only charge.</li>
+        <li><b>Connecting a provider is free</b>: it is your own account and key, and we never bill a provider on
+            our side. Connect once, then use it from the chat.</li>
+      </ol>
+    </section>
+
+    <div id="status" class="status">Loading the catalogue…</div>
+    <div id="catalogue"></div>
+
+    <h2 id="providers-h">Connect a provider</h2>
+    <p class="muted">Pick a provider, sign up on their site, then paste an API key (or start OAuth).
+       Connecting is free and costs us nothing — we store it <b>encrypted</b> and never show it back,
+       only whether it is connected.</p>
+    <div id="providers" class="grid"></div>
+
+    <div class="devnote" id="devnote">
+      <b>Build your own plugin.</b> Declare it in one place — <code>app/services/plugin_registry.py</code> (the
+      single source of truth) — and expose it through <code>app/routes/plugins.py</code>:
+      <code>POST /api/plugins/providers/{id}/connect</code> stores a credential encrypted, per user, and
+      <code>GET /api/plugins</code> returns the catalogue. A drift test fails if a live chat plug or connector is
+      missing from the registry.
+    </div>
+
+    <footer>
+      Account-scoped: the connections on this page are yours. A credential is stored encrypted, never
+      logged, and never returned by the API — only a masked hint and “connected”.
+    </footer>
+  </main>
+
+  <script src="../js/plugins.js"></script>
+
+<script>
+(function(){ if(document.querySelector(".product-dd-wrap")){
+  var dd=document.querySelectorAll(".product-dd-wrap");
+  dd.forEach(function(w){
+    var label=w.querySelector(".dd-label"), panel=w.querySelector(".product-dd-panel"), overlay=w.querySelector(".product-dd-overlay");
+    if(!label||!panel) return;
+    function show(){ panel.classList.add("show"); if(overlay) overlay.classList.add("show"); }
+    function hide(){ panel.classList.remove("show"); if(overlay) overlay.classList.remove("show"); }
+    label.addEventListener("click",function(e){ e.preventDefault();
+      if(panel.classList.contains("show")){ hide(); }else{ show(); }
+    });
+        w.addEventListener("mouseleave",function(e){ setTimeout(function(){
+      var hover=w.matches(":hover"); if(!hover) hide();
+    },150); });
+    if(overlay) overlay.addEventListener("click",hide);
+  });
+  document.addEventListener("click",function(e){
+    var t=e.target; var inDropdown=false;
+    dd.forEach(function(w){ if(w.contains(t)) inDropdown=true; });
+    if(!inDropdown) dd.forEach(function(w){
+      var p=w.querySelector(".product-dd-panel");
+      if(p) p.classList.remove("show");
+      var o=w.querySelector(".product-dd-overlay");
+      if(o) o.classList.remove("show");
+    });
+  });
+}}());
+
+
+<script>
+document.querySelectorAll(".drop > button").forEach(function(btn) {
+  btn.addEventListener("pointerdown", function(e) {
+    var menu = this.parentElement.querySelector(".menu");
+    if (!menu) return;
+    document.querySelectorAll(".drop .menu").forEach(function(m) {
+      if (m !== menu && m.style.display === "grid") m.style.display = "";
+    });
+    menu.style.display = (menu.style.display === "grid") ? "" : "grid";
+    e.preventDefault();
+  });
+});
+document.addEventListener("pointerdown", function(e) {
+  if (!e.target.closest(".drop")) {
+    document.querySelectorAll(".drop .menu").forEach(function(m) {
+      m.style.display = "";
+    });
+  }
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 140" width="300" height="140">
+  <!-- Enclosed/box trailer — front-3/4 angle, no plate -->
+  <rect x="25" y="48" rx="5" ry="5" width="250" height="48" fill="#475569" opacity="0.25" stroke="#475569" stroke-width="1.5"/>
+  <!-- Top edge -->
+  <line x1="28" y1="50" x2="272" y2="50" stroke="#475569" stroke-width="2.5"/>
+  <!-- Side panel -->
+  <rect x="30" y="52" width="240" height="40" fill="#64748b" opacity="0.12"/>
+  <!-- Rear door line -->
+  <line x1="270" y1="52" x2="270" y2="94" stroke="#475569" stroke-width="2"/>
+  <!-- Tongue/hitch -->
+  <line x1="12" y1="92" x2="25" y2="92" stroke="#475569" stroke-width="3.5"/>
+  <circle cx="8" cy="90" r="4.5" fill="#475569"/>
+  <!-- Fender -->
+  <path d="M100,94 Q120,86 140,88 Q165,86 200,94" fill="#475569" opacity="0.15"/>
+  <!-- Running gear -->
+  <circle cx="130" cy="118" r="18" fill="#1e293b"/><circle cx="130" cy="118" r="10" fill="#334155"/>
+  <circle cx="200" cy="118" r="18" fill="#1e293b"/><circle cx="200" cy="118" r="10" fill="#334155"/>
+  <!-- Door detail (rear, dashed) -->
+  <line x1="272" y1="52" x2="275" y2="94" stroke="#64748b" stroke-width="1.5"/>
+  <line x1="275" y1="94" x2="272" y2="94" stroke="#64748b" stroke-width="1.5"/>
+  <!-- Security hasp hint -->
+  <rect x="262" y="68" rx="1" ry="1" width="5" height="8" fill="#94a3b8" opacity="0.4"/>
+</svg>

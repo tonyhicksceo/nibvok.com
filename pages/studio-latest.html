@@ -1,0 +1,1243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>NIBVOK – Creative Studio</title>
+  <meta name="description" content="Create AI video in the NIBVOK Studio. Turn text into professional content without filming." />
+  <link rel="stylesheet" href="/css/nibvok-theme.css">
+  <link rel="stylesheet" href="/css/nibvok-topbar.css">
+  <link rel="stylesheet" href="/css/studio.css">
+  <script>
+    document.documentElement.classList.toggle(
+      'dark',
+      window.matchMedia('(prefers-color-scheme: dark)').matches
+    );
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="https://nibvok.com/css/styles.css">
+  <link rel="stylesheet" href="https://nibvok.com/css/studio.css?v=20261010z5">
+  <link rel="icon" href="https://nibvok.com/favicon.ico" sizes="any" />
+  <link rel="icon" type="image/svg+xml" href="https://nibvok.com/favicon.svg" />
+  <link rel="apple-touch-icon" href="https://nibvok.com/apple-touch-icon.png" />
+<link rel="stylesheet" href="https://nibvok.com/css/nibvok-theme.css" />
+<link rel="stylesheet" href="https://nibvok.com/css/nibvok-topbar.css" />
+  <link rel="canonical" href="https://nibvok.com/pages/studio.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="NIBVOK" />
+  <meta property="og:title" content="NIBVOK – Creative Studio" />
+  <meta property="og:description" content="Create AI video in the NIBVOK Studio. Turn text into professional content without filming." />
+  <meta property="og:url" content="https://nibvok.com/pages/studio.html" />
+  <meta property="og:image" content="https://nibvok.com/assets/brand/og-card.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="NIBVOK" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="NIBVOK – Creative Studio" />
+  <meta name="twitter:description" content="Create AI video in the NIBVOK Studio. Turn text into professional content without filming." />
+  <meta name="twitter:image" content="https://nibvok.com/assets/brand/og-card.png" />
+  <link rel="manifest" href="https://nibvok.com/site.webmanifest" />
+<style>
+.nav-header{background:#ffffff;border-bottom:1px solid #e2e8f0}
+.nav-link{color:#4f46e5!important}
+.nav-link:hover{color:#3730a3!important;background:rgba(79,70,229,.08)}
+.nav-link-home{background:#4f46e5;color:#ffffff!important}
+.nav-link-home:hover{background:#3730a3}
+.btn-nav-ghost{color:#000000!important;border:1px solid #e2e8f0}
+.btn-nav-ghost:hover{color:#4f46e5!important;border-color:#4f46e5}
+.product-dd-wrap{position:relative}
+.nav-dd-panel{display:none;position:absolute;top:calc(100% + 10px);left:50%;transform:translateX(-50%);min-width:580px;background:#ffffff;border:1px solid #e2e8f0;border-radius:16px;padding:14px 16px;box-shadow:0 8px 30px rgba(0,0,0,.12);z-index:999}
+.nav-dd-panel.is-open{display:grid;grid-template-columns:1fr 1fr;gap:10px 16px}
+.nav-dd-panel.show{display:grid;grid-template-columns:1fr 1fr;gap:10px 16px}
+.product-dd-panel{color:#000000!important;font-size:14px!important}
+.product-dd-panel.show{display:grid;grid-template-columns:1fr 1fr;gap:10px 16px}
+.dd-grid{display:flex;gap:10px 16px;flex-direction:row}
+.dd-col{flex:1}
+.product-dd-panel .nav-dd-item{color:#4f46e5!important;font-size:14px!important;font-weight:400!important;line-height:1.5;padding:7px 12px;white-space:nowrap}
+.product-dd-panel .nav-dd-item:hover{color:#4f46e5!important;background:rgba(79,70,229,.06)}
+.product-dd-panel .nav-dd-num{background:rgba(79,70,229,.08);color:#818cf8;font-size:12px!important}
+.product-dd-panel .nav-dd-item:hover .nav-dd-num{background:#4f46e5;color:#ffffff!important}
+.product-dd-overlay{display:none;position:fixed;inset:0;z-index:998}
+.product-dd-overlay.show{display:block}
+</style><script src="/js/nav-inject.js" defer></script>
+</head>
+<body class="studio-page" style="padding-top:120px">
+<div class="announce">
+    <!-- removed -->
+  </div>
+
+  <header class="nav">
+    <a class="brand" href="#top">
+      <span class="mark" aria-hidden="true"></span>
+      NIBVOK
+    </a>
+    <div class="nav-cta">
+      <a class="btn light" href="#install">Free install</a>
+      <a class="btn dark" href="#demo">Get a demo</a>
+    </div>
+    <button class="burger" id="burger" aria-label="Open menu">Menu</button>
+  </header>
+
+  <main class="main-content">
+    <div class="studio-view" id="dashboardView">
+    <!-- Owner 2026-09-23: the stat boxes leave this header. "place the boxes
+         21 Videos Created / Not tracked Total Views / Not tracked Engagement to the
+         left of the 'new project button'" moves them into the blue welcome banner,
+         where that button actually lives; "delete the 687 tokens box at the top
+         upper right" removes Tokens Available outright; and "move the 21 videos
+         created and icon to be underneath the text on video box" sends Videos
+         Created down into the editor's left rail.
+
+         With the stats row gone the header returns to its single row, so the
+         `top-header--stats` modifier is dropped too. demo-studio.html uses plain
+         .top-header and is unaffected either way. -->
+    
+    <header class="top-header">
+      <div class="top-header-main">
+        <div class="header-left">
+          <button class="menu-toggle" id="menuToggle" type="button" aria-label="Toggle sidebar">
+            <i class="fas fa-bars"></i>
+          </button>
+          <!-- Owner 2026-10-10 (19:19Z): "dont need these at top of studio page:
+               Dashboard / Creative Studio" — the breadcrumb block was removed. studio.js
+               writes #crumbActive through setCrumb(), which no-ops when it is absent. -->
+        </div>
+        <div class="header-right">
+          <!-- Owner 2026-10-11: the search + question box + Need help moved DOWN into the
+               "Welcome back" banner, flush right (the owner asked for them in that box). -->
+          <div class="top-stats">
+            <!-- Owner 2026-10-10 (19:18Z): the Total Views + Engagement read-outs moved to
+                 the Analytics page (measurement belongs there). studio.js reads #statViews /
+                 #statEngagement through `if (!el)` guards, so their absence here is safe. -->
+            <!-- Owner 2026-10-10: the Schedule box moved back into the editor's right
+                 rail (to the slot the standalone Balance box used to hold); New Project
+                 moved to the LEFT of the My Library pill in the generator row, and
+                 Import + Save moved to the RIGHT of the Publish button (row 1 actions).
+                 Ids unchanged, so studio.js wiring is untouched. -->
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <section class="welcome-banner">
+      <div class="banner-content">
+        <h1 id="welcomeTitle">Welcome back</h1>
+        <p id="welcomeCopy">Your social media creator studio is ready. Create, edit, and publish content faster than ever.</p>
+        <!-- Owner 2026-09-22: "reduce the height of the welcome back amonra section
+             by removing the tab general dashboard". The `General dashboard` pill is
+             gone from THIS page, so the banner is one line shorter. studio.js reads
+             #industryPill through `if (pill)` guards, so nothing breaks when it is
+             absent; demo-studio.html keeps its own pill. -->
+      </div>
+      <!-- Owner 2026-10-10 (19:23Z): "move [your] notifications ico to far right of the
+           welcome back box." The bell moved out of .header-right into the banner; the
+           banner is a row at desktop, so it sits at the far right (and wraps under the
+           text on mobile). Same id + .dot, so studio.js's click handler is untouched. -->
+      <!-- Owner 2026-10-11: search + the question box + Need help now sit in the welcome
+           banner, flush right. Same ids, so studio.js wiring is untouched. -->
+      <div class="banner-tools">
+        <button class="icon-btn" type="button" id="searchBtn" aria-label="Search"><i class="fas fa-search"></i></button>
+        <input type="text" id="helpQuickAsk" class="help-quick-ask"
+               placeholder="Type your question here to get started"
+               aria-label="Type your question here to get started" autocomplete="off" />
+        <button class="icon-btn" type="button" id="helpBtn" aria-label="Need help" title="Need help"><i class="fas fa-question-circle"></i><span class="help-label">Need help</span></button>
+      </div>
+      <button class="icon-btn banner-notify" type="button" id="notifyBtn" aria-label="Notifications" title="Notifications"><i class="fas fa-bell"></i><span class="dot"></span></button>
+      <!-- Owner 2026-09-23: "place the boxes 21 Videos Created / Not tracked
+           Total Views / Not tracked Engagement to the left of the 'new project
+           button'. make sure all the buttons are the same height and width."
+
+           Videos Created is NOT here - the same message moved it into the editor's
+           left rail ("move the 21 videos created and icon to be underneath the text
+           on video box"). Tokens Available is deleted. So the two remaining
+           read-outs sit here, and `.banner-stat` gives every item in this row one
+           shared width and height. -->
+
+    </section>
+
+    <!-- Owner 2026-09-22 (23:26): "delete the Content Studio / Cut, caption, and
+         publish from one timeline box... delete your studio general words including
+         the icon that is to the left of the words Your studio general."
+
+         This band held three boxes (Content Studio, Analytics, Schedule). Content
+         Studio is deleted outright, and Analytics and Schedule move into the
+         editor's right rail, directly below the Upload box - which empties the band,
+         so the section and its "Your studio / general" header go with it.
+         studio.js guards both ids with `if (gridEl)` / `if (label)`, so a page
+         without them is safe. demo-studio.html keeps its own "Your toolkit" band;
+         only the Studio loses this one. -->
+
+    <!-- The stat boxes no longer live here. Total Views and Engagement sit in the
+         blue welcome banner (left of New Project); Tokens Available is deleted; and
+         Videos Created was deleted outright on 2026-09-25 ("get rid of video
+         created") - the project grid below already lists the same videos. Only one
+         element may own each id, because studio.js writes each value by id - so
+         #statViews and #statEngagement were each owned once, in the blue banner.
+         Owner 2026-10-10 (19:18Z): those two moved to the Analytics page (renamed
+         #metricsViews / #metricsEngagement there), so this page no longer carries
+         them at all; studio.js's `if (!el)` guards make their absence safe, and
+         #statVideos no longer exists anywhere. -->
+
+    <section class="studio-section" id="studioSection">
+      <!-- Owner 2026-09-23: "the next section top left that has the word creative
+           studio, delete the words creative studio and the icon." The heading is
+           removed outright; the section itself stays, because the generator and the
+           editor below it are the point of the page. demo-studio.html keeps its own
+           copy of this heading. -->
+
+      <!-- AI generator. Posts to /api/ai/generate/start and polls
+           /api/ai/generate/job/{id}, because a real render takes minutes and a
+           held-open request dies on the proxy timeout with the token already
+           spent. The wait is shown honestly: real fal state, real elapsed time. -->
+      <div class="ai-generator" id="aiGenerator">
+        <!-- Row 1: what this panel is, what it costs, and the two side actions. -->
+        <div class="ai-gen-row ai-gen-row-1" id="aiGenRow1">          <!-- Owner 2026-09-22 (23:26): "delete the blue button generate a video."
+               The blue "Generate a video" PILL that opened this row is gone. The
+               "Generate video" ACTION button stays — it is the only way to start a
+               render. Owner 2026-09-23 (04:46) then moved that button INTO this row,
+               immediately right of the describe box.
+               demo-studio.html still carries its own pill and its own Generate button
+               at the end of row 2; the CSS rules are shared. -->
+
+          <!-- Owner 2026-09-23: "move the describe the video you want pill to the
+               front of the descripton box flush left.. place borders on the
+               description box."
+
+               The pill is now INLINE at the left end of the row, immediately before
+               the box (it used to wrap onto its own line above it), so the row reads
+               [pill][box]. `.ai-gen-prompt-row` is the flex container that holds
+               them side by side and keeps the pair flush left.
+
+               The textarea is `readonly` on purpose: the owner asked for the box to
+               be "an overlay when typing", so a click opens #promptOverlay, which is
+               where typing actually happens. The overlay writes its text back into
+               this element on close, so the existing generate flow (which reads
+               #aiPrompt.value) keeps working unchanged. -->
+          <div class="ai-gen-prompt-row">
+            <!-- Owner 2026-10-10: "move new project button to the left of the my library." -->
+            <button id="newProjectBtn" class="btn-primary" type="button"><i class="fas fa-plus"></i> New Project</button>
+            <button type="button" class="ai-gen-pill ai-gen-pill-field ai-my-library-btn"
+                    id="aiMyLibraryBtn" title="Open your library">
+              <i class="fas fa-folder-open"></i> My Library
+            </button>
+            <label class="ai-gen-pill ai-gen-pill-field" for="aiPrompt">Describe the video you want</label>
+            <textarea id="aiPrompt" class="ai-gen-prompt" rows="1" readonly
+              placeholder="e.g. A neon-lit Los Angeles street at dusk, cinematic slow pan"></textarea>
+          </div>
+
+          <!-- Owner 2026-09-23 (04:46): "move the generate video blue button to the
+               right side of the description box."
+
+               Generate now sits IMMEDIATELY right of the describe box. It used to be
+               the last child of row 2; the existing scoped row-1 padding rule gives it
+               the row's 41px height, so it matches the describe/balance/buy-more boxes
+               it now sits among. -->
+          <button class="btn-primary" id="aiGenerateBtn" type="button">
+            <i class="fas fa-wand-magic-sparkles"></i> Generate video
+          </button>
+
+
+          <!-- Owner 2026-10-05: "move Publish button to the right of the Buy more tokens
+               now button. make other buttons smaller so Publish button will fit."
+               Publish now sits IMMEDIATELY right of Buy-more-tokens (was pushed to the
+               far right by a leading spacer). The spacer moved to the END of the row so
+               the two right-hand actions stay adjacent while the row still fills; the
+               row-1 controls were slimmed in studio.css to make them fit on one line. -->
+          <span class="ai-gen-row-actions">
+            <button class="btn-primary" id="publishBtn" type="button"><i class="fas fa-rocket"></i> Publish</button>
+            <!-- Owner 2026-10-10: "move import and save button to the right of the publish button." -->
+            <button class="btn-secondary" id="importBtn" type="button"><i class="fas fa-upload"></i> Import</button>
+            <!-- Owner 2026-10-11: "Import button should accept images." A small
+                 image|video choice; each routes through the ONE pendingClipJob
+                 dispatch. An image lands on the real image track (no fake landing). -->
+            <div class="import-choice" id="importChoice" role="menu" aria-label="Import media type" hidden>
+              <button type="button" role="menuitem" data-import-kind="image"><i class="fas fa-image" aria-hidden="true"></i> Image</button>
+              <button type="button" role="menuitem" data-import-kind="video"><i class="fas fa-video" aria-hidden="true"></i> Video</button>
+            </div>
+            <button class="btn-outline" id="saveBtn" type="button"><i class="fas fa-save"></i> Save</button>
+          </span>
+
+          <span class="ai-gen-row-gap" aria-hidden="true"></span>
+        </div>
+        <!-- Row 2: the model/cost/length selections. (Generate was the last child here
+             until 2026-09-23 04:46, when the owner moved it up beside the describe box.) -->
+        <!-- Row 2's controls (Model / Media / Type of video / Length) moved to the rail
+             beside the video viewer (owner 2026-10-10). Empty row kept as an anchor. -->
+        <div class="ai-gen-row ai-gen-row-2" id="aiGenRow2"></div>
+        <div class="ai-gen-row ai-gen-row-3" id="aiImageRow" hidden>
+          <span class="ai-gen-pill ai-gen-pill-field"><i class="fas fa-image"></i> Cartoon style</span>
+          <select id="aiImageStyle" class="ai-gen-select">
+            <!-- Replaced at runtime from /api/ai/image-models; no baked-in list. -->
+          </select>
+          <span class="ai-gen-pill ai-gen-pill-field"><i class="fas fa-crop-simple"></i> Shape</span>
+          <select id="aiImageSize" class="ai-gen-select">
+            <option value="1:1">Square (1:1)</option>
+            <option value="9:16" selected>Portrait (9:16)</option>
+            <option value="16:9">Landscape (16:9)</option>
+            <option value="21:9">Wide (21:9)</option>
+          </select>
+          <span class="ai-gen-pill ai-gen-pill-field"><i class="fas fa-maximize"></i> Quality</span>
+          <select id="aiImageResolution" class="ai-gen-select">
+            <option value="1K" selected>1K</option>
+            <option value="2K">2K</option>
+            <option value="4K">4K</option>
+          </select>
+          <span class="ai-gen-pill ai-gen-model-cost"><i class="fas fa-coins"></i> <span id="aiImageCost">—</span></span>
+          <button class="btn-primary" id="aiImageBtn" type="button">
+            <i class="fas fa-wand-magic-sparkles"></i> Generate image
+          </button>
+          <!-- Locked character reference URLs (the series anchor). Populated by C
+               from "Set as character reference"; sent as image_urls to /edit. -->
+          <div class="ai-image-refs" id="aiImageRefs" hidden></div>
+        </div>
+        <div class="ai-gen-result" id="aiImageResult" hidden></div>
+        <div class="ai-gen-progress" id="aiGenProgress" hidden>
+          <div class="ai-gen-bar"><div class="ai-gen-bar-fill" id="aiGenBarFill"></div></div>
+          <p class="ai-gen-status" id="aiGenStatus" role="status" aria-live="polite"></p>
+          <p class="ai-gen-hint" id="aiGenHint"></p>
+          <button class="btn-outline" id="aiGenStopBtn" type="button">Stop waiting</button>
+        </div>
+        <div class="ai-gen-result" id="aiGenResult" hidden></div>
+      </div>
+
+      <div class="studio-workspace studio-workspace--split">
+        <!-- Owner 2026-09-22: "there are 5 tools to the right of the video, move any
+             3 of the tools to the left of the video screen."
+
+             The rail is now split around the video: THREE groups (Cut & Trim,
+             Audio, Text on video) sit to its left and TWO (AI Tools, Upload) stay
+             on its right, so the editor reads as [tools][video][tools] instead of
+             pushing five boxes down one side. The split is markup-level (not
+             CSS `order`) because studio.js appends its inline confirm/prompt boxes
+             to `.editing-tools` and scrolls them into view - the group the user was
+             working in stays adjacent to the video either way. -->
+        <div class="editing-tools editing-tools--left">
+          <div class="tool-group" data-tool-group="cut">
+            <!-- Owner 2026-10-04 (Iris-relayed): "CUT AND TRIM BOX - MOVE THE 4
+                 BUTTONS TO THE RIGHT OF THE CUT AND TRIM WORDS." The heading and the
+                 four pills share one `.tool-head` row, heading left, buttons right
+                 (wrapping below only if the rail is too narrow). -->
+            <div class="tool-head">
+              <h4><i class="fas fa-cut"></i> Cut & Trim</h4>
+              <div class="tool-buttons">
+                <button class="tool-btn" type="button" data-tool="Split"><i class="fas fa-scissors"></i> Split</button>
+                <button class="tool-btn" type="button" data-tool="Delete"><i class="fas fa-trash"></i> Delete</button>
+                <button class="tool-btn" type="button" data-tool="Trim"><i class="fas fa-arrows-alt-h"></i> Trim</button>
+                <button class="tool-btn" type="button" data-tool="Undo"><i class="fas fa-undo"></i> Undo</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="tool-group" data-tool-group="audio">
+            <!-- Owner 2026-10-04 (Iris-relayed): "AUDIO BOX, MOVE 4 BUTTONS TO THE
+                 RIGHT OF THE AUDIO WORD." Heading + the four pills share one
+                 `.tool-head` row, heading left, buttons right. -->
+            <div class="tool-head">
+              <!-- Owner 2026-10-10: removed the Audio heading icon symbol (the music-note
+                   mark in front of "Audio"). The word Audio stays; the Library button's
+                   and the Music-library heading's icons are untouched. -->
+              <h4>Audio</h4>
+              <div class="tool-buttons">
+                <button class="tool-btn" type="button" data-tool="Upload audio"><i class="fas fa-upload"></i> Upload</button>
+                <button class="tool-btn" type="button" data-tool="Music library"><i class="fas fa-music"></i> Library</button>
+                <button class="tool-btn" type="button" data-tool="AI generate audio"><i class="fas fa-robot"></i> AI Generate</button>
+                <button class="tool-btn" type="button" data-tool="Voiceover"><i class="fas fa-microphone"></i> Voiceover</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Owner 2026-10-04: "when you hit audio -> library, the library appear
+               towards the bottom not underneath the audio section." The Music
+               library box now lives DIRECTLY under the Audio group, so its Library
+               button reveals the panel in place rather than at the foot of the rail.
+               Only its SEARCH ROW is inline; everything below the search box sits in
+               `.music-lib-pop`, an overlay, so arriving results cannot shove the rail. -->
+          <div class="tool-group tool-group--nav music-lib" id="musicLibBox">
+            <h4>Music library</h4>
+            <div class="music-lib-search">
+              <input type="search" id="musicLibQuery" placeholder="Search music…"
+                     aria-label="Search the music library">
+              <button class="tool-btn" type="button" id="musicLibGo"><i class="fas fa-magnifying-glass"></i> Search</button>
+            </div>
+            <div class="music-lib-pop" id="musicLibPop">
+              <div class="tool-buttons music-lib-filters" id="musicLibFilters">
+                <button class="tool-btn is-active" type="button" data-music-source="all"><i class="fas fa-layer-group"></i> All</button>
+                <button class="tool-btn" type="button" data-music-source="archive"><i class="fas fa-clock-rotate-left"></i> Oldies</button>
+                <button class="tool-btn" type="button" data-music-source="commons"><i class="fas fa-globe"></i> Modern</button>
+              </div>
+              <p class="text-overlay-note music-lib-licences">
+                Only music we can licence for you: CC BY, CC0 and public domain. ShareAlike,
+                NonCommercial and NoDerivatives tracks are filtered out. Credit the creator
+                when you publish — it is shown on each track.
+              </p>
+              <ul class="music-lib-results" id="musicLibResults">
+                <li class="music-lib-empty">Search for music to add to your audio track.</li>
+              </ul>
+              <div class="tool-buttons">
+                <button class="tool-btn" type="button" id="musicLibClose"><i class="fas fa-xmark"></i> Close</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="tool-group" data-tool-group="text">
+            <!-- Owner 2026-10-04 (Iris-relayed): "TEXT ON VIDEO BOX, MOVE ADD TEXT AND
+                 AUTO CAPTIONS TO THE RIGHT OF THE WORDS TEXT ON VIDEO." Heading + the
+                 two pills share one `.tool-head` row, heading left, buttons right. -->
+            <div class="tool-head">
+              <h4><i class="fas fa-font"></i> Text on video</h4>
+              <div class="tool-buttons">
+                <button class="tool-btn" type="button" id="addTextBtn"><i class="fas fa-font"></i> Add text</button>
+                <button class="tool-btn" type="button" data-tool="Auto captions"><i class="fas fa-closed-captioning"></i> Auto Captions</button>
+              </div>
+            </div>
+            <!-- Owner 2026-09-23, twice: "text on video - need tab for type of text"
+                 then "the text on video tools do not have a text selector tab to show
+                 the different types to select from."
+
+                 THE FIRST FIX MISSED THE POINT. It shipped a DROPDOWN holding
+                 the same five types - so the types existed but were INVISIBLE until the
+                 control was opened. "Show the different types" asks to SEE them, which a
+                 closed dropdown cannot do. This is a TAB ROW: every type is on screen,
+                 and the selected one is visibly selected.
+
+                 `Type of text` still chooses the STYLE (size and where it sits), because
+                 that is what actually changes on the video - studio.js passes the chosen
+                 font_size/position to the render, so the choice is real rather than a
+                 label that saves nothing.
+
+                 The value lives in a hidden input that KEEPS the id `textOverlayType`, so
+                 `studio.js currentTextType()` reads exactly what it read before: the tabs
+                 are a new VIEW over the same value, not a second source of truth. -->
+            <div class="text-overlay-controls">
+              <div class="text-type-tabs" role="radiogroup" aria-label="Type of text">
+                <button class="text-type-tab is-active" type="button" role="radio"
+                        aria-checked="true" tabindex="0" data-text-type="caption">Caption</button>
+                <button class="text-type-tab" type="button" role="radio"
+                        aria-checked="false" tabindex="-1" data-text-type="title">Title</button>
+                <button class="text-type-tab" type="button" role="radio"
+                        aria-checked="false" tabindex="-1" data-text-type="subtitle">Subtitle</button>
+                <button class="text-type-tab" type="button" role="radio"
+                        aria-checked="false" tabindex="-1" data-text-type="lower-third">Lower third</button>
+                <button class="text-type-tab" type="button" role="radio"
+                        aria-checked="false" tabindex="-1" data-text-type="callout">Callout</button>
+              </div>
+              <input type="hidden" id="textOverlayType" value="caption">
+              <input id="textOverlayInput" type="text" maxlength="200" placeholder="Text to put on the video">
+              <select id="textOverlayPosition" aria-label="Where the text sits">
+                <option value="bottom">Bottom</option>
+                <option value="middle">Middle</option>
+                <option value="top">Top</option>
+              </select>
+              <!-- Owner 2026-09-25: "add font sizes and color selection in the text on
+                   video box." "Auto size" keeps the existing behaviour (the Type of
+                   text tab chooses the size), and picking a size overrides it. The
+                   values are the real `font_size` values the renderer takes, so what
+                   is chosen here is what ffmpeg burns in. The colour picker sends
+                   #RRGGBB, which is the form the overlay engine accepts. -->
+              <select id="textOverlaySize" aria-label="Text size">
+                <option value="" selected>Auto size</option>
+                <option value="32">Small</option>
+                <option value="44">Medium</option>
+                <option value="60">Large</option>
+                <option value="80">Extra large</option>
+              </select>
+              <input type="color" id="textOverlayColor" value="#ffffff"
+                     aria-label="Text colour" title="Text colour">
+              <!-- Owner 2026-09-25: "text on video need a box of a list of fonts to
+                   select." Populated from GET /api/video/fonts so the list can only
+                   contain faces the renderer can actually find on this host; a list
+                   written into the page would drift from what is installed. -->
+              <select id="textOverlayFont" aria-label="Font">
+                <option value="">Loading fonts&hellip;</option>
+              </select>
+            </div>
+            <p class="text-overlay-note" id="textOverlayNote">Burns the words into the video and returns a new clip you can play and add to the timeline.</p>
+          </div>
+        </div>
+
+        <div class="video-preview">
+          <div class="preview-container">
+            <div class="preview-stage">
+              <!-- Owner 2026-09-29 item 6 (video slow to load): `preload="metadata"`
+                   made the browser issue a Range request for the moov atom immediately,
+                   competing with the first frame. `preload="none"` means nothing is
+                   fetched until the src is set and playback/first paint needs it; the
+                   Studio sets src explicitly for every load (studio.js loadPreviewMedia),
+                   so this loses nothing and stops the eager fetch. `preload="metadata"`
+                   is still correct for the gallery tiles that DO want a skeleton. -->
+              <video class="preview-video" id="previewVideo" controls playsinline preload="none"></video>
+              <!-- Owner 2026-09-25: "all scores shall be marked on the upper right hand of
+                   the video when the video is in the creative studio only and not when it
+                   leaves the studio." This is a DOM overlay, never burned into the
+                   pixels, so the score cannot travel with the file. studio.js fills it
+                   from POST /api/video/score and hides it when no score is available. -->
+              <div class="studio-score-badge" id="studioScoreBadge" hidden
+                   role="status" aria-live="polite" aria-label="Video quality score">
+                <span class="studio-score-chip">
+                  <span id="studioScoreValue">—</span><span class="studio-score-of">/100</span>
+                </span>
+                <div class="studio-score-axes" id="studioScoreAxes"></div>
+                <span class="studio-score-note">Studio only — not in your file</span>
+              </div>
+              <div class="preview-overlay" id="previewOverlay" hidden>
+                <button class="play-btn" id="playBtn" type="button" aria-label="Play preview"><i class="fas fa-play"></i></button>
+              </div>
+              <!-- Owner 2026-09-29: "the centre play circle must hide while media plays."
+                   The overlay above is the centred play control; it is hidden whenever a
+                   video or image is showing (studio.js #8 is the single writer of its
+                   `hidden` state). This chip is the honest placeholder shown WHILE a
+                   video is still loading, so removing the overlay does not leave the
+                   stage looking dead. It is hidden the moment the media paints. -->
+              <div class="preview-loading" id="previewLoading" hidden role="status" aria-live="polite">
+                <span class="preview-loading-spinner" aria-hidden="true"></span>
+                <span>Loading video…</span>
+              </div>
+              <div class="preview-thumbnail" role="img" aria-label="Video preview"></div>
+            </div>
+            <div class="preview-timeline">
+              <input type="range" id="timelineScrub" class="timeline-slider" min="0" max="100" step="0.1" value="0" disabled aria-label="Timeline position">
+              <div class="timeline-bar" id="timelineBar">
+                <div class="timeline-progress" id="timelineProgress" style="width:0%;"></div>
+                <div class="playhead" id="playhead" style="left:0%;"></div>
+                <!-- Owner 2026-10-11: hovering the bar shows the frame at that time
+                     (the time-rail-thumbnails pattern). Filled client-side from the
+                     same sequence the timeline draws; no server render. Hidden until
+                     a frame is available, so it never fakes one. -->
+                <div class="timeline-hover" id="timelineHover" hidden aria-hidden="true">
+                  <img class="timeline-hover-img" id="timelineHoverImg" alt="" hidden>
+                  <span class="timeline-hover-time" id="timelineHoverTime">0:00</span>
+                </div>
+                <!-- Owner 2026-09-22: "timelines need to have time marks on the bar."
+                     The DEMO has carried this tick layer since then; the real Studio's
+                     bar was left with none, so the scale existed in the lanes but not
+                     on the bar above them. Filled by studio.js from the real duration. -->
+                <div class="bar-ticks" id="barTicks" aria-hidden="true"></div>
+              </div>
+              <!-- The ruler is EMPTY until a clip is loaded. These labels used to be
+                   baked in as 00:00-03:00 (with the bar painted at 35%), so an empty
+                   studio showed a duration the project did not have. studio.js fills
+                   them from the real duration and unhides the row once one exists. -->
+              <div class="timeline-time" id="timelineTime" hidden>
+                <span>--:--</span>
+                <span>--:--</span>
+                <span>--:--</span>
+                <span>--:--</span>
+                <span>--:--</span>
+              </div>
+            </div>
+            <div class="preview-controls">
+              <button type="button" id="backBtn" aria-label="Rewind"><i class="fas fa-backward"></i></button>
+              <button type="button" id="togglePlayBtn" aria-label="Play"><i class="fas fa-play"></i></button>
+              <button type="button" id="fwdBtn" aria-label="Forward"><i class="fas fa-forward"></i></button>
+              <button type="button" id="muteBtn" aria-label="Mute"><i class="fas fa-volume-up"></i></button>
+              <!-- Owner 2026-09-25: "video controls should have a volume bar." The mute
+                   button could only do all-or-nothing, so a clip could not be turned
+                   down. Bound to the preview video's own volume by studio.js, so the
+                   position shown IS the level being played. -->
+              <input type="range" id="volumeSlider" class="preview-volume"
+                     min="0" max="1" step="0.05" value="1"
+                     aria-label="Volume level" title="Volume">
+              <button type="button" id="expandBtn" aria-label="Fullscreen"><i class="fas fa-expand"></i></button>
+              <!-- Owner 2026-10-04: "we need a button on video screen so user can add
+                   to timeline or draft." A generated render auto-adds itself, but a
+                   user browsing the gallery or uploading their own clip had no visible
+                   control. Both actions now live on the video screen itself. -->
+              <button type="button" id="addToTimelineBtn" class="screen-action" disabled
+                      title="Add this clip to the project timeline">
+                <i class="fas fa-plus"></i> Add to timeline
+              </button>
+              <!-- Owner 2026-10-11: a dedicated one-click trip from the viewer to the
+                   Preview panel (adds the viewer's clip to the timeline, so it then shows
+                   in the Preview list). Same action as Add to timeline, clearer name. -->
+              <button type="button" id="sendToPreviewBtn" class="screen-action" disabled
+                      title="Send this clip to the Preview panel">
+                <i class="fas fa-photo-film"></i> Send to preview
+              </button>
+              <button type="button" id="saveDraftBtn" class="screen-action" disabled
+                      title="Save this clip's project as a draft">
+                <i class="fas fa-floppy-disk"></i> Save as draft
+              </button>
+              <!-- Owner 2026-10-04: "wire a Render / Export this timeline button right
+                   there on the video screen, so you can turn the sequence into one
+                   downloadable file without hunting for it." The backend already
+                   concatenates the timeline (POST /api/video/export); this is the
+                   missing front-end control. Enabled once the project has clips. -->
+              <button type="button" id="exportBtn" class="screen-action" disabled
+                      title="Render the whole timeline into one downloadable file">
+                <i class="fas fa-clapperboard"></i> Render timeline
+              </button>
+              <a id="exportLink" class="screen-action export-link" hidden target="_blank"
+                 rel="noopener" title="Open the rendered file in a new tab">
+                <i class="fas fa-download"></i> Open render
+              </a>
+              <span class="preview-time" id="previewTime">--:-- / --:--</span>
+              <!-- Owner 2026-09-25: "the bottom of the video screen shall be 2
+                   revert buttons, back and forward." These step the PROJECT's edit
+                   history (Undo / Redo), which is a different thing from the
+                   Rewind/Forward buttons above them that scrub the playhead - so
+                   they are labelled and iconed differently on purpose. studio.js
+                   disables each one when that direction has nothing to step to. -->
+              <button type="button" id="historyBackBtn" class="history-btn"
+                      aria-label="Back — undo the last edit" title="Undo the last edit">
+                <i class="fas fa-rotate-left"></i> Back
+              </button>
+              <button type="button" id="historyFwdBtn" class="history-btn"
+                      aria-label="Forward — redo the last undone edit" title="Redo the last undone edit">
+                Forward <i class="fas fa-rotate-right"></i>
+              </button>
+              <!-- Owner 2026-09-30: "the 3 dots to the right of the video, add rename
+                   link, so user can rename." A kebab on the viewer; Rename opens the
+                   shared name popup for the CURRENT project, so it saves through the
+                   same PATCH path as the project-card Rename. -->
+              <div class="preview-menu">
+                <button type="button" id="previewMenuBtn" class="history-btn preview-menu-btn"
+                        aria-haspopup="true" aria-expanded="false" aria-label="More options"
+                        title="More options"><i class="fas fa-ellipsis-vertical"></i></button>
+                <div class="preview-menu-panel" id="previewMenuPanel" role="menu" hidden>
+                  <button type="button" id="previewRenameBtn" role="menuitem">
+                    <i class="fas fa-pen"></i> Rename
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="editing-tools editing-tools--right">
+          <!-- Owner 2026-10-10: Model / Media / Type-of-video / Length controls moved OUT of
+               the generator into this rail, right of the video viewer. Stacked as label+select
+               rows (the rail is narrower than the generator row). Ids unchanged, so studio.js
+               wiring (#aiModel/#aiMediaMode/#aiVideoType/#aiFrames/#aiModelInfoBtn/#modelOverlay)
+               is untouched. -->
+          <div class="ai-gen-select-box ai-gen-controls" id="aiGenSelectionBox">
+            <div class="ai-gen-control">
+              <button type="button" class="ai-gen-pill ai-gen-pill-field ai-gen-pill-btn"
+                      id="aiModelInfoBtn" aria-expanded="false"
+                      title="What you get for the tokens, and how the models differ">
+                <i class="fas fa-robot"></i> Model <i class="fas fa-circle-info"></i>
+              </button>
+              <select id="aiModel" class="ai-gen-select"></select>
+            </div>
+            <div class="ai-gen-control-row">
+              <div class="ai-gen-control">
+                <span class="ai-gen-pill ai-gen-pill-field"><i class="fas fa-photo-film"></i> Media</span>
+                <select id="aiMediaMode" class="ai-gen-select">
+                  <option value="video" selected>Video</option>
+                  <option value="image">Image</option>
+                </select>
+              </div>
+              <div class="ai-gen-control">
+                <span class="ai-gen-pill ai-gen-pill-field"><i class="fas fa-clapperboard"></i> Type of video</span>
+                <select id="aiVideoType" class="ai-gen-select">
+                  <option value="cinematic" selected>Cinematic</option>
+                  <option value="product">Product ad</option>
+                  <option value="talking-head">Talking head</option>
+                  <option value="b-roll">B-roll</option>
+                  <option value="social-short">Social short</option>
+                </select>
+              </div>
+            </div>
+            <div class="ai-gen-control">
+              <span class="ai-gen-pill ai-gen-pill-field"><i class="fas fa-clock"></i> Length</span>
+              <select id="aiFrames" class="ai-gen-select">
+                <option value="72">~3 seconds</option>
+                <option value="120">5 seconds</option>
+                <option value="168" selected>~7 seconds</option>
+              </select>
+            </div>
+          </div>
+          <!-- Owner 2026-10-10: the Balance box + "Buy more tokens now" sit OUTSIDE the
+               Model control box, directly UNDERNEATH it. Owner 2026-10-10 (later):
+               "move schedule and open schedule to where the balance 456 tokens currently
+               is. the balance 456 tokens should be inside the buy more tokens now." So the
+               standalone Balance box is GONE - its number now rides inside the Buy-more
+               button (#aiGenBuyMoreBalance) - and the Schedule box (with its "Open
+               Schedule" link, moved out of the header) takes the slot it held. -->
+          <div class="ai-gen-balance-row">
+          <div class="tool-group tool-group--nav" id="bannerSchedule">
+            <h4><i class="fas fa-calendar-alt"></i> Schedule</h4>
+            <p class="tool-group-note">Auto-post at peak times.</p>
+            <div class="tool-buttons">
+              <a class="tool-link" href="growth-tools.html"><i class="fas fa-calendar-alt"></i> Open Schedule</a>
+            </div>
+          </div>
+          <!-- Owner 2026-09-23 (03:52): "the 4 token boxes at top shuld go away and
+          there should be one box that says buy more tokens now. and the link
+          will scroll to the section token below."
+
+          The four buy chips are gone. One box replaces them - and it is a real
+          BUTTON, deliberately NOT a `.btn-package`: the pricing handler in
+          studio.js binds every `.btn-package` and redirects it to the storefront,
+          which would hijack this box. studio.js binds #aiGenBuyMore to scroll
+          down to #tokenPackages instead, where the four real packs live. -->
+          <button class="btn-outline ai-gen-buy-more" id="aiGenBuyMore" type="button">
+          <i class="fas fa-coins"></i> Buy more tokens now
+          <!-- Owner 2026-10-10: "add the balance 456 tokens to the buy more tokens
+               now." The live balance (from /api/auth/me, written by studio.js
+               updateTokenDisplay) is repeated on this box so the buy decision is made
+               against the real number, not a price list. -->
+          <span class="ai-gen-buy-more-balance">· <strong id="aiGenBuyMoreBalance">—</strong> tokens</span>
+          </button>
+          </div>
+          <!-- Owner 2026-10-10: AI Tools moved OUT of the sidebar into this rail,
+               directly under the model box (was the sidebar's expandable group).
+               Same ids, so studio.js/studio-demo.js wiring is unchanged. -->
+          <div class="tool-group ai-tools-rail" id="aiToolsRail">
+            <button type="button" class="ai-tools-bar" id="aiToolsBar"
+                    aria-haspopup="dialog" aria-controls="aiToolsPanelItem" aria-expanded="false">
+              <i class="fas fa-robot"></i> <span>AI Tools</span>
+              <span class="ai-tools-bar-note">Use AI to enhance your video</span>
+              <i class="fas fa-chevron-right ai-tools-bar-caret" aria-hidden="true"></i>
+            </button>
+          </div>
+          <div class="model-inline" id="modelOverlay" hidden>
+            <div class="model-inline-head">
+              <h3 id="modelOverlayTitle"><i class="fas fa-robot"></i> What you’re paying for</h3>
+              <button type="button" class="model-inline-close" id="modelOverlayClose"
+                      aria-label="Close"><i class="fas fa-xmark"></i></button>
+            </div>
+            <p class="model-overlay-lede">
+              Every model is charged in tokens. Prices and token rates below are read from the
+              server, so they match what you will actually be billed.
+            </p>
+            <div class="model-overlay-list" id="modelOverlayList"></div>
+            <p class="model-overlay-foot" id="modelOverlayFoot"></p>
+          </div>
+
+        </div>
+
+        <div class="tl-preview-split">
+        <div class="project-timeline">
+          <div class="timeline-header">
+            <h4><i class="fas fa-layer-group"></i> Timeline</h4>
+            <!-- Owner 2026-10-04: "when the user moves the cursor to a spot on the
+                 timeline, the user have the option to click play at the timeline." -->
+            <button type="button" id="playFromCursorBtn" class="timeline-play-btn"
+                    title="Play from the cursor">
+              <i class="fas fa-play"></i> Play from cursor
+            </button>
+            <!-- Owner 2026-10-11 (Kimu model): a LABELED timeline preview — one
+                 explicit action that plays the whole composed sequence from the top,
+                 instantly, with no render. Distinct from the implicit press-play on a
+                 clip: this is "preview my timeline", not "play this shot". -->
+            <button type="button" id="previewTimelineBtn" class="timeline-play-btn timeline-preview-btn"
+                    title="Preview the whole timeline (instant, no render)">
+              <i class="fas fa-photo-film"></i> Preview timeline
+            </button>
+            <div class="timeline-zoom">
+              <button type="button" id="zoomOutBtn" aria-label="Zoom out"><i class="fas fa-search-minus"></i></button>
+              <button type="button" id="zoomInBtn" aria-label="Zoom in"><i class="fas fa-search-plus"></i></button>
+            </div>
+          </div>
+          <div class="timeline-tracks" id="timelineTracks">
+            <!-- Owner 2026-09-20: "display timeline slider bars... colors blue orange
+                 green purple" + "add a timeline above the bars with | marks indicating
+                 where the timeline bar shows user when to start and stop the action of
+                 the 4 items being edited (video, audio, images, text)... the | marks on
+                 the timeline bars should match the timeline above".
+
+                 One shared scale solves the "match" requirement structurally: the ruler
+                 row and all four lanes live in the SAME `.timeline-inner` element, so a
+                 position that is N% along the ruler is also N% along every lane. A
+                 per-lane scale could not be marked correctly. studio.js positions both
+                 the clips and the `|` marks from one set of boundaries. -->
+            <div class="timeline-scroll">
+              <div class="timeline-inner" id="timelineInner">
+                <div class="timeline-cursor" id="timelineCursor" title="Drag to move the cursor"></div>
+                <div class="track track-ruler" data-track="time">
+                  <span class="track-label">Time<span class="lane-time" id="timeLaneTime">0:00</span></span>
+                  <div class="timeline-ruler" id="timelineRuler" aria-hidden="true"></div>
+                </div>
+                <!--
+                  Each lane carries its own time readout (owner 2026-09-22: "add
+                  a corresponding time on all 5 timelines, so if audio is
+                  supposed to overlap the video, the user will be able to dial in
+                  the time with the different color bars"). The readout is
+                  coloured from the same `--lane` custom property the bar uses, so
+                  a time can never be read against the wrong colour. studio.js
+                  fills the value from the real clip positions.
+                -->
+                <div class="track" data-track="video">
+                  <span class="track-label">Video<span class="lane-time" id="videoLaneTime">0:00</span></span>
+                  <div class="timeline-lane" data-track="video">
+                    <div class="track-row" id="videoTrack" data-track="video"></div>
+                    <div class="lane-ruler" id="videoLaneRuler" aria-hidden="true"></div>
+                  </div>
+                </div>
+                <div class="track" data-track="audio">
+                  <span class="track-label">Audio<span class="lane-time" id="audioLaneTime">0:00</span></span>
+                  <div class="timeline-lane" data-track="audio">
+                    <div class="track-row" id="audioTrack" data-track="audio"></div>
+                    <div class="lane-ruler" id="audioLaneRuler" aria-hidden="true"></div>
+                  </div>
+                </div>
+                <div class="track" data-track="image">
+                  <span class="track-label">Images<span class="lane-time" id="imageLaneTime">0:00</span></span>
+                  <div class="timeline-lane" data-track="image">
+                    <div class="track-row" id="imageTrack" data-track="image"></div>
+                    <div class="lane-ruler" id="imageLaneRuler" aria-hidden="true"></div>
+                  </div>
+                </div>
+                <div class="track" data-track="text">
+                  <span class="track-label">Text<span class="lane-time" id="textLaneTime">0:00</span></span>
+                  <div class="timeline-lane" data-track="text">
+                    <div class="track-row" id="textTrack" data-track="text"></div>
+                    <div class="lane-ruler" id="textLaneRuler" aria-hidden="true"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <!-- Owner 2026-09-22: the ruler and the four lane outlines now paint before
+               any media exists, at a DEFAULT scale. This sentence is what makes that
+               honest - it says the scale is a stand-in and that the bars snap to the
+               real length as soon as a clip exists. -->
+          <p class="timeline-empty" id="timelineEmpty">No clips yet — the timeline is showing a <strong>default 10-second scale</strong> so you can see the lanes. Generate a video above or add stock media, and the bars will switch to your video's real length.</p>
+          <p class="timeline-meta" id="timelineMeta"></p>
+        </div>
+
+        <!-- Owner 2026-10-11: a DRAGGABLE divider so the user can give more room to the
+             timeline or the preview, and a swap control to move either side left/right.
+             Choice is saved per user (localStorage). -->
+        <div class="tl-splitter" id="tlSplitter" role="separator" aria-orientation="vertical"
+             tabindex="0" aria-label="Drag to resize the timeline and preview"></div>
+
+        <!-- Owner 2026-10-11: PREVIEW — the RIGHT HALF of the timeline row (half the width
+             to the timeline, half to preview). One explicit "Preview timeline" action
+             (Kimu model: instant, no render); preview != export. It drives the ONE existing
+             sequence engine, so preview and export can never disagree (no second path). -->
+        <aside class="preview-panel" id="previewPanel" aria-label="Preview">
+          <div class="preview-panel-head">
+            <h4><i class="fas fa-photo-film"></i> Preview</h4>
+            <span class="preview-panel-controls">
+              <span class="preview-panel-note">Instant &middot; no render &middot; preview &ne; export</span>
+              <button type="button" class="preview-swap-btn" id="tlSwapBtn" title="Move the preview to the other side">
+                <i class="fas fa-right-left"></i> Swap side
+              </button>
+            </span>
+          </div>
+          <div class="preview-panel-stage" id="previewPanelStage">
+            <p class="pv-clips-hint">Your clips — <strong>click</strong> one to open it in the viewer, or <strong>drag</strong> it up to the viewer to edit.</p>
+            <ul class="pv-clip-list" id="previewPanelClips"></ul>
+          </div>
+          <div class="preview-panel-actions">
+            <button type="button" class="timeline-play-btn timeline-preview-btn" id="previewTimelinePanelBtn"
+                    title="Preview the whole timeline (instant, no render)">
+              <i class="fas fa-play"></i> Preview timeline
+            </button>
+            <span class="preview-panel-hint">Filmstrip thumbnails sit on the lanes; hover the scrub bar for a frame.</span>
+          </div>
+        </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         "Made with the studio" — real draft showcase.
+         Owner 2026-10-04 (Iris-relayed): "PLACE OUR VIDEO DRAFTS IN THE GALLERY
+         FOR USERS CAN SEE WHAT CAN BE MADE WITH OUR STUDIO." These are the three
+         cut drafts the team rendered with the SAME engine the studio runs; the
+         assets are served from /studio-ads/ (root-relative, so this same block
+         works from the demo page too). No new renders — existing assets only.
+         Clicking a card plays it full-screen with sound (an inline <video>,
+         never a download).
+         ============================================================ -->
+    <section class="draft-strip" id="draftStrip">
+      <div class="draft-strip-header">
+        <h2><i class="fas fa-clapperboard"></i> Made with the studio</h2>
+      </div>
+      <div class="draft-strip-row">
+        <div class="draft-card" role="button" tabindex="0" data-draft-video="/studio-ads/studio-james-web.mp4"
+                data-draft-title="No camera, no crew, no budget" data-draft-meta="29s · vertical · made with NIBVOK">
+          <span class="draft-card-tile">
+            <img src="/studio-ads/draft-james-poster.jpg" alt="Draft ad — a presenter walks from the studio to a neon city" loading="lazy" decoding="async">
+            <span class="draft-card-play"><i class="fas fa-play"></i></span>
+          </span>
+          <span class="draft-card-info">
+            <span class="draft-card-title">No camera, no crew</span>
+            <span class="draft-card-meta">29s · made with NIBVOK</span>
+          </span>
+          <button type="button" class="draft-card-use" data-use-video="/studio-ads/studio-james-web.mp4"><i class="fas fa-tv"></i> Send to viewer</button>
+        </div>
+        <div class="draft-card" role="button" tabindex="0" data-draft-video="/studio-ads/studio-crystal-web.mp4"
+                data-draft-title="That crane shot, the sunset" data-draft-meta="24s · vertical · made with NIBVOK">
+          <span class="draft-card-tile">
+            <img src="/studio-ads/draft-crystal-poster.jpg" alt="Draft ad — a wound-first story about a costly crane shot" loading="lazy" decoding="async">
+            <span class="draft-card-play"><i class="fas fa-play"></i></span>
+          </span>
+          <span class="draft-card-info">
+            <span class="draft-card-title">The $2k crane shot</span>
+            <span class="draft-card-meta">24s · made with NIBVOK</span>
+          </span>
+          <button type="button" class="draft-card-use" data-use-video="/studio-ads/studio-crystal-web.mp4"><i class="fas fa-tv"></i> Send to viewer</button>
+        </div>
+        <div class="draft-card" role="button" tabindex="0" data-draft-video="/studio-ads/studio-ryder-web.mp4"
+                data-draft-title="Still, then motion, then the cut" data-draft-meta="24s · vertical · made with NIBVOK">
+          <span class="draft-card-tile">
+            <img src="/studio-ads/draft-ryder-poster.jpg" alt="Draft ad — the build claim: still, then motion, then the cut" loading="lazy" decoding="async">
+            <span class="draft-card-play"><i class="fas fa-play"></i></span>
+          </span>
+          <span class="draft-card-info">
+            <span class="draft-card-title">Still → motion → cut</span>
+            <span class="draft-card-meta">24s · made with NIBVOK</span>
+          </span>
+          <button type="button" class="draft-card-use" data-use-video="/studio-ads/studio-ryder-web.mp4"><i class="fas fa-tv"></i> Send to viewer</button>
+        </div>
+      </div>
+      <p class="draft-strip-note">Real drafts, rendered with the same engine this studio runs.</p>
+    </section>
+
+    <section class="gallery-strip" id="galleryStrip">
+      <div class="gallery-strip-header">
+        <h2><i class="fas fa-images"></i> Stock library</h2>
+        <a class="gallery-link" href="#" data-view="gallery">Open gallery</a>
+      </div>
+      <div class="gallery-strip-row" id="galleryStripRow">
+        <p class="gallery-strip-empty">Loading photos…</p>
+      </div>
+    </section>
+
+    <div class="draft-modal" id="draftModal" hidden role="dialog" aria-modal="true" aria-label="Draft preview">
+      <div class="draft-modal-card">
+        <button type="button" class="draft-modal-close" id="draftModalClose" aria-label="Close"><i class="fas fa-xmark"></i></button>
+        <video id="draftModalVideo" controls playsinline preload="metadata"></video>
+        <p class="draft-modal-caption"><b id="draftModalTitle"></b><span id="draftModalMeta"></span></p>
+      </div>
+    </div>
+    <script>
+      (function () {
+        var modal = document.getElementById('draftModal');
+        if (!modal) return;
+        var video = document.getElementById('draftModalVideo');
+        var titleEl = document.getElementById('draftModalTitle');
+        var metaEl = document.getElementById('draftModalMeta');
+        var closeBtn = document.getElementById('draftModalClose');
+        function open(card) {
+          var src = card.getAttribute('data-draft-video');
+          if (!src || !video) return;
+          video.src = src;
+          if (titleEl) titleEl.textContent = card.getAttribute('data-draft-title') || '';
+          if (metaEl) metaEl.textContent = card.getAttribute('data-draft-meta') ? ' · ' + card.getAttribute('data-draft-meta') : '';
+          modal.hidden = false;
+          var p = video.play(); if (p && p.catch) p.catch(function () {});
+          if (closeBtn) closeBtn.focus();
+        }
+        function close() {
+          modal.hidden = true;
+          if (video) { video.pause(); video.removeAttribute('src'); video.load(); }
+        }
+        document.querySelectorAll('.draft-card').forEach(function (card) {
+          card.addEventListener('click', function () { open(card); });
+          // The card is a div[role=button] now (so the Send to viewer button can nest),
+          // so re-add the native keyboard activation.
+          card.addEventListener('keydown', function (e) {
+            if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(card); }
+          });
+        });
+        // Owner 2026-10-11: "these videos shall have the option to go to viewer as well."
+        document.querySelectorAll('.draft-card-use').forEach(function (btn) {
+          btn.addEventListener('click', function (e) {
+            e.stopPropagation();
+            var url = btn.getAttribute('data-use-video');
+            if (window.StudioUse && url) window.StudioUse.openInViewer(url, 'video');
+          });
+        });
+        if (closeBtn) closeBtn.addEventListener('click', close);
+        modal.addEventListener('click', function (e) { if (e.target === modal) close(); });
+        document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !modal.hidden) close(); });
+      })();
+    </script>
+
+    <!-- Draft Box detail (owner 2026-10-04: "when user clicks draft box, a larger box
+         must pop out, so user can read clearly the name of the draft"). Distinct from
+         #draftModal above, which previews a finished "Made with the studio" video. -->
+    <div class="draft-box-modal" id="draftBoxModal" hidden role="dialog" aria-modal="true" aria-label="Draft details">
+      <div class="draft-box-card">
+        <button type="button" class="draft-box-close" id="draftBoxClose" aria-label="Close"><i class="fas fa-xmark"></i></button>
+        <h3 class="draft-box-name" id="draftBoxName"></h3>
+        <p class="draft-box-meta" id="draftBoxMeta"></p>
+        <div class="draft-box-actions">
+          <button type="button" class="draft-box-btn" id="draftBoxOpen"><i class="fas fa-folder-open"></i> Open</button>
+          <button type="button" class="draft-box-btn" id="draftBoxDownload"><i class="fas fa-download"></i> Download</button>
+          <button type="button" class="draft-box-btn draft-box-btn--danger" id="draftBoxDelete"><i class="fas fa-trash"></i> Delete</button>
+        </div>
+      </div>
+    </div>
+
+    <section class="media-library" id="videoLibrarySection">
+      <div class="section-header">
+        <h2><i class="fas fa-film"></i> Video gallery</h2>
+        <input class="library-search" id="videoLibrarySearch" type="search"
+               placeholder="Search videos" aria-label="Search the video gallery">
+      </div>
+      <div class="media-library-grid" id="videoLibrary"></div>
+    </section>
+
+    <section class="media-library" id="photoLibrarySection">
+      <div class="section-header">
+        <h2><i class="fas fa-image"></i> Photo library</h2>
+        <input class="library-search" id="photoLibrarySearch" type="search"
+               placeholder="Search photos" aria-label="Search the photo library">
+      </div>
+      <div class="media-library-grid" id="photoLibrary"></div>
+    </section>
+
+    <section class="recent-projects">
+      <div class="section-header">
+        <h2><i class="fas fa-clock"></i> Recent Projects</h2>
+        <button class="view-all" id="viewAllProjects" type="button">View All →</button>
+      </div>
+      <div class="project-grid" id="projectGrid">
+        <p class="timeline-empty" id="projectEmpty">No projects yet — Generate a video to start one.</p>
+      </div>
+    </section>
+
+    <section class="token-packages" id="tokenPackages">
+      <div class="section-header">
+        <h2><i class="fas fa-coins"></i> Buy Tokens</h2>
+        <span class="hint">Best value: Pro package</span>
+      </div>
+      <div class="package-grid">
+        <article class="package-card">
+          <div class="tokens">100</div>
+          <div class="price">$10</div>
+          <div class="per-token">$0.100 / token</div>
+          <button class="btn-package" type="button" data-tokens="100" data-bonus="0">Buy</button>
+        </article>
+        <article class="package-card">
+          <div class="tokens">250</div>
+          <div class="price">$25</div>
+          <div class="per-token">$0.100 / token</div>
+          <button class="btn-package" type="button" data-tokens="250" data-bonus="0">Buy</button>
+        </article>
+        <article class="package-card popular">
+          <div class="badge">Best Value</div>
+          <div class="tokens">550</div>
+          <div class="price">$50</div>
+          <div class="per-token">$0.091 / token</div>
+          <button class="btn-package primary" type="button" data-tokens="550" data-bonus="0">Buy Now</button>
+        </article>
+        <article class="package-card">
+          <div class="tokens">1,200</div>
+          <div class="price">$100</div>
+          <div class="per-token">$0.083 / token</div>
+          <button class="btn-package" type="button" data-tokens="1200" data-bonus="0">Buy</button>
+        </article>
+      </div>
+    </section>
+
+    <section class="recent-activity">
+      <div class="section-header">
+        <h2><i class="fas fa-clock"></i> Recent Activity</h2>
+      </div>
+      <div class="activity-list" id="activityList">
+        <p class="timeline-empty" id="activityEmpty">No activity yet.</p>
+      </div>
+    </section>
+    </div>
+
+    <div class="studio-tab" id="galleryTab" hidden>
+      <!-- Owner 2026-09-23: "https://nibvok.com/pages/studio.html page needs back to
+           studio button." The gallery is a separate VIEW that hides the whole studio;
+           without this the only way back was the sidebar. -->
+      <button class="btn-outline gallery-back" id="galleryBackBtn" type="button">
+        <i class="fas fa-arrow-left"></i> Back to Studio
+      </button>
+      <h2><i class="fas fa-images"></i> Stock Gallery</h2>
+      <p>Browse AI-curated images and videos and add them to your project.</p>
+      <div class="gallery-toolbar">
+        <div class="media-toggle" id="studioMediaToggle">
+          <button class="filter-btn active" data-media="photos" type="button">Photos</button>
+          <button class="filter-btn" data-media="videos" type="button">Videos</button>
+        </div>
+        <input id="studioGallerySearch" type="search" placeholder="Search stock media">
+        <div class="category-filters" id="studioGalleryFilters"></div>
+      </div>
+      <div class="gallery-grid" id="studioGalleryGrid">
+        <!-- Images loaded from API -->
+      </div>
+      <div class="load-more-container">
+        <button class="btn-load-more" id="studioLoadMore" type="button">Load More</button>
+      </div>
+    </div>
+  </main>
+
+  <div class="toast" id="toast" hidden></div>
+
+  <!-- The model chooser that used to live here as a full-screen pop-out is now an
+       INLINE panel inside row 2 (owner 2026-10-10: "make model overlay pill a
+       clickable pill not a popout"). See #modelOverlay beside the Model pill. -->
+
+  <!-- Owner 2026-09-23: "the description box should be an overly when typing the
+       video the user wants." Clicking the description box in the generator opens
+       THIS panel, which is where a long prompt is actually typed.
+
+       It follows the #modelOverlay pattern deliberately (same backdrop, click-to-
+       dismiss, Escape to close), so there is one overlay idiom on this page rather
+       than two. The textarea inside is the only writer: studio.js seeds it from
+       #aiPrompt on open and writes it back on close, so the generate flow that
+       reads #aiPrompt.value does not change. -->
+  <!-- Owner 2026-10-10: AI Tools is an overlay POPUP (was an inline expandable box).
+       The rail keeps a compact trigger (#aiToolsBar); clicking it opens this dialog.
+       Same #aiToolsMenu/#aiGradeItem/#aiGradeSub ids, so the tool wiring in
+       studio.js / studio-demo.js is unchanged. -->
+  <div class="model-overlay ai-tools-overlay" id="aiToolsPanelItem" hidden role="dialog"
+       aria-modal="true" aria-labelledby="aiToolsOverlayTitle">
+    <div class="model-overlay-card ai-tools-overlay-card" role="document">
+      <div class="model-overlay-head">
+        <h3 id="aiToolsOverlayTitle"><i class="fas fa-robot"></i> AI Tools</h3>
+        <button type="button" class="model-overlay-close" id="aiToolsOverlayClose"
+                aria-label="Close"><i class="fas fa-xmark"></i></button>
+      </div>
+      <div class="ai-tools-menu ai-tools-menu--overlay" id="aiToolsMenu">
+        <ul class="ai-tools-sub">
+        <li class="ai-tools-subitem" data-ai-tool="broll"><i class="fas fa-image"></i> Generate B-Roll</li>
+        <li class="ai-tools-subitem" data-ai-tool="captions"><i class="fas fa-closed-captioning"></i> Auto Captions</li>
+        <li class="ai-tools-subitem" data-ai-tool="enhance"><i class="fas fa-magic"></i> Enhance</li>
+        <li class="ai-tools-subitem" data-ai-tool="grade" id="aiGradeItem"
+        aria-expanded="false"><i class="fas fa-palette"></i> Colour grade
+        <i class="fas fa-chevron-right ai-tools-subcaret" aria-hidden="true"></i></li>
+        </ul>
+        <!-- Colour-grade presets, loaded from /api/video/filters (same source the
+        editor picker reads, so this menu cannot offer a preset the server
+        would reject). Nested submenu revealed by the Colour grade row. -->
+        <ul class="ai-tools-sub ai-tools-sub--nested" id="aiGradeSub" hidden></ul>
+        <div class="ai-tools-menu-foot">
+        <a class="tool-link" href="ai-store.html"><i class="fas fa-robot"></i> Open AI Library</a>
+        <p class="tool-group-note">Browse the tool library by category.</p>
+        </div>
+
+      </div>
+    </div>
+  </div>
+  <div class="model-overlay prompt-overlay" id="promptOverlay" hidden role="dialog"
+       aria-modal="true" aria-labelledby="promptOverlayTitle">
+    <div class="model-overlay-card prompt-overlay-card" role="document">
+      <div class="model-overlay-head">
+        <h3 id="promptOverlayTitle"><i class="fas fa-wand-magic-sparkles"></i> Describe the video you want</h3>
+        <button type="button" class="model-overlay-close" id="promptOverlayClose"
+                aria-label="Close"><i class="fas fa-xmark"></i></button>
+      </div>
+      <p class="model-overlay-lede">
+        Say what should happen on screen — subject, setting, lighting, camera move.
+        The more specific it is, the closer the first render lands.
+      </p>
+      <textarea id="promptOverlayInput" class="prompt-overlay-input" rows="6"
+        placeholder="e.g. A neon-lit Los Angeles street at dusk, cinematic slow pan"></textarea>
+      <div class="prompt-overlay-actions">
+        <button type="button" class="btn-outline" id="promptOverlayCancel">Cancel</button>
+        <button type="button" class="btn-primary" id="promptOverlaySave">Use this prompt</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Owner 2026-09-25: "when a video is loaded to screen, a pop shall always pop up to
+       be named and moved to projects immediately to store users work."
+
+       Reuses the `.model-overlay` shell, so it inherits the dimmed backdrop, the
+       click-outside dismissal and the Escape handling already wired for the other
+       dialogs rather than growing a fourth dialog implementation.
+
+       It defaults the name to something already meaningful (the prompt or file name)
+       so the fast path is one Enter press - a popup that arrives empty on every
+       render would be a tax on the workflow the owner is trying to speed up. -->
+  <div class="model-overlay name-clip-overlay" id="nameClipOverlay" hidden role="dialog"
+       aria-modal="true" aria-labelledby="nameClipTitle">
+    <div class="model-overlay-card name-clip-card" role="document">
+      <div class="model-overlay-head">
+        <h3 id="nameClipTitle"><i class="fas fa-clapperboard"></i> Name this video</h3>
+        <button type="button" class="model-overlay-close" id="nameClipClose"
+                aria-label="Close"><i class="fas fa-xmark"></i></button>
+      </div>
+      <p class="model-overlay-lede">
+        It is saved to your Projects now, so you can come back and edit it later.
+      </p>
+      <input type="text" id="nameClipInput" class="name-clip-input" maxlength="80"
+             placeholder="e.g. Product teaser — version 1" aria-label="Video name">
+      <p class="name-clip-hint" id="nameClipHint">Saved to Projects automatically.</p>
+      <div class="name-clip-actions">
+        <button type="button" class="btn-outline" id="nameClipSkip">Keep default</button>
+        <button type="button" class="btn-primary" id="nameClipSave">Save to Projects</button>
+      </div>
+    </div>
+  </div>
+
+  <style>
+    /* Import media-type choice (image | video). Local to this page so studio.css is untouched. */
+    .ai-gen-row-actions { position: relative; }
+    .import-choice { position:absolute; right:0; top:calc(100% + 6px); z-index:40; min-width:150px;
+      background:#fff; border:1px solid #E5E7EB; border-radius:10px; box-shadow:0 10px 30px rgba(0,17,52,.14);
+      padding:6px; display:flex; flex-direction:column; gap:2px; }
+    .import-choice[hidden] { display:none; }
+    .import-choice button { display:flex; align-items:center; gap:8px; padding:8px 10px; border:0; border-radius:8px;
+      background:transparent; font:inherit; font-size:13px; text-align:left; cursor:pointer; color:#303D59; }
+    .import-choice button:hover, .import-choice button:focus { background:#F0EFFF; color:#6C63FF; outline:none; }
+  </style>
+  <input type="file" id="audioFileInput" accept="audio/*,.mp3,.m4a,.wav,.ogg,.aac,.flac" hidden>
+          <input type="file" id="videoFileInput" accept="video/mp4,video/quicktime,video/webm,.mp4,.mov,.webm" hidden>
+  <!-- Import accepts IMAGES (owner 2026-10-11). Same ONE pendingClipJob dispatch as
+       the video picker; an image becomes a real `type:"image"` clip on the image track. -->
+  <input type="file" id="imageFileInput" accept="image/png,image/jpeg,image/webp,image/gif,.png,.jpg,.jpeg,.webp,.gif" hidden>
+  <link rel="stylesheet" href="https://nibvok.com/css/nibvok-topbar.css">
+  <script src="https://nibvok.com/js/studio.js?v=20261010f"></script>
+  <script src="https://nibvok.com/js/ai-library-overlay.js?v=20260925a" defer></script>
+  <script src="https://nibvok.com/js/studio-info.js?v=20261005a" defer></script>
+  <script src="https://nibvok.com/js/studio-help.js?v=20261010a" defer></script>
+  <script src="https://nibvok.com/js/nibvok-topbar.js" defer></script>
+  <script src="https://nibvok.com/js/studio-rail-fit.js?v=20261010d" defer></script>
+  <script src="https://nibvok.com/js/studio-sidebar-submenu.js?v=20261010a" defer></script>
+
+<script>
+(function(){ if(document.querySelector(".product-dd-wrap")){
+  var dd=document.querySelectorAll(".product-dd-wrap");
+  dd.forEach(function(w){
+    var label=w.querySelector(".dd-label"), panel=w.querySelector(".product-dd-panel"), overlay=w.querySelector(".product-dd-overlay");
+    if(!label||!panel) return;
+    function show(){ panel.classList.add("show"); if(overlay) overlay.classList.add("show"); }
+    function hide(){ panel.classList.remove("show"); if(overlay) overlay.classList.remove("show"); }
+    label.addEventListener("click",function(e){ e.preventDefault();
+      if(panel.classList.contains("show")){ hide(); }else{ show(); }
+    });
+        w.addEventListener("mouseleave",function(e){ setTimeout(function(){
+      var hover=w.matches(":hover"); if(!hover) hide();
+    },150); });
+    if(overlay) overlay.addEventListener("click",hide);
+  });
+  document.addEventListener("click",function(e){
+    var t=e.target; var inDropdown=false;
+    dd.forEach(function(w){ if(w.contains(t)) inDropdown=true; });
+    if(!inDropdown) dd.forEach(function(w){
+      var p=w.querySelector(".product-dd-panel");
+      if(p) p.classList.remove("show");
+      var o=w.querySelector(".product-dd-overlay");
+      if(o) o.classList.remove("show");
+    });
+  });
+}}());
+
+
+<script>
+document.querySelectorAll(".drop > button").forEach(function(btn) {
+  btn.addEventListener("pointerdown", function(e) {
+    var menu = this.parentElement.querySelector(".menu");
+    if (!menu) return;
+    document.querySelectorAll(".drop .menu").forEach(function(m) {
+      if (m !== menu && m.style.display === "grid") m.style.display = "";
+    });
+    menu.style.display = (menu.style.display === "grid") ? "" : "grid";
+    e.preventDefault();
+  });
+});
+document.addEventListener("pointerdown", function(e) {
+  if (!e.target.closest(".drop")) {
+    document.querySelectorAll(".drop .menu").forEach(function(m) {
+      m.style.display = "";
+    });
+  }
+});
+</script>
+</body>
+</html>

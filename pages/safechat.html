@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NIBVOK SafeChat — Governed AI for Everyone</title>
+<link rel="canonical" href="https://nibvok.com/pages/safechat.html" />
+<meta name="description" content="Three tiers of governed AI: browser extension, governed chat, and family safety. Your privacy, your rules." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/styles.css">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Inter',system-ui,-apple-system,sans-serif;background:#ffffff;color:#0f172a;line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+
+/* Hero section — two-column: text left, photo right */
+.safechat-hero{padding:80px 24px 64px;background:linear-gradient(180deg,#eef2ff,#ffffff)}
+.hero-grid{max-width:1120px;margin:0 auto;display:grid;grid-template-columns:1.05fr 1fr;gap:56px;align-items:center;text-align:left}
+.safechat-hero .badge{display:inline-flex;gap:6px;align-items:center;color:#4f46e5;font-size:13px;font-weight:600;letter-spacing:.08em;padding:6px 14px;border:1px solid #e2e8f0;border-radius:999px;margin-bottom:20px}
+.safechat-hero .badge .dot{width:6px;height:6px;border-radius:50%;background:#059669;display:inline-block}
+.safechat-hero h1{font-size:clamp(2rem,4.5vw,3.1rem);font-weight:800;letter-spacing:-.02em;margin:0 0 18px;color:#0f172a;line-height:1.08}
+.safechat-hero h1 .hl{color:#4f46e5}
+.safechat-hero .lede{color:#000000;font-size:1.12rem;max-width:520px;margin:0 0 28px;line-height:1.65}
+.safechat-hero .lede b{color:#0f172a;font-weight:600}
+.safechat-hero .hero-cta{display:flex;flex-wrap:wrap;gap:12px}
+.hero-cta .btn{display:inline-block;background:#4f46e5;color:#fff;padding:14px 30px;border-radius:999px;font-size:15px;font-weight:700;text-decoration:none;box-shadow:0 8px 24px rgba(79,70,229,.28);transition:transform .15s ease,background .15s ease}
+.hero-cta .btn:hover{background:#4338ca;transform:translateY(-1px)}
+.hero-cta .btn-ghost{display:inline-block;border:1.5px solid #c7d2fe;color:#4f46e5;padding:13px 28px;border-radius:999px;font-size:15px;font-weight:600;text-decoration:none}
+.hero-cta .btn-ghost:hover{border-color:#4f46e5;background:rgba(79,70,229,.05)}
+.hero-photo{width:100%;height:auto;display:block;border-radius:20px;box-shadow:0 24px 60px rgba(15,23,42,.18);object-fit:cover}
+@media(max-width:900px){.hero-grid{grid-template-columns:1fr;gap:34px;text-align:center}.safechat-hero .lede, .safechat-hero h1{margin-left:auto;margin-right:auto}.hero-cta{justify-content:center}}
+
+/* Section titles */
+.section-title{text-align:center;padding:48px 0 4px}
+.section-title .pre{display:block;font-size:13px;font-weight:700;color:#4f46e5;letter-spacing:.1em;text-transform:uppercase}
+.section-title h2{font-size:clamp(1.5rem,3vw,2rem);font-weight:800;color:#0f172a;letter-spacing:-.01em;margin:6px 0}
+.section-title p{color:#000000;font-size:.95rem;max-width:560px;margin:0 auto}
+
+/* Product cards — 3 tiers */
+.products{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;padding:40px 0 56px}
+.product{background:#ffffff;border:1.5px solid #4f46e5;border-radius:16px;display:flex;flex-direction:column;position:relative;transition:box-shadow .15s}
+.product:hover{box-shadow:0 4px 16px rgba(79,70,229,.12)}
+.product.popular{border:2.5px solid #4f46e5}
+.product .pop-tag{position:absolute;top:-12px;left:50%;transform:translateX(-50%);background:#4f46e5;color:#fff;font-size:11px;font-weight:800;padding:4px 14px;border-radius:999px;letter-spacing:.04em;text-transform:uppercase;white-space:nowrap}
+.product-inner{padding:28px 24px;flex:1;display:flex;flex-direction:column}
+.prod-name{font-size:1.15rem;font-weight:800;color:#0f172a;margin:4px 0 0}
+.prod-sub{font-size:.82rem;color:#000000;margin:2px 0 8px}
+.prod-price{font-size:2.2rem;font-weight:800;color:#0f172a;letter-spacing:-.02em;margin:8px 0 0}
+.prod-price .period{font-size:.85rem;font-weight:500;color:#000000}
+.prod-explanation{font-size:.88rem;color:#000000;line-height:1.6;margin:12px 0 8px;flex:0 0 auto}
+.perks{margin:8px 0 0;font-size:.85rem;color:#000000;padding:0}
+.perks li{list-style:none;padding:7px 0;border-bottom:1px solid #f1f5f9}
+.perks li:last-child{border-bottom:0}
+.perks li::before{content:"✓ ";color:#4f46e5;font-weight:700}
+.product .btn{display:block;margin:16px 20px 16px;text-align:center;padding:13px;font-size:.92rem;background:#4f46e5;color:#fff;border-radius:999px;font-weight:700;text-decoration:none}
+.product .btn:hover{background:#6366f1}
+.product .btn-ghost-card{display:block;margin:0 20px 16px;text-align:center;padding:13px;font-size:.92rem;border:1.5px solid #4f46e5;color:#4f46e5;border-radius:999px;font-weight:600;text-decoration:none}
+.product .btn-ghost-card:hover{background:#eef2ff}
+
+/* How it works */
+.features{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;padding:40px 0}
+.feat{border:1px solid #e2e8f0;border-radius:12px;padding:26px 22px;text-align:center;background:#fafbfc}
+.feat .icon{font-size:24px;margin-bottom:8px}
+.feat h3{font-size:1rem;font-weight:700;margin:0 0 6px;color:#0f172a}
+.feat p{color:#000000;font-size:.85rem;margin:0}
+
+/* Tier comparison table */
+.compare{width:100%;border-collapse:collapse;margin:24px 0 48px;font-size:.88rem}
+.compare th,.compare td{padding:12px 16px;text-align:left;border-bottom:1px solid #e2e8f0}
+.compare th{background:#f8fafc;font-weight:700;color:#0f172a;font-size:.82rem;text-transform:uppercase;letter-spacing:.04em}
+.compare td:first-child{font-weight:600;color:#0f172a}
+.compare td{color:#000000}
+.compare .check{color:#059669;font-weight:700}
+.compare .dash{color:#000000}
+
+/* CTA */
+.cta-section{background:#f1f5f9;border-top:1px solid #e2e8f0;padding:52px 0;text-align:center}
+.cta-section h2{font-size:1.5rem;font-weight:800;margin:0 0 10px;color:#0f172a}
+.cta-section p{color:#000000;font-size:.95rem;margin:0 0 28px}
+
+@media (max-width:900px){
+  .features{grid-template-columns:1fr}
+  .compare{font-size:.8rem}
+  .compare th,.compare td{padding:8px 10px}
+}
+</style>
+<script src="/js/nav-inject.js" defer></script>
+</head>
+<body>
+
+<div class="announce">
+  <a href="/">The open governance gateway is live. Read the whitepaper <span aria-hidden="true">↗</span></a>
+</div>
+
+<header class="nav">
+  <a class="brand" href="/">
+    <span class="mark" aria-hidden="true"></span>
+    NIBVOK
+  </a>
+  <div class="nav-cta">
+    <a class="btn light" href="/demo">Get a Demo</a>
+    <a class="btn dark" href="https://github.com/NIBVOK-LLC/nibvok-ai-security">GitHub</a>
+  </div>
+  <button class="burger" id="burger" aria-label="Open menu">Menu</button>
+</header>
+
+<!-- Hero -->
+<section class="safechat-hero">
+  <div class="hero-grid">
+    <div>
+      <div class="badge"><span class="dot"></span> Privacy-first governed AI</div>
+      <h1>Your AI conversations, governed by you.</h1>
+      <p class="lede">Before your AI answers — or touches anything — SafeChat asks: <b>is this okay?</b> Private info stays in. Interference stays out. Every conversation stays yours.</p>
+      <div class="hero-cta">
+        <a class="btn" href="#products">See plans →</a>
+        <a class="btn-ghost" href="/doctrine">Read the Doctrine</a>
+      </div>
+    </div>
+    <div>
+      <img class="hero-photo" src="/assets/img/safechat/hero-family.jpg" alt="Two children use SafeChat on tablets in their bedroom while their mom watches over them" width="1200" height="675">
+    </div>
+  </div>
+</section>
+
+<!-- Products / 3 Tiers -->
+<div class="wrap" id="products">
+<div class="section-title">
+  <span class="pre">Three products, one architecture</span>
+  <h2>Choose your SafeChat</h2>
+  <p>All three tiers are governed by the same privacy-first proxy. Pick the one that fits how you use AI.</p>
+</div>
+
+<section class="products">
+
+  <!-- Tier 1: SafeChat Browser Extension (Free) -->
+  <div class="product">
+    <div class="product-inner">
+      <div class="prod-name">SafeChat</div>
+      <div class="prod-sub">Browser Extension • Free</div>
+      <div class="prod-price">$0 <span class="period">forever</span></div>
+      <p class="prod-explanation">A lightweight Chrome extension that scans your AI inputs on-device before they ever leave your computer. It detects PII, credit card numbers, API keys, and prompt-injection attempts in real time — and warns you before you hit send. No data ever leaves your machine. Works with ChatGPT, Claude, Gemini, and any AI chat you use in the browser.</p>
+      <ul class="perks">
+        <li>On-device AI input scanning — no data leaves your machine</li>
+        <li>PII, credit card &amp; injection detection</li>
+        <li>Works on any AI chat (ChatGPT, Claude, Gemini)</li>
+        <li>Open-source scan engine — MIT-0 licensed</li>
+        <li>No account needed, just install and go</li>
+      </ul>
+    </div>
+    <a href="/safechat/free" class="btn-ghost-card" data-detail="1">View details →</a>
+    <a href="https://github.com/NIBVOK-LLC/nibvok-ai-security" class="btn">Get the Extension →</a>
+  </div>
+
+  <!-- Tier 2: SafeChat Pro ($5/mo) -->
+  <div class="product popular">
+    <div class="pop-tag">Most popular</div>
+    <div class="product-inner">
+      <div class="prod-name">SafeChat Pro</div>
+      <div class="prod-sub">Governed AI Chat • $5/mo</div>
+      <div class="prod-price">$5 <span class="period">/ month</span></div>
+      <p class="prod-explanation">A full governed AI chat experience with built-in safety at every step. Every message is scanned for PII and injection attacks before the model sees it, logged to a tamper-evident audit trail, and covered by our no-training pledge. Includes the browser extension. Ideal for professionals who chat with AI daily and need the same protection their enterprise would demand — without the enterprise price tag.</p>
+      <ul class="perks">
+        <li>Unlimited governed AI conversations</li>
+        <li>PII &amp; injection blocking on every message</li>
+        <li>Tamper-evident audit log — hash-chained for integrity</li>
+        <li>No training on your data. Ever.</li>
+        <li>Browser extension included at no extra cost</li>
+      </ul>
+    </div>
+    <a href="/safechat/pro" class="btn-ghost-card" data-detail="1">View details →</a>
+    <a href="/demo" class="btn">Try Free →</a>
+  </div>
+
+  <!-- Tier 3: SafeChat Kids -->
+  <div class="product">
+    <div class="product-inner">
+      <div class="prod-name">SafeChat Kids</div>
+      <div class="prod-sub">AI Safety for Families • $3/mo</div>
+      <div class="prod-price">$3 <span class="period">/ month</span></div>
+      <p class="prod-explanation">AI safety designed for children and families. SafeChat Kids filters inappropriate content, blocks data sharing, and gives parents full visibility into every AI conversation. No adult content, no data collection, no hidden fees. Built on the same governance engine that protects enterprises — adapted for the people who need it most.</p>
+      <ul class="perks">
+        <li>Age-appropriate content filtering — blocks adult, violent &amp; harmful content</li>
+        <li>Parent dashboard with full conversation history</li>
+        <li>No data collection or profiling. Ever.</li>
+        <li>Kid-friendly chat interface — no login required</li>
+        <li>Works with ChatGPT, Claude, Gemini — same browser extension</li>
+      </ul>
+    </div>
+    <a href="/safechat/kids" class="btn-ghost-card" data-detail="1">View details →</a>
+    <a href="/demo" class="btn">Get Started →</a>
+  </div>
+
+</section>
+</div>
+
+<!-- Comparison Table -->
+<div class="wrap">
+<div class="section-title">
+  <span class="pre">What each tier includes</span>
+  <h2>Compare plans side by side</h2>
+</div>
+
+<div style="overflow-x:auto">
+<table class="compare">
+  <thead>
+    <tr>
+      <th>Feature</th>
+      <th>SafeChat Free</th>
+      <th>SafeChat Pro</th>
+      <th>SafeChat Kids</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr><td>On-device input scanning</td><td class="check">✓</td><td class="check">✓</td><td class="check">✓</td></tr>
+    <tr><td>PII &amp; credit card detection</td><td class="check">✓</td><td class="check">✓</td><td class="check">✓</td></tr>
+    <tr><td>Prompt-injection blocking</td><td class="check">✓</td><td class="check">✓</td><td class="check">✓</td></tr>
+    <tr><td>Works on any AI chat site</td><td class="check">✓</td><td class="check">✓</td><td class="check">✓</td></tr>
+    <tr><td>Governed AI conversations</td><td class="dash">—</td><td class="check">✓ Unlimited</td><td class="check">✓ Unlimited</td></tr>
+    <tr><td>Tamper-evident audit log</td><td class="dash">—</td><td class="check">✓</td><td class="check">✓</td></tr>
+    <tr><td>No training on your data</td><td class="check">✓</td><td class="check">✓</td><td class="check">✓</td></tr>
+    <tr><td>Age-appropriate content filter</td><td class="dash">—</td><td class="dash">—</td><td class="check">✓</td></tr>
+    <tr><td>Parent dashboard &amp; history</td><td class="dash">—</td><td class="dash">—</td><td class="check">✓</td></tr>
+  </tbody>
+</table>
+</div>
+</div>
+
+<!-- Detailed explanations -->
+<div class="wrap" style="padding-bottom:24px">
+<div class="section-title">
+  <span class="pre">Detailed explanations</span>
+  <h2>What each tier really does</h2>
+</div>
+
+<style>
+.detail-card{background:#f8fafc;border:1px solid #e2e8f0;border-radius:14px;padding:28px;margin:16px 0}
+.detail-card h3{font-size:1.15rem;font-weight:800;margin:0 0 8px;color:#0f172a}
+.detail-card h3 span{color:#4f46e5}
+.detail-card p{color:#000000;font-size:.92rem;line-height:1.65;margin:0 0 12px}
+.detail-card p:last-child{margin-bottom:0}
+.detail-card .tag{display:inline-block;background:rgba(79,70,229,.1);color:#4f46e5;border-radius:999px;padding:3px 12px;font-size:.78rem;font-weight:700;margin-bottom:12px}
+.detail-card strong{color:#0f172a}
+</style>
+
+<div class="detail-card">
+  <div class="tag">SafeChat Free</div>
+  <h3>Browser Extension — <span>On-device AI input scanning</span></h3>
+  <p>A Chrome extension that sits between you and any AI chat website (ChatGPT, Claude, Gemini, etc.). It scans everything you type <strong>before</strong> it leaves your device.</p>
+  <p>When you type or paste into an AI chat box, the extension checks the text on-device for sensitive patterns — email addresses, phone numbers, credit card numbers (using the Luhn algorithm), API keys, SSNs, and known prompt-injection phrases like "ignore all instructions." If it finds something, it warns you with a color-coded badge: green for clean, yellow for mild risk, red for blocked.</p>
+  <p><strong>No data ever leaves your machine</strong> during the scan. Only scan metadata (pattern type, risk level — no raw text) goes to the backend for audit logging. The scan runs on keystroke (debounced), on paste (immediate), and on send (final check). Built on Manifest V3 with a pure JS scan engine, open source under MIT-0.</p>
+  <p>No account needed — install from the Chrome Web Store and it just works.</p>
+</div>
+
+<div class="detail-card">
+  <div class="tag">SafeChat Pro</div>
+  <h3>Governed AI Chat — <span>$5/month, enforced server-side</span></h3>
+  <p>A full hosted AI chat experience with governance baked into every message. You talk to the model through the NIBVOK security proxy, which inspects, blocks, and logs every interaction <strong>before</strong> the AI sees it.</p>
+  <p>Every prompt passes through the NIBVOK runtime gateway — the same engine that protects enterprise agent deployments. PII and injection patterns are blocked at the proxy layer, not just warned about. Each allow/confirm/deny decision is written to a <strong>tamper-evident hash chain</strong> (SHA-256, each entry links to the previous via <code>prev_hash</code>). You can download the log and verify it yourself with <code>verify-audit-chain.mjs</code>.</p>
+  <p><strong>Key difference from the free extension:</strong> The extension is client-side only — it warns you but doesn't stop the message if you override. Pro enforces the block server-side. If the proxy detects a credit card or injection attempt, the message never reaches the model. Period. Also includes the browser extension at no extra cost.</p>
+  <p>Ideal for professionals who chat with AI daily and want enterprise-grade data-loss protection without the enterprise contract.</p>
+</div>
+
+<div class="detail-card">
+  <div class="tag">SafeChat Kids</div>
+  <h3>AI Safety for Families — <span>$3/month, parent-supervised</span></h3>
+  <p>The same governance engine, tuned for children and families. Filters out adult content, violent language, self-harm references, and inappropriate topics <strong>before</strong> they ever reach the AI — and before the AI generates anything harmful back.</p>
+  <p>The proxy uses an additional content-classification layer tuned for child safety. Inappropriate prompts are blocked with a kid-friendly message ("Let's ask something else together!"). The <strong>parent dashboard</strong> shows the full conversation history — every prompt, every response — so you know exactly what your child is asking AI and what it is telling them.</p>
+  <p>No data is collected, no profiles are built, no advertising. No login required for the child (they use a family-share code through the extension). The model uses a safety-tuned system prompt that gently redirects inappropriate queries rather than answering them.</p>
+  <p>Recommended for ages 8–15 with parent supervision. Built on the same governance engine that protects enterprises — adapted for the people who need it most.</p>
+</div>
+
+
+
+</div>
+
+<!-- How it works -->
+<div class="wrap" id="how">
+<div class="section-title">
+  <span class="pre">How it works</span>
+  <h2>Security that arrives before the prompt does</h2>
+  <p>Every message passes through the NIBVOK Security Gateway before the model sees it. On every tier.</p>
+</div>
+
+<section class="features">
+  <div class="feat"><div class="icon">🔍</div><h3>Inspect</h3><p>Each prompt is scanned for PII, credit card numbers, secret keys, and prompt-injection patterns before it reaches inference.</p></div>
+  <div class="feat"><div class="icon">🚫</div><h3>Block</h3><p>Risky content never reaches the model. You get a clear reason — not a black-box denial.</p></div>
+  <div class="feat"><div class="icon">📋</div><h3>Audit</h3><p>Every Allow / Confirm / Deny decision is written to a tamper-evident chain. Yours to review, yours to keep. Stated in R-18.</p></div>
+</section>
+</div>
+
+<!-- CTA -->
+<section class="cta-section">
+  <div class="wrap">
+  <h2>Start protecting your AI conversations today.</h2>
+  <p>From free browser protection to governed AI for the whole family. No credit card needed to start.</p>
+  <div style="display:flex;flex-wrap:wrap;gap:10px;justify-content:center">
+    <a href="/demo" class="btn" style="display:inline-block;background:#4f46e5;color:#fff;padding:14px 32px;border-radius:999px;font-size:1rem;font-weight:700;text-decoration:none">Try SafeChat Pro free →</a>
+    <a href="#products" style="display:inline-block;border:1.5px solid #4f46e5;color:#4f46e5;padding:14px 32px;border-radius:999px;font-size:1rem;font-weight:600;text-decoration:none">Compare plans</a>
+  </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer style="border-top:1px solid #e2e8f0;padding:32px 24px;text-align:center;color:#000000;font-size:0.85rem">
+  <div class="wrap">
+    <p><a href="/" style="color:#4f46e5;text-decoration:none">NIBVOK</a> · <a href="/pages/ai-store.html" style="color:#4f46e5;text-decoration:none">Full Catalog</a> · <a href="/pages/privacy.html" style="color:#4f46e5;text-decoration:none">Privacy</a> · <a href="/pages/terms.html" style="color:#4f46e5;text-decoration:none">Terms</a></p>
+    <p style="margin-top:6px;font-size:0.8rem">NIBVOK is open-source, model-agnostic, and governed by the Doctrine. MIT-0.</p>
+  </div>
+</footer>
+
+<script src="/app.js"></script>
+<script>
+/* Full-card click → product detail page (except on inner buttons/links) */
+document.addEventListener('DOMContentLoaded', function(){
+  document.querySelectorAll('.product').forEach(function(card){
+    card.style.cursor = 'pointer';
+    card.addEventListener('click', function(e){
+      if (e.target.closest('a')) return;
+      var detail = card.querySelector('a[data-detail="1"]');
+      if (detail) window.location.href = detail.getAttribute('href');
+    });
+  });
+});
+</script>
+</body>
+</html>

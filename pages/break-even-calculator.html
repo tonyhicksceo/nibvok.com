@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en" data-nv-site="creator">
+<head>
+<script src="/js/load-nav.js"></script>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Break-even Calculator — Free Tool by NIBVOK</title>
+    <meta name="description" content="Work out how many units you need to sell to cover your costs. Free, instant, no signup. Pure arithmetic, with the formula shown." />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&family=Golos+Text:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="landing.css" />
+    <link rel="icon" href="../favicon.ico" sizes="any" />
+    <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+    <link rel="apple-touch-icon" href="../apple-touch-icon.png" />
+    <link rel="stylesheet" href="../css/nibvok-theme.css" />
+    <link rel="canonical" href="https://nibvok.com/pages/break-even-calculator.html" />
+    <style>
+        .ox-tool { padding: 132px 40px 60px; max-width: 1080px; margin: 0 auto; }
+
+        .ox-tool-head { max-width: 760px; margin-bottom: 34px; }
+        .ox-tool-head h1 {
+            font-family: var(--nv-font-display);
+            font-weight: 900; letter-spacing: -0.02em;
+            font-size: clamp(2rem, 4.4vw, 3.25rem); line-height: 1.06;
+            margin: 14px 0 16px;
+        }
+        .ox-tool-head h1 .highlight { color: var(--nv-accent); }
+        .ox-tool-head p { font-size: var(--nv-body-lg); color: var(--nv-body); line-height: 1.55; }
+
+        .ox-eyebrow {
+            font-family: var(--nv-font-mono); font-size: var(--nv-eyebrow);
+            text-transform: uppercase; letter-spacing: 0.08em; color: var(--nv-accent-dark);
+        }
+
+        .ox-card {
+            background: var(--nv-surface);
+            border: 1px solid var(--nv-line);
+            border-radius: var(--nv-radius-lg);
+            box-shadow: var(--nv-shadow);
+            padding: 28px;
+        }
+
+        .ox-field-label {
+            font-family: var(--nv-font-mono); font-size: var(--nv-eyebrow);
+            text-transform: uppercase; letter-spacing: 0.08em;
+            color: var(--nv-body); display: block; margin-bottom: 8px;
+        }
+
+        .ox-inputs { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 16px; }
+        .ox-input-field input {
+            width: 100%; font-family: var(--nv-font-body); font-size: 16px;
+            color: var(--nv-text); background: var(--nv-surface);
+            border: 1px solid var(--nv-line); border-radius: var(--nv-radius);
+            padding: 11px 13px;
+        }
+        .ox-input-field input:focus { outline: none; border-color: var(--nv-accent); box-shadow: var(--nv-ring); }
+        .ox-hint { font-size: 12.5px; color: var(--nv-body-2); margin: 6px 0 0; line-height: 1.45; }
+
+        .ox-tool-actions { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-top: 20px; }
+
+        #toolError {
+            display: none; margin-top: 14px; padding: 12px 14px;
+            background: var(--nv-danger-soft); color: var(--nv-danger-dark);
+            border: 1px solid var(--nv-danger); border-radius: var(--nv-radius); font-size: 14px;
+        }
+
+        /* ---- Result ------------------------------------------------------- */
+        #result { display: none; margin-top: 28px; }
+        .ox-result-top { display: grid; grid-template-columns: 260px 1fr; gap: 28px; align-items: center; }
+        .ox-big-num {
+            font-family: var(--nv-font-display); font-weight: 900; font-size: 60px; line-height: 1;
+            color: var(--nv-accent); text-align: center;
+        }
+        .ox-big-num small { display: block; font-size: 15px; font-weight: 700; color: var(--nv-body-2); margin-top: 6px; }
+        .ox-result-summary h2 { font-family: var(--nv-font-display); font-weight: 800; font-size: 22px; margin: 0 0 10px; }
+        .ox-result-summary p { font-size: 15px; line-height: 1.55; color: var(--nv-body); margin: 0; }
+
+        /* The honest "this cannot break even" state. Not an error - a result. */
+        .ox-infeasible {
+            border-left: 4px solid var(--nv-danger);
+            background: var(--nv-danger-soft);
+            border-radius: var(--nv-radius); padding: 18px 20px;
+        }
+        .ox-infeasible h3 { font-family: var(--nv-font-display); font-size: 20px; font-weight: 800; margin: 0 0 8px; color: var(--nv-danger-dark); }
+        .ox-infeasible p { font-size: 15px; line-height: 1.55; color: var(--nv-text); margin: 0; }
+
+        .ox-subhead {
+            font-family: var(--nv-font-mono); font-size: var(--nv-eyebrow);
+            text-transform: uppercase; letter-spacing: 0.08em; color: var(--nv-body);
+            margin: 26px 0 10px;
+        }
+
+        table.ox-figures { width: 100%; border-collapse: collapse; font-size: 14.5px; }
+        table.ox-figures td { padding: 9px 12px; border-bottom: 1px solid var(--nv-line-2); }
+        table.ox-figures td:first-child { color: var(--nv-body); }
+        table.ox-figures td:last-child { text-align: right; font-family: var(--nv-font-mono); font-weight: 700; }
+
+        .ox-formula {
+            font-family: var(--nv-font-mono); font-size: 14px; line-height: 1.6;
+            background: var(--nv-surface-2); border: 1px solid var(--nv-line);
+            border-radius: var(--nv-radius); padding: 14px 16px; color: var(--nv-text);
+            overflow-x: auto;
+        }
+
+        .ox-honest {
+            border-left: 4px solid var(--nv-warning);
+            background: var(--nv-warning-soft);
+            border-radius: var(--nv-radius); padding: 16px 18px; margin-top: 26px;
+        }
+        .ox-honest h3 { font-family: var(--nv-font-display); font-size: 16px; font-weight: 800; margin: 0 0 8px; color: var(--nv-warning-dark); }
+        .ox-honest p { font-size: 14.5px; line-height: 1.55; color: var(--nv-text); margin: 0 0 8px; }
+        .ox-honest p:last-child { margin-bottom: 0; }
+        .ox-honest code { font-family: var(--nv-font-mono); font-size: 13px; }
+
+        @media (max-width: 720px) {
+            .ox-tool { padding: 116px 20px 40px; }
+            .ox-result-top { grid-template-columns: 1fr; text-align: center; }
+            .ox-big-num { font-size: 48px; }
+        }
+    </style>
+<link rel="stylesheet" href="../css/nibvok-topbar.css" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="NIBVOK" />
+    <meta property="og:title" content="Break-even Calculator — Free Tool by NIBVOK" />
+    <meta property="og:description" content="Work out how many units you need to sell to cover your costs. Free, instant, no signup. Pure arithmetic, with the formula shown." />
+    <meta property="og:url" content="https://nibvok.com/pages/break-even-calculator.html" />
+    <meta property="og:image" content="https://nibvok.com/assets/brand/og-card.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="NIBVOK" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Break-even Calculator — Free Tool by NIBVOK" />
+    <meta name="twitter:description" content="Work out how many units you need to sell to cover your costs. Free, instant, no signup. Pure arithmetic, with the formula shown." />
+    <meta name="twitter:image" content="https://nibvok.com/assets/brand/og-card.png" />
+    <link rel="manifest" href="../site.webmanifest" />
+  <link src="https://cdn.tailwindcss.com?plugins=forms,typography" />
+<link rel="stylesheet" href="../assets/css/styles.css" />
+<style>
+.nav-header{background:#ffffff;border-bottom:1px solid #e2e8f0}
+.nav-link{color:#4f46e5!important}
+.nav-link:hover{color:#3730a3!important;background:rgba(79,70,229,.08)}
+.nav-link-home{background:#4f46e5;color:#ffffff!important}
+.nav-link-home:hover{background:#3730a3}
+.btn-nav-ghost{color:#000000!important;border:1px solid #e2e8f0}
+.btn-nav-ghost:hover{color:#4f46e5!important;border-color:#4f46e5}
+.product-dd-wrap{position:relative}
+.nav-dd-panel{display:none;position:absolute;top:calc(100% + 10px);left:50%;transform:translateX(-50%);min-width:580px;background:#ffffff;border:1px solid #e2e8f0;border-radius:16px;padding:14px 16px;box-shadow:0 8px 30px rgba(0,0,0,.12);z-index:999}
+.nav-dd-panel.is-open{display:grid;grid-template-columns:1fr 1fr;gap:10px 16px}
+.nav-dd-panel.show{display:grid;grid-template-columns:1fr 1fr;gap:10px 16px}
+.product-dd-panel{color:#000000!important;font-size:14px!important}
+.product-dd-panel.show{display:grid;grid-template-columns:1fr 1fr;gap:10px 16px}
+.dd-grid{display:flex;gap:10px 16px;flex-direction:row}
+.dd-col{flex:1}
+.product-dd-panel .nav-dd-item{color:#4f46e5!important;font-size:14px!important;font-weight:400!important;line-height:1.5;padding:7px 12px;white-space:nowrap}
+.product-dd-panel .nav-dd-item:hover{color:#4f46e5!important;background:rgba(79,70,229,.06)}
+.product-dd-panel .nav-dd-num{background:rgba(79,70,229,.08);color:#818cf8;font-size:12px!important}
+.product-dd-panel .nav-dd-item:hover .nav-dd-num{background:#4f46e5;color:#ffffff!important}
+.product-dd-overlay{display:none;position:fixed;inset:0;z-index:998}
+.product-dd-overlay.show{display:block}
+</style><script src="/js/nav-inject.js" defer></script>
+</head>
+<body style="padding-top:120px">
+<div class="announce">
+    <!-- removed -->
+  </div>
+
+  <header class="nav">
+    <a class="brand" href="#top">
+      <span class="mark" aria-hidden="true"></span>
+      NIBVOK
+    </a>
+    <div class="nav-cta">
+      <a class="btn light" href="#install">Free install</a>
+      <a class="btn dark" href="#demo">Get a demo</a>
+    </div>
+    <button class="burger" id="burger" aria-label="Open menu">Menu</button>
+  </header>
+
+
+    <div class="ox-header">
+        </div>
+
+    <main>
+        <section class="ox-tool">
+            <div class="ox-tool-head">
+                <span class="ox-eyebrow">→ Free tool · unlimited use</span>
+                <h1>Break-even <span class="highlight">Calculator</span></h1>
+                <p>
+                    How many units do you have to sell before you stop losing money? Put in your price
+                    and your costs and you get the exact number, plus the formula and the arithmetic
+                    behind it. Free, no signup, no limit.
+                </p>
+            </div>
+
+            <div class="ox-card">
+                <div class="ox-inputs">
+                    <div class="ox-input-field">
+                        <label class="ox-field-label" for="price">Price per unit</label>
+                        <input type="number" id="price" min="0" step="0.01" inputmode="decimal" placeholder="e.g. 29" />
+                        <p class="ox-hint">What one unit sells for.</p>
+                    </div>
+                    <div class="ox-input-field">
+                        <label class="ox-field-label" for="variableCost">Variable cost per unit</label>
+                        <input type="number" id="variableCost" min="0" step="0.01" inputmode="decimal" value="0" placeholder="e.g. 11" />
+                        <p class="ox-hint">What it costs you to deliver one more unit — materials, fees, per-sale shipping.</p>
+                    </div>
+                    <div class="ox-input-field">
+                        <label class="ox-field-label" for="fixedCosts">Fixed costs</label>
+                        <input type="number" id="fixedCosts" min="0" step="0.01" inputmode="decimal" value="0" placeholder="e.g. 5000" />
+                        <p class="ox-hint">The one-off costs you carry whether you sell anything or not — setup, tools, ads, your time.</p>
+                    </div>
+                </div>
+
+                <div class="ox-tool-actions">
+                    <button class="btn-primary" id="calcBtn">
+                        <i class="fas fa-calculator"></i> Calculate
+                    </button>
+                    <button class="ox-example" id="exampleBtn" type="button">Try an example</button>
+                </div>
+
+                <div id="toolError"></div>
+            </div>
+
+            <div id="result">
+                <div class="ox-card" style="margin-top:20px;">
+                    <div class="ox-result-top">
+                        <div class="ox-big-num">
+                            <span id="unitsNum">–</span><small>units to break even</small>
+                        </div>
+                        <div class="ox-result-summary">
+                            <h2 id="summaryHead">–</h2>
+                            <p id="reading"></p>
+                        </div>
+                    </div>
+
+                    <div id="infeasibleBox" style="display:none;margin-top:20px;">
+                        <div class="ox-infeasible">
+                            <h3><i class="fas fa-triangle-exclamation"></i> This cannot break even</h3>
+                            <p id="infeasibleText"></p>
+                        </div>
+                    </div>
+
+                    <div class="ox-subhead">The numbers behind it</div>
+                    <table class="ox-figures">
+                        <tbody id="figureRows"></tbody>
+                    </table>
+
+                    <div class="ox-subhead">The formula used</div>
+                    <div class="ox-formula" id="formula"></div>
+
+                    <div class="ox-honest">
+                        <h3><i class="fas fa-info-circle"></i> What this number is — and is not</h3>
+                        <p>
+                            <strong>It is arithmetic on your own figures.</strong> Fixed costs divided by the
+                            margin on each unit, rounded up to a whole unit. Nothing is estimated or modelled —
+                            if your inputs are right, the number is right.
+                        </p>
+                        <p>
+                            Units are always rounded <strong>up</strong>: you cannot sell 66.7 units, and rounding
+                            down would tell you that you break even at a volume where you are still losing money.
+                        </p>
+                        <p style="font-size:13.5px;color:var(--nv-body-2);">
+                            It does not forecast demand. It tells you the volume you need, not the volume you
+                            will get — those are different questions, and this tool only answers the first.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-brand">
+                <div class="logo"><span class="ox">NIB</span><span class="eightyeight">VOK</span></div>
+                <p>All-in-one platform for creators to build, launch, and scale their business.</p>
+            </div>
+            <div>
+                <h4>Free tools</h4>
+                <a href="engagement-rate-calculator.html">Engagement Rate Calculator</a>
+                <a href="sponsorship-rate-calculator.html">Sponsorship Rate Calculator</a>
+                <a href="break-even-calculator.html">Break-even Calculator</a>
+                <a href="business-name-generator.html">Business Name Generator</a>
+                <a href="hook-strength-checker.html">Hook Strength Checker</a>
+            </div>
+            <div>
+                <h4>Products</h4>
+                <a href="pricing-dashboard.html">Store</a>
+                <a href="pricing-dashboard.html">Plans &amp; Pricing</a>
+            </div>
+            <div>
+                <h4>Company</h4>
+                <a href="contact.html">Contact</a>
+                <a href="privacy.html">Privacy Policy</a>
+                <a href="terms.html">Terms of Service</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <span>&copy; 2026 NIBVOK. All rights reserved.</span>
+            <div class="footer-social">
+                <a href="mailto:data@nibvok.com" aria-label="Email NIBVOK support"><i class="fas fa-envelope"></i></a>
+                <a href="contact.html" aria-label="Contact NIBVOK"><i class="fas fa-life-ring"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="break-even-calculator.js"></script>
+<script src="../js/nibvok-topbar.js" defer></script>
+
+<script>
+(function(){ if(document.querySelector(".product-dd-wrap")){
+  var dd=document.querySelectorAll(".product-dd-wrap");
+  dd.forEach(function(w){
+    var label=w.querySelector(".dd-label"), panel=w.querySelector(".product-dd-panel"), overlay=w.querySelector(".product-dd-overlay");
+    if(!label||!panel) return;
+    function show(){ panel.classList.add("show"); if(overlay) overlay.classList.add("show"); }
+    function hide(){ panel.classList.remove("show"); if(overlay) overlay.classList.remove("show"); }
+    label.addEventListener("click",function(e){ e.preventDefault();
+      if(panel.classList.contains("show")){ hide(); }else{ show(); }
+    });
+        w.addEventListener("mouseleave",function(e){ setTimeout(function(){
+      var hover=w.matches(":hover"); if(!hover) hide();
+    },150); });
+    if(overlay) overlay.addEventListener("click",hide);
+  });
+  document.addEventListener("click",function(e){
+    var t=e.target; var inDropdown=false;
+    dd.forEach(function(w){ if(w.contains(t)) inDropdown=true; });
+    if(!inDropdown) dd.forEach(function(w){
+      var p=w.querySelector(".product-dd-panel");
+      if(p) p.classList.remove("show");
+      var o=w.querySelector(".product-dd-overlay");
+      if(o) o.classList.remove("show");
+    });
+  });
+}}());
+
+
+<script>
+document.querySelectorAll(".drop > button").forEach(function(btn) {
+  btn.addEventListener("pointerdown", function(e) {
+    var menu = this.parentElement.querySelector(".menu");
+    if (!menu) return;
+    document.querySelectorAll(".drop .menu").forEach(function(m) {
+      if (m !== menu && m.style.display === "grid") m.style.display = "";
+    });
+    menu.style.display = (menu.style.display === "grid") ? "" : "grid";
+    e.preventDefault();
+  });
+});
+document.addEventListener("pointerdown", function(e) {
+  if (!e.target.closest(".drop")) {
+    document.querySelectorAll(".drop .menu").forEach(function(m) {
+      m.style.display = "";
+    });
+  }
+});
+</script>
+</body>
+</html>
