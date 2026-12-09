@@ -518,10 +518,9 @@ whitepaper = shell("Whitepaper — NIBVOK", f'''
   <p class="lede">A working reference architecture for the secure agentic enterprise — built, deployed, proven in production.</p>
   <p class="meta-line">Version 2.1 · 8 December 2026 · The NIBVOK Collective</p>
   <div style="margin-top:24px;display:flex;gap:14px;flex-wrap:wrap">
-    <a class="btn btn-primary" href="https://nibvok.com/whitepaper.pdf">📥 Download free PDF →</a>
-    <a class="btn btn-ghost" href="certification-v1.html">See the certification</a>
+    <a class="btn btn-primary" href="certification-v1.html">See the certification</a>
+    <a class="btn btn-ghost" href="about-v1.html">About the collective</a>
   </div>
-  <p class="meta-line" style="color:var(--muted)">48 pages · 523 KB · v2.1 · Free · No email required</p>
 </div>
 <section style="padding-top:24px"><div class="wrap">
   <div class="toc">
