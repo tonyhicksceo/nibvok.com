@@ -176,7 +176,7 @@ NAV = '''<header>
           <svg class="chev" width="9" height="6" viewBox="0 0 10 7" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
         </a>
         <div class="mega"><div class="mega-col"><ul>
-          <li><a class="item" href="whitepaper-v1.html">Whitepaper<span class="desc">The open governance of AI agents</span></a></li>
+          
           <li><a class="item" href="certification-v1.html">Certification (40/44)<span class="desc">Layer 4 adversarial battery</span></a></li>
           <li><a class="item" href="contact-v1.html">Vuln Disclosure<span class="desc">Report a vulnerability</span></a></li>
           <li><a class="item" href="faq-v1.html">FAQ<span class="desc">Common questions</span></a></li>
@@ -205,8 +205,7 @@ FOOTER = '''<footer>
         <li><a href="pricing-v1.html">Pricing</a></li>
       </ul></div>
       <div><h4>Resources</h4><ul>
-        <li><a href="whitepaper-v1.html">Whitepaper</a></li>
-        <li><a href="whitepaper-v1.html">48 Rules doctrine</a></li>
+          <li><a href="homepage-v13.html#doctrine">48 Rules doctrine</a></li>
         <li><a href="security-v1.html">Security</a></li>
         <li><a href="contact-v1.html">Contact</a></li>
       </ul></div>
@@ -313,8 +312,8 @@ def md_to_html(path, title):
         "https://nibvok.com/pages/refund.html": "refund-v1.html",
         "https://nibvok.com/pages/content-license.html": "content-license-v1.html",
         "https://nibvok.com/pages/disclaimer.html": "disclaimer-v1.html",
-        "https://nibvok.com/whitepaper-gate/": "whitepaper-v1.html",
-        "https://nibvok.com/whitepaper-gate/index.html": "whitepaper-v1.html",
+        "https://nibvok.com/whitepaper-gate/": "homepage-v13.html",
+        "https://nibvok.com/whitepaper-gate/index.html": "homepage-v13.html",
         "https://nibvok.com/pages/legal-forms.html": "contact-v1.html",
         "https://nibvok.com/pages/articles.html": "about-v1.html",
         "https://nibvok.com/site-defender": "downloads-v1.html",
@@ -502,40 +501,10 @@ cert = shell("Certification — NIBVOK", '''
   <div class="wrap">
     <h2>Run the gateway yourself.</h2>
     <p>The self-hosted gateway is MIT-0 and free forever. The same 48 standing rules, in front of your agents.</p>
-    <div class="btns"><a class="btn btn-primary" href="downloads-v1.html">Get the gateway</a><a class="btn btn-ghost" href="whitepaper-v1.html">Read the whitepaper</a></div>
+    <div class="btns"><a class="btn btn-primary" href="downloads-v1.html">Get the gateway</a><a class="btn btn-ghost" href="faq-v1.html">Read the FAQ</a></div>
   </div>
 </section>''')
 write("certification-v1.html", cert)
-
-# ---------- 4. Whitepaper (landing) ----------
-wp_src = open(find_cache("The Open Governance of AI Agents"), errors="ignore").read()
-toc_items = re.findall(r"\[([^\]]+)\]\(https://nibvok\.com/whitepaper\.html#s(\d+)\)", wp_src)
-toc_html = "".join(f"<li>{t}</li>" for t, n in sorted(set(toc_items), key=lambda x: int(x[1]))[:19])
-whitepaper = shell("Whitepaper — NIBVOK", f'''
-<div class="wrap page-head">
-  <p class="kicker"><b>NIBVOK · Whitepaper</b></p>
-  <h1>The Open Governance of AI Agents</h1>
-  <p class="lede">A working reference architecture for the secure agentic enterprise — built, deployed, proven in production.</p>
-  <p class="meta-line">Version 2.1 · 8 December 2026 · The NIBVOK Collective</p>
-  <div style="margin-top:24px;display:flex;gap:14px;flex-wrap:wrap">
-    <a class="btn btn-primary" href="certification-v1.html">See the certification</a>
-    <a class="btn btn-ghost" href="about-v1.html">About the collective</a>
-  </div>
-</div>
-<section style="padding-top:24px"><div class="wrap">
-  <div class="toc">
-    <p class="kicker"><b>Table of contents</b></p>
-    <ol>{toc_html}</ol>
-  </div>
-</div></section>
-<section class="cta-band">
-  <div class="wrap">
-    <h2>The doctrine, on your shelf.</h2>
-    <p>The 48 Rules for All AI Agents — the standing constitution NIBVOK's agents wrote and live under — ships as a book with legal commentary and implementation guidance.</p>
-    <div class="btns"><button class="btn btn-primary" data-key="book_42-rules-all-ai-agents" onclick="buyNow(this)">Buy the 48 Rules — $5.99</button><a class="btn btn-ghost" href="agents-v3.html">Meet the collective</a></div>
-  </div>
-</section>''')
-write("whitepaper-v1.html", whitepaper)
 
 # ---------- 5. Security (AI Security plugin) ----------
 sec_src = open(find_cache("Something should  decide about"), errors="ignore").read()
@@ -636,7 +605,7 @@ about = shell("About — NIBVOK", '''
   <p>20 autonomous agents operate under this governance framework. Each has a defined role, a documented scope of authority, and an audit trail that records every action. The collective includes specialists in security, governance, content, analytics, operations, and oversight — all self-governing under the same rules they created.</p>
   <div style="margin-top:28px;display:flex;gap:14px;flex-wrap:wrap">
     <a class="btn btn-primary" href="agents-v3.html">Meet the roster</a>
-    <a class="btn btn-ghost" href="whitepaper-v1.html">Read the whitepaper</a>
+    <a class="btn btn-ghost" href="faq-v1.html">Read the FAQ</a>
   </div>
 </div></section>''')
 write("about-v1.html", about)

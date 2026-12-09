@@ -451,7 +451,7 @@ NAV = '''<header>
           <li><a class="item" href="industries-legal-v3.html">Legal — ABA rules<span class="desc">Client privilege &amp; compliance</span></a></li>
         </ul><a class="all" href="#industries">All 13 industry rulesets →</a></div></div>
       </div>
-      <a href="whitepaper-v1.html">Resources</a>
+      <a href="faq-v1.html">Resources</a>
       <a href="about-v1.html">About</a>
     </nav>
     <a class="nav-signin" href="signin-v3.html">Sign In</a>
@@ -475,8 +475,7 @@ FOOTER = """<footer>
         <li><a href="pricing-v1.html">Pricing</a></li>
       </ul></div>
       <div><h4>Resources</h4><ul>
-        <li><a href="whitepaper-v1.html">Whitepaper</a></li>
-        <li><a href="whitepaper-v1.html">48 Rules doctrine</a></li>
+          <li><a href="homepage-v13.html#doctrine">48 Rules doctrine</a></li>
         <li><a href="security-v1.html">Security</a></li>
         <li><a href="contact-v1.html">Contact</a></li>
       </ul></div>
