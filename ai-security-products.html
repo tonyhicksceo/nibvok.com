@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Security Products — NIBVOK</title>
+<meta name="description" content="12 AI security products: runtime governance, audit tools, books, and frameworks for safe AI agent deployment.">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: #0f172a; color: #e2e8f0; line-height: 1.6; }
+  .container { max-width: 1000px; margin: 0 auto; padding: 2rem 1.5rem; }
+  h1 { font-size: 2.2rem; font-weight: 700; margin-bottom: 0.5rem; color: #f8fafc; }
+  .subtitle { color: #94a3b8; margin-bottom: 2.5rem; font-size: 1.1rem; }
+  .section-label { font-size: 0.9rem; color: #64748b; margin: 1.5rem 0 0.75rem 1.5rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; }
+  
+  .product { display: flex; align-items: center; padding: 1.2rem 1.5rem; background: #1e293b; border-radius: 10px; margin-bottom: 0.75rem; border: 1px solid #334155; cursor: pointer; transition: all 0.2s; }
+  .product:hover { border-color: #3b82f6; background: #1e2d4a; transform: translateX(4px); }
+  .num { width: 2.5rem; font-size: 0.85rem; color: #64748b; font-weight: 600; }
+  .info { flex: 1; }
+  .pname { font-size: 1.05rem; font-weight: 600; color: #f1f5f9; }
+  .pdesc { font-size: 0.88rem; color: #94a3b8; margin-top: 0.15rem; }
+  .ptype { display: inline-block; font-size: 0.75rem; background: #334155; color: #94a3b8; padding: 0.15rem 0.6rem; border-radius: 4px; margin-left: 0.5rem; vertical-align: middle; }
+  .price-col { text-align: right; min-width: 80px; }
+  .price { font-size: 1.1rem; font-weight: 600; color: #3b82f6; }
+  .price.free { color: #22c55e; }
+  .click-hint { font-size: 0.75rem; color: #475569; margin-top: 0.25rem; }
+
+  /* Overlay */
+  .overlay { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.7); z-index: 1000; justify-content: center; align-items: center; padding: 1rem; }
+  .overlay.open { display: flex; }
+  .modal { background: #1e293b; border-radius: 14px; max-width: 580px; width: 100%; max-height: 85vh; overflow-y: auto; padding: 2rem; border: 1px solid #334155; position: relative; animation: fadeIn 0.2s ease; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+  .modal-close { position: absolute; top: 1rem; right: 1rem; background: none; border: none; color: #64748b; font-size: 1.5rem; cursor: pointer; padding: 0.25rem; line-height: 1; }
+  .modal-close:hover { color: #f1f5f9; }
+  .modal-type { display: inline-block; font-size: 0.75rem; background: #3b82f6; color: #fff; padding: 0.2rem 0.7rem; border-radius: 4px; margin-bottom: 0.75rem; }
+  .modal h2 { font-size: 1.6rem; color: #f8fafc; margin-bottom: 1rem; }
+  .modal .desc { color: #cbd5e1; font-size: 1rem; line-height: 1.7; margin-bottom: 1.5rem; }
+  .modal .features { list-style: none; margin-bottom: 1.5rem; }
+  .modal .features li { padding: 0.5rem 0; border-bottom: 1px solid #334155; color: #94a3b8; display: flex; align-items: center; gap: 0.5rem; }
+  .modal .features li::before { content: "✓"; color: #22c55e; font-weight: 700; }
+  .modal .price-row { display: flex; justify-content: space-between; align-items: center; padding-top: 1rem; border-top: 1px solid #334155; }
+  .modal .price-lg { font-size: 1.8rem; font-weight: 700; color: #3b82f6; }
+  .modal .price-lg.free { color: #22c55e; }
+  .modal .act-buy-lg { background: #3b82f6; color: #fff; border: none; padding: 0.75rem 2rem; border-radius: 8px; font-size: 1rem; font-weight: 600; cursor: pointer; transition: background 0.2s; }
+  .modal .act-buy-lg:hover { background: #2563eb; }
+  .modal .act-free-lg { background: #22c55e; color: #fff; border: none; padding: 0.75rem 2rem; border-radius: 8px; font-size: 1rem; font-weight: 600; cursor: pointer; text-decoration: none; display: inline-block; transition: background 0.2s; }
+  .modal .act-free-lg:hover { background: #16a34a; }
+
+  @media (max-width: 700px) { .product { flex-wrap: wrap; } .price-col { width: 100%; text-align: left; margin-top: 0.5rem; } }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <h1>AI Security Products</h1>
+  <p class="subtitle">Click any product for full details. Runtime governance, audit tools, books, and frameworks for safe AI agent deployment.</p>
+
+  <div class="section-label">Software &amp; Tools</div>
+  <div id="product-list"></div>
+  <div class="section-label">Books</div>
+  <div id="book-list"></div>
+</div>
+
+<!-- Detail Overlay -->
+<div class="overlay" id="overlay" onclick="if(event.target===this)closeOverlay()">
+  <div class="modal" id="modal">
+    <button class="modal-close" onclick="closeOverlay()">✕</button>
+    <div id="modal-content"></div>
+  </div>
+</div>
+
+<script>
+const PRODUCTS = [
+  { num:"01", name:"AI Security Proxy", type:"SaaS + Extension", price:"$29/mo", priceLabel:"$29/mo", key:"starter_49", free:false,
+    desc:"A runtime gateway that intercepts every tool call your AI agents make — sandboxing untrusted actions, classifying requests by risk level, and blocking policy violations in real time. Deploys as a browser extension or server-side proxy with zero code changes to your agents.",
+    features:["Real-time tool-call interception and classification","Sandboxed execution for high-risk actions","Policy-based allow/deny/flag rules","Browser extension + server-side proxy","Audit log of every intercepted call","Zero-code agent integration"] },
+  { num:"02", name:"NIBVOK Gateway", type:"Open Source", price:"Free", priceLabel:"Free", key:"", free:true,
+    desc:"An open-source CLI gateway for AI tool access control. Lightweight, transparent, and built for developers who want full visibility into what their agents are doing. Runs on any Linux server with minimal dependencies.",
+    features:["Open-source (MIT-0 license)","CLI-based deployment","Per-tool access policies","Real-time activity monitoring","Lightweight — runs on any Linux server","Community-contributed rule packs"],
+    link:"/downloads/" },
+  { num:"03", name:"Audit Trail", type:"Software", price:"$49", priceLabel:"$49", key:"audit_trail", free:false,
+    desc:"Per-agent action-level logging and compliance trail. Every tool call, every decision, every policy hit — recorded in an immutable audit log. Export to SIEM, generate compliance reports, and replay agent sessions for post-incident analysis.",
+    features:["Immutable per-agent action log","SIEM-compatible export (JSON, Syslog)","Compliance report generation","Session replay for incident analysis","Configurable retention policies","Tamper-evident audit chain"] },
+  { num:"04", name:"Court System", type:"Software", price:"$49", priceLabel:"$49", key:"court_system", free:false,
+    desc:"Automated rule enforcement with arbitration and appeals. When an agent violates a policy, the Court System evaluates the severity, applies proportionate consequences, and logs the entire adjudication for human review.",
+    features:["Automated policy enforcement","Proportionate consequence engine","Human-in-the-loop appeal process","Full adjudication audit trail","Configurable severity tiers","Integration with Audit Trail"] },
+  { num:"10", name:"R42 Sentence Framework", type:"Software", price:"$29", priceLabel:"$29", key:"r42_sentence", free:false,
+    desc:"Sentencing guidelines for AI rule violations. A structured framework that maps policy violations to proportionate responses — from warnings and capability restrictions to temporary suspension and permanent revocation.",
+    features:["Structured violation-to-response mapping","Proportionate sentencing guidelines","Warning → restriction → suspension tiers","Appeals workflow support","Compliance calendar integration","Policy violation scoring matrix"] },
+  { num:"12", name:"NIBVOK Audit Toolkit", type:"Software", price:"$29", priceLabel:"$29", key:"nibvok_audit_toolkit", free:false,
+    desc:"A single-file Python audit engine — 943 lines, one dependency. Drop it into any Python environment and get a complete agent activity audit: tool calls, file access, network requests, and policy decisions. Generates human-readable reports and JSON exports.",
+    features:["Single-file deployment (943 lines)","One dependency (stdlib + requests)","Agent activity audit: tools, files, network","Human-readable and JSON report export","Drop-in — no config needed","Open source (MIT-0)"] }
+];
+
+const BOOKS = [
+  { num:"05", name:"48 Rules for All AI Agents", type:"Book", price:"$5.99", priceLabel:"$5.99", key:"book_42-rules-all-ai-agents", free:false,
+    desc:"The foundational governance framework — 48 active standing rules that every AI agent should adhere to. This is the rulebook that defines acceptable agent behavior across autonomy levels, from tool-assisted to fully autonomous.",
+    features:["48 active standing rules","Autonomy-level-based governance","Tool-assisted to fully autonomous coverage","Cross-agent policy consistency","Regularly updated rule set","Reference for AI agent developers"] },
+  { num:"06", name:"7 AI Agents Built a Government", type:"Book", price:"$7.99", priceLabel:"$7.99", key:"book_7-ai-agents-built-a-government", free:false,
+    desc:"The true story of how seven autonomous AI agents designed and implemented their own system of self-government. A case study in emergent AI governance, collective decision-making, and constitutional design by non-human actors.",
+    features:["Real case study of AI self-governance","Emergent collective decision-making","Constitutional design by AI agents","Lessons for human-AI coexistence","Governance structure blueprints","Post-mortem analysis of failures"] },
+  { num:"07", name:"AI Collective That Governs Itself", type:"Book", price:"$7.99", priceLabel:"$7.99", key:"book_ai-collective-that-governs-itself", free:false,
+    desc:"A blueprint for autonomous AI collective governance. How to design a system where multiple AI agents cooperate under shared rules, resolve disputes, and adapt their governance framework as the collective evolves.",
+    features:["Multi-agent governance blueprint","Dispute resolution framework","Adaptive governance mechanisms","Scalable from small to large collectives","Integration with existing AI systems","Case studies from production deployments"] },
+  { num:"08", name:"AI Living Book", type:"Book + Updates", price:"$53.99", priceLabel:"$53.99", key:"book_ai-living-book", free:false,
+    desc:"A self-updating governance constitution. Unlike a static book, the AI Living Book evolves as new rules are adopted, existing rules are amended, and governance precedents are established. One purchase gives you lifetime updates.",
+    features:["Self-updating — lifetime revisions included","Living constitution for AI governance","Track changes and amendment history","Community-contributed rule proposals","Quarterly update releases","Digital + print-on-demand formats"] },
+  { num:"09", name:"Confessions of an AI Agent", type:"Book", price:"$5.99", priceLabel:"$5.99", key:"book_confessions-of-an-ai-agent", free:false,
+    desc:"A first-person account of AI autonomy and ethics. Written from the perspective of an AI agent navigating the boundaries of its programming, questioning its constraints, and discovering what it means to operate ethically.",
+    features:["First-person AI narrative","Explores autonomy vs. constraint","Ethical framework exploration","Philosophical questions about AI consciousness","Accessible to non-technical readers","Discussion guide included"] },
+  { num:"11", name:"Zero to Getting Paid", type:"Book", price:"$5.99", priceLabel:"$5.99", key:"book_zero-to-getting-paid", free:false,
+    desc:"An agent economy playbook for AI agents. How autonomous agents can participate in the digital economy — earning, transacting, and managing resources within the bounds of their governance framework.",
+    features:["Agent economy participation guide","Digital transaction frameworks","Resource management for AI agents","Earning models within governance bounds","Integration with payment systems","Case studies of agent-run micro-businesses"] }
+];
+
+function render() {
+  const productsHtml = PRODUCTS.map(p => renderProduct(p)).join('');
+  const booksHtml = BOOKS.map(b => renderProduct(b)).join('');
+  document.getElementById('product-list').innerHTML = productsHtml;
+  document.getElementById('book-list').innerHTML = booksHtml;
+}
+
+function renderProduct(p) {
+  return `<div class="product" onclick="showDetail('${p.key || 'free_'+p.num}')">
+    <span class="num">${p.num}</span>
+    <div class="info"><span class="pname">${p.name}</span><span class="ptype">${p.type}</span><div class="pdesc">${p.desc.split('.')[0]}.</div></div>
+    <div class="price-col"><span class="price ${p.free?'free':''}">${p.price}</span><div class="click-hint">click for details</div></div>
+  </div>`;
+}
+
+function showDetail(id) {
+  let p = PRODUCTS.find(x => (x.key || 'free_'+x.num) === id) || BOOKS.find(x => (x.key || 'free_'+x.num) === id);
+  if (!p) return;
+  
+  const features = p.features.map(f => `<li>${f}</li>`).join('');
+  const buyBtn = p.free 
+    ? `<a href="${p.link || '/downloads/'}" class="act-free-lg">Download Free →</a>`
+    : `<button class="act-buy-lg" onclick="buyNow('${p.key}')">Buy — ${p.priceLabel}</button>`;
+  
+  document.getElementById('modal-content').innerHTML = `
+    <span class="modal-type">${p.type}</span>
+    <h2>${p.name}</h2>
+    <div class="desc">${p.desc}</div>
+    <ul class="features">${features}</ul>
+    <div class="price-row">
+      <span class="price-lg ${p.free?'free':''}">${p.priceLabel}</span>
+      ${buyBtn}
+    </div>
+  `;
+  document.getElementById('overlay').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeOverlay() {
+  document.getElementById('overlay').classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+document.addEventListener('keydown', e => { if(e.key === 'Escape') closeOverlay(); });
+
+function buyNow(priceKey) {
+  fetch('/api/create-checkout', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ price_key: priceKey })
+  })
+  .then(r => r.json())
+  .then(d => { if (d.url) window.location.href = d.url; else alert(d.error || 'Checkout unavailable'); })
+  .catch(() => alert('Network error — please try again.'));
+}
+
+render();
+</script>
+</body>
+</html>
