@@ -1,5 +1,13 @@
 # NIBVOK Redesign — Version Log
 
+## 2026-12-10 — Doctrine page → NIBVOK for MCP users one-pager
+- NEW `mcp-v1.html` (routed at `/pages/doctrine/`): owner's NIBVOK-MCP-OnePager redesigned in the site design system — problem (agent→server, nothing in between), stdio proxy + ALLOW/CONFIRM/DENY verdict chips, 7 enforcement rows, dark ledger section (hash-chained, outside agent reach, verifiable CLI, JSONL export), npm install terminal block, 6 premium features (pricing upon request → contact), before/after table, MIT-0 · patent pending band.
+- Replaced the old JS-rendered 48-rules list owner-side page at `/pages/doctrine/`.
+- Verbage sweep: every sitewide `48 Rules doctrine` footer link now reads `NIBVOK for MCP users` (still → `/pages/doctrine/`) — 28 flat sources + both generator constants (generate_industries.py, generate_site_pages.py), families regenerated.
+- homepage-v13 hero ghost button: `Read the doctrine (#doctrine)` → `NIBVOK for MCP users` → `/pages/doctrine/`; on-page #doctrine quote section kept.
+- console-v4 sidebar + quick links: `homepage-v13.html#doctrine` → `/pages/doctrine/` with new verbage.
+- Body copy elsewhere that *mentions* the 48 Rules book (catalog item 05, homepage doctrine quote, agents FAQ) untouched — only tabs/links replaced per directive.
+
 ## Versioning rule
 Every fix or iteration = new file with incremented version (v1 → v2 → v3…). Old versions are kept, never overwritten.
 

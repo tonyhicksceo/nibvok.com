@@ -172,7 +172,7 @@ FOOTER = '''<footer>
       </ul></div>
       <div><h4>Resources</h4><ul>
         <li><a href="/faq/">Resources</a></li>
-        <li><a href="/pages/doctrine/">48 Rules doctrine</a></li>
+        <li><a href="/pages/doctrine/">NIBVOK for MCP users</a></li>
         <li><a href="security-v1.html">Security</a></li>
         <li><a href="contact-v1.html">Contact</a></li>
       </ul></div>
