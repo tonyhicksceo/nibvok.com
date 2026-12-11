@@ -1,5 +1,11 @@
 # NIBVOK Redesign — Version Log
 
+## 2026-12-11 — Demo mobile: easier INTERACTION + returning-visitor feed bug fix
+- Touch targets everywhere ≤760px: all buttons/inputs ≥46px min-height; inputs/selects forced to 16px font (prevents iOS focus-zoom); nav links 44px; feed rows 52px min; chain blocks, filter inputs, copy buttons enlarged.
+- Map dots: each sensor now renders inside a <g> (tappable group) and grows to r=7 on phones (desktop stays 3-4px); tap opens the marker popup — verified on a 390×844 emulation.
+- **BUG FIXED (regression from the how-to feature): returning visitors got an empty activity feed** — after howto.remove(), the code bound the removed "Got it" button → null TypeError → render() never ran. Binding now guarded; verified feed renders for first-timers, returning visitors, and post-dismiss reloads (10 rows in all three states).
+- Verified: all 6 pages zero overflow at 390×844; desktop unchanged (dots r=4, feed renders, no overflow).
+
 ## 2026-12-11 — Demo mobile redesign (owner: easier reading, full highway picture)
 - New ≤760px layout for all 6 demo pages: sidebar collapses to a top wordmark + horizontally scrollable nav strip (active = underline); content full-width; type sizes up (16px body, 14px popups/kv, larger filter inputs); tables scroll instead of squashing.
 - Fleet: the I-95 aerial goes **edge-to-edge full-bleed** on phones (0→viewport width, verified at 390×844) — the full highway picture with no card chrome.

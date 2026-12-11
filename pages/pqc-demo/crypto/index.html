@@ -116,7 +116,17 @@
     .feed-row .sid{grid-column:1/-1}
     .kv{font-size:15px}
     .filter input,.filter select{font-size:13px;padding:9px 10px}
-    .mono-field{font-size:12.5px}
+    .mono-field{font-size:13.5px;padding:12px 14px}
+    /* interaction: iOS-safe inputs (16px prevents focus zoom), 44px touch targets */
+    input,select,textarea{font-size:16px!important;min-height:46px}
+    .btn{min-height:46px;padding:12px 18px;font-size:14px}
+    .copy{min-height:40px;min-width:52px;font-size:12px;padding:8px 12px}
+    .nav a{padding:12px;min-height:44px;display:flex;align-items:center}
+    .feed-row{min-height:52px;padding:12px}
+    .exp{padding:8px}
+    .block{padding:16px 14px}
+    #map-dots circle{stroke-width:2.5}
+    #map-dots circle[data-sid]{r:7}
     table{font-size:14px;display:block;overflow-x:auto}
   }
 </style>

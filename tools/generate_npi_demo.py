@@ -118,7 +118,17 @@ CSS = """
     .feed-row .sid{grid-column:1/-1}
     .kv{font-size:15px}
     .filter input,.filter select{font-size:13px;padding:9px 10px}
-    .mono-field{font-size:12.5px}
+    .mono-field{font-size:13.5px;padding:12px 14px}
+    /* interaction: iOS-safe inputs (16px prevents focus zoom), 44px touch targets */
+    input,select,textarea{font-size:16px!important;min-height:46px}
+    .btn{min-height:46px;padding:12px 18px;font-size:14px}
+    .copy{min-height:40px;min-width:52px;font-size:12px;padding:8px 12px}
+    .nav a{padding:12px;min-height:44px;display:flex;align-items:center}
+    .feed-row{min-height:52px;padding:12px}
+    .exp{padding:8px}
+    .block{padding:16px 14px}
+    #map-dots circle{stroke-width:2.5}
+    #map-dots circle[data-sid]{r:7}
     table{font-size:14px;display:block;overflow-x:auto}
   }
 """
@@ -421,27 +431,36 @@ FLEET = shell(
     var nb=i<p1.length;
     var v=spread[i]||"ALLOW";
     var sid="I95-"+(nb?"NB":"SB")+"-MKR-"+(2000+((i*37)%99));
+    var cx=pt[0]+(Math.random()*8-4),cy=pt[1]+(Math.random()*8-4);
+    var grp=document.createElementNS(ns,"g");grp.style.cursor="pointer";
     var c=document.createElementNS(ns,"circle");
-    c.setAttribute("cx",pt[0]+(Math.random()*8-4));c.setAttribute("cy",pt[1]+(Math.random()*8-4));
+    c.setAttribute("cx",cx);c.setAttribute("cy",cy);
     c.setAttribute("r",i%3===0?4:3);c.setAttribute("fill",cMap[v]);c.setAttribute("opacity",".95");
     c.setAttribute("data-sid",sid);
     var t=document.createElementNS(ns,"title");
-    t.textContent=sid+" · "+v+" — click for detail";
+    t.textContent=sid+" · "+v+" — tap for detail";
     c.appendChild(t);
+    grp.appendChild(c);
     var idx=pts.length?pts.length-1:0;
     var dd={sid:sid,v:v,nb:nb,mile:(120+((i*29)%80)).toFixed(1),
             temp:(68+Math.random()*9).toFixed(1),vib:(Math.random()*0.8).toFixed(1),
             score:v==="ALLOW"?2:(v==="CONFIRM"?58:93),hash:hex(16),sig:hex(12),i:i};
     dotData.push(dd);
-    c.addEventListener("click",function(){showDot(dd);});
-    dots.appendChild(c);
+    grp.addEventListener("click",function(){showDot(dd);});
+    dots.appendChild(grp);
   });
   var howto=document.getElementById("howto");
-  if(howto){try{if(sessionStorage.getItem("pqc_seen_fleet")){howto.remove();}else{howto.style.display="block";}}catch(e){howto.remove();}
-    document.getElementById("howto-ok").addEventListener("click",function(){
+  if(howto){
+    try{
+      if(sessionStorage.getItem("pqc_seen_fleet")){howto.remove();}
+      else{howto.style.display="block";}
+    }catch(e){howto.remove();}
+    var hok=document.getElementById("howto-ok");
+    if(hok){hok.addEventListener("click",function(){
       try{sessionStorage.setItem("pqc_seen_fleet","1");}catch(e){}
       howto.remove();
     });}
+  }
   render();
 """)
 
