@@ -246,9 +246,10 @@
 
   /* ---- road marker references: industrial seed names -> road-corridor markers ---- */
   function roadMarker(s){
-    var loc = s.location || "";
-    var m = loc.match(/([0-9]+|[A-Za-z])$/);
-    var suf = m ? m[1] : "001";
+    /* unique per marker: use the sensor's own ID suffix, not the shared location */
+    var nm = String(s.name || "");
+    var m = nm.match(/-([0-9]+|[A-Za-z])$/);
+    var suf = m ? m[1] : String(s.id || "001");
     return { id:s.id, name:s.name, type:"Road marker",
              location:"Road-Marker-"+suf,
              status:s.status, latest_reading:s.latest_reading };
