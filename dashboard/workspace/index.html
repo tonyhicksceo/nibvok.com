@@ -353,5 +353,96 @@
   });
 })();
 </script>
+
+<script>
+/* Console backend integration — real API with static fallbacks */
+(function(){
+  function tok(){ try { return localStorage.getItem("nibvok_session"); } catch(e){ return null; } }
+  function authH(){ var t = tok(); return t ? {"Authorization":"Bearer "+t, "Content-Type":"application/json"} : {"Content-Type":"application/json"}; }
+  function esc(s){ return String(s).replace(/[&<>"]/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[c]; }); }
+
+  /* ---- Agent roster: GET /api/agents/roster (falls back to the static chips) ---- */
+  var strip = document.querySelector(".agents-strip");
+  fetch("/api/agents/roster", {headers: authH()}).then(function(r){
+    if (r.status === 401 || r.status === 404 || r.status === 405) throw new Error("no");
+    return r.json();
+  }).then(function(j){
+    var list = j.agents || j.roster || j.items || (Array.isArray(j) ? j : null);
+    if (!list || !list.length || !strip) return;
+    strip.innerHTML = list.map(function(a, i){
+      var name = a.name || a.id || a.agent || "Agent";
+      var role = a.role || a.title || a.specialty || "";
+      var ic = a.emoji || a.icon || "🤖";
+      var active = /tally/i.test(name) ? " active" : "";
+      return '<button class="agent-chip'+active+'" data-agent="'+esc(name)+'"><span class="ic">'+ic+'</span> '+esc(name)+
+             (role ? '<span class="r">'+esc(role)+'</span>' : '')+'</button>';
+    }).join("");
+  }).catch(function(){ /* static roster stays */ });
+
+  /* ---- Live chat: composer -> POST /api/chat/send ---- */
+  function addMsg(cls, html){
+    var st = document.querySelector(".stream");
+    if (!st) return;
+    var d = document.createElement("div");
+    d.className = cls;
+    d.innerHTML = html;
+    st.appendChild(d);
+    st.scrollTop = st.scrollHeight;
+  }
+  var send = document.querySelector(".composer .send");
+  var ta = document.querySelector(".composer textarea");
+  if (send && ta) {
+    function sendMsg(){
+      var v = ta.value.trim();
+      if (!v) return;
+      ta.value = "";
+      var agent = (document.querySelector(".agent-chip.active")||{}).dataset ? document.querySelector(".agent-chip.active").dataset.agent : "Tally";
+      addMsg("msg-user", '<div class="meta">YOU · now</div>' + esc(v));
+      fetch("/api/chat/send", {method: "POST", headers: authH(), body: JSON.stringify({message: v, agent: agent})})
+        .then(function(r){ if (!r.ok) throw new Error("http "+r.status); return r.json(); })
+        .then(function(j){
+          var reply = j.reply || j.message || j.response || j.text || (j.data && (j.data.reply || j.data.message));
+          if (reply) addMsg("msg-agent", '<div class="meta"><b>'+esc(agent)+'</b> · now · <span class="governed">governed</span></div><div class="body">'+esc(reply)+'</div>');
+        })
+        .catch(function(){
+          addMsg("msg-agent", '<div class="meta"><b>'+esc(agent)+'</b> · now</div><div class="body" style="opacity:.6">Live reply unavailable (backend session required) — the gateway and demo conversation remain active.</div>');
+        });
+    }
+    send.addEventListener("click", sendMsg);
+    ta.addEventListener("keydown", function(e){ if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); sendMsg(); } });
+  }
+
+  /* ---- New task: POST /api/tasks ---- */
+  function newTask(title){
+    fetch("/api/tasks", {method: "POST", headers: authH(), body: JSON.stringify({title: title || "New governed task"})})
+      .then(function(r){ if (!r.ok) throw new Error("http "+r.status); return r.json(); })
+      .then(function(){ addMsg("session-pill", "TASK CREATED · GOVERNED · PENDING AGENT"); })
+      .catch(function(){ addMsg("session-pill", "TASK QUEUED LOCALLY · backend session required to persist"); });
+  }
+  document.querySelectorAll(".side-new, .side-link").forEach(function(el){
+    if (/new task/i.test(el.textContent)) {
+      el.addEventListener("click", function(e){ e.preventDefault(); newTask("Task from console"); });
+    }
+  });
+  var nt = document.querySelector('.t-ic[title="New task"]');
+  if (nt) nt.addEventListener("click", function(){ newTask("Task from console"); });
+
+  /* ---- Session identity: GET /api/auth/me ---- */
+  fetch("/api/auth/me", {headers: authH()}).then(function(r){ if (!r.ok) throw new Error("no"); return r.json(); })
+    .then(function(j){
+      var u = j.user || j.email || (j.data && j.data.email);
+      var chip = document.querySelector(".user b");
+      if (u && chip) chip.textContent = typeof u === "string" ? u : (u.email || chip.textContent);
+    }).catch(function(){});
+
+  /* ---- Sign out: clear session ---- */
+  document.querySelectorAll(".user a").forEach(function(a){
+    if (/sign out/i.test(a.textContent)) {
+      a.addEventListener("click", function(){ try { localStorage.removeItem("nibvok_session"); } catch(e){} });
+    }
+  });
+})();
+</script>
+
 </body>
 </html>

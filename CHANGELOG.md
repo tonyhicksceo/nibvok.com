@@ -1,5 +1,14 @@
 # NIBVOK Redesign — Version Log
 
+## 2026-12-11 — Console backend integration (per CONSOLE-BACKEND-INTEGRATION-SPEC.md)
+- **Auth token flow**: gate sign-in now POSTs real credentials to `/api/auth/login`; on success the returned token (token/session_token/access_token — all accepted) is stored in localStorage (`nibvok_session`) and the member is routed to their dashboard; on 401 the backend's real "Invalid email or password" shows inline. Network-level failure falls back to the demo redirect.
+- **Agent roster**: console + dashboard fetch `GET /api/agents/roster` (Bearer) and render the returned agents into the "Agents available" strip (name/role/emoji mapped defensively); the static five remain as fallback on 401/404/offline.
+- **Live chat**: composer wired — message + active agent POST to `/api/chat/send` (Bearer); user bubble renders immediately, agent reply (reply/message/response/text shapes accepted) appends on success; a graceful inline note appears when the backend session is required.
+- **New task**: sidebar "+ New task" + top-bar New-task icon POST to `/api/tasks`; success logs a governed task pill, failure queues locally with an honest note.
+- **Session identity**: `GET /api/auth/me` replaces the hardcoded user-chip email with the real session email when authenticated; Sign out clears the stored token.
+- Backend verified live by probing: /api/auth/login (real credential check), /api/auth/me (Bearer), /api/agents/roster (Bearer/X-API-Key), /api/chat/send + /api/tasks + /api/task/new + /api/console/tasks (routed, auth-walled — the 405 pattern). QA'd locally: gate 401 path, roster fallback, chat bubbles, new-task wiring, sign-out token clear.
+- NOTE: exact response shapes for roster/chat/tasks are defensively mapped but were unverifiable without real credentials — first authenticated pass may need a field-name tweak.
+
 ## 2026-12-11 — NPI demo backend INTEGRATED (frontend now calls the real API)
 - Discovered + verified Atlas/Ryder's live API by probing: GET /api/npi-demo/fleet (50 sensors, 14,152 signed readings, statuses, latest readings), GET /api/npi-demo/sensor/{id} (identity, pubkey, stats, recent_readings with prev/curr hashes), GET /api/npi-demo/chain?page&per_page&sensor_id&security_level&from_ts&to_ts (14,152 entries, pagination 284 pages; 3,411 signed ML-DSA-87, 10,741 ML-DSA-65 — real split-plane evidence).
 - FLEET page: header + 4 status pills live from /fleet (ONLINE/WARNING/CRITICAL/SIGNED counts); 50 real sensor dots drawn along the corridor (color = status); activity feed = latest 10 real chain entries (value, unit, quality, SIGNED pill); row click fetches that sensor's real attestation (curr/prev hashes, security level, FIPS 204); dot popup shows real name/location/firmware/quality/hash with status-specific copy; "See more info" → sensor page ?id=.

@@ -64,13 +64,14 @@
     <h1>Sign in</h1>
     <p class="lede">Returning member? Your dashboard opens with your agents, your rulesets and your preferences. New here? The console starts you on the free Runtime tier — no card required.</p>
 
-    <form action="workspace/index.html" method="get" autocomplete="on" onsubmit="event.preventDefault();location.href=document.getElementById('console-dest').href">
+    <form action="workspace/index.html" method="get" autocomplete="on" onsubmit="event.preventDefault();window.__login(this)">
       <a id="console-dest" href="workspace/index.html" hidden></a>
       <label for="email">Email</label>
       <input id="email" name="email" type="email" placeholder="you@company.com" autocomplete="email" required>
       <label for="password">Password</label>
       <input id="password" name="password" type="password" placeholder="••••••••••" autocomplete="current-password" required>
       <button class="btn btn-primary" type="submit">Sign in to your dashboard</button>
+      <p id="login-err" style="display:none;margin-top:12px;font-size:13px;color:#C03325"></p>
     </form>
 
     <div class="divider"><span>or</span></div>
@@ -84,5 +85,29 @@
     <b>the brain is not the boundary</b>
   </p>
 </div>
+<script>
+window.__login = function(form) {
+  var em = form.querySelector("#email").value.trim(),
+      pw = form.querySelector("#password").value,
+      err = document.getElementById("login-err");
+  err.style.display = "none";
+  fetch("/api/auth/login", {
+    method: "POST",
+    headers: {"Content-Type": "application/json"},
+    body: JSON.stringify({email: em, password: pw})
+  }).then(function(r) {
+    if (r.status === 401) { return r.json().then(function() { throw {msg: "Invalid email or password."}; }); }
+    if (!r.ok) { throw {msg: "Sign-in unavailable (" + r.status + ")."}; }
+    return r.json().then(function(j) {
+      var tok = j.token || j.session_token || j.access_token || j.session || (j.data && (j.data.token || j.data.session_token));
+      if (tok) { try { localStorage.setItem("nibvok_session", tok); } catch (e) {} }
+      location.href = document.getElementById("console-dest").href;
+    });
+  }).catch(function(e) {
+    if (e && e.msg) { err.textContent = e.msg; err.style.display = "block"; }
+    else { /* backend unreachable — demo fallback */ location.href = document.getElementById("console-dest").href; }
+  });
+};
+</script>
 </body>
 </html>
