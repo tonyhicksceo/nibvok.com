@@ -30,7 +30,8 @@
   .brand-tag{margin-top:2px}
   .side-new{margin:16px 20px 4px;display:block;text-align:center;font-family:var(--mono);font-size:12px;letter-spacing:.04em;padding:11px;border-radius:3px;background:var(--ink);color:var(--paper)}
   .side-new:hover{background:#000}
-  .side-sec{padding:14px 12px 6px}
+  .side-sec{padding:12px 12px 6px}
+  .side-kick{display:block;padding:0 10px 8px;color:var(--muted)}
   .side-link{display:flex;align-items:center;gap:10px;padding:8px 10px;margin:1px 8px;border-radius:3px;font-size:14.5px;color:#3C382E}
   .side-link:hover{background:var(--paper-2);color:var(--ink)}
   .side-link.active{background:#E8EFEA;color:var(--allow)}
@@ -46,6 +47,15 @@
 
   /* ===== Chat column ===== */
   .chat{display:flex;flex-direction:column;min-width:0;background:var(--paper)}
+  .agents-bar{border-bottom:1px solid var(--line);background:var(--paper);padding:12px 28px 14px}
+  .agents-kick{display:block;margin-bottom:8px}
+  .agents-strip{display:flex;gap:8px;flex-wrap:wrap}
+  .agent-chip{display:inline-flex;align-items:center;gap:8px;font-family:var(--mono);font-size:12px;padding:8px 14px;border-radius:999px;border:1px solid var(--line-2);background:var(--card);color:#3C382E;cursor:pointer;white-space:nowrap}
+  .agent-chip .ic{font-size:14px}
+  .agent-chip .r{color:var(--muted);font-size:10.5px}
+  .agent-chip:hover{border-color:var(--accent);color:var(--accent-ink)}
+  .agent-chip.active{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+  .agent-chip.active .r{color:#9A927C}
   .chat-head{display:flex;align-items:center;gap:14px;padding:14px 28px;border-bottom:1px solid var(--line)}
   .chat-head h1{font-size:19px;font-weight:600}
   .chat-head .sub{font-family:var(--mono);font-size:11px;color:var(--muted)}
@@ -116,6 +126,16 @@
   .tab{font-family:var(--mono);font-size:11px;letter-spacing:.05em;padding:7px 12px;border-radius:3px;color:var(--muted)}
   .tab.active{background:var(--ink);color:var(--paper)}
   .panel-body{padding:20px 20px 26px;display:flex;flex-direction:column;gap:18px}
+  .ws-user{display:flex;align-items:center;gap:12px}
+  .ws-user-meta b{display:block;font-size:13.5px}
+  .p-kick{font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+  .plan-btns{display:flex;gap:8px;margin-top:14px}
+  .p-btn{flex:1;text-align:center;font-family:var(--mono);font-size:11.5px;padding:9px 10px;border-radius:3px;background:#fff;color:var(--ink);text-decoration:none}
+  .plan .p-btn{background:var(--paper);color:var(--ink)}
+  .p-btn:hover{background:#fff}
+  .plan .p-btn:hover{background:#F2EEE4}
+  .p-btn.ghost{background:transparent;border:1px solid #3A362C;color:#EDE9DC}
+  .p-btn.ghost:hover{border-color:#9A927C}
   .plan{background:var(--ink);color:#EDE9DC;border-radius:4px;padding:20px}
   .plan .kicker{color:#9A927C}
   .plan .amt{font-size:30px;font-weight:600;margin:8px 0 2px}
@@ -146,6 +166,8 @@
     .cert{order:3}
     .stream{padding:18px 16px}
     .composer{padding:12px 16px 16px}
+    .agents-bar{padding:10px 16px 12px}
+    .agent-chip .r{display:none}
   }
 </style>
 </head>
@@ -159,30 +181,45 @@
       <div class="kicker brand-tag">Demo · sandbox workspace</div>
     </div>
     <a class="side-new" href="#">+ New task</a>
-    <nav class="side-sec" aria-label="Workspace">
-      <a class="side-link active" href="#">Account &amp; plan</a>
-      <a class="side-link" href="#">Prior projects</a>
-      <a class="side-link" href="#">Plugins</a>
-      <a class="side-link" href="#">Purchase history</a>
+    <nav class="side-sec" aria-label="Account"><p class="kicker side-kick">Account</p>
+      <a class="side-link active" href="#">Billing</a>
+      <a class="side-link" href="#">Usage</a>
+      <a class="side-link" href="#">API Keys</a>
+      <a class="side-link" href="#">Policies</a>
+      <a class="side-link" href="#">Referrals</a>
     </nav>
-    <div class="side-sec">
-      <p class="kicker" style="padding:0 10px 8px">The roster · agents governed</p>
-      <a class="side-link" href="#">⚖️ Lex<span class="role">Legal &amp; Contracts</span><span class="dot"></span></a>
-      <a class="side-link active" href="#">💰 Tally<span class="role">Books &amp; Audit</span><span class="dot"></span></a>
-      <a class="side-link" href="#">🚚 Ryder<span class="role">Dispatch &amp; Fleet</span><span class="dot"></span></a>
-      <a class="side-link" href="#">📊 Crystal<span class="role">Analytics &amp; Reports</span><span class="dot"></span></a>
-      <a class="side-link" href="#">📥 James<span class="role">Executive Assistant</span><span class="dot"></span></a>
-    </div>
+    <nav class="side-sec" aria-label="Cloud"><p class="kicker side-kick">Cloud</p>
+      <a class="side-link" href="#">Create Agent</a>
+      <a class="side-link" href="#">Manage Agents</a>
+      <a class="side-link" href="#">Connected Agents</a>
+    </nav>
+    <nav class="side-sec" aria-label="Capabilities"><p class="kicker side-kick">Capabilities</p>
+      <a class="side-link" href="#">Connectors</a>
+    </nav>
+    <nav class="side-sec" aria-label="Resources"><p class="kicker side-kick">Resources</p>
+      <a class="side-link" href="#">Hermes Agent</a>
+      <a class="side-link" href="#">Models</a>
+    </nav>
     <div class="user">
       <div class="avatar">TH</div>
-      <div><b>demo visitor</b><span>sandbox session · <a href="../index.html" style="color:var(--accent-ink)">Exit demo — sign in to your console →</a></span></div>
+      <div><b>demo visitor</b><span>sandbox session · <a href="../index.html" style="color:var(--accent-ink)">Sign out</a></span></div>
     </div>
   </aside>
 
   <!-- ===== Chat ===== -->
   <main class="chat">
+    <div class="agents-bar" aria-label="Agents available">
+      <span class="kicker agents-kick">Agents available</span>
+      <div class="agents-strip">
+        <button class="agent-chip" data-agent="Lex"><span class="ic">⚖️</span> Lex<span class="r">Legal &amp; Contracts</span></button>
+        <button class="agent-chip active" data-agent="Tally"><span class="ic">💰</span> Tally<span class="r">Books &amp; Audit</span></button>
+        <button class="agent-chip" data-agent="Ryder"><span class="ic">🚚</span> Ryder<span class="r">Dispatch &amp; Fleet</span></button>
+        <button class="agent-chip" data-agent="Crystal"><span class="ic">📊</span> Crystal<span class="r">Analytics &amp; Reports</span></button>
+        <button class="agent-chip" data-agent="James"><span class="ic">📥</span> James<span class="r">Executive Assistant</span></button>
+      </div>
+    </div>
     <header class="chat-head">
-      <button class="side-toggle" aria-label="Open roster">☰ Roster</button>
+      <button class="side-toggle" aria-label="Open menu">☰ Menu</button>
       <h1>💰 Tally · Books &amp; Audit</h1>
       <div class="sub">sample data · sandbox boundary · every call classified · scored · logged</div>
       <span class="cert demo-cert">✔ NIBVOK-CERTIFIED · SAMPLE</span>
@@ -253,8 +290,41 @@
 
   <!-- ===== Workspace panel ===== -->
   <aside class="panel">
-    <div class="p-grab" id="p-grab" title="Drag to resize · double-click to hide panel" aria-label="Resize workspace panel"></div>
-    <div class="p-empty" aria-hidden="true"></div>
+    <div class="p-grab" id="p-grab" title="Drag to resize · click to hide panel" aria-label="Resize workspace panel"></div>
+    <div class="panel-body">
+      <div class="ws-user">
+        <div class="avatar">TH</div>
+        <div class="ws-user-meta"><b>demo visitor</b><span class="p-kick">Guest · sandbox session</span></div>
+      </div>
+      <div class="plan">
+        <span class="status">demo</span>
+        <p class="kicker">Runtime governance — sandbox</p>
+        <p class="amt">$0</p>
+        <p class="re">upgrade to unlock managed enforcement · <a href="../../pricing/index.html" style="color:#AFC2FF">see pricing →</a></p>
+        <div class="plan-btns"><a class="p-btn" href="../../pricing/index.html">Manage plan</a><a class="p-btn ghost" href="#">View usage</a></div>
+      </div>
+      <div class="stats">
+        <div class="stat s-allow"><b>1,208</b><span>Allow</span></div>
+        <div class="stat s-confirm"><b>14</b><span>Confirm</span></div>
+        <div class="stat s-deny"><b>2</b><span>Deny</span></div>
+      </div>
+      <div class="rules">
+        <p class="kicker" style="margin-bottom:6px">Boundary rules</p>
+        <span class="k">ruleset</span> <b>SOX · GLBA · SEC · v2026.1</b><br>
+        <span class="k">rules live</span> <b class="ok">active · enforced in real time</b><br>
+        <span class="k">confirm lanes</span> <b>email · SMS · overlay</b><br>
+        <span class="k">fail mode</span> <b>10 min silence → AUTO-DENY</b><br>
+        <span class="k">memory</span> <b>cumulative · since day one</b>
+      </div>
+      <div class="qlinks">
+        <p class="kicker" style="margin-bottom:4px">Quick links</p>
+        <a href="../../index.html#library">Creator catalog — 89 products</a>
+        <a href="../../downloads/index.html">Downloads</a>
+        <a href="/pages/doctrine/">NIBVOK for MCP users</a>
+        <a href="../../pages/certification/index.html">Certification (40/44)</a>
+        <a href="../../contact/index.html">FAQ · Support</a>
+      </div>
+    </div>
   </aside>
 
 </div>

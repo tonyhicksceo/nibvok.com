@@ -1,5 +1,12 @@
 # NIBVOK Redesign — Version Log
 
+## 2026-12-10 — Console restructure (owner request, mirroring Nous Portal layout)
+- **Left sidebar** (console-v4 + demo-v1): roster removed; nav grouped like the Nous Portal — ACCOUNT (Billing · Usage · API Keys · Policies · Referrals), CLOUD (Create Agent · Manage Agents · Connected Agents), CAPABILITIES (Connectors), RESOURCES (Hermes Agent · Models). Billing active. Brand head + "+ New task" + user chip/Sign out kept. Nav links are "#" placeholders until backend views exist (conscious, listed here).
+- **Center**: new "Agents available" strip pinned to the TOP of the chat board — 5 agent chips (emoji + name + role), Tally active/dark; roles hide ≤760px. Mobile drawer toggle renamed "☰ Menu" (drawer now holds the nav).
+- **Right panel**: full workspace UI sideboard (was blank): member header (avatar · email · Managed Governance), dark plan card ($299/mo · renews monthly · flat per org) with **Manage plan** (→ pricing) + **View usage** buttons, Allow/Confirm/Deny stat tiles, Boundary rules, Quick links. Drag/collapse left-border handle retained.
+- demo-v1 panel: Guest · sandbox session, $0 Runtime plan, "see pricing →" upgrade link.
+- Verified: desktop 1440×900 (structure, plan buttons, stats, grab toggle) + mobile 390×844 (no overflow, drawer opens, chips wrap, roles hidden); vision-checked clean.
+
 ## 2026-12-10 — Console composer: attachments (+), model switcher, microphone
 - console-v4 + demo-v1 chat composer row is now: **[＋ attach] [textarea] [model ▾] [mic] [send]**.
 - Attach: multi-file picker (hidden input behind a paperclip button); selected files render as removable chips above the textarea (name + size + ×). UI-only until the backend accepts uploads.
