@@ -1,5 +1,10 @@
 # NIBVOK Redesign — Version Log
 
+## 2026-12-11 — Console/dashboard cleanup (owner directive)
+- Static Tally demo conversation REMOVED from the console and the member dashboard (owner: "get rid of tally conversation. chat not wired up") — the board now shows only the session pill, sign-up welcome banner (console), onboarding chips, and the live composer. Messages sent still post to /api/chat/send and the meter counts.
+- "Hermes Agent" sidebar link deleted from both pages (Resources = Models · Read Manual).
+- QA: zero msg blocks, banner/pill/chips intact, send → bubble + meter ticks, no overflow, both pages clean.
+
 ## 2026-12-11 — Homepage: agent counts made prominent
 - Pricing section lede now states counts explicitly: free tier = 1 agent; paid tiers = unlimited agents, flat per organization. (Card subtitles already carried them; owner reported not seeing — likely cache.)
 
