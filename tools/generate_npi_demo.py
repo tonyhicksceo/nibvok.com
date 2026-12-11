@@ -531,6 +531,18 @@ PREFS = shell(
           </div>
           <div id="pf-list" style="display:grid;gap:8px"><p class="note">loading fleet…</p></div>
         </div>
+        <div class="card">
+          <h2>📦 Marker Databank</h2>
+          <p class="note" style="margin-bottom:12px">Import markers into your local databank (JSON or CSV), or export the current set — markers plus preferences — out.</p>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center">
+            <button class="btn" id="pf-import">⬆ Import</button>
+            <input type="file" id="pf-file" accept=".json,.csv,text/csv,application/json" style="display:none">
+            <button class="btn" id="pf-pull">⤓ Pull fleet into databank</button>
+            <button class="btn" id="pf-export">⬇ Export databank</button>
+            <button class="btn btn-ghost" id="pf-db-clear">Clear databank</button>
+            <span class="note" id="pf-db-status">Databank: empty</span>
+          </div>
+        </div>
         <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">
           <button class="btn" id="pf-save">Save preferences</button>
           <a class="btn btn-ghost" href="npi-demo-fleet.html" style="min-height:46px">Back to the fleet map →</a>
@@ -556,6 +568,106 @@ PREFS = shell(
 
   function sp(id){ if(!prefs.sensors[id]) prefs.sensors[id]={visible:true,star:false,alerts:true,note:""}; return prefs.sensors[id]; }
 
+  /* ---- road marker references: industrial seed names -> road-corridor markers ---- */
+  function roadMarker(s){
+    var loc = s.location || "";
+    var m = loc.match(/([0-9]+|[A-Za-z])$/);
+    var suf = m ? m[1] : "001";
+    return { id:s.id, name:s.name, type:"Road marker",
+             location:"Road-Marker-"+suf,
+             status:s.status, latest_reading:s.latest_reading };
+  }
+
+  /* ---- Marker databank (localStorage) ---- */
+  var DB_KEY="npi_marker_databank";
+  function dbLoad(){ try{ var d=JSON.parse(localStorage.getItem(DB_KEY)); return (d&&d.markers)?d:null; }catch(e){ return null; } }
+  function dbSave(d){ try{ localStorage.setItem(DB_KEY, JSON.stringify(d)); }catch(e){} }
+  function dbStatus(){
+    var d=dbLoad(), el=document.getElementById("pf-db-status");
+    el.textContent = d ? ("Databank: "+d.markers.length+" markers"+(d.savedAt?" · saved "+new Date(d.savedAt).toLocaleString():"")) : "Databank: empty";
+  }
+  function applyMarkers(list){
+    SENSORS = list;
+    render();
+    dbStatus();
+  }
+  function exportDb(){
+    var data = {
+      exportedAt: new Date().toISOString(),
+      preferences: prefs,
+      markers: SENSORS.map(function(s){
+        return { id:s.id, name:s.name, type:s.type, location:s.location, status:s.status, latest_reading:s.latest_reading||null };
+      })
+    };
+    var blob = new Blob([JSON.stringify(data, null, 2)], {type:"application/json"});
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "nibvok-marker-databank.json";
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function(){ URL.revokeObjectURL(a.href); }, 2000);
+  }
+  function parseImport(text){
+    var t = text.trim();
+    if (t.charAt(0) === "[") { return JSON.parse(t); }
+    if (t.charAt(0) === "{") {
+      var o = JSON.parse(t);
+      if (Array.isArray(o.markers)) return o.markers;
+      if (Array.isArray(o.sensors)) return o.sensors;
+      throw new Error("JSON needs a markers/sensors array");
+    }
+    // CSV
+    var lines = t.split(/\r?\n/).filter(function(l){ return l.trim(); });
+    if (!lines.length) throw new Error("empty file");
+    var head = lines[0].split(",").map(function(h){ return h.trim().toLowerCase(); });
+    function col(name){ return Math.max(0, head.indexOf(name)); }
+    var ci = { id:col("id"), name:col("name"), type:col("type"), location:col("location"), status:col("status") };
+    var out = [];
+    for (var i = 1; i < lines.length; i++) {
+      var cells = lines[i].split(",");
+      out.push({
+        id: (cells[ci.id]||"").trim() || ("imported-"+(i)),
+        name: (cells[ci.name]||"").trim() || ("imported-"+(i)),
+        type: (cells[ci.type]||"").trim(),
+        location: (cells[ci.location]||"").trim(),
+        status: (cells[ci.status]||"active").trim() || "active"
+      });
+    }
+    return out;
+  }
+  function importMarkers(text){
+    var list = parseImport(text);
+    if (!list.length) throw new Error("no markers found");
+    list = list.map(function(s){
+      return { id:String(s.id||""), name:String(s.name||""), type:String(s.type||""), location:String(s.location||""), status:String(s.status||"active") };
+    });
+    dbSave({ markers: list, savedAt: Date.now() });
+    applyMarkers(list);
+    document.getElementById("pf-db-status").textContent = "Databank: "+list.length+" markers · imported "+new Date().toLocaleTimeString();
+  }
+  document.getElementById("pf-import").addEventListener("click", function(){ document.getElementById("pf-file").click(); });
+  document.getElementById("pf-file").addEventListener("change", function(e){
+    var f = e.target.files && e.target.files[0]; if (!f) return;
+    var rd = new FileReader();
+    rd.onload = function(){ try{ importMarkers(String(rd.result)); }catch(err){ document.getElementById("pf-db-status").textContent = "Import failed: "+err.message; } };
+    rd.readAsText(f);
+    e.target.value = "";
+  });
+  document.getElementById("pf-pull").addEventListener("click", function(){
+    api("/api/npi-demo/fleet").then(function(j){
+      var list = (j.sensors || []).map(roadMarker);
+      if (!list.length) throw new Error("empty fleet");
+      dbSave({ markers: list, savedAt: Date.now() });
+      applyMarkers(list);
+    }).catch(function(err){ document.getElementById("pf-db-status").textContent = "Pull failed: "+err.message; });
+  });
+  document.getElementById("pf-export").addEventListener("click", exportDb);
+  document.getElementById("pf-db-clear").addEventListener("click", function(){
+    try{ localStorage.removeItem(DB_KEY); }catch(e){}
+    applyMarkers([]);
+    document.getElementById("pf-db-status").textContent = "Databank: empty";
+  });
+
+
   function row(s){
     var p=sp(s.id);
     return '<div class="feed-row pf-row" style="cursor:default;grid-template-columns:1fr auto auto auto" data-id="'+s.id+'">'+
@@ -573,8 +685,12 @@ PREFS = shell(
       return (s.name+" "+(s.location||"")+" "+(s.type||"")).toLowerCase().indexOf(q)>-1;
     }).map(row).join("")||'<p class="note">No markers match.</p>';
   }
-  api("/api/npi-demo/fleet").then(function(j){ SENSORS=j.sensors||[]; render(); })
-    .catch(function(){ document.getElementById("pf-list").innerHTML='<p class="note">Fleet unavailable (backend offline) — global preferences still save.</p>'; });
+  (function initMarkers(){
+    var db = dbLoad();
+    if (db && db.markers && db.markers.length) { applyMarkers(db.markers); return; }
+    api("/api/npi-demo/fleet").then(function(j){ applyMarkers((j.sensors || []).map(roadMarker)); })
+      .catch(function(){ document.getElementById("pf-list").innerHTML='<p class="note">Fleet unavailable (backend offline) — global preferences still save.</p>'; });
+  })();
 
   document.getElementById("pf-list").addEventListener("change", function(e){
     var r=e.target.closest(".pf-row"); if(!r) return;
