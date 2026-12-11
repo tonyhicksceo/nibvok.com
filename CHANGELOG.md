@@ -4,7 +4,7 @@
 - NEW `demo-v1.html` routed at **`/demo/`**: sandbox twin of the member console — "Demo · sandbox workspace" brand tag, session pill "DEMO · SAMPLE DATA · NOTHING IS REAL · LEDGER SIMULATED", sample-certified badge (amber), plan card shows Runtime $0 sandbox with "see pricing →" upgrade link, user chip "demo visitor · Exit demo — sign in to your console".
 - signin-v3 (Member Gate): form → member console stays; ghost button restored as **"New here? Explore the demo console" → `/demo/`** (was a duplicate link to the same console — now it's a distinct route). Lede rewritten to explain both paths.
 - Owner spec implemented: paid member signs in → their console workspace (`/console/`); new user → demo (`/demo/`).
-- build_routes MAP += demo-v1.html → demo/index.html.
+- build_routes MAP += demo-v1.html → **dashboard/demo/index.html** (route at `/dashboard/demo/`; a top-level `/demo/` 404s on the live nginx — only known prefixes serve, so the demo lives under the served `/dashboard/` prefix).
 
 ## 2026-12-10 — Sign-in: single console path; duplicate links removed
 - signin-v3 (Member Gate): removed the "Enter the demo workspace" ghost button + "or" divider — the gate is now ONE path: sign in with email → console workspace. Foot copy "demo console" → "member console".
