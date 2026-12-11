@@ -1,5 +1,13 @@
 # NIBVOK Redesign — Version Log
 
+## 2026-12-11 — Fleet map: real I-95 aerial photo + clickable dots + email-code gate + explainer
+- Fleet map now uses a REAL aerial photograph of I-95 (near RI 165): "I-95 Aerial Near RI165" by formulanone (Flickr), **CC BY 2.0** — cropped to a landscape band (840×554, 68KB, committed at pages/pqc-demo/fleet/i95-aerial.jpg, copied by build_routes). Sensor dots pinned along the traced carriageway polylines; attribution caption with license link; "dots are illustrative demo sensors" honesty note.
+- Dots clickable: hover tooltip (sensor ID · verdict — click to open), click → /pages/pqc-demo/sensor/?sensor=ID deep link; sensor page swaps its ID/title/trace from the query param. White outline on dots for photo visibility. Verdict spread: 3 CONFIRM + 2 DENY distributed across both carriageways.
+- Gate: two-step access — email → 6-digit code → demo. Honest demo note (no mail server wired: code shown inline); wrong code errors; back link. (When backend adds real email, swap the inline reveal for a send.)
+- First-time explainer overlay on fleet ("How to read this page", 4 bullets, dismissible, sessionStorage).
+- Sitewide nav: **Enterprise demo** ghost button added between Sign In and Deploy free on every page's nav (homepage, agents, MCP, all generator pages).
+- Fixed tools/generate_site_pages.py f-string bug (`${VAR}` unescaped → NameError) that had silently blocked site-page regeneration; family regenerated (security-v1 now carries the six-enforcement-layers content).
+
 ## 2026-12-11 — Console/dashboard sidebar: "Read Manual" link
 - console-v4 + member-v1: Resources section gains **Read Manual** → `/pages/manual/` (route-mapped from manual-v1.html).
 

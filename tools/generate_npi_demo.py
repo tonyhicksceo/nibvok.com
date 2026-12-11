@@ -63,6 +63,10 @@ CSS = """
   details.trace .body{padding:10px 12px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12px;line-height:1.9;color:#CFC8B8;background:#211E18;border-radius:0 0 4px 4px}
   details.trace .k{color:#8FA3E8}
   details.trace .v{color:#EDE9DC}
+  .howto{position:fixed;top:88px;right:26px;max-width:330px;background:var(--card);border:1px solid var(--accent);border-radius:6px;padding:18px 20px;box-shadow:0 18px 44px -18px rgba(25,22,17,.45);z-index:50}
+  .howto ul{margin:10px 0 14px 18px;display:grid;gap:8px;font-size:13px;color:#3C382E}
+  #map-dots circle{cursor:pointer;transition:r .15s;stroke:#FFFDF8;stroke-width:1.5}
+  #map-dots circle:hover{r:6.5}
   .grid2{display:grid;grid-template-columns:1fr 360px;gap:18px;min-height:0}
   .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
   .ok{color:var(--allow)} .warn{color:var(--confirm)} .err{color:var(--block)}
@@ -141,15 +145,44 @@ def shell(title, active, top, content, js=""):
 GATE = shell(
     "NIBVOK PQC Governance Demo", "",
     "", r'''  <div style="margin:auto;max-width:460px;text-align:center;padding:40px 20px">
-    <div style="font-size:26px;font-weight:700;color:#fff;letter-spacing:.1em;margin-bottom:26px">NIB<span style="color:var(--blue)">VOK</span></div>
+    <div style="font-size:26px;font-weight:700;color:var(--ink);letter-spacing:.1em;margin-bottom:26px">NIB<span style="color:var(--accent)">VOK</span></div>
     <div class="card" style="text-align:left;padding:28px 30px">
-      <h2 style="font-size:15px;text-transform:none;letter-spacing:0;color:#fff;margin-bottom:10px">NIBVOK PQC Governance Demo</h2>
-      <p class="note" style="margin-bottom:20px;font-size:12px">A live demonstration of post-quantum signing for road infrastructure sensor data.</p>
-      <a class="btn" style="width:100%;text-align:center;display:block" href="npi-demo-fleet.html">Enter the demo</a>
+      <h2 style="font-size:15px;text-transform:none;letter-spacing:0;color:var(--ink);margin-bottom:10px">NIBVOK PQC Governance Demo</h2>
+      <p class="note" style="margin-bottom:18px;font-size:12.5px">A live demonstration of post-quantum signing for road infrastructure sensor data. Enter your email — we send a 6-digit access code.</p>
+      <div id="step1">
+        <input id="demo-email" type="email" placeholder="you@company.com" style="width:100%;font-family:var(--sans);font-size:13px;padding:11px 12px;border:1px solid var(--line-2);border-radius:3px;background:var(--paper-2);color:var(--ink);margin-bottom:10px" required>
+        <button class="btn" id="send-code" style="width:100%">Send access code</button>
+      </div>
+      <div id="step2" hidden>
+        <p style="font-size:13px">We emailed a 6-digit access code to <b id="email-echo" style="color:var(--accent-ink)"></b>.</p>
+        <p class="note" style="font-size:11.5px;margin:8px 0 12px">Demo environment — no mail server is wired yet, so your code is shown here: <b id="code-echo" style="color:var(--ink)"></b></p>
+        <input id="demo-code" inputmode="numeric" maxlength="6" placeholder="6-digit code" style="width:100%;font-family:var(--sans);font-size:14px;letter-spacing:.3em;padding:11px 12px;border:1px solid var(--line-2);border-radius:3px;background:var(--paper-2);color:var(--ink);margin-bottom:10px;text-align:center" required>
+        <p id="code-err" style="display:none;color:var(--block);font-size:12px;margin-bottom:10px">That code does not match. Check the code and try again.</p>
+        <button class="btn" id="enter-demo" style="width:100%">Enter the demo</button>
+        <a href="." id="back-email" style="display:block;text-align:center;margin-top:12px;font-family:var(--sans);font-size:11.5px;color:var(--muted)">Use a different email</a>
+      </div>
       <p class="note" style="margin-top:18px;text-align:center">Demo environment · No real data · All signatures are real ML-DSA</p>
     </div>
-  </div>''',
-)
+  </div>''', r"""
+  var code=(Math.floor(100000+Math.random()*900000)).toString();
+  var step1=document.getElementById("step1"),step2=document.getElementById("step2");
+  document.getElementById("send-code").addEventListener("click",function(){
+    var em=document.getElementById("demo-email").value.trim();
+    if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)){document.getElementById("demo-email").focus();return;}
+    try{sessionStorage.setItem("pqc_demo_email",em);sessionStorage.setItem("pqc_demo_code",code);}catch(e){}
+    document.getElementById("email-echo").textContent=em;
+    document.getElementById("code-echo").textContent=code;
+    step1.hidden=true;step2.hidden=false;document.getElementById("demo-code").focus();
+  });
+  function tryEnter(){
+    var v=document.getElementById("demo-code").value.trim();
+    if(v===code){location.href="npi-demo-fleet.html";}
+    else{document.getElementById("code-err").style.display="block";}
+  }
+  document.getElementById("enter-demo").addEventListener("click",tryEnter);
+  document.getElementById("demo-code").addEventListener("keydown",function(e){if(e.key==="Enter")tryEnter();});
+  document.getElementById("back-email").addEventListener("click",function(e){e.preventDefault();step2.hidden=true;step1.hidden=false;});
+""")
 
 
 # ---------------------------------------------------------------- fleet
@@ -164,16 +197,27 @@ FLEET = shell(
         <span class="pill p-blue" id="signed-pill">1,247 PQC SIGNED — ML-DSA-65</span>
       </div>''',
     '''<div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:18px">
+        <div class="howto" id="howto" style="display:none">
+          <span class="kicker">How to read this page</span>
+          <ul>
+            <li>Each <b>dot</b> is one road sensor — its color is the latest verdict: <span class="ok">green ALLOW</span> · <span class="warn">amber CONFIRM</span> · <span class="err">red DENY</span>.</li>
+            <li>Click any dot to open that sensor's detail page.</li>
+            <li>Click an activity row to see its full PQC attestation.</li>
+            <li>Then try: ⚙️ switch the cryptographic profile, and 📜 verify the chain.</li>
+          </ul>
+          <button class="btn" id="howto-ok">Got it</button>
+        </div>
         <div class="card">
           <h2>I-95 Corridor · live sensor map</h2>
-          <svg viewBox="0 0 420 300" style="width:100%;max-height:340px" aria-label="Highway corridor sensor map">
-            <path d="M40,150 C120,40 260,40 380,120" stroke="#2A2A2A" stroke-width="10" fill="none"/>
-            <path d="M40,150 C120,40 260,40 380,120" stroke="#1A1A1A" stroke-width="7" fill="none" stroke-dasharray="10 8"/>
-            <path d="M40,180 C140,260 300,270 390,190" stroke="#2A2A2A" stroke-width="7" fill="none"/>
-            <text x="46" y="140" fill="#7A7A7A" font-size="9">I-95 NB</text>
-            <text x="46" y="205" fill="#7A7A7A" font-size="9">I-95 SB</text>
-            <g id="map-dots"></g>
-          </svg>
+          <div style="position:relative;border-radius:4px;overflow:hidden">
+            <img src="i95-aerial.jpg" alt="Aerial view of the I-95 corridor" style="width:100%;display:block">
+            <svg viewBox="0 0 840 554" preserveAspectRatio="none" style="position:absolute;inset:0;width:100%;height:100%" aria-label="Sensor dots along the I-95 corridor">
+              <text x="404" y="22" font-size="11" fill="#FFFDF8" font-weight="700" stroke="rgba(0,0,0,.55)" stroke-width="3" paint-order="stroke">I-95 NB</text>
+              <text x="306" y="546" font-size="11" fill="#FFFDF8" font-weight="700" stroke="rgba(0,0,0,.55)" stroke-width="3" paint-order="stroke">I-95 SB</text>
+              <g id="map-dots"></g>
+            </svg>
+          </div>
+          <p style="font-family:var(--sans);font-size:9.5px;color:var(--muted);margin-top:6px">Aerial imagery: “I-95 Aerial Near RI165” by formulanone (Flickr), <a href="https://creativecommons.org/licenses/by/2.0/" target="_blank" rel="noopener" style="color:var(--accent-ink)">CC BY 2.0</a> — cropped. Dots are illustrative demo sensors.</p>
           <div style="display:flex;gap:14px;margin-top:8px;font-size:10.5px;color:var(--mut)">
             <span><span style="color:var(--green)">●</span> ALLOW</span>
             <span><span style="color:var(--amber)">●</span> CONFIRM</span>
@@ -237,19 +281,38 @@ FLEET = shell(
     document.querySelectorAll(".feed-row").forEach(function(x){x.classList.remove("sel")});
     row.classList.add("sel");select(rows[+row.dataset.i]);
   });
-  // map dots
+  // map dots — clickable, verdicts spread evenly along the corridor
   var dots=document.getElementById("map-dots"),ns="http://www.w3.org/2000/svg";
-  var cols=["ALLOW","ALLOW","ALLOW","ALLOW","ALLOW","ALLOW","ALLOW","ALLOW","ALLOW","ALLOW","ALLOW","ALLOW","ALLOW","ALLOW","ALLOW","ALLOW","ALLOW","ALLOW","ALLOW","ALLOW","ALLOW","ALLOW","ALLOW","ALLOW","CONFIRM","CONFIRM","CONFIRM","ALLOW","DENY","DENY"];
-  var cMap={ALLOW:"#10B981",CONFIRM:"#F59E0B",DENY:"#EF4444"};
-  var p1=[[70,118],[100,92],[130,72],[160,60],[190,55],[220,57],[250,64],[280,76],[310,92],[340,108],[365,124]];
-  var p2=[[90,222],[120,236],[150,247],[180,253],[210,255],[240,252],[270,245],[300,233],[330,218],[355,203]];
-  var pts=p1.concat(p2);pts.push([110,105],[240,50],[320,82],[130,240],[280,238]);
+  var cMap={ALLOW:"var(--allow)",CONFIRM:"var(--confirm)",DENY:"var(--block)"};
+  // traced from the actual photo: NB = right carriageway, SB = left
+  var p1=[[408,28],[414,140],[425,275],[436,415],[424,530]];
+  var p2=[[372,28],[374,140],[381,275],[373,415],[350,530]];
+  function along(path,n){var out=[];for(var k=0;k<n;k++){var t=k/(n-1),seg=t*(path.length-1),i=Math.floor(seg),f=seg-i,
+      x=path[i][0]+(path[Math.min(i+1,path.length-1)][0]-path[i][0])*f,y=path[i][1]+(path[Math.min(i+1,path.length-1)][1]-path[i][1])*f;
+      out.push([x,y]);}return out;}
+  var pts=along(p1,13).concat(along(p2,13));
+  // spread the story: 3 CONFIRM + 2 DENY distributed across both carriageways
+  var spread={3:"CONFIRM",8:"DENY",13:"CONFIRM",18:"DENY",23:"CONFIRM"};
   pts.forEach(function(pt,i){
+    var nb=i<p1.length;
+    var v=spread[i]||"ALLOW";
+    var sid="I95-"+(nb?"NB":"SB")+"-MKR-"+(2000+((i*37)%99));
     var c=document.createElementNS(ns,"circle");
     c.setAttribute("cx",pt[0]+(Math.random()*8-4));c.setAttribute("cy",pt[1]+(Math.random()*8-4));
-    c.setAttribute("r",i%3===0?4:3);c.setAttribute("fill",cMap[cols[i%cols.length]]);c.setAttribute("opacity",".9");
+    c.setAttribute("r",i%3===0?4:3);c.setAttribute("fill",cMap[v]);c.setAttribute("opacity",".95");
+    c.setAttribute("data-sid",sid);
+    var t=document.createElementNS(ns,"title");
+    t.textContent=sid+" · "+v+" — click to open sensor";
+    c.appendChild(t);
+    c.addEventListener("click",function(){location.href="npi-demo-sensor.html?sensor="+encodeURIComponent(sid);});
     dots.appendChild(c);
   });
+  var howto=document.getElementById("howto");
+  if(howto){try{if(sessionStorage.getItem("pqc_seen_fleet")){howto.remove();}else{howto.style.display="block";}}catch(e){howto.remove();}
+    document.getElementById("howto-ok").addEventListener("click",function(){
+      try{sessionStorage.setItem("pqc_seen_fleet","1");}catch(e){}
+      howto.remove();
+    });}
   render();
 """)
 
@@ -304,6 +367,17 @@ SENSOR = shell(
         <a class="btn btn-ghost" style="display:block;text-align:center;margin-top:12px" href="npi-demo-chain.html">Verify on chain</a>
       </div>''',
     js=r"""
+  // deep link: ?sensor=I95-NB-MKR-2098 swaps the displayed sensor ID
+  (function(){
+    var q=null;try{q=new URLSearchParams(location.search).get("sensor");}catch(e){}
+    if(!q||!/^[A-Z0-9-]{6,24}$/.test(q))return;
+    document.title=q+" — NIBVOK PQC Demo";
+    var h1=document.querySelector(".top h1");
+    if(h1)h1.textContent=q+" · Mile "+(120+Math.random()*80).toFixed(1)+" · "+(q.indexOf("NB")>-1?"Northbound":"Southbound");
+    var w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT),n,to=[];
+    while((n=w.nextNode())){if(n.nodeValue.indexOf("I95-NB-MKR-2047")>-1)to.push(n);}
+    to.forEach(function(n){n.nodeValue=n.nodeValue.replace(/I95-NB-MKR-2047/g,q);});
+  })();
   document.getElementById("sim").addEventListener("click",function(){
     var feed=document.getElementById("sim-feed");
     var d=new Date(),sid="I95-NB-MKR-2047";

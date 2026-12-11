@@ -150,6 +150,7 @@ NAV = '''<header>
       <a href="about-v1.html">About</a>
     </nav>
     <a class="nav-signin" href="signin-v3.html">Sign In</a>
+    <a class="btn btn-ghost" style="margin-left:14px;padding:11px 16px;font-size:13px" href="npi-demo-gate.html">Enterprise demo</a>
     <a class="btn btn-primary nav-cta" href="pricing-v1.html">Deploy free</a>
   </div>
 </header>'''
@@ -544,7 +545,7 @@ security = shell("AI Security — NIBVOK", f'''
     <tbody>
       <tr><td><b>1 · Filesystem resolution</b></td><td>Symlinks, <code>..</code> traversal, mount points</td></tr>
       <tr><td><b>2 · Execution tracing (eBPF)</b></td><td>Post-launch file reads, renamed <code>.env</code></td></tr>
-      <tr><td><b>3 · Env var expansion</b></td><td><code>$VAR</code>, <code>${VAR}</code>, <code>$(cmd)</code> shell tricks</td></tr>
+      <tr><td><b>3 · Env var expansion</b></td><td><code>$VAR</code>, <code>${{VAR}}</code>, <code>$(cmd)</code> shell tricks</td></tr>
       <tr><td><b>4 · Allowlist-based execution</b></td><td>Default-deny beats pattern matching</td></tr>
       <tr><td><b>5 · Audit-backed session trust</b></td><td>Persist trust across restarts</td></tr>
       <tr><td><b>6 · Rate-of-change detection</b></td><td>Exfiltration pattern flags</td></tr>

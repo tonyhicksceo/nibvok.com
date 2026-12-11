@@ -437,6 +437,7 @@ NAV = '''<header>
       <a href="about-v1.html">About</a>
     </nav>
     <a class="nav-signin" href="signin-v3.html">Sign In</a>
+    <a class="btn btn-ghost" style="margin-left:14px;padding:11px 16px;font-size:13px" href="npi-demo-gate.html">Enterprise demo</a>
     <a class="btn btn-primary nav-cta" href="pricing-v1.html">Deploy free</a>
   </div>
 </header>'''

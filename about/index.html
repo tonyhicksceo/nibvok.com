@@ -52,6 +52,9 @@
   .sec-head p{color:#3C382E}
   .cards3{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
   .cards4{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+  .bill-toggle{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;font-family:var(--mono)}
+  .bill-toggle button{padding:9px 22px;background:transparent;border:0;color:var(--muted);cursor:pointer;font-size:14px}
+  .bill-toggle button.on{background:var(--accent);color:#fff}
   .card{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:26px 28px;display:flex;flex-direction:column}
   .card.featured{box-shadow:0 0 0 1.5px var(--accent),0 14px 34px -16px rgba(31,73,214,.28)}
   .card .tier{font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
@@ -145,6 +148,7 @@
       <a href="index.html">About</a>
     </nav>
     <a class="nav-signin" href="../dashboard/index.html">Sign In</a>
+    <a class="btn btn-ghost" style="margin-left:14px;padding:11px 16px;font-size:13px" href="../pages/pqc-demo/index.html">Enterprise demo</a>
     <a class="btn btn-primary nav-cta" href="../pricing/index.html">Deploy free</a>
   </div>
 </header>

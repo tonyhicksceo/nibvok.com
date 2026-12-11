@@ -61,6 +61,10 @@
   details.trace .body{padding:10px 12px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12px;line-height:1.9;color:#CFC8B8;background:#211E18;border-radius:0 0 4px 4px}
   details.trace .k{color:#8FA3E8}
   details.trace .v{color:#EDE9DC}
+  .howto{position:fixed;top:88px;right:26px;max-width:330px;background:var(--card);border:1px solid var(--accent);border-radius:6px;padding:18px 20px;box-shadow:0 18px 44px -18px rgba(25,22,17,.45);z-index:50}
+  .howto ul{margin:10px 0 14px 18px;display:grid;gap:8px;font-size:13px;color:#3C382E}
+  #map-dots circle{cursor:pointer;transition:r .15s;stroke:#FFFDF8;stroke-width:1.5}
+  #map-dots circle:hover{r:6.5}
   .grid2{display:grid;grid-template-columns:1fr 360px;gap:18px;min-height:0}
   .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
   .ok{color:var(--allow)} .warn{color:var(--confirm)} .err{color:var(--block)}
@@ -158,6 +162,17 @@
   });
 </script>
 <script>
+  // deep link: ?sensor=I95-NB-MKR-2098 swaps the displayed sensor ID
+  (function(){
+    var q=null;try{q=new URLSearchParams(location.search).get("sensor");}catch(e){}
+    if(!q||!/^[A-Z0-9-]{6,24}$/.test(q))return;
+    document.title=q+" — NIBVOK PQC Demo";
+    var h1=document.querySelector(".top h1");
+    if(h1)h1.textContent=q+" · Mile "+(120+Math.random()*80).toFixed(1)+" · "+(q.indexOf("NB")>-1?"Northbound":"Southbound");
+    var w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT),n,to=[];
+    while((n=w.nextNode())){if(n.nodeValue.indexOf("I95-NB-MKR-2047")>-1)to.push(n);}
+    to.forEach(function(n){n.nodeValue=n.nodeValue.replace(/I95-NB-MKR-2047/g,q);});
+  })();
   document.getElementById("sim").addEventListener("click",function(){
     var feed=document.getElementById("sim-feed");
     var d=new Date(),sid="I95-NB-MKR-2047";
