@@ -336,7 +336,7 @@ FLEET = shell(
           </div>
           <p id="pop-explain" style="font-size:12px;color:#3C382E;margin-bottom:14px"></p>
           <div style="display:flex;gap:8px;align-items:center">
-            <a class="btn" id="pop-more" style="font-size:11.5px;padding:9px 14px" href="#">See more info →</a>
+            <a class="btn" id="pop-more" style="font-size:11.5px;padding:9px 14px" href="npi-demo-sensor.html">See more info →</a>
             <button class="btn btn-ghost" id="pop-x" style="font-size:11.5px;padding:9px 14px">Close</button>
           </div>
         </div>
@@ -432,7 +432,8 @@ FLEET = shell(
       :d.status==="warning"
       ?"This sensor is flagged for attention — data quality or uptime dropped below threshold. Its readings are still signed and sealed; the flag is visible in the ledger, not hidden."
       :"This sensor is in a critical state. Its latest reading is signed and recorded — the governance pipeline makes the anomaly tamper-evident, not invisible.";
-    document.getElementById("pop-more").href="npi-demo-sensor.html?id="+encodeURIComponent(d.id);
+    var pm=document.getElementById("pop-more");
+    pm.href=pm.getAttribute("href").split("?")[0]+"?id="+encodeURIComponent(d.id);
     document.getElementById("dot-pop").style.display="block";
   }
   document.getElementById("pop-x").addEventListener("click",function(){document.getElementById("dot-pop").style.display="none";});
