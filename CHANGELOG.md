@@ -1,5 +1,9 @@
 # NIBVOK Redesign — Version Log
 
+## 2026-12-11 — Map popups relocated onto the aerial (owner: "closer to the road")
+- How-to explainer and road-marker detail popup moved from fixed top-right of the viewport INTO the photo wrapper — they now float on the I-95 aerial itself (top:10px right:10px), directly beside the road/dots for easier reading. Border-radius moved to the img (was overflow:hidden on the wrapper, which clipped the popup — fixed).
+- Verified: both popups render inside the photo bounds, See-more-info/Close buttons visible at 1440×900, no clipping, no page overflow.
+
 ## 2026-12-11 — Fleet map: dot-click detail popup with "See more info" tab
 - Clicking a map dot no longer navigates — it opens a detail popup (fixed top-right card): sensor ID, mile + carriageway, verdict pill ("· online · PQC-signed (ML-DSA)"), latest reading (temp/vibration), risk score, SHA-256 + signature previews, and a verdict-specific explanation of what's going on with that marker:
   - ALLOW → intercepted, classified, scored, signed, passed every standing rule, auto-approved into the ledger
