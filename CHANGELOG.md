@@ -1,5 +1,13 @@
 # NIBVOK Redesign — Version Log
 
+## 2026-12-11 — Pricing surfaces: agent counts on every card
+- Owner directive: tiers must say how many agents. Counts follow existing site claims (1 agent on Runtime; unlimited on all paid tiers — flat per org):
+  - Runtime: **1 agent · three environments**
+  - Collaboration: **Unlimited agents · flat per organization**
+  - Managed: **Unlimited agents · the 100,001st costs $0**
+  - Enterprise: **Unlimited agents · fleet-scale**
+- Added as the bolded first feature on each pricing-page card + homepage pricing cards updated to match; comparison table gains an "Agents included" row (1 / Unlimited / Unlimited / Unlimited).
+
 ## 2026-12-11 — Promo code at sign-in: FREE ACCESS 11npi!!
 - Gate bottom section: "Promo code" input + Apply. Correct code `11npi!!` (case-insensitive) → "Promo applied — complimentary full access granted. Opening your dashboard…" → member dashboard, with `nibvok_session=promo-free-access` + `nb_promo` stored. Wrong code → "That code is not recognized."
 - The code is displayed to visitors: "FREE ACCESS: 11npi!! — enter the code for complimentary full access". Enter key applies too.
