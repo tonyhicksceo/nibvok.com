@@ -1,5 +1,13 @@
 # NIBVOK Redesign — Version Log
 
+## 2026-12-10 — Auth logic: new user → console (first run); returning paying member → their dashboard
+- Owner spec implemented: NEW user signs in → `/console/` = first-run console (Runtime $0, status "new", zero Allow/Confirm/Deny stats, 48 Rules default ruleset, "FIRST GOVERNED SESSION · LEDGER LIVE" pill, welcome exchange from Tally + gateway-armed trace, onboarding chips: connect first agent / import ruleset / run certification / invite teammate, "see pricing →" upgrade link, user chip you@company.com · new member).
+- RETURNING paying member signs in → **`/dashboard/workspace/`** (NEW member-v1.html): identical console UI with THEIR preferences — $299/mo Managed plan card, 1,208/14/2 usage stats, SOX·GLBA·SEC ruleset, cumulative memory, plus a "Your preferences" block (default model GPT-5.2, confirm lanes email·SMS, notifications 10-min AUTO-DENY, language). Title "Your Dashboard", brand tag "Dashboard · governed workspace".
+- Gate (`/dashboard/`): form now → member dashboard ("Sign in to your dashboard"); ghost button "New here? Start in the console →" → `/console/`. Lede explains both paths.
+- `/dashboard/demo/` route RETIRED (superseded — the console IS the new-user experience; owner hates duplicate paths). demo-v1.html kept in the project folder as archive only.
+- build_routes MAP: member-v1.html → dashboard/workspace/index.html; demo entry removed; repo dashboard/demo/ deleted.
+- Verified flows with real clicks: gate form → dashboard (prefs render) → sign out → gate → console (first-run content) ; no overflow 1440×900.
+
 ## 2026-12-10 — Console restructure (owner request, mirroring Nous Portal layout)
 - **Left sidebar** (console-v4 + demo-v1): roster removed; nav grouped like the Nous Portal — ACCOUNT (Billing · Usage · API Keys · Policies · Referrals), CLOUD (Create Agent · Manage Agents · Connected Agents), CAPABILITIES (Connectors), RESOURCES (Hermes Agent · Models). Billing active. Brand head + "+ New task" + user chip/Sign out kept. Nav links are "#" placeholders until backend views exist (conscious, listed here).
 - **Center**: new "Agents available" strip pinned to the TOP of the chat board — 5 agent chips (emoji + name + role), Tally active/dark; roles hide ≤760px. Mobile drawer toggle renamed "☰ Menu" (drawer now holds the nav).

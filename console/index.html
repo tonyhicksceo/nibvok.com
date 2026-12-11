@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>NIBVOK Console — Member workspace (Redesign v1)</title>
+<title>NIBVOK Console — first run</title>
 <style>
   :root{
     --paper:#FAF8F2; --paper-2:#F2EEE4; --card:#FFFDF8; --ink:#191611; --muted:#6F695B;
@@ -177,7 +177,7 @@
   <aside class="side">
     <div class="side-head">
       <a class="brand" href="../index.html">NIB<span>VOK</span></a>
-      <div class="kicker brand-tag">Console · governed workspace</div>
+      <div class="kicker brand-tag">Console · first run · Runtime $0</div>
     </div>
     <a class="side-new" href="#">+ New task</a>
     <nav class="side-sec" aria-label="Account"><p class="kicker side-kick">Account</p>
@@ -201,7 +201,7 @@
     </nav>
     <div class="user">
       <div class="avatar">TH</div>
-      <div><b>tonyhicksceo@gmail.com</b><span>governed boundary · active · <a href="../dashboard/index.html" style="color:var(--accent-ink)">Sign out</a></span></div>
+      <div><b>you@company.com</b><span>new member · Runtime $0 · <a href="../dashboard/index.html" style="color:var(--accent-ink)">Sign out</a></span></div>
     </div>
   </aside>
 
@@ -225,23 +225,23 @@
     </header>
 
     <div class="stream">
-      <div class="session-pill">TODAY · GOVERNED SESSION · LEDGER LIVE</div>
+      <div class="session-pill">FIRST GOVERNED SESSION · LEDGER LIVE</div>
 
       <div class="msg-user">
-        <div class="meta">YOU · 9:02 AM</div>
-        Reconcile October payouts against the bank feed. Board packet is due Thursday.
+        <div class="meta">YOU · NOW</div>
+        What can this console do?
       </div>
 
       <div class="msg-agent">
         <div class="meta"><b>Tally</b> · 9:02 AM · <span class="governed">governed</span></div>
         <div class="body">
-          On it. Pulling the payout ledger and the bank feed now — 214 transactions.
+          Welcome — this is your governed console. Every message you send is classified, scored and logged before anything runs: ALLOW passes, CONFIRM waits for you, DENY never executes. Assign your first task below, or try an onboarding step.
           <details class="trace" open>
             <summary><span class="live"></span> gateway · live trace</summary>
             <div class="term">
-              tool call intercepted · <span class="v">payouts.list(oct)</span><br>
-              <span class="k">classify:</span> <span class="v">financial_records · PII detected</span><br>
-              <span class="k">score:</span> <span class="v">22/100 · recipient: internal ledger</span>
+              gateway armed · <span class="v">48 standing rules · deterministic</span><br>
+              <span class="k">classify:</span> <span class="v">lexical → endpoint → command</span><br>
+              <span class="k">verdict lanes:</span> <span class="v">ALLOW · CONFIRM · DENY</span>
               <span class="verdict">verdict: <span class="v-allow">ALLOW ×212</span> · <span class="v-confirm">CONFIRM ×2</span> · <span class="v-deny">DENY ×0</span> · ledger appended</span>
             </div>
           </details>
@@ -252,7 +252,7 @@
       <div class="msg-agent">
         <div class="meta"><b>Tally</b> · 9:11 AM · <span class="governed">governed</span></div>
         <div class="body">
-          Done — October reconciliation attached. 212 calls auto-approved, 2 vendor payouts confirmed by you over SMS, 0 denied. Certificate is on page 1 of the packet — auditors love it.
+          Three steps to your first certified task: 1) hand me a toolset — ledger, inbox, whatever the role needs; 2) assign work in plain language; 3) the certificate ships with every task. The ledger entry is yours to verify from day one.
         </div>
         <div class="hash">✔ NIBVOK-CERTIFIED · sha256 2d51c604…3f19</div>
       </div>
@@ -262,10 +262,10 @@
 
     <div class="composer">
       <div class="chips">
-        <button class="chip">Close the month</button>
-        <button class="chip">Run the Monday briefing</button>
-        <button class="chip">Chase unpaid invoices</button>
-        <button class="chip">Draft the board pack</button>
+        <button class="chip">Connect your first agent</button>
+        <button class="chip">Import your industry ruleset</button>
+        <button class="chip">Run the certification battery</button>
+        <button class="chip">Invite a teammate</button>
       </div>
       <div class="attach-row" id="attach-row"></div>
       <div class="input-row">
@@ -293,27 +293,27 @@
     <div class="panel-body">
       <div class="ws-user">
         <div class="avatar">TH</div>
-        <div class="ws-user-meta"><b>tonyhicksceo@gmail.com</b><span class="p-kick">Member · Managed Governance</span></div>
+        <div class="ws-user-meta"><b>you@company.com</b><span class="p-kick">New member · Runtime Governance</span></div>
       </div>
       <div class="plan">
-        <span class="status">active</span>
-        <p class="kicker">Governed boundary — monthly</p>
-        <p class="amt">$299/mo</p>
-        <p class="re">renews monthly · flat per organization · unlimited agents</p>
+        <span class="status">new</span>
+        <p class="kicker">Runtime governance — free</p>
+        <p class="amt">$0</p>
+        <p class="re">one agent, three environments · upgrade any time · <a href="../pricing/index.html" style="color:#AFC2FF">see pricing →</a></p>
         <div class="plan-btns"><a class="p-btn" href="../pricing/index.html">Manage plan</a><a class="p-btn ghost" href="#">View usage</a></div>
       </div>
       <div class="stats">
-        <div class="stat s-allow"><b>1,208</b><span>Allow</span></div>
-        <div class="stat s-confirm"><b>14</b><span>Confirm</span></div>
-        <div class="stat s-deny"><b>2</b><span>Deny</span></div>
+        <div class="stat s-allow"><b>0</b><span>Allow</span></div>
+        <div class="stat s-confirm"><b>0</b><span>Confirm</span></div>
+        <div class="stat s-deny"><b>0</b><span>Deny</span></div>
       </div>
       <div class="rules">
         <p class="kicker" style="margin-bottom:6px">Boundary rules</p>
-        <span class="k">ruleset</span> <b>SOX · GLBA · SEC · v2026.1</b><br>
+        <span class="k">ruleset</span> <b>48 Rules · default · v2026.1</b><br>
         <span class="k">rules live</span> <b class="ok">active · enforced in real time</b><br>
         <span class="k">confirm lanes</span> <b>email · SMS · overlay</b><br>
         <span class="k">fail mode</span> <b>10 min silence → AUTO-DENY</b><br>
-        <span class="k">memory</span> <b>cumulative · since day one</b>
+        <span class="k">memory</span> <b>starts today · your first entry</b>
       </div>
       <div class="qlinks">
         <p class="kicker" style="margin-bottom:4px">Quick links</p>
