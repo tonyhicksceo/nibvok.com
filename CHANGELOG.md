@@ -1,5 +1,10 @@
 # NIBVOK Redesign — Version Log
 
+## 2026-12-11 — Gate: James-denial overlay
+- If James does NOT approve, the visitor gets a modal overlay: **"Contact your NIBVOK representative for demo activation."** — with "Contact us" (→ contact page) + OK buttons; polling stops on denial.
+- backend/demo_gate.py: third verdict `None` = outright denial → status "denied" (no code, no owner fallback). James denies outright in: james-agent mode when the agent says no (DEMO_GATE_STRICT=1 default), james-allow mode for non-allowlisted domains with DEMO_GATE_STRICT=1. Non-strict holds fall back to owner approval as before.
+- QA: simulated denied backend → overlay appears within the 5s poll cycle, contact link works, OK dismisses, approved path unaffected.
+
 ## 2026-12-11 — Gate: James verifies the code; "road" scrubbed
 - Gate subhead: "road infrastructure sensor data" → "infrastructure sensor data" (owner directive; word "road" also removed from the fleet howto + manual §10).
 - Gate pending copy now reads: "James — our gatekeeper agent — is verifying your request. Your code appears here the moment he approves it."

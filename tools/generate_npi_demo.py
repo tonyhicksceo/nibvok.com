@@ -164,6 +164,16 @@ GATE = shell(
         <a href="." id="back-email" style="display:block;text-align:center;margin-top:12px;font-family:var(--sans);font-size:11.5px;color:var(--muted)">Use a different email</a>
       </div>
       <p class="note" style="margin-top:18px;text-align:center">Demo environment · No real data · All signatures are real ML-DSA</p>
+      <div id="denied-overlay" style="display:none;position:fixed;inset:0;background:rgba(25,22,17,.55);z-index:90;align-items:center;justify-content:center;padding:20px">
+        <div class="card" style="max-width:420px;text-align:center;padding:30px 32px;border-color:var(--block)">
+          <h2 style="font-size:15px;color:var(--ink);margin-bottom:10px">Contact your NIBVOK representative for demo activation.</h2>
+          <p class="note" style="font-size:12.5px;margin-bottom:18px">This request was not approved. Your NIBVOK representative can activate the demo for you.</p>
+          <div style="display:flex;gap:10px;justify-content:center">
+            <a class="btn btn-ghost" style="font-size:12px;padding:10px 16px" href="contact-v1.html">Contact us</a>
+            <button class="btn" style="font-size:12px;padding:10px 20px" id="denied-ok">OK</button>
+          </div>
+        </div>
+      </div>
     </div>
   </div>''', r"""
   var step1=document.getElementById("step1"),step2=document.getElementById("step2");
@@ -205,6 +215,12 @@ GATE = shell(
           document.getElementById("code-echo").textContent=code;
           document.getElementById("approved-note").style.display="block";
           document.getElementById("demo-code").focus();
+        }else if(j.status==="denied"){
+          clearInterval(pollTimer);
+          var ov=document.getElementById("denied-overlay");
+          if(ov){ov.style.display="flex";
+            document.getElementById("denied-ok").addEventListener("click",function(){ov.style.display="none";});
+          }
         }
       })
       .catch(function(){});
