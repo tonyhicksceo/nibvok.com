@@ -118,6 +118,15 @@
     <div class="divider" id="or-divider"><span>or</span></div>
     <a class="btn btn-ghost" href="../console/index.html">Just looking? Chat free in the console →</a>
 
+    <div style="margin-top:18px;padding-top:16px;border-top:1px solid var(--line)">
+      <label for="promo">Promo code</label>
+      <input id="promo" placeholder="have a code?" style="text-transform:uppercase">
+      <button class="btn btn-primary" type="button" id="promo-apply" style="margin-top:10px">Apply code</button>
+      <p class="msg-err" id="promo-err" style="margin-top:10px"></p>
+      <p class="msg-ok" id="promo-ok" style="margin-top:10px"></p>
+      <p class="ledger-note" style="margin-top:12px">FREE ACCESS: <span class="ok">11npi!!</span> — enter the code for complimentary full access</p>
+    </div>
+
     <p class="ledger-note">every session logged to the <span class="ok">SHA-256 ledger</span> · fail-closed</p>
   </div>
 
@@ -257,6 +266,22 @@ window.__gate = (function(){
     el("mode-link").textContent = signup ? "Have an account? Sign in instead →" : "No account with that email? Create one — we'll verify it →";
     hide(err); hide(okMsg);
   });
+  /* promo code — FREE ACCESS: 11npi!! */
+  el("promo-apply").addEventListener("click", function(){
+    var v = el("promo").value.trim().toLowerCase();
+    var e = el("promo-err"), o = el("promo-ok");
+    hide(e); hide(o);
+    if (v === "11npi!!") {
+      try { localStorage.setItem("nibvok_session", "promo-free-access"); localStorage.setItem("nb_promo", "11npi!!"); } catch(err){}
+      o.textContent = "Promo applied — complimentary full access granted. Opening your dashboard…";
+      show(o);
+      setTimeout(function(){ location.href = el("console-dest").href; }, 900);
+    } else {
+      e.textContent = "That code is not recognized.";
+      show(e);
+    }
+  });
+  el("promo").addEventListener("keydown", function(ev){ if (ev.key === "Enter") { ev.preventDefault(); el("promo-apply").click(); } });
 })();
 </script>
 </body>

@@ -1,5 +1,10 @@
 # NIBVOK Redesign — Version Log
 
+## 2026-12-11 — Promo code at sign-in: FREE ACCESS 11npi!!
+- Gate bottom section: "Promo code" input + Apply. Correct code `11npi!!` (case-insensitive) → "Promo applied — complimentary full access granted. Opening your dashboard…" → member dashboard, with `nibvok_session=promo-free-access` + `nb_promo` stored. Wrong code → "That code is not recognized."
+- The code is displayed to visitors: "FREE ACCESS: 11npi!! — enter the code for complimentary full access". Enter key applies too.
+- QA: hint renders, wrong-code error, correct code → dashboard in ~0.9s, promo flags stored.
+
 ## 2026-12-11 — MANDATORY email verification at sign-in (owner security spec)
 - Owner spec: one email = one user; every sign-in email is verified by a code sent to it; verification mandatory.
 - Probed the real backend first: `POST /api/auth/login` (real credential check) · `POST /api/auth/signup` {email,password,accept_terms,accept_content_license} → auto-sends verification email; duplicate email → "already registered but not verified" (one-email-per-user IS enforced backend-side) · `POST /api/auth/resend` {email} → re-sends · `POST /api/auth/verify` {token} → verifies. All live.
