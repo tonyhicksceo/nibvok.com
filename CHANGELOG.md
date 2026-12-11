@@ -1,5 +1,9 @@
 # NIBVOK Redesign — Version Log
 
+## 2026-12-10 — Right panel: back to BLANK UI frame (owner correction)
+- console-v4 (first-run) + member-v1 (dashboard): panel content REMOVED again — plan card, usage stats, boundary rules, quick links, preferences, user header all stripped. The right sideboard is now a blank UI frame: drag-to-resize/click-to-collapse left-border handle retained, single faint "WORKSPACE" kicker, empty body ready for real member data.
+- Owner correction of the "full ui sideboard" release: the ask was the UI SHELL, not populated content.
+
 ## 2026-12-10 — Auth logic: new user → console (first run); returning paying member → their dashboard
 - Owner spec implemented: NEW user signs in → `/console/` = first-run console (Runtime $0, status "new", zero Allow/Confirm/Deny stats, 48 Rules default ruleset, "FIRST GOVERNED SESSION · LEDGER LIVE" pill, welcome exchange from Tally + gateway-armed trace, onboarding chips: connect first agent / import ruleset / run certification / invite teammate, "see pricing →" upgrade link, user chip you@company.com · new member).
 - RETURNING paying member signs in → **`/dashboard/workspace/`** (NEW member-v1.html): identical console UI with THEIR preferences — $299/mo Managed plan card, 1,208/14/2 usage stats, SOX·GLBA·SEC ruleset, cumulative memory, plus a "Your preferences" block (default model GPT-5.2, confirm lanes email·SMS, notifications 10-min AUTO-DENY, language). Title "Your Dashboard", brand tag "Dashboard · governed workspace".
