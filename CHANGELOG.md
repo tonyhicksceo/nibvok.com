@@ -1,5 +1,10 @@
 # NIBVOK Redesign — Version Log
 
+## 2026-12-11 — Popup beside the road; Compliance page → official report
+- Map popups (howto + marker detail) moved from the photo's far-right corner to LEFT ~54% — directly beside the road corridor (was ~470px away from the roadway; now adjacent, ~6% of photo width). Responsive: `left:min(54%, calc(100% - 314px))` keeps it inside the photo at all sizes.
+- Compliance page rebuilt as an official conformance report: report header block (Report No. NIBVOK-PQC-2026-001 · Rev. B · prepared-by/date/standards/status INTERIM), §1 executive summary, §2 methodology, §3 Tier 1 algorithm table (algorithm/standard/category/ACVP result), §4 Tier 2 module validation table, §5 Tier 3 CNSA 2.0 table, §6 patent filings table with subjects, §7 independent verification (CLI command + report SHA-256 + ML-DSA seal + NIBVOK-CERTIFIED line), demonstration-document footer.
+- QA: popup at 54% of photo width inside bounds; report renders all 7 sections + tables; no overflow.
+
 ## 2026-12-11 — Map popups relocated onto the aerial (owner: "closer to the road")
 - How-to explainer and road-marker detail popup moved from fixed top-right of the viewport INTO the photo wrapper — they now float on the I-95 aerial itself (top:10px right:10px), directly beside the road/dots for easier reading. Border-radius moved to the img (was overflow:hidden on the wrapper, which clipped the popup — fixed).
 - Verified: both popups render inside the photo bounds, See-more-info/Close buttons visible at 1440×900, no clipping, no page overflow.
