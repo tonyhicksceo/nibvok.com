@@ -1,5 +1,11 @@
 # NIBVOK Redesign — Version Log
 
+## 2026-12-10 — Console workspace panel: blanked + expandable left border (owner request)
+- console-v4 + demo-v1: 3rd-column workspace panel content REMOVED for now (tabs, $299 plan card, allow/confirm/deny stats, boundary rules, quick links) — panel is intentionally blank until real member data exists.
+- The panel's left border is now a drag handle: DRAG to resize width (220–720px), CLICK to collapse to a 14px rail, CLICK again to restore. Handle highlights cobalt on hover/drag; hidden panel keeps the handle live to reopen. Width uses a --panel-w CSS var on the 3-col grid.
+- demo-v1 re-derived from the updated console (sandbox branding transforms re-applied; panel identical/blank).
+- Verified at 1440×900: blank panel text, collapse/restore toggles, grid 264px/1fr/336px → 264px/1fr/14px hidden, no overflow; ≤1100px unchanged (panel hidden by existing media query).
+
 ## 2026-12-10 — New-user → demo split (demo console vs. member console)
 - NEW `demo-v1.html` routed at **`/demo/`**: sandbox twin of the member console — "Demo · sandbox workspace" brand tag, session pill "DEMO · SAMPLE DATA · NOTHING IS REAL · LEDGER SIMULATED", sample-certified badge (amber), plan card shows Runtime $0 sandbox with "see pricing →" upgrade link, user chip "demo visitor · Exit demo — sign in to your console".
 - signin-v3 (Member Gate): form → member console stays; ghost button restored as **"New here? Explore the demo console" → `/demo/`** (was a duplicate link to the same console — now it's a distinct route). Lede rewritten to explain both paths.

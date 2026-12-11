@@ -19,7 +19,7 @@
   .kicker{font-family:var(--mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
 
   /* ===== App frame ===== */
-  .app{display:grid;grid-template-columns:264px 1fr 336px;height:100dvh}
+  .app{display:grid;grid-template-columns:264px 1fr var(--panel-w,336px);height:100dvh}
 
   /* ===== Sidebar ===== */
   .side{border-right:1px solid var(--line);background:var(--paper);display:flex;flex-direction:column;overflow-y:auto}
@@ -89,7 +89,15 @@
   .composer .guard{margin-top:10px;font-family:var(--mono);font-size:10px;letter-spacing:.08em;color:var(--muted);text-align:center}
 
   /* ===== Workspace panel ===== */
-  .panel{border-left:1px solid var(--line);background:var(--paper-2);overflow-y:auto;display:flex;flex-direction:column}
+  .panel{position:relative;border-left:1px solid var(--line);background:var(--paper-2);overflow-y:auto;display:flex;flex-direction:column;transition:width .18s ease}
+  .panel .p-empty{margin:auto;text-align:center;color:var(--muted)}
+  .p-grab{position:absolute;left:-7px;top:0;width:14px;height:100%;cursor:col-resize;display:flex;align-items:center;justify-content:center;z-index:5}
+  .p-grab::after{content:"";width:3px;height:44px;border-radius:2px;background:var(--line-2)}
+  .p-grab:hover::after,.p-grab.dragging::after{background:var(--accent)}
+  .app.panel-hidden{grid-template-columns:264px 1fr 14px}
+  .app.panel-hidden .panel{overflow:hidden}
+  .app.panel-hidden .panel>*{display:none}
+  .app.panel-hidden .p-grab::after{background:var(--accent)}
   .tabs{display:flex;gap:6px;padding:14px 18px 10px;border-bottom:1px solid var(--line);background:var(--paper)}
   .tab{font-family:var(--mono);font-size:11px;letter-spacing:.05em;padding:7px 12px;border-radius:3px;color:var(--muted)}
   .tab.active{background:var(--ink);color:var(--paper)}
@@ -219,38 +227,8 @@
 
   <!-- ===== Workspace panel ===== -->
   <aside class="panel">
-    <nav class="tabs" aria-label="Workspace views">
-      <span class="tab active">Plan</span><span class="tab">Purchases</span><span class="tab">Plugins</span><span class="tab">Projects</span>
-    </nav>
-    <div class="panel-body">
-      <div class="plan">
-        <span class="status">demo</span>
-        <p class="kicker">Runtime governance — sandbox</p>
-        <p class="amt">$0</p>
-        <p class="re">upgrade to unlock managed enforcement · <a href="../../pricing/index.html" style="color:var(--accent-ink)">see pricing →</a></p>
-      </div>
-      <div class="stats">
-        <div class="stat s-allow"><b>1,208</b><span>Allow</span></div>
-        <div class="stat s-confirm"><b>14</b><span>Confirm</span></div>
-        <div class="stat s-deny"><b>2</b><span>Deny</span></div>
-      </div>
-      <div class="rules">
-        <p class="kicker" style="margin-bottom:6px">Boundary rules</p>
-        <span class="k">ruleset</span> <b>SOX · GLBA · SEC · v2026.1</b><br>
-        <span class="k">rules live</span> <b class="ok">active · enforced in real time</b><br>
-        <span class="k">confirm lanes</span> <b>email · SMS · overlay</b><br>
-        <span class="k">fail mode</span> <b>10 min silence → AUTO-DENY</b><br>
-        <span class="k">memory</span> <b>cumulative · since day one</b>
-      </div>
-      <div class="qlinks">
-        <p class="kicker" style="margin-bottom:4px">Quick links</p>
-        <a href="../../index.html#library">Creator catalog — 89 products</a>
-        <a href="../../downloads/index.html">Downloads</a>
-        <a href="/pages/doctrine/">NIBVOK for MCP users</a>
-        <a href="../../pages/certification/index.html">Certification (40/44)</a>
-        <a href="../../contact/index.html">FAQ · Support</a>
-      </div>
-    </div>
+    <div class="p-grab" id="p-grab" title="Drag to resize · double-click to hide panel" aria-label="Resize workspace panel"></div>
+    <div class="p-empty" aria-hidden="true"></div>
   </aside>
 
 </div>
@@ -263,6 +241,23 @@
   document.querySelectorAll(".side .side-link, .side .collective a").forEach(a=>a.addEventListener("click",()=>{
     sd.classList.remove("open");st.textContent="☰ Roster";
   }));
+</script>
+<script>
+(function(){
+  var app=document.querySelector(".app"),grab=document.getElementById("p-grab"),w=336,moved=false;
+  function set(v){w=Math.max(220,Math.min(720,v));app.style.setProperty("--panel-w",w+"px");}
+  grab.addEventListener("pointerdown",function(e){
+    if(app.classList.contains("panel-hidden"))return;
+    moved=false;var x0=e.clientX,w0=w;grab.classList.add("dragging");grab.setPointerCapture(e.pointerId);
+    function mv(ev){if(Math.abs(ev.clientX-x0)>3)moved=true;if(moved)set(w0+(x0-ev.clientX));}
+    function up(){grab.classList.remove("dragging");grab.removeEventListener("pointermove",mv);grab.removeEventListener("pointerup",up);}
+    grab.addEventListener("pointermove",mv);grab.addEventListener("pointerup",up);
+  });
+  grab.addEventListener("click",function(){
+    if(app.classList.contains("panel-hidden")){app.classList.remove("panel-hidden");}
+    else if(!moved){app.classList.add("panel-hidden");}
+  });
+})();
 </script>
 </body>
 </html>
