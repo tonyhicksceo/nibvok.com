@@ -155,10 +155,10 @@ JS_SHARED = """
 def sidebar(active):
     items = [("fleet", "🛣️ Fleet Overview"), ("sensor", "📡 Sensor Detail"),
              ("chain", "📜 Audit Chain"), ("crypto", "⚙️ Cryptographic Profile"),
-             ("compliance", "📋 Compliance Report")]
+             ("prefs", "🎛️ Marker Preferences"), ("compliance", "📋 Compliance Report")]
     page = {"fleet": "npi-demo-fleet.html", "sensor": "npi-demo-sensor.html",
             "chain": "npi-demo-chain.html", "crypto": "npi-demo-crypto.html",
-            "compliance": "npi-demo-compliance.html"}
+            "prefs": "npi-demo-prefs.html", "compliance": "npi-demo-compliance.html"}
     links = [(page[k], label, "on" if k == active else "")
              for k, label in items]
     rows = "\n".join(f'      <a class="{on}" href="{href}">{label}</a>' for href, label, on in links)
@@ -302,7 +302,7 @@ FLEET = shell(
       </div>''',
     '''<div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:18px">
         <div class="card">
-          <h2>I-95 Corridor · live sensor map</h2>
+          <h2>I-95 Corridor · live sensor map <a href="npi-demo-prefs.html" style="float:right;font-size:11px;color:var(--accent-ink);text-decoration:none;font-family:var(--sans)">⚙ marker preferences →</a></h2>
           <div style="position:relative">
           <div class="photo-stack" style="position:relative;overflow:hidden">
             <img src="i95-aerial.jpg" alt="Aerial view of the I-95 corridor" style="width:100%;display:block;border-radius:4px">
@@ -437,14 +437,27 @@ FLEET = shell(
     document.getElementById("dot-pop").style.display="block";
   }
   document.getElementById("pop-x").addEventListener("click",function(){document.getElementById("dot-pop").style.display="none";});
+  function prefs(){
+    try{ return JSON.parse(localStorage.getItem("npi_sensor_prefs"))||{global:{active:true,warning:true,critical:true,star:true},sensors:{}}; }
+    catch(e){ return {global:{active:true,warning:true,critical:true,star:true},sensors:{}}; }
+  }
   function drawDots(list){
+    var pf=prefs(), gl=pf.global||{}, ses=pf.sensors||{};
+    list=list.filter(function(s){
+      var sp=ses[s.id]||{};
+      if(sp.visible===false) return false;
+      if(gl[s.status]===false) return false;
+      return true;
+    });
     var sl=slots(list.length);
     list.forEach(function(s,i){
+      var star=ses[s.id]&&ses[s.id].star&&gl.star!==false;
       var pt=sl[i%sl.length];
       var grp=document.createElementNS(ns,"g");grp.style.cursor="pointer";
       var c=document.createElementNS(ns,"circle");
       c.setAttribute("cx",pt[0]+(i%2?4:-4));c.setAttribute("cy",pt[1]+(Math.random()*8-4));
       c.setAttribute("r",i%3===0?4.5:3.5);c.setAttribute("fill",STATUS_C[s.status]||"var(--muted)");
+      if(star){c.setAttribute("stroke","#B98A1C");c.setAttribute("stroke-width",2);}
       c.setAttribute("opacity",".95");c.setAttribute("data-sid",s.id);
       var t=document.createElementNS(ns,"title");
       t.textContent=s.name+" · "+s.status+" — tap for detail";
@@ -473,6 +486,108 @@ FLEET = shell(
     });}
   }
   """)
+
+PREFS = shell(
+    "Marker Preferences — NIBVOK PQC Demo", "prefs",
+    '''<h1>Marker Preferences</h1>
+      <div class="sub">Set how the fleet map treats all markers — or each one. Saved here in your browser; the map obeys them instantly.</div>''',
+    '''<div style="max-width:860px;width:100%;display:grid;gap:18px">
+        <div class="card">
+          <h2>All markers</h2>
+          <div class="kv" style="grid-template-columns:auto 1fr;gap:10px 14px;align-items:center">
+            <label style="display:flex;gap:8px;align-items:center;font-size:14px;color:var(--ink)"><input type="checkbox" id="g-active" checked> Show <span class="ok">active</span> markers</label>
+            <label style="display:flex;gap:8px;align-items:center;font-size:14px;color:var(--ink)"><input type="checkbox" id="g-warning" checked> Show <span class="warn">warning</span> markers</label>
+            <label style="display:flex;gap:8px;align-items:center;font-size:14px;color:var(--ink)"><input type="checkbox" id="g-critical" checked> Show <span class="err">critical</span> markers</label>
+            <label style="display:flex;gap:8px;align-items:center;font-size:14px;color:var(--ink)"><input type="checkbox" id="g-star" checked> Highlight starred markers with a gold ring</label>
+            <label style="display:flex;gap:8px;align-items:center;font-size:14px;color:var(--ink)"><input type="checkbox" id="g-alerts" checked> Alert me when any marker goes warning or critical</label>
+          </div>
+        </div>
+        <div class="card">
+          <h2>Each marker</h2>
+          <div class="filter" style="margin-bottom:10px">
+            <input id="pf-search" placeholder="Filter by name, location, type…">
+            <button class="btn" id="pf-all-vis" style="min-height:38px;padding:8px 14px;font-size:11.5px">All visible</button>
+            <button class="btn btn-ghost" id="pf-all-invis" style="min-height:38px;padding:8px 14px;font-size:11.5px">Hide all</button>
+            <button class="btn btn-ghost" id="pf-clear" style="min-height:38px;padding:8px 14px;font-size:11.5px">Reset</button>
+          </div>
+          <div id="pf-list" style="display:grid;gap:8px"><p class="note">loading fleet…</p></div>
+        </div>
+        <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">
+          <button class="btn" id="pf-save">Save preferences</button>
+          <a class="btn btn-ghost" href="npi-demo-fleet.html" style="min-height:46px">Back to the fleet map →</a>
+          <span class="note" id="pf-saved" style="display:none">Saved — the fleet map now follows your preferences.</span>
+        </div>
+      </div>''',
+    js=r"""
+  function api(p){return fetch(p).then(function(r){if(!r.ok)throw new Error("http "+r.status);return r.json();});}
+  function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;","\\"":"&quot;"}[c];});}
+  var KEY="npi_sensor_prefs";
+  function loadPrefs(){
+    try{var p=JSON.parse(localStorage.getItem(KEY))||{};}catch(e){var p={};}
+    p.global=p.global||{active:true,warning:true,critical:true,star:true,alerts:true};
+    p.sensors=p.sensors||{};
+    return p;
+  }
+  var prefs=loadPrefs(), SENSORS=[];
+  document.getElementById("g-active").checked=prefs.global.active;
+  document.getElementById("g-warning").checked=prefs.global.warning;
+  document.getElementById("g-critical").checked=prefs.global.critical;
+  document.getElementById("g-star").checked=prefs.global.star;
+  document.getElementById("g-alerts").checked=prefs.global.alerts;
+
+  function sp(id){ if(!prefs.sensors[id]) prefs.sensors[id]={visible:true,star:false,alerts:true,note:""}; return prefs.sensors[id]; }
+
+  function row(s){
+    var p=sp(s.id);
+    return '<div class="feed-row pf-row" style="cursor:default;grid-template-columns:1fr auto auto auto" data-id="'+s.id+'">'+
+      '<span><b class="sid">'+esc(s.name)+'</b><br><span class="note" style="font-size:11px">'+esc(s.location||"")+' · '+esc(s.type||"")+' · '+esc(s.status||"")+'</span>'+
+      (p.note?'<br><span class="note" style="font-size:10.5px;font-style:italic">“'+esc(p.note)+'”</span>':"")+'</span>'+
+      '<label style="display:flex;gap:6px;align-items:center;font-size:11px;color:var(--muted)"><input type="checkbox" class="pf-star" '+(p.star?"checked":"")+'> ★ star</label>'+
+      '<label style="display:flex;gap:6px;align-items:center;font-size:11px;color:var(--muted)"><input type="checkbox" class="pf-vis" '+(p.visible?"checked":"")+'> on map</label>'+
+      '<label style="display:flex;gap:6px;align-items:center;font-size:11px;color:var(--muted)"><input type="checkbox" class="pf-alert" '+(p.alerts?"checked":"")+'> alerts</label>'+
+      '</div>';
+  }
+  function render(){
+    var q=document.getElementById("pf-search").value.trim().toLowerCase();
+    document.getElementById("pf-list").innerHTML=SENSORS.filter(function(s){
+      if(!q) return true;
+      return (s.name+" "+(s.location||"")+" "+(s.type||"")).toLowerCase().indexOf(q)>-1;
+    }).map(row).join("")||'<p class="note">No markers match.</p>';
+  }
+  api("/api/npi-demo/fleet").then(function(j){ SENSORS=j.sensors||[]; render(); })
+    .catch(function(){ document.getElementById("pf-list").innerHTML='<p class="note">Fleet unavailable (backend offline) — global preferences still save.</p>'; });
+
+  document.getElementById("pf-list").addEventListener("change", function(e){
+    var r=e.target.closest(".pf-row"); if(!r) return;
+    var p=sp(r.dataset.id);
+    p.star=r.querySelector(".pf-star").checked;
+    p.visible=r.querySelector(".pf-vis").checked;
+    p.alerts=r.querySelector(".pf-alert").checked;
+    render();
+  });
+  document.getElementById("pf-search").addEventListener("input", render);
+  document.getElementById("pf-all-vis").addEventListener("click", function(){
+    SENSORS.forEach(function(s){ sp(s.id).visible=true; }); render();
+  });
+  document.getElementById("pf-all-invis").addEventListener("click", function(){
+    SENSORS.forEach(function(s){ sp(s.id).visible=false; }); render();
+  });
+  document.getElementById("pf-clear").addEventListener("click", function(){
+    try{ localStorage.removeItem(KEY); }catch(e){}
+    location.reload();
+  });
+  document.getElementById("pf-save").addEventListener("click", function(){
+    prefs.global.active=document.getElementById("g-active").checked;
+    prefs.global.warning=document.getElementById("g-warning").checked;
+    prefs.global.critical=document.getElementById("g-critical").checked;
+    prefs.global.star=document.getElementById("g-star").checked;
+    prefs.global.alerts=document.getElementById("g-alerts").checked;
+    try{ localStorage.setItem(KEY, JSON.stringify(prefs)); }catch(e){}
+    document.getElementById("pf-saved").style.display="inline";
+  });
+"""
+)
+
 
 # ---------------------------------------------------------------- sensor
 SENSOR = shell(
@@ -786,6 +901,7 @@ PAGES = {
     "npi-demo-chain.html": CHAIN,
     "npi-demo-crypto.html": CRYPTO,
     "npi-demo-compliance.html": COMPLIANCE,
+    "npi-demo-prefs.html": PREFS,
 }
 
 if __name__ == "__main__":

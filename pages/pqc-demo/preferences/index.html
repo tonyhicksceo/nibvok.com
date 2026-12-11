@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Marker Preferences — NIBVOK PQC Demo</title>
+<style>
+  :root{--paper:#FAF8F2;--paper-2:#F2EEE4;--card:#FFFDF8;--ink:#191611;--muted:#6F695B;
+        --line:#E2DCCC;--line-2:#C9C0AA;--accent:#1F49D6;--accent-ink:#17328F;
+        --allow:#1D7A46;--confirm:#9C6A00;--block:#C03325;--gold:#B98A1C;
+        --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,"Times New Roman",serif;
+        --sans:"Helvetica Neue",Helvetica,"Segoe UI",Arial,system-ui,sans-serif}
+  *{margin:0;padding:0;box-sizing:border-box}
+  html,body{height:100%}
+  body{background:var(--paper);color:var(--ink);font-family:var(--serif);font-size:16px;line-height:1.6;
+       background-image:linear-gradient(rgba(201,192,170,.16) 1px,transparent 1px),linear-gradient(90deg,rgba(201,192,170,.16) 1px,transparent 1px);
+       background-size:36px 36px;-webkit-font-smoothing:antialiased}
+  a{color:inherit;text-decoration:none}
+  .wrap{display:flex;min-height:100dvh}
+  .side{width:240px;flex:none;border-right:1px solid var(--line);background:var(--paper-2);display:flex;flex-direction:column}
+  .wordmark{display:block;padding:18px 20px 14px;color:var(--ink);font-family:var(--sans);font-size:19px;font-weight:700;letter-spacing:.06em;border-bottom:1px solid var(--line)}
+  .wordmark span{color:var(--accent)}
+  .nav{padding:14px 10px;display:grid;gap:2px}
+  .nav a{display:flex;gap:10px;align-items:center;padding:9px 12px;border-radius:3px;font-family:var(--sans);font-size:13.5px;color:#575146}
+  .nav a:hover{color:var(--ink);background:var(--paper)}
+  .nav a.on{color:var(--accent-ink);background:var(--paper);box-shadow:inset 2px 0 0 var(--accent)}
+  .side-foot{margin-top:auto;padding:14px 20px;border-top:1px solid var(--line);font-family:var(--sans);font-size:10.5px;color:var(--muted)}
+  .main{flex:1;min-width:0;padding:0;display:flex;flex-direction:column}
+  .top{padding:16px 24px;border-bottom:1px solid var(--line);background:var(--paper)}
+  .top h1{font-size:20px;font-weight:600}
+  .top .sub{font-family:var(--sans);font-size:12px;color:var(--muted);margin-top:2px}
+  .content{flex:1;padding:20px 24px;display:flex;gap:18px;min-height:0}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:16px 18px}
+  .card h2{font-family:var(--sans);font-size:12px;font-weight:600;color:var(--muted);letter-spacing:.12em;text-transform:uppercase;margin-bottom:12px}
+  .pill{display:inline-block;padding:3px 10px;border-radius:3px;font-family:var(--sans);font-size:11px;font-weight:600;letter-spacing:.04em}
+  .p-allow{background:rgba(29,122,70,.08);color:var(--allow);border:1px solid var(--allow)}
+  .p-confirm{background:rgba(156,106,0,.08);color:var(--confirm);border:1px solid var(--confirm)}
+  .p-deny{background:rgba(192,51,37,.08);color:var(--block);border:1px solid var(--block)}
+  .p-blue{background:rgba(31,73,214,.07);color:var(--accent-ink);border:1px solid var(--accent)}
+  .stat-pills{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+  .btn{display:inline-block;font-family:var(--sans);font-size:13px;padding:9px 16px;border-radius:3px;border:1px solid var(--accent);background:var(--accent);color:#fff;cursor:pointer}
+  .btn:hover{background:var(--accent-ink);border-color:var(--accent-ink)}
+  .btn[disabled]{opacity:.45;cursor:not-allowed}
+  .btn-ghost{background:transparent;border-color:var(--line-2);color:var(--accent-ink)}
+  .btn-ghost:hover{background:#fff;border-color:var(--accent)}
+  .mono-field{display:flex;gap:8px;align-items:center;justify-content:space-between;padding:9px 12px;background:var(--paper-2);border:1px solid var(--line);border-radius:4px;margin-bottom:8px;font-family:var(--sans);font-size:11.5px;word-break:break-all}
+  .mono-field b{color:var(--muted);font-weight:600;flex:none;margin-right:6px}
+  .copy{flex:none;background:none;border:1px solid var(--line-2);color:var(--muted);font:inherit;font-size:10px;padding:3px 8px;border-radius:3px;cursor:pointer}
+  .copy:hover{color:var(--accent-ink);border-color:var(--accent)}
+  .feed{display:grid;gap:6px}
+  .feed-row{display:grid;grid-template-columns:86px 1fr auto auto;gap:12px;align-items:center;padding:8px 12px;background:var(--paper-2);border:1px solid var(--line);border-radius:4px;cursor:pointer;font-family:var(--sans);font-size:12px}
+  .feed-row:hover,.feed-row.sel{border-color:var(--accent)}
+  .feed-row .t{color:var(--muted)}
+  .feed-row .sid{color:var(--ink);font-weight:600}
+  .exp{background:none;border:none;color:var(--muted);cursor:pointer;font-size:13px}
+  .exp:hover{color:var(--accent-ink)}
+  details.trace{border:1px solid var(--line-2);border-radius:4px;background:var(--paper-2);margin-top:10px}
+  details.trace summary{cursor:pointer;padding:9px 12px;font-family:var(--sans);font-size:11px;color:var(--muted);list-style:none;display:flex;gap:8px}
+  details.trace summary::-webkit-details-marker{display:none}
+  details.trace[open] summary{border-bottom:1px solid var(--line)}
+  details.trace .body{padding:10px 12px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12px;line-height:1.9;color:#CFC8B8;background:#211E18;border-radius:0 0 4px 4px}
+  details.trace .k{color:#8FA3E8}
+  details.trace .v{color:#EDE9DC}
+  .howto{position:absolute;top:14px;left:min(52%,calc(100% - 272px));max-width:258px;background:var(--card);border:1px solid var(--accent);border-radius:6px;padding:18px 20px;box-shadow:0 18px 44px -18px rgba(25,22,17,.45);z-index:50}
+  .howto ul{margin:10px 0 14px 18px;display:grid;gap:8px;font-size:13px;color:#3C382E}
+  .howto .kv{font-family:var(--sans)}
+  #map-dots circle{cursor:pointer;transition:r .15s;stroke:#FFFDF8;stroke-width:1.5}
+  .map-tab{position:absolute;left:3%;top:46%;transform:translateY(-50%);max-width:150px;
+    font-family:var(--sans);font-size:11px;line-height:1.35;color:var(--accent-ink);
+    background:rgba(255,253,248,.94);border:1px solid var(--line);border-left:2px solid var(--accent);
+    border-radius:3px;padding:8px 10px;box-shadow:0 8px 20px -8px rgba(25,22,17,.45)}
+  #map-dots circle:hover{r:6.5}
+  .grid2{display:grid;grid-template-columns:1fr 360px;gap:18px;min-height:0}
+  .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  .ok{color:var(--allow)} .warn{color:var(--confirm)} .err{color:var(--block)}
+  .toast{position:fixed;bottom:22px;right:22px;max-width:420px;background:var(--card);border:1px solid var(--allow);border-radius:6px;padding:14px 18px;font-family:var(--sans);font-size:12.5px;color:var(--ink);box-shadow:0 12px 32px -14px rgba(25,22,17,.4);display:none;z-index:99}
+  .note{color:var(--muted);font-size:13px}
+  .filter{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px}
+  .filter input,.filter select{font-family:var(--sans);font-size:12px;background:var(--card);border:1px solid var(--line-2);border-radius:3px;color:var(--ink);padding:7px 10px}
+  .chain{max-width:860px}
+  .block{border:1px solid var(--line);border-left:3px solid var(--line-2);background:var(--card);border-radius:4px;padding:12px 16px;margin-bottom:8px;cursor:pointer}
+  .block:hover{border-color:var(--accent)}
+  .block .row1{display:flex;gap:14px;align-items:center;flex-wrap:wrap;font-family:var(--sans);font-size:12px}
+  .block .num{color:var(--ink);font-weight:600}
+  .block .t{color:var(--muted)}
+  .block .hash{color:var(--muted)}
+  .block .detail{display:none;margin-top:10px;padding-top:10px;border-top:1px solid var(--line)}
+  .block.open .detail{display:grid;gap:6px}
+  .certline{display:flex;gap:8px;align-items:center;font-family:var(--sans);font-size:11.5px;color:var(--gold)}
+  .spark{width:100%;height:36px}
+  .kv{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;font-size:14.5px}
+  .kv b{color:var(--muted);font-weight:400}
+  .kv span{color:var(--ink)}
+  @media(max-width:1000px){.grid2{grid-template-columns:1fr}.content{flex-direction:column;overflow:auto}}
+  @media(max-width:760px){
+    body{font-size:16px}
+    .wrap{flex-direction:column}
+    .side{width:100%;flex-direction:column;border-right:none;border-bottom:1px solid var(--line)}
+    .wordmark{padding:14px 16px 8px;border-bottom:none;font-size:17px}
+    .nav{display:flex;flex-wrap:nowrap;overflow-x:auto;padding:0 10px 10px;gap:2px;-webkit-overflow-scrolling:touch}
+    .nav a{white-space:nowrap;padding:8px 10px;flex:none}
+    .nav a.on{box-shadow:inset 0 -2px 0 var(--accent)}
+    .side-foot{display:none}
+    .top{padding:12px 14px}
+    .top h1{font-size:17px}
+    .top .sub{font-size:11.5px}
+    .stat-pills{gap:8px}
+    .pill{font-size:10.5px;padding:3px 8px}
+    .content{padding:10px;gap:14px}
+    .card{padding:14px 12px}
+    /* full-bleed highway photo: edge-to-edge on phones */
+    .content > div:first-child > .card:first-child{padding:0;border:none;border-radius:0;margin:0 -10px}
+    .content > div:first-child > .card:first-child h2{padding:12px 12px 8px;margin:0}
+    .content > div:first-child > .card:first-child img{border-radius:0;display:block}
+    .grid3{grid-template-columns:1fr}
+    /* popups become readable blocks BELOW the photo — full highway picture stays visible */
+    .howto{position:static;max-width:none;margin-top:12px;box-shadow:none;border-left:3px solid var(--accent)}
+    .howto ul{font-size:14px}
+    .feed-row{grid-template-columns:1fr auto;gap:6px}
+    .feed-row .sid{grid-column:1/-1}
+    .kv{font-size:15px}
+    .filter input,.filter select{font-size:13px;padding:9px 10px}
+    .mono-field{font-size:13.5px;padding:12px 14px}
+    /* interaction: iOS-safe inputs (16px prevents focus zoom), 44px touch targets */
+    input,select,textarea{font-size:16px!important;min-height:46px}
+    .btn{min-height:46px;padding:12px 18px;font-size:14px}
+    .copy{min-height:40px;min-width:52px;font-size:12px;padding:8px 12px}
+    .nav{mask-image:linear-gradient(90deg,#000 92%,transparent);-webkit-mask-image:linear-gradient(90deg,#000 92%,transparent)}
+    .nav a{padding:12px;min-height:44px;display:flex;align-items:center}
+    .top h1{text-wrap:balance;font-size:18px}
+    .stat-pills{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+    .stat-pills .pill{text-align:center;white-space:normal}
+    .feed-row{min-height:52px;padding:12px}
+    .exp{padding:8px}
+    .block{padding:16px 14px}
+    #map-dots circle{stroke-width:2.5}
+    #map-dots circle[data-sid]{r:7}
+    table{font-size:14px;display:block;overflow-x:auto}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <aside class="side">
+    <a class="wordmark" href="../index.html">NIB<span>VOK</span></a>
+    <nav class="nav">
+      <a class="" href="../fleet/index.html">🛣️ Fleet Overview</a>
+      <a class="" href="../sensor/index.html">📡 Sensor Detail</a>
+      <a class="" href="../chain/index.html">📜 Audit Chain</a>
+      <a class="" href="../crypto/index.html">⚙️ Cryptographic Profile</a>
+      <a class="on" href="index.html">🎛️ Marker Preferences</a>
+      <a class="" href="../compliance/index.html">📋 Compliance Report</a>
+    </nav>
+    <div class="side-foot">PQC governance demo · Dec 2026</div>
+  </aside>
+  <div class="main">
+    <div class="top"><h1>Marker Preferences</h1>
+      <div class="sub">Set how the fleet map treats all markers — or each one. Saved here in your browser; the map obeys them instantly.</div></div>
+    <div class="content"><div style="max-width:860px;width:100%;display:grid;gap:18px">
+        <div class="card">
+          <h2>All markers</h2>
+          <div class="kv" style="grid-template-columns:auto 1fr;gap:10px 14px;align-items:center">
+            <label style="display:flex;gap:8px;align-items:center;font-size:14px;color:var(--ink)"><input type="checkbox" id="g-active" checked> Show <span class="ok">active</span> markers</label>
+            <label style="display:flex;gap:8px;align-items:center;font-size:14px;color:var(--ink)"><input type="checkbox" id="g-warning" checked> Show <span class="warn">warning</span> markers</label>
+            <label style="display:flex;gap:8px;align-items:center;font-size:14px;color:var(--ink)"><input type="checkbox" id="g-critical" checked> Show <span class="err">critical</span> markers</label>
+            <label style="display:flex;gap:8px;align-items:center;font-size:14px;color:var(--ink)"><input type="checkbox" id="g-star" checked> Highlight starred markers with a gold ring</label>
+            <label style="display:flex;gap:8px;align-items:center;font-size:14px;color:var(--ink)"><input type="checkbox" id="g-alerts" checked> Alert me when any marker goes warning or critical</label>
+          </div>
+        </div>
+        <div class="card">
+          <h2>Each marker</h2>
+          <div class="filter" style="margin-bottom:10px">
+            <input id="pf-search" placeholder="Filter by name, location, type…">
+            <button class="btn" id="pf-all-vis" style="min-height:38px;padding:8px 14px;font-size:11.5px">All visible</button>
+            <button class="btn btn-ghost" id="pf-all-invis" style="min-height:38px;padding:8px 14px;font-size:11.5px">Hide all</button>
+            <button class="btn btn-ghost" id="pf-clear" style="min-height:38px;padding:8px 14px;font-size:11.5px">Reset</button>
+          </div>
+          <div id="pf-list" style="display:grid;gap:8px"><p class="note">loading fleet…</p></div>
+        </div>
+        <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">
+          <button class="btn" id="pf-save">Save preferences</button>
+          <a class="btn btn-ghost" href="../fleet/index.html" style="min-height:46px">Back to the fleet map →</a>
+          <span class="note" id="pf-saved" style="display:none">Saved — the fleet map now follows your preferences.</span>
+        </div>
+      </div></div>
+  </div>
+</div>
+<script>
+  function hex(n){var s="";var c="0123456789abcdef";for(var i=0;i<n;i++)s+=c[Math.floor(Math.random()*16)];return s;}
+  function alg(){try{return sessionStorage.getItem("npi_alg")||"ML-DSA-65";}catch(e){return "ML-DSA-65";}}
+  document.addEventListener("click",function(e){
+    var b=e.target.closest(".copy");if(!b)return;
+    var t=b.parentElement.querySelector("span").textContent;
+    if(navigator.clipboard){navigator.clipboard.writeText(t).then(function(){var o=b.textContent;b.textContent="COPIED";setTimeout(function(){b.textContent=o;},1200);});}
+  });
+</script>
+<script>
+  function api(p){return fetch(p).then(function(r){if(!r.ok)throw new Error("http "+r.status);return r.json();});}
+  function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;","\\"":"&quot;"}[c];});}
+  var KEY="npi_sensor_prefs";
+  function loadPrefs(){
+    try{var p=JSON.parse(localStorage.getItem(KEY))||{};}catch(e){var p={};}
+    p.global=p.global||{active:true,warning:true,critical:true,star:true,alerts:true};
+    p.sensors=p.sensors||{};
+    return p;
+  }
+  var prefs=loadPrefs(), SENSORS=[];
+  document.getElementById("g-active").checked=prefs.global.active;
+  document.getElementById("g-warning").checked=prefs.global.warning;
+  document.getElementById("g-critical").checked=prefs.global.critical;
+  document.getElementById("g-star").checked=prefs.global.star;
+  document.getElementById("g-alerts").checked=prefs.global.alerts;
+
+  function sp(id){ if(!prefs.sensors[id]) prefs.sensors[id]={visible:true,star:false,alerts:true,note:""}; return prefs.sensors[id]; }
+
+  function row(s){
+    var p=sp(s.id);
+    return '<div class="feed-row pf-row" style="cursor:default;grid-template-columns:1fr auto auto auto" data-id="'+s.id+'">'+
+      '<span><b class="sid">'+esc(s.name)+'</b><br><span class="note" style="font-size:11px">'+esc(s.location||"")+' · '+esc(s.type||"")+' · '+esc(s.status||"")+'</span>'+
+      (p.note?'<br><span class="note" style="font-size:10.5px;font-style:italic">“'+esc(p.note)+'”</span>':"")+'</span>'+
+      '<label style="display:flex;gap:6px;align-items:center;font-size:11px;color:var(--muted)"><input type="checkbox" class="pf-star" '+(p.star?"checked":"")+'> ★ star</label>'+
+      '<label style="display:flex;gap:6px;align-items:center;font-size:11px;color:var(--muted)"><input type="checkbox" class="pf-vis" '+(p.visible?"checked":"")+'> on map</label>'+
+      '<label style="display:flex;gap:6px;align-items:center;font-size:11px;color:var(--muted)"><input type="checkbox" class="pf-alert" '+(p.alerts?"checked":"")+'> alerts</label>'+
+      '</div>';
+  }
+  function render(){
+    var q=document.getElementById("pf-search").value.trim().toLowerCase();
+    document.getElementById("pf-list").innerHTML=SENSORS.filter(function(s){
+      if(!q) return true;
+      return (s.name+" "+(s.location||"")+" "+(s.type||"")).toLowerCase().indexOf(q)>-1;
+    }).map(row).join("")||'<p class="note">No markers match.</p>';
+  }
+  api("/api/npi-demo/fleet").then(function(j){ SENSORS=j.sensors||[]; render(); })
+    .catch(function(){ document.getElementById("pf-list").innerHTML='<p class="note">Fleet unavailable (backend offline) — global preferences still save.</p>'; });
+
+  document.getElementById("pf-list").addEventListener("change", function(e){
+    var r=e.target.closest(".pf-row"); if(!r) return;
+    var p=sp(r.dataset.id);
+    p.star=r.querySelector(".pf-star").checked;
+    p.visible=r.querySelector(".pf-vis").checked;
+    p.alerts=r.querySelector(".pf-alert").checked;
+    render();
+  });
+  document.getElementById("pf-search").addEventListener("input", render);
+  document.getElementById("pf-all-vis").addEventListener("click", function(){
+    SENSORS.forEach(function(s){ sp(s.id).visible=true; }); render();
+  });
+  document.getElementById("pf-all-invis").addEventListener("click", function(){
+    SENSORS.forEach(function(s){ sp(s.id).visible=false; }); render();
+  });
+  document.getElementById("pf-clear").addEventListener("click", function(){
+    try{ localStorage.removeItem(KEY); }catch(e){}
+    location.reload();
+  });
+  document.getElementById("pf-save").addEventListener("click", function(){
+    prefs.global.active=document.getElementById("g-active").checked;
+    prefs.global.warning=document.getElementById("g-warning").checked;
+    prefs.global.critical=document.getElementById("g-critical").checked;
+    prefs.global.star=document.getElementById("g-star").checked;
+    prefs.global.alerts=document.getElementById("g-alerts").checked;
+    try{ localStorage.setItem(KEY, JSON.stringify(prefs)); }catch(e){}
+    document.getElementById("pf-saved").style.display="inline";
+  });
+</script>
+</body>
+</html>

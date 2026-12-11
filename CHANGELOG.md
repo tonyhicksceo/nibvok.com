@@ -1,5 +1,12 @@
 # NIBVOK Redesign — Version Log
 
+## 2026-12-11 — Marker Preferences (owner request)
+- NEW `/pages/pqc-demo/preferences/` ("🎛️ Marker Preferences" in the sidebar, "⚙ marker preferences →" link on the fleet map card):
+  - **All markers**: show/hide active/warning/critical dots, gold-ring highlight for starred markers, global alerts toggle.
+  - **Each marker**: searchable list of all 50 real sensors (name/location/type/status) with per-marker star, on-map visibility, alerts toggles; "All visible"/"Hide all"/"Reset" bulk actions.
+  - Saved to localStorage (`npi_sensor_prefs`); **the fleet map obeys them**: hidden sensors and hidden statuses are not drawn, starred sensors get a gold ring. Preferences persist across visits.
+- build_routes MAP += npi-demo-prefs.html → pages/pqc-demo/preferences/index.html.
+
 ## 2026-12-11 — Console/dashboard cleanup (owner directive)
 - Static Tally demo conversation REMOVED from the console and the member dashboard (owner: "get rid of tally conversation. chat not wired up") — the board now shows only the session pill, sign-up welcome banner (console), onboarding chips, and the live composer. Messages sent still post to /api/chat/send and the meter counts.
 - "Hermes Agent" sidebar link deleted from both pages (Resources = Models · Read Manual).

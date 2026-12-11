@@ -148,6 +148,7 @@
       <a class="" href="../sensor/index.html">📡 Sensor Detail</a>
       <a class="" href="../chain/index.html">📜 Audit Chain</a>
       <a class="" href="../crypto/index.html">⚙️ Cryptographic Profile</a>
+      <a class="" href="../preferences/index.html">🎛️ Marker Preferences</a>
       <a class="" href="../compliance/index.html">📋 Compliance Report</a>
     </nav>
     <div class="side-foot">PQC governance demo · Dec 2026</div>
@@ -163,7 +164,7 @@
       </div></div>
     <div class="content"><div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:18px">
         <div class="card">
-          <h2>I-95 Corridor · live sensor map</h2>
+          <h2>I-95 Corridor · live sensor map <a href="../preferences/index.html" style="float:right;font-size:11px;color:var(--accent-ink);text-decoration:none;font-family:var(--sans)">⚙ marker preferences →</a></h2>
           <div style="position:relative">
           <div class="photo-stack" style="position:relative;overflow:hidden">
             <img src="i95-aerial.jpg" alt="Aerial view of the I-95 corridor" style="width:100%;display:block;border-radius:4px">
@@ -309,14 +310,27 @@
     document.getElementById("dot-pop").style.display="block";
   }
   document.getElementById("pop-x").addEventListener("click",function(){document.getElementById("dot-pop").style.display="none";});
+  function prefs(){
+    try{ return JSON.parse(localStorage.getItem("npi_sensor_prefs"))||{global:{active:true,warning:true,critical:true,star:true},sensors:{}}; }
+    catch(e){ return {global:{active:true,warning:true,critical:true,star:true},sensors:{}}; }
+  }
   function drawDots(list){
+    var pf=prefs(), gl=pf.global||{}, ses=pf.sensors||{};
+    list=list.filter(function(s){
+      var sp=ses[s.id]||{};
+      if(sp.visible===false) return false;
+      if(gl[s.status]===false) return false;
+      return true;
+    });
     var sl=slots(list.length);
     list.forEach(function(s,i){
+      var star=ses[s.id]&&ses[s.id].star&&gl.star!==false;
       var pt=sl[i%sl.length];
       var grp=document.createElementNS(ns,"g");grp.style.cursor="pointer";
       var c=document.createElementNS(ns,"circle");
       c.setAttribute("cx",pt[0]+(i%2?4:-4));c.setAttribute("cy",pt[1]+(Math.random()*8-4));
       c.setAttribute("r",i%3===0?4.5:3.5);c.setAttribute("fill",STATUS_C[s.status]||"var(--muted)");
+      if(star){c.setAttribute("stroke","#B98A1C");c.setAttribute("stroke-width",2);}
       c.setAttribute("opacity",".95");c.setAttribute("data-sid",s.id);
       var t=document.createElementNS(ns,"title");
       t.textContent=s.name+" · "+s.status+" — tap for detail";
