@@ -1,5 +1,8 @@
 # NIBVOK Redesign — Version Log
 
+## 2026-12-11 — Console/dashboard sidebar: "Read Manual" link
+- console-v4 + member-v1: Resources section gains **Read Manual** → `/pages/manual/` (route-mapped from manual-v1.html).
+
 ## 2026-12-11 — NEW: NIBVOK Manual ("what everything means")
 - `manual-v1.html` → `/pages/manual/` — single-page manual in the site design system: core model (brain vs boundary, deterministic/fail-closed/provable), verdicts table, classifier catches, ledger properties, PQC terms (ML-DSA-65/87, LMS, split-plane, attestation), agents & 13 rulesets (with 42-vs-48 rule note), site map, console control-by-control (sidebar groups, agents strip, traces, composer tools, panel handle), member dashboard vs console, sign-in logic (with honest "no real auth yet" note), PQC demo walkthrough, pricing ladder, 10-entry glossary.
 - Answers the owner's "do you know enough to write a manual?" — content fully sourced from built pages/specs; backend internals flagged as not-yet-built instead of invented.
