@@ -1,5 +1,11 @@
 # NIBVOK Redesign — Version Log
 
+## 2026-12-10 — New-user → demo split (demo console vs. member console)
+- NEW `demo-v1.html` routed at **`/demo/`**: sandbox twin of the member console — "Demo · sandbox workspace" brand tag, session pill "DEMO · SAMPLE DATA · NOTHING IS REAL · LEDGER SIMULATED", sample-certified badge (amber), plan card shows Runtime $0 sandbox with "see pricing →" upgrade link, user chip "demo visitor · Exit demo — sign in to your console".
+- signin-v3 (Member Gate): form → member console stays; ghost button restored as **"New here? Explore the demo console" → `/demo/`** (was a duplicate link to the same console — now it's a distinct route). Lede rewritten to explain both paths.
+- Owner spec implemented: paid member signs in → their console workspace (`/console/`); new user → demo (`/demo/`).
+- build_routes MAP += demo-v1.html → demo/index.html.
+
 ## 2026-12-10 — Sign-in: single console path; duplicate links removed
 - signin-v3 (Member Gate): removed the "Enter the demo workspace" ghost button + "or" divider — the gate is now ONE path: sign in with email → console workspace. Foot copy "demo console" → "member console".
 - console-v4: removed the sidebar "The collective" link block — it duplicated the workspace-panel "Quick links" verbatim (5 links, twice on one screen). Quick links is the single nav-out.

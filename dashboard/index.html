@@ -62,7 +62,7 @@
 
   <div class="card">
     <h1>Sign in to your console</h1>
-    <p class="lede">The chat where you run the company — and the agents. Roster, projects, plugins and purchases in one governed place.</p>
+    <p class="lede">Already a member? Sign in — you land straight in your console workspace. New here? Take the demo console for a spin first.</p>
 
     <form action="../console/index.html" method="get" autocomplete="on" onsubmit="event.preventDefault();location.href=document.getElementById('console-dest').href">
       <a id="console-dest" href="../console/index.html" hidden></a>
@@ -72,6 +72,9 @@
       <input id="password" name="password" type="password" placeholder="••••••••••" autocomplete="current-password" required>
       <button class="btn btn-primary" type="submit">Sign in to the console</button>
     </form>
+
+    <div class="divider"><span>or</span></div>
+    <a class="btn btn-ghost" href="../demo/index.html">New here? Explore the demo console</a>
 
     <p class="ledger-note">every session logged to the <span class="ok">SHA-256 ledger</span> · fail-closed</p>
   </div>
