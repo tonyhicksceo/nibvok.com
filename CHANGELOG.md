@@ -1,5 +1,11 @@
 # NIBVOK Redesign — Version Log
 
+## 2026-12-10 — Sign-in: single console path; duplicate links removed
+- signin-v3 (Member Gate): removed the "Enter the demo workspace" ghost button + "or" divider — the gate is now ONE path: sign in with email → console workspace. Foot copy "demo console" → "member console".
+- console-v4: removed the sidebar "The collective" link block — it duplicated the workspace-panel "Quick links" verbatim (5 links, twice on one screen). Quick links is the single nav-out.
+- console-v4 plan card: "$3,588/yr · annual · renews 2027-01-08" → "$299/mo · monthly" per the monthly-only pricing mandate.
+- Owner spec: paid member signs in → directed to their console workspace; no separate demo page (only console exists).
+
 ## 2026-12-10 — Doctrine page → NIBVOK for MCP users one-pager
 - NEW `mcp-v1.html` (routed at `/pages/doctrine/`): owner's NIBVOK-MCP-OnePager redesigned in the site design system — problem (agent→server, nothing in between), stdio proxy + ALLOW/CONFIRM/DENY verdict chips, 7 enforcement rows, dark ledger section (hash-chained, outside agent reach, verifiable CLI, JSONL export), npm install terminal block, 6 premium features (pricing upon request → contact), before/after table, MIT-0 · patent pending band.
 - Replaced the old JS-rendered 48-rules list owner-side page at `/pages/doctrine/`.
