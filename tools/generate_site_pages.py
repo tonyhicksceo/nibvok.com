@@ -325,8 +325,8 @@ pricing = shell("Pricing — NIBVOK", f'''
 <div class="wrap page-head">
   <p class="kicker"><b>NIBVOK · Pricing</b></p>
   <h1>Pay for the boundary, not the seat.</h1>
-  <p class="lede">The gateway is open source and free forever. Paid tiers add managed enforcement, industry rulesets, retention and support — flat per organization, unlimited agents.</p>
-  <p class="meta-line">$0 → $29.99 → $299 → custom · flat per organization, unlimited agents · cancel any time</p>
+  <p class="lede">The gateway is open source and free forever. Paid tiers add managed enforcement, industry rulesets, retention and support — flat per organization — unlimited agents on paid tiers; the free Runtime tier governs one agent.</p>
+  <p class="meta-line">$0 (1 agent) → $29.99 (unlimited) → $299 (unlimited) → custom · flat per organization · cancel any time</p>
 </div>
 <section style="padding-top:24px"><div class="wrap">
   <div style="display:flex;justify-content:center;margin-bottom:26px">
@@ -408,7 +408,7 @@ pricing = shell("Pricing — NIBVOK", f'''
       <tr><td>Support</td><td>Community</td><td>Email</td><td>Priority</td><td>Named engineer</td></tr>
     </tbody>
   </table>
-  <p style="margin-top:16px;font-size:14.5px;color:var(--muted)">All prices in USD, flat per organization — unlimited agents on every tier. Yearly billing is the same rate, paid once a year. Cancel any time on monthly plans.</p>
+  <p style="margin-top:16px;font-size:14.5px;color:var(--muted)">All prices in USD, flat per organization — unlimited agents on paid tiers; Runtime governs one agent. Yearly billing is the same rate, paid once a year. Cancel any time on monthly plans.</p>
 </div></section>
 <section class="cta-band">
   <div class="wrap">

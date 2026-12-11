@@ -1,5 +1,11 @@
 # NIBVOK Redesign — Version Log
 
+## 2026-12-11 — Agent-count consistency sweep (all pricing surfaces)
+- Fixed the contradiction the new counts created: pricing page lede/meta-line/footer said "unlimited agents on every tier" — now "unlimited agents on paid tiers; the free Runtime tier governs one agent", and the meta-line reads "$0 (1 agent) → $29.99 (unlimited) → $299 (unlimited) → custom".
+- Agents-page FAQ ("What does it cost to govern a fleet?") now names the policy: every paid tier flat per org with unlimited agents (Collaboration $29.99, Managed $299); Runtime free tier governs one agent.
+- Manual §11 pricing table: agent counts inline per tier (1 / unlimited / unlimited / unlimited) + footer note corrected.
+- Verified rendering on pricing, agents, and manual pages.
+
 ## 2026-12-11 — Pricing surfaces: agent counts on every card
 - Owner directive: tiers must say how many agents. Counts follow existing site claims (1 agent on Runtime; unlimited on all paid tiers — flat per org):
   - Runtime: **1 agent · three environments**
