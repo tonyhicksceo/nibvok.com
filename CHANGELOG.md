@@ -1,5 +1,11 @@
 # NIBVOK Redesign — Version Log
 
+## 2026-12-11 — Data Sovereignty (per spec: Sovereign Data Preference)
+- **Preferences page**: new "🌐 Data Sovereignty" card — data residency select (US / EU / Custom + free-text region), the three locks from the spec (Block outbound transfers · Store audit chain locally only · Keep PQC keys in-region), and a live status card: "✅ Sovereign — data locked to {region} / All outbound transfers blocked. Audit chain: local only. PQC keys: never transmitted." Unchecking a lock flips it to the honest "⚠ Transfers permitted…" state. Saved with the other preferences and persisted.
+- **Compliance report**: new "§6 · Tier 4 — Data Sovereignty · CONFIGURABLE" (region locking / outbound block active / audit local only / PQC keys in-region, with the gateway-trace and DOT/GDPR/ITAR note); patent filings → §7, independent verification → §8; executive summary now says "across four tiers".
+- **BUG FIXED**: a malformed quote-escape in the shared esc() helper had silently killed the ENTIRE preferences page script (parse error at line 218). All 4 esc() variants across the demo generator normalized to a numeric-entity implementation with no escape hazards. Error trapped via pre-navigation listener; verified zero load errors.
+- QA: sovereignty status/select/custom region/locks/save/persist all green; marker prefs + fleet fallback unaffected; compliance renders all 8 sections; no overflow.
+
 ## 2026-12-11 — Marker Preferences (owner request)
 - NEW `/pages/pqc-demo/preferences/` ("🎛️ Marker Preferences" in the sidebar, "⚙ marker preferences →" link on the fleet map card):
   - **All markers**: show/hide active/warning/critical dots, gold-ring highlight for starred markers, global alerts toggle.

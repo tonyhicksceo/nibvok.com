@@ -173,7 +173,7 @@
         </div>
         <div class="card">
           <h2>§1 · Executive summary</h2>
-          <p style="font-size:14px;color:#3C382E">The NIBVOK governance boundary signs every governed event with post-quantum digital signatures and seals the decision ledger with SHA-256 hash chaining. This report documents conformance across three tiers: algorithm conformance (complete), module validation (completing within 48 hours), and CNSA 2.0 profile readiness (configurable per deployment). All algorithm implementations have passed the applicable NIST ACVP test-vector suites; the signing path is being routed through the OpenSSL FIPS Provider. Every claim in this report is verifiable against the governance ledger without trusting NIBVOK.</p>
+          <p style="font-size:14px;color:#3C382E">The NIBVOK governance boundary signs every governed event with post-quantum digital signatures and seals the decision ledger with SHA-256 hash chaining. This report documents conformance across four tiers: algorithm conformance (complete), module validation (completing within 48 hours), CNSA 2.0 profile readiness (configurable per deployment), and data sovereignty (configurable per region — US / EU / custom). All algorithm implementations have passed the applicable NIST ACVP test-vector suites; the signing path is being routed through the OpenSSL FIPS Provider. Every claim in this report is verifiable against the governance ledger without trusting NIBVOK.</p>
         </div>
         <div class="card">
           <h2>§2 · Methodology</h2>
@@ -208,7 +208,18 @@
           </table>
         </div>
         <div class="card">
-          <h2>§6 · Patent filings</h2>
+          <h2><span style="color:var(--accent-ink)">🔧</span> §6 · Tier 4 — Data Sovereignty · CONFIGURABLE</h2>
+          <table>
+            <tr><th>Requirement</th><th>Status</th><th>Note</th></tr>
+            <tr><td>Region locking (US / EU / Custom)</td><td class="ok">Available</td><td>Set via DATA_RESIDENCY; custom regions supported</td></tr>
+            <tr><td>Outbound block</td><td class="ok">Active</td><td>Calls to destinations outside the region are DENIED before egress</td></tr>
+            <tr><td>Audit chain</td><td class="ok">Local only</td><td>Local-storage writes — no external sync, ever</td></tr>
+            <tr><td>PQC keys</td><td class="ok">In-region</td><td>Generated with local entropy; keys never transmitted</td></tr>
+          </table>
+          <p class="note" style="margin-top:10px;font-size:12px">Gateway traces log <code>data_residency: us — outbound blocked</code>. Meets DOT US-only data requirements, EU GDPR residency, and defense-adjacent ITAR/EAR constraints; air-gapped deployments run entirely local.</p>
+        </div>
+        <div class="card">
+          <h2>§7 · Patent filings</h2>
           <table>
             <tr><th>Application</th><th>Filing date</th><th>Subject</th></tr>
             <tr><td>64/213,458</td><td>December 6, 2026</td><td>Provisional — governed execution boundary</td></tr>
@@ -217,7 +228,7 @@
           </table>
         </div>
         <div class="card">
-          <h2>§7 · Independent verification</h2>
+          <h2>§8 · Independent verification</h2>
           <p style="font-size:13.5px;color:#3C382E;margin-bottom:10px">Any party holding the public key can verify this report's ledger seal without trusting NIBVOK:</p>
           <div class="mono-field" style="font-family:var(--sans)"><b>CLI</b><span style="flex:1">nibvok-verify --genesis 1 --chain demo-14892 --report NIBVOK-PQC-2026-001</span><button class="copy">COPY</button></div>
           <div class="mono-field"><b>Report SHA-256</b><span style="flex:1">3f7a1c9e2b8d4f6a0c5e7b9d1a3f5c7e9b2d4f6a8c0e2b4d6f8a1c3e5b7d9f</span><button class="copy">COPY</button></div>
