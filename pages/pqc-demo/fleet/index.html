@@ -63,6 +63,7 @@
   details.trace .v{color:#EDE9DC}
   .howto{position:fixed;top:88px;right:26px;max-width:330px;background:var(--card);border:1px solid var(--accent);border-radius:6px;padding:18px 20px;box-shadow:0 18px 44px -18px rgba(25,22,17,.45);z-index:50}
   .howto ul{margin:10px 0 14px 18px;display:grid;gap:8px;font-size:13px;color:#3C382E}
+  .howto .kv{font-family:var(--sans)}
   #map-dots circle{cursor:pointer;transition:r .15s;stroke:#FFFDF8;stroke-width:1.5}
   #map-dots circle:hover{r:6.5}
   .grid2{display:grid;grid-template-columns:1fr 360px;gap:18px;min-height:0}
@@ -121,6 +122,23 @@
             <li>Then try: ⚙️ switch the cryptographic profile, and 📜 verify the chain.</li>
           </ul>
           <button class="btn" id="howto-ok">Got it</button>
+        </div>
+        <div class="howto" id="dot-pop" style="display:none">
+          <span class="kicker">Road marker</span>
+          <h3 id="pop-sid" style="font-size:15px;color:var(--ink);margin:6px 0 2px"></h3>
+          <p class="note" style="font-size:11px;margin-bottom:10px" id="pop-loc"></p>
+          <div id="pop-status" style="margin-bottom:10px"></div>
+          <div class="kv" style="font-size:12px;margin-bottom:12px">
+            <b>Reading</b><span id="pop-reading"></span>
+            <b>Score</b><span id="pop-score"></span>
+            <b>SHA-256</b><span id="pop-hash"></span>
+            <b>Sig</b><span id="pop-sig"></span>
+          </div>
+          <p id="pop-explain" style="font-size:12px;color:#3C382E;margin-bottom:14px"></p>
+          <div style="display:flex;gap:8px;align-items:center">
+            <a class="btn" id="pop-more" style="font-size:11.5px;padding:9px 14px" href="#">See more info →</a>
+            <button class="btn btn-ghost" id="pop-x" style="font-size:11.5px;padding:9px 14px">Close</button>
+          </div>
         </div>
         <div class="card">
           <h2>I-95 Corridor · live sensor map</h2>
@@ -209,6 +227,27 @@
   });
   // map dots — clickable, verdicts spread evenly along the corridor
   var dots=document.getElementById("map-dots"),ns="http://www.w3.org/2000/svg";
+  var dotData=[];
+  var V2={ALLOW:"p-allow",CONFIRM:"p-confirm",DENY:"p-deny"};
+  function showDot(d){
+    var h=document.getElementById("howto");if(h)h.remove();
+    document.getElementById("pop-sid").textContent=d.sid;
+    document.getElementById("pop-loc").textContent="Mile "+d.mile+" · I-95 "+(d.nb?"Northbound":"Southbound");
+    document.getElementById("pop-status").innerHTML='<span class="pill '+V2[d.v]+'">'+d.v+'</span> <span class="note" style="font-size:11px">· online · PQC-signed (ML-DSA)</span>';
+    document.getElementById("pop-reading").textContent=d.temp+"°F · "+d.vib+"Hz";
+    document.getElementById("pop-score").textContent=d.score+"/100";
+    document.getElementById("pop-hash").textContent=d.hash+"…";
+    document.getElementById("pop-sig").textContent=d.sig+"…";
+    var ex=d.v==="ALLOW"
+      ?"This marker's readings are intercepted by the governance gateway, classified, scored, and signed with post-quantum ML-DSA before they enter the data lake. ALLOW means the reading passed every standing rule and was auto-approved into the ledger."
+      :d.v==="CONFIRM"
+      ?"This marker's last reading landed in the judgment band — classified and scored, then held for a human decision on three lanes (email · SMS · console). If nobody answers within 10 minutes, the call AUTO-DENIES. Silence never means yes."
+      :"This marker's last reading was blocked — DENY before egress: the call never reached the data lake. The refusal and its reason are sealed into the ledger with an ML-DSA signature.";
+    document.getElementById("pop-explain").textContent=ex;
+    document.getElementById("pop-more").href="npi-demo-sensor.html?sensor="+encodeURIComponent(d.sid);
+    document.getElementById("dot-pop").style.display="block";
+  }
+  document.getElementById("pop-x").addEventListener("click",function(){document.getElementById("dot-pop").style.display="none";});
   var cMap={ALLOW:"var(--allow)",CONFIRM:"var(--confirm)",DENY:"var(--block)"};
   // traced from the actual photo: NB = right carriageway, SB = left
   var p1=[[408,28],[414,140],[425,275],[436,415],[424,530]];
@@ -228,9 +267,14 @@
     c.setAttribute("r",i%3===0?4:3);c.setAttribute("fill",cMap[v]);c.setAttribute("opacity",".95");
     c.setAttribute("data-sid",sid);
     var t=document.createElementNS(ns,"title");
-    t.textContent=sid+" · "+v+" — click to open sensor";
+    t.textContent=sid+" · "+v+" — click for detail";
     c.appendChild(t);
-    c.addEventListener("click",function(){location.href="npi-demo-sensor.html?sensor="+encodeURIComponent(sid);});
+    var idx=pts.length?pts.length-1:0;
+    var dd={sid:sid,v:v,nb:nb,mile:(120+((i*29)%80)).toFixed(1),
+            temp:(68+Math.random()*9).toFixed(1),vib:(Math.random()*0.8).toFixed(1),
+            score:v==="ALLOW"?2:(v==="CONFIRM"?58:93),hash:hex(16),sig:hex(12),i:i};
+    dotData.push(dd);
+    c.addEventListener("click",function(){showDot(dd);});
     dots.appendChild(c);
   });
   var howto=document.getElementById("howto");

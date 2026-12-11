@@ -1,5 +1,13 @@
 # NIBVOK Redesign — Version Log
 
+## 2026-12-11 — Fleet map: dot-click detail popup with "See more info" tab
+- Clicking a map dot no longer navigates — it opens a detail popup (fixed top-right card): sensor ID, mile + carriageway, verdict pill ("· online · PQC-signed (ML-DSA)"), latest reading (temp/vibration), risk score, SHA-256 + signature previews, and a verdict-specific explanation of what's going on with that marker:
+  - ALLOW → intercepted, classified, scored, signed, passed every standing rule, auto-approved into the ledger
+  - CONFIRM → judgment band, held for a human on 3 lanes, 10-min silence AUTO-DENIES
+  - DENY → blocked before egress, never reached the data lake, refusal sealed with ML-DSA
+- "See more info →" tab deep-links to the sensor page (?sensor=ID); Close dismisses; opening the popup closes the howto card if present.
+- QA: popup on green + red dots with correct verdict copy, pill, readings, deep link lands on the right sensor, no overflow.
+
 ## 2026-12-11 — Gate: James-denial overlay
 - If James does NOT approve, the visitor gets a modal overlay: **"Contact your NIBVOK representative for demo activation."** — with "Contact us" (→ contact page) + OK buttons; polling stops on denial.
 - backend/demo_gate.py: third verdict `None` = outright denial → status "denied" (no code, no owner fallback). James denies outright in: james-agent mode when the agent says no (DEMO_GATE_STRICT=1 default), james-allow mode for non-allowlisted domains with DEMO_GATE_STRICT=1. Non-strict holds fall back to owner approval as before.
