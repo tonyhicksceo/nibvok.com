@@ -1,5 +1,11 @@
 # NIBVOK Redesign — Version Log
 
+## 2026-12-11 — Free-chat meter: new users chat free up to 3¢, then upsell
+- Owner spec: new user → console (upsell path) · returning paying user → personal dashboard (unchanged, real auth).
+- CONSOLE: composer now carries a live **free-usage meter** — bar + "free chat usage: $X.XXX of $0.030 — new accounts chat free up to 3¢". Each sent message costs $0.005 (counted via a `nb_msg_sent` custom event fired by the chat integration — fixed an ordering bug where the meter read the already-cleared textarea). At $0.030: composer + chips hide, **upsell panel** replaces them: "You've used your free 3¢ of governed chat." + sign-up pitch + **Sign up free →** (gate) + **See plans** (pricing). Usage persists in localStorage (`nb_chat_usage`) so refresh doesn't reset the upsell.
+- GATE copy: "New here? Chat free in the console →" · lede: "Try the console free — chat up to 3¢ on us, then pick a plan."
+- QA: 6 messages → $0.030, bar 100%, lock + upsell, CTAs wired, persists after reload, paying-member dashboard has no meter.
+
 ## 2026-12-11 — Console backend integration (per CONSOLE-BACKEND-INTEGRATION-SPEC.md)
 - **Auth token flow**: gate sign-in now POSTs real credentials to `/api/auth/login`; on success the returned token (token/session_token/access_token — all accepted) is stored in localStorage (`nibvok_session`) and the member is routed to their dashboard; on 401 the backend's real "Invalid email or password" shows inline. Network-level failure falls back to the demo redirect.
 - **Agent roster**: console + dashboard fetch `GET /api/agents/roster` (Bearer) and render the returned agents into the "Agents available" strip (name/role/emoji mapped defensively); the static five remain as fallback on 401/404/offline.

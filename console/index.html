@@ -317,6 +317,21 @@
       </div>
       <p class="mic-note" id="mic-note">● listening… speak now — governed session</p>
       <div class="guard">every message governed · ALLOW · CONFIRM · DENY · sha256 ledger · fail-closed</div>
+      <div style="margin-top:8px" aria-label="Free usage meter">
+        <div style="height:5px;background:var(--paper-2);border:1px solid var(--line);border-radius:999px;overflow:hidden">
+          <div id="usage-bar" style="height:100%;width:0%;background:var(--accent);transition:width .3s"></div>
+        </div>
+        <p id="usage-txt" style="font-family:var(--mono);font-size:10px;color:var(--muted);margin-top:5px;text-align:center">free chat usage: $0.000 of $0.030 — new accounts chat free up to 3¢</p>
+      </div>
+    </div>
+    <div id="upsell" hidden style="border-top:1px solid var(--line);padding:18px 28px;background:var(--ink);color:#EDE9DC">
+      <b style="font-family:var(--mono);font-size:13px;letter-spacing:.04em;color:#fff">You've used your free 3¢ of governed chat.</b>
+      <p style="font-family:var(--mono);font-size:12px;color:#9A927C;margin-top:6px;max-width:52ch">Create your account to keep the conversation going — multi-agent teams, 13 industry rulesets, compliance evidence packs. Plans from $29.99/mo · flat per organization · 7-day free trial.</p>
+      <div style="display:flex;gap:12px;margin-top:12px;flex-wrap:wrap">
+        <a href="../dashboard/index.html" style="font-family:var(--mono);font-size:12px;background:var(--accent);color:#fff;padding:10px 18px;border-radius:3px">Sign up free →</a>
+        <a href="../pricing/index.html" style="font-family:var(--mono);font-size:12px;border:1px solid #3A362C;color:#EDE9DC;padding:10px 18px;border-radius:3px">See plans</a>
+      </div>
+    </div>
     </div>
   </main>
 
@@ -436,6 +451,7 @@
       ta.value = "";
       var agent = (document.querySelector(".agent-chip.active")||{}).dataset ? document.querySelector(".agent-chip.active").dataset.agent : "Tally";
       addMsg("msg-user", '<div class="meta">YOU · now</div>' + esc(v));
+      try { document.dispatchEvent(new CustomEvent("nb_msg_sent", {detail: {text: v}})); } catch(e) {}
       fetch("/api/chat/send", {method: "POST", headers: authH(), body: JSON.stringify({message: v, agent: agent})})
         .then(function(r){ if (!r.ok) throw new Error("http "+r.status); return r.json(); })
         .then(function(j){
@@ -482,5 +498,29 @@
 })();
 </script>
 
+<script>
+/* Free chat meter — new users chat free up to 3¢, then the composer locks with a sign-up upsell */
+(function(){
+  var COST = 0.005, CAP = 0.03;
+  function get(){ try { return Math.min(parseFloat(localStorage.getItem("nb_chat_usage")) || 0, CAP); } catch(e){ return 0; } }
+  function set(v){ try { localStorage.setItem("nb_chat_usage", v.toFixed(3)); } catch(e){} }
+  var bar = document.getElementById("usage-bar"), txt = document.getElementById("usage-txt"),
+      inputRow = document.querySelector(".composer .input-row"), chips = document.querySelector(".composer .chips"),
+      upsell = document.getElementById("upsell"), ta = document.querySelector(".composer textarea");
+  function render(){
+    var u = get();
+    if (bar) bar.style.width = Math.round(u / CAP * 100) + "%";
+    if (txt) txt.textContent = "free chat usage: $" + u.toFixed(3) + " of $0.030" + (u >= CAP ? " — limit reached" : " — new accounts chat free up to 3¢");
+    if (u >= CAP && inputRow && upsell) {
+      inputRow.style.display = "none";
+      if (chips) chips.style.display = "none";
+      upsell.hidden = false;
+      if (ta) ta.disabled = true;
+    }
+  }
+  document.addEventListener("nb_msg_sent", function(){ set(get() + COST); render(); });
+  render();
+})();
+</script>
 </body>
 </html>
