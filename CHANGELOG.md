@@ -1,5 +1,11 @@
 # NIBVOK Redesign — Version Log
 
+## 2026-12-11 — Console: frozen composer, sign-up welcome banner, top icon bar
+- console-v4 (first-run): composer explicitly pinned (sticky bottom + top shadow) — the chat input is always visible while the stream scrolls.
+- NEW welcome banner (dark, dismissible ✕) at top of stream: "Welcome to NIBVOK… free Runtime tier" + sub-line encouraging sign-up ("Create your account to unlock multi-agent teams, 13 industry rulesets, compliance evidence packs, 90-day retention") with **Sign up free →** (→ gate) + **See plans** (→ pricing) buttons.
+- NEW top icon bar in the chat header (after the cert badge): Search · Notifications · New task · Settings · Help — plain UI placeholders ("#" behavior-free buttons), owner will wire later.
+- Verified via DOM QA: 5 icon buttons render, banner + CTA hrefs, dismiss removes banner, composer fully visible with stream scrolled to bottom, no overflow at 1440×900. (Vision pass unavailable this session — harness screenshot path not reachable from the vision tool.)
+
 ## 2026-12-10 — Right panel: back to BLANK UI frame (owner correction)
 - console-v4 (first-run) + member-v1 (dashboard): panel content REMOVED again — plan card, usage stats, boundary rules, quick links, preferences, user header all stripped. The right sideboard is now a blank UI frame: drag-to-resize/click-to-collapse left-border handle retained, single faint "WORKSPACE" kicker, empty body ready for real member data.
 - Owner correction of the "full ui sideboard" release: the ask was the UI SHELL, not populated content.

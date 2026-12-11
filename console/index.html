@@ -59,6 +59,20 @@
   .chat-head{display:flex;align-items:center;gap:14px;padding:14px 28px;border-bottom:1px solid var(--line)}
   .chat-head h1{font-size:19px;font-weight:600}
   .chat-head .sub{font-family:var(--mono);font-size:11px;color:var(--muted)}
+  .top-icons{display:flex;gap:6px;margin-left:14px}
+  .t-ic{width:32px;height:32px;display:grid;place-items:center;border:1px solid var(--line-2);border-radius:3px;background:var(--card);color:var(--muted);cursor:pointer}
+  .t-ic:hover{border-color:var(--accent);color:var(--accent-ink)}
+  .welcome{position:relative;display:flex;align-items:center;gap:18px;flex-wrap:wrap;background:var(--ink);color:#EDE9DC;border-radius:6px;padding:18px 44px 18px 22px}
+  .welcome b{color:#fff}
+  .welcome .w-sub{display:block;font-size:13.5px;color:#9A927C;margin-top:4px;max-width:60ch}
+  .welcome .w-actions{margin-left:auto;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+  .w-btn{font-family:var(--mono);font-size:12.5px;text-decoration:none;background:var(--accent);color:#fff;padding:10px 16px;border-radius:3px;white-space:nowrap}
+  .w-btn:hover{background:#fff;color:var(--ink)}
+  .w-link{font-family:var(--mono);font-size:11.5px;color:#AFC2FF;text-decoration:none;white-space:nowrap}
+  .w-link:hover{text-decoration:underline}
+  .w-x{position:absolute;top:8px;right:10px;background:none;border:none;color:#9A927C;cursor:pointer;font-size:12px}
+  .w-x:hover{color:#fff}
+  .composer{position:sticky;bottom:0;z-index:20;box-shadow:0 -12px 20px -18px rgba(25,22,17,.5)}
   .cert{margin-left:auto;font-family:var(--mono);font-size:10.5px;letter-spacing:.06em;color:var(--gold);border:1px solid var(--gold);border-radius:3px;padding:5px 10px;white-space:nowrap}
   .stream{flex:1;overflow-y:auto;padding:26px 28px;display:flex;flex-direction:column;gap:18px}
   .session-pill{align-self:center;font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;color:var(--muted);border:1px solid var(--line-2);border-radius:999px;padding:5px 14px;background:var(--card)}
@@ -222,10 +236,28 @@
       <h1>💰 Tally · Books &amp; Audit</h1>
       <div class="sub">SOX · GLBA · SEC · every call classified · scored · logged</div>
       <span class="cert">✔ NIBVOK-CERTIFIED</span>
+      <div class="top-icons" aria-label="Workspace tools">
+        <button class="t-ic" title="Search" aria-label="Search"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg></button>
+        <button class="t-ic" title="Notifications" aria-label="Notifications"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.9 1.9 0 0 0 3.4 0"/></svg></button>
+        <button class="t-ic" title="New task" aria-label="New task"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg></button>
+        <button class="t-ic" title="Settings" aria-label="Settings"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.6 1.6 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.6 1.6 0 0 0-1.8-.3 1.6 1.6 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.6 1.6 0 0 0-1-1.5 1.6 1.6 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.6 1.6 0 0 0 .3-1.8 1.6 1.6 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.6 1.6 0 0 0 1.5-1 1.6 1.6 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.6 1.6 0 0 0 1.8.3H10a1.6 1.6 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.6 1.6 0 0 0 1 1.5 1.6 1.6 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.6 1.6 0 0 0-.3 1.8v.1a1.6 1.6 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.6 1.6 0 0 0-1.5 1z"/></svg></button>
+        <button class="t-ic" title="Help" aria-label="Help"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg></button>
+      </div>
     </header>
 
     <div class="stream">
       <div class="session-pill">FIRST GOVERNED SESSION · LEDGER LIVE</div>
+      <div class="welcome">
+        <div class="w-txt">
+          <b>Welcome to NIBVOK.</b> You are running the free Runtime tier — one agent, three environments, every call classified and logged.
+          <span class="w-sub">Create your account to unlock multi-agent teams, 13 industry rulesets, compliance evidence packs and 90-day retention. No card required to start.</span>
+        </div>
+        <div class="w-actions">
+          <a class="w-btn" href="../dashboard/index.html">Sign up free →</a>
+          <a class="w-link" href="../pricing/index.html">See plans</a>
+        </div>
+        <button class="w-x" aria-label="Dismiss welcome">✕</button>
+      </div>
 
       <div class="msg-user">
         <div class="meta">YOU · NOW</div>
@@ -350,6 +382,12 @@
     if(app.classList.contains("panel-hidden")){app.classList.remove("panel-hidden");}
     else if(!moved){app.classList.add("panel-hidden");}
   });
+})();
+</script>
+<script>
+(function(){
+  var w=document.querySelector(".welcome"),x=document.querySelector(".w-x");
+  if(w&&x){x.addEventListener("click",function(){w.remove();});}
 })();
 </script>
 </body>
