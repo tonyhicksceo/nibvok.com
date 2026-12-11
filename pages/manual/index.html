@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NIBVOK Manual — What Everything Means</title>
+<style>
+  :root{--paper:#FAF8F2;--paper-2:#F2EEE4;--card:#FFFDF8;--ink:#191611;--muted:#6F695B;--line:#E2DCCC;--line-2:#C9C0AA;--accent:#1F49D6;--accent-ink:#17328F;--allow:#1D7A46;--block:#C03325;--confirm:#9C6A00;--gold:#B98A1C;--serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,"Times New Roman",serif;--mono:"Helvetica Neue",Helvetica,"Segoe UI",Arial,system-ui,sans-serif}
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{background:var(--paper);color:var(--ink);font-family:var(--serif);font-size:18px;line-height:1.65;-webkit-font-smoothing:antialiased}
+  ::selection{background:var(--accent);color:#fff}
+  .wrap{max-width:860px;margin:0 auto;padding:0 clamp(20px,5vw,64px)}
+  .kicker{font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+  .kicker b{color:var(--accent-ink);font-weight:600}
+  h1,h2,h3{font-weight:600;line-height:1.15;text-wrap:pretty}
+  h1{font-size:clamp(30px,4.2vw,46px);margin:14px 0 16px}
+  h2{font-size:clamp(22px,2.6vw,30px);margin:52px 0 14px;padding-top:18px;border-top:1px solid var(--line)}
+  h3{font-size:19px;margin:26px 0 8px}
+  p{margin-bottom:14px;color:#3C382E}
+  .lede{font-size:clamp(18px,1.6vw,21px);color:#3C382E}
+  .verdict{display:inline-block;font-family:var(--mono);font-size:13px;font-weight:600;letter-spacing:.08em;padding:6px 12px;border-radius:3px;border:1px solid}
+  .v-allow{color:var(--allow);border-color:var(--allow)}
+  .v-confirm{color:var(--confirm);border-color:var(--confirm)}
+  .v-deny{color:var(--block);border-color:var(--block)}
+  table{width:100%;border-collapse:collapse;font-size:15.5px;margin:16px 0 22px}
+  th{font-family:var(--mono);font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);text-align:left;padding:10px 12px;border-bottom:1px solid var(--line-2)}
+  td{padding:11px 12px;border-bottom:1px solid var(--line);vertical-align:top;color:#3C382E}
+  td:first-child{font-weight:600;color:var(--ink);white-space:nowrap}
+  tr:last-child td{border-bottom:none}
+  .term{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:4px;padding:14px 18px;margin:12px 0}
+  .term b{font-family:var(--mono);font-size:15px;color:var(--ink)}
+  .dark{background:var(--ink);color:#EDE9DC;border-radius:6px;padding:clamp(28px,4vw,44px);margin:22px 0}
+  .dark .kicker{color:#9A927C}
+  .dark p{color:#C9C2B0}
+  .dark b{color:#EDE9DC}
+  .note{font-size:15px;color:var(--muted);font-style:italic}
+  code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.85em;background:var(--paper-2);border:1px solid var(--line);border-radius:3px;padding:1px 6px}
+  .toc{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:22px 26px;margin:26px 0 8px}
+  .toc ol{margin:8px 0 0 20px;columns:2;column-gap:36px}
+  .toc a{color:var(--accent-ink);text-decoration:none}
+  .toc a:hover{text-decoration:underline}
+  .back{display:inline-block;margin-top:40px;font-family:var(--mono);font-size:13px;color:var(--accent-ink);text-decoration:none}
+  .back:hover{text-decoration:underline}
+  footer{padding:36px 0 48px;margin-top:56px;border-top:1px solid var(--line);font-family:var(--mono);font-size:12px;color:var(--muted);display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+</style>
+</head>
+<body>
+<div class="wrap" style="padding-top:clamp(40px,7vh,72px)">
+  <p class="kicker"><b>NIBVOK</b> · Manual</p>
+  <h1>What everything means.</h1>
+  <p class="lede">One document explaining the platform: the governance model, the verdicts, the ledger, the post-quantum pieces, every page, and every control in the console.</p>
+
+  <div class="toc">
+    <span class="kicker">Contents</span>
+    <ol>
+      <li><a href="#model">The core model</a></li>
+      <li><a href="#verdicts">Verdicts &amp; enforcement</a></li>
+      <li><a href="#ledger">The audit ledger</a></li>
+      <li><a href="#pqc">Post-quantum signing</a></li>
+      <li><a href="#agents">Agents &amp; rulesets</a></li>
+      <li><a href="#site">Site map — what each page is</a></li>
+      <li><a href="#console">The console, control by control</a></li>
+      <li><a href="#dashboard">Member dashboard &amp; preferences</a></li>
+      <li><a href="#auth">Sign-in logic</a></li>
+      <li><a href="#npi">The NPI PQC demo, page by page</a></li>
+      <li><a href="#pricing">Pricing &amp; tiers</a></li>
+      <li><a href="#glossary">Glossary</a></li>
+    </ol>
+  </div>
+
+  <h2 id="model">1. The core model — the brain vs. the boundary</h2>
+  <p>Model providers (ChatGPT, Claude, Gemini, open models) sell you <b>the brain</b> — the thing that reasons and decides what to do. NIBVOK is <b>the boundary</b>: the layer that sits between your AI agents and the systems they touch — files, shells, APIs, payment rails, sensors — and judges every action against an explicit, machine-readable policy <em>before</em> it executes.</p>
+  <p>Three properties make it governance rather than guardrails:</p>
+  <table>
+    <tr><th>Property</th><th>What it means</th></tr>
+    <tr><td>Deterministic</td><td>The same input always gets the same verdict. No vibes, no model judgment on the decision path — an ordered set of rule layers (lexical → endpoint/URL → command → semantic) decides.</td></tr>
+    <tr><td>Fail-closed</td><td>When something is uncertain, the boundary errs toward stopping. Silence from a human never means yes.</td></tr>
+    <tr><td>Provable</td><td>Every decision — including allows — is written to a hash-chained ledger an auditor can verify without trusting NIBVOK or the agent.</td></tr>
+  </table>
+  <div class="dark">
+    <p class="kicker">Positioning line</p>
+    <p style="font-size:clamp(17px,1.8vw,21px)"><b>“Your AI can do a thousand things. Should it?”</b> — the 48 standing rules are the constitution NIBVOK's own agents wrote and live under.</p>
+  </div>
+
+  <h2 id="verdicts">2. Verdicts &amp; enforcement</h2>
+  <p>Every tool call, message and agent action gets exactly one of three verdicts:</p>
+  <table>
+    <tr><th>Verdict</th><th>Meaning</th><th>What happens</th></tr>
+    <tr><td><span class="verdict v-allow">ALLOW</span></td><td>Inside policy</td><td>The call is forwarded and executes. Logged like everything else.</td></tr>
+    <tr><td><span class="verdict v-confirm">CONFIRM</span></td><td>Judgment band — uncertain or sensitive</td><td>Held for a human on three lanes (email · SMS · console). If no one answers within <b>10 minutes, the call AUTO-DENIES</b>. Silence never means yes.</td></tr>
+    <tr><td><span class="verdict v-deny">DENY</span></td><td>Outside policy</td><td>Refused with a reason — <b>never forwarded</b>. A blocked call is blocked before data leaves the network, not reverted after.</td></tr>
+  </table>
+  <h3>What the classifier catches</h3>
+  <p>The destructive set: <code>rm -rf</code>-style deletions, writes outside the workspace, database drops, spend above a ceiling, reads of key material. A heredoc or quoted string that merely <em>mentions</em> a dangerous command is data, not an invocation — the classifier parses shell syntax, not raw text. Unprefixed “bare name” tool calls are rewritten (<code>server__tool</code>) for classification so nothing slips through by being unnamed, and calls from undeclared servers resolve to CONFIRM, never a silent allow. Violations accumulate against a ledger-derived agent identity and decay over clean intervals — repeat offenders climb an escalation ladder.</p>
+
+  <h2 id="ledger">3. The audit ledger</h2>
+  <p>Every decision — every ALLOW included — is appended to a log with these properties:</p>
+  <table>
+    <tr><th>Term</th><th>Meaning</th></tr>
+    <tr><td>Hash-chained</td><td>Each entry commits to the hash of the one before it. Alter one entry and every subsequent hash breaks. SHA-256 is the chain function.</td></tr>
+    <tr><td>Written outside the agent's reach</td><td>A separate writer process holds the credential; the agent cannot rewrite its own history.</td></tr>
+    <tr><td>Verifiable by anyone</td><td>A free CLI recomputes the chain from genesis (entry #1) and reports the first divergence — no trust in NIBVOK required.</td></tr>
+    <tr><td>Exportable</td><td>JSONL format, with a normalized security-event mapping for SIEM ingest.</td></tr>
+  </table>
+  <p>On the console and the NPI demo, a “<b>Verify chain integrity</b>” button runs that recompute: “✅ Chain intact — no tampering detected.”</p>
+
+  <h2 id="pqc">4. Post-quantum signing (PQC)</h2>
+  <p>Hash chains stop quiet edits. Quantum computers would threaten ordinary digital signatures. NIBVOK's signing layer uses <b>FIPS 204 (ML-DSA)</b> — the NIST post-quantum digital signature standard:</p>
+  <table>
+    <tr><th>Term</th><th>Meaning</th></tr>
+    <tr><td>ML-DSA-65</td><td>Post-quantum signature, NIST security Category 3 — the “Commercial” profile. Public key 1,952 bytes, signature 3,309 bytes.</td></tr>
+    <tr><td>ML-DSA-87</td><td>Category 5 — the “Federal / CNSA 2.0” profile (pk 2,592B, sig 4,627B). CNSA 2.0 is the NSA's current suite for national-security systems.</td></tr>
+    <tr><td>LMS (RFC 8554)</td><td>Hash-based signatures with a 20+ year lifecycle — the “Infrastructure” profile, in development.</td></tr>
+    <tr><td>Split-plane signing</td><td>Swapping the security level in real time: new entries sign under the new profile while old entries stay verifiable under their original one. The Cryptographic Profile page demonstrates this.</td></tr>
+    <tr><td>Attestation</td><td>The full proof tuple for one event: SHA-256 hash + ML-DSA signature + public-key fingerprint + certificate. Copyable, verifiable independently.</td></tr>
+  </table>
+
+  <h2 id="agents">5. Agents &amp; rulesets</h2>
+  <p>NIBVOK staffs <b>roles, not headcount</b>. The five roles of the collective:</p>
+  <table>
+    <tr><th>Agent</th><th>Role</th><th>Ruleset</th></tr>
+    <tr><td>⚖️ Lex</td><td>Legal &amp; Contracts — drafts, redlines, citation checks</td><td>ABA · State Bar</td></tr>
+    <tr><td>💰 Tally</td><td>Books &amp; Audit — reconciliation, closes, evidence packs</td><td>SOX · GLBA · SEC</td></tr>
+    <tr><td>🚚 Ryder</td><td>Dispatch &amp; Fleet — routes, driver hours, ELD gaps</td><td>DOT · FMCSA</td></tr>
+    <tr><td>📊 Crystal</td><td>Analytics &amp; Reports — briefings, board packs, read-only</td><td>least-privilege · read-only</td></tr>
+    <tr><td>📥 James</td><td>Executive Assistant — inbox, calendar, invoice chasing</td><td>confidentiality · least-privilege</td></tr>
+  </table>
+  <p>A <b>ruleset</b> is the industry-boundary configuration an agent inherits — 13 ship ready (Healthcare/HIPAA, Finance, Legal, E-commerce, Education, Real Estate, HR, Logistics, Transportation, Airlines, Construction, Government, Private). Change the ruleset and the boundary changes; the boundary itself never comes off. The 42/48 rule counts you'll see in copy: the live rule book the collective runs under is <b>the 48 standing rules</b> (the 42-Rules figure on the agents page refers to the Rules of AI Agent Engagement doctrine — the two lists are related but distinct).</p>
+
+  <h2 id="site">6. Site map — what each page is</h2>
+  <table>
+    <tr><th>Page</th><th>Route</th><th>What it is</th></tr>
+    <tr><td>Homepage</td><td>/</td><td>The pitch: brain vs. boundary, proof stats, the 12-product catalog, how-it-works, doctrine quote, pricing.</td></tr>
+    <tr><td>Security Governance</td><td>/pages/security/</td><td>Six enforcement layers, honest limits, “who governs the governor.”</td></tr>
+    <tr><td>Trained AI Agents</td><td>/agents/</td><td>Hire AI employees: roster, ops-board demo, the math table, certificate of governed work, FAQ.</td></tr>
+    <tr><td>AI Industries</td><td>/industries/…</td><td>13 industry pages, one governed pipeline each; grid of all 13 under the hero.</td></tr>
+    <tr><td>Pricing</td><td>/pricing/</td><td>The 4-tier ladder and comparison table (see §11).</td></tr>
+    <tr><td>Certification</td><td>/pages/certification/</td><td>Layer-4 adversarial battery: 54 cases, 90.9% block rate, 0 injection misses, 4 published PII edge cases — the misses are published on purpose.</td></tr>
+    <tr><td>NIBVOK for MCP users</td><td>/pages/doctrine/</td><td>The doctrine page: the stdio proxy one-pager — problem, three verdicts, seven enforcement ways, ledger, premium features, install command.</td></tr>
+    <tr><td>Downloads</td><td>/downloads/</td><td>Gateway CLI and tooling.</td></tr>
+    <tr><td>Sign-in (Member Gate)</td><td>/dashboard/</td><td>Entry point — see §9.</td></tr>
+    <tr><td>Console</td><td>/console/</td><td>New-user first-run workspace — see §8.</td></tr>
+    <tr><td>Your Dashboard</td><td>/dashboard/workspace/</td><td>Returning member's workspace — see §8.</td></tr>
+    <tr><td>NPI PQC demo</td><td>/pages/npi/demo/</td><td>Terrance's demo — see §10.</td></tr>
+    <tr><td>Legal hub</td><td>/pages/legal/</td><td>Privacy, Terms, Refund, Disclaimer, Content license.</td></tr>
+  </table>
+
+  <h2 id="console">7. The console, control by control</h2>
+  <p>The console (<code>/console/</code>) is a three-pane workspace. Left to right:</p>
+  <h3>Left sidebar — navigation</h3>
+  <p>Grouped account-level navigation (mirrors the Nous Portal layout):</p>
+  <table>
+    <tr><th>Section</th><th>Links</th><th>Meaning</th></tr>
+    <tr><td>Account</td><td>Billing · Usage · API Keys · Policies · Referrals</td><td>Plan and account management. Placeholder routes until the backend builds these views.</td></tr>
+    <tr><td>Cloud</td><td>Create Agent · Manage Agents · Connected Agents</td><td>Provisioning and fleet management for governed agents.</td></tr>
+    <tr><td>Capabilities</td><td>Connectors</td><td>Tool integrations the agents may use.</td></tr>
+    <tr><td>Resources</td><td>Hermes Agent · Models</td><td>Model routing and agent references.</td></tr>
+  </table>
+  <p>“+ New task” starts a new governed assignment; your profile chip with <b>Sign out</b> sits at the bottom.</p>
+  <h3>Center — agents &amp; the message board</h3>
+  <p><b>Agents available</b> (top strip): the five roles as chips — the dark chip is the agent you're talking to. <b>The board</b>: your messages (dark, right) and agent replies with their <b>gateway trace</b> — the expandable drawer showing <code>tool call intercepted → classify → score → verdict → ledger appended</code>. That trace is the governance made visible. <b>Welcome banner</b> (first-run): the free-tier explainer with a sign-up CTA, dismissible with ✕. <b>Top icon bar</b>: Search, Notifications, New task, Settings, Help — UI placeholders, wired later. <b>Composer</b> (frozen at the bottom, always visible): <b>＋</b> attach files (chips show name/size, removable), <b>Model ▾</b> (Auto · governed / GPT-5.2 / Claude Opus 4.5 / Gemini 3 Pro / Llama 4 · self-hosted), <b>🎤 mic</b> (live dictation, red pulse while recording), <b>send</b>. The guard line under it is the standing reminder: every message governed, ALLOW · CONFIRM · DENY, sha256 ledger, fail-closed.</p>
+  <h3>Right — the workspace panel</h3>
+  <p>Currently a <b>blank UI frame</b> by design: it reserves the space where a member's workspace data (plan, usage, preferences) will render. Its <b>left border is a control</b>: drag it to resize the panel (220–720px), click it to collapse the panel to a rail, click again to restore.</p>
+
+  <h2 id="dashboard">8. Your dashboard — the returning member's view</h2>
+  <p>The dashboard (<code>/dashboard/workspace/</code>) is the same console UI, but <b>yours</b>: your plan card (Managed Governance), your usage counters (Allow / Confirm / Deny totals), your ruleset, cumulative memory — the record that “no agent starts fresh.” The difference from the console is personalization, not layout: same panes, your data. A “Your preferences” block carries your default model, confirm lanes and notification policy.</p>
+
+  <h2 id="auth">9. Sign-in logic</h2>
+  <table>
+    <tr><th>Who</th><th>Path</th><th>What they get</th></tr>
+    <tr><td>New user</td><td>Gate → “Start in the console”</td><td>The first-run console: Runtime $0, zero counters, 48-Rules default, onboarding steps, sign-up welcome banner.</td></tr>
+    <tr><td>Returning paying member</td><td>Gate → email sign-in</td><td>Their dashboard with their preferences (§8).</td></tr>
+  </table>
+  <p class="note">Today the split is navigational (no real auth yet). When the backend adds a login endpoint, it should return the user's tier and the gate will route automatically. Credentials never travel in URLs — the gate's form uses a POST-style redirect, not a query string.</p>
+
+  <h2 id="npi">10. The NPI PQC demo, page by page</h2>
+  <p>Built for Terrance at NPI — a five-minute proof that NIBVOK governs a fleet of road sensors and signs every reading with post-quantum cryptography. Demo environment: no real data, all signatures are real ML-DSA.</p>
+  <table>
+    <tr><th>Page</th><th>What it shows</th></tr>
+    <tr><td>Gate</td><td>“Enter the demo” — no auth, it's a demo.</td></tr>
+    <tr><td>Fleet Overview</td><td>I-95 Corridor: 1,247 sensors governed. The four pills are the fleet's current state (1,208 readings passed, 14 needed human confirmation, 2 blocked, all signed). Map dots are sensors colored by latest verdict. Click any activity row to see its full attestation.</td></tr>
+    <tr><td>Sensor Detail</td><td>One sensor deep-dive: live telemetry, 24h sparklines, and its governance record — chain entry number, hashes, signature. “Simulate reading” pushes fake telemetry through the real PQC pipeline.</td></tr>
+    <tr><td>Audit Chain</td><td>The ledger as blocks: entry number, timestamp, sensor, verdict, hash. Filter by sensor/verdict/date; expand any block for its attestation; “Verify chain integrity” recomputes from genesis.</td></tr>
+    <tr><td>Cryptographic Profile</td><td>Three security levels (§4). Switching Federal (ML-DSA-87) re-signs everything new at Category 5 while old entries stay verifiable — the split-plane demo.</td></tr>
+    <tr><td>Compliance Report</td><td>Maps to the NPI PQC Package: Tier 1 algorithms tested (ML-DSA-65/87, SLH-DSA, ML-KEM, AES-256-GCM), Tier 2 module validation (OpenSSL FIPS Provider, 37/37 tests), Tier 3 CNSA 2.0 configurability, patent filings (64/213,458 · 64/216,665 · 64/217,380).</td></tr>
+  </table>
+  <p><b>Walkthrough order:</b> Fleet → click a reading → open gateway trace → switch profile on Cryptographic Profile → verify integrity on the chain → Compliance Report.</p>
+
+  <h2 id="pricing">11. Pricing &amp; tiers</h2>
+  <table>
+    <tr><th>Tier</th><th>Price</th><th>What it means</th></tr>
+    <tr><td>Runtime Governance</td><td>$0 forever</td><td>Open-source gateway (MIT-0), 48 standing rules, local SHA-256 chain, community support. One agent, three environments.</td></tr>
+    <tr><td>Collaboration Access</td><td>$29.99/mo</td><td>Managed inline enforcement, unlimited environments, 90-day retention, cross-agent correlation. First month $7.99 · 7-day free trial · flat per organization.</td></tr>
+    <tr><td>Managed Governance</td><td>$299/mo</td><td>All 13 industry rulesets, 3-lane confirm + AUTO-DENY, compliance evidence packs, priority support. Flat per organization — the marginal cost of the 100,001st agent is $0.</td></tr>
+    <tr><td>Enterprise</td><td>Custom</td><td>Air-gapped, self-hosted or private cloud, custom rule authoring, SSO/SAML, named engineer.</td></tr>
+  </table>
+  <p class="note">All prices monthly, flat per organization, unlimited agents on every tier. (Yearly billing exists only behind the pricing page's Monthly/Yearly toggle.)</p>
+
+  <h2 id="glossary">12. Glossary — quick reference</h2>
+  <div class="term"><b>Boundary</b> — NIBVOK itself: the execution checkpoint between agents and tools. “The brain is not the boundary.”</div>
+  <div class="term"><b>stdio proxy</b> — the gateway's deployment shape: it wraps the standard-input/output pipe between an MCP client and MCP server, so any MCP server works with zero config changes.</div>
+  <div class="term"><b>Gateway trace</b> — the visible decision record for one call: intercept → classify → score → verdict → ledger append.</div>
+  <div class="term"><b>Judgment band</b> — risk scores that trigger CONFIRM instead of ALLOW or DENY.</div>
+  <div class="term"><b>Certificate of Governed Work</b> — ships with every task: tool-call count, classification path, peak risk score, verdict chain, ledger hash. Proof that doesn't depend on trusting the agent or NIBVOK.</div>
+  <div class="term"><b>Agents governed</b> — NIBVOK's unit of scale. Not seats, not headcount: every agent under the boundary counts, and the fleet grows at $0 marginal cost.</div>
+  <div class="term"><b>Fail-closed</b> — the design stance: no answer = no action. 10 minutes of human silence on a CONFIRM AUTO-DENIES.</div>
+  <div class="term"><b>NIBVOK-CERTIFIED</b> — the badge on work that ran inside the boundary and was sealed to the ledger. Certification battery stats: 40/44 (90.9% attack block rate), 0 injection misses, 54 cases — published with the misses, because overstating coverage is itself a governance failure.</div>
+  <div class="term"><b>Deny before egress</b> — a blocked call is blocked before data leaves the network. Nothing is sent and then reverted.</div>
+  <div class="term"><b>SIEM ingest</b> — the ledger exports as JSONL normalized to standard security events, so it drops into existing security monitoring.</div>
+
+  <a class="back" href="/">← Back to nibvok.com</a>
+  <footer><span>© 2026 NIBVOK LLC</span><span>every decision recorded · SHA-256 · fail-closed</span></footer>
+</div>
+</body>
+</html>
