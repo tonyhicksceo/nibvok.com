@@ -292,7 +292,27 @@
   <aside class="panel">
     <div class="p-grab" id="p-grab" title="Drag to resize · click to hide panel" aria-label="Resize workspace panel"></div>
     <div class="panel-body">
-      <p class="kicker" style="color:var(--line-2)">Workspace</p>
+      <p class="kicker" style="color:var(--line-2)">Pro Dashboard</p>
+
+      <div class="card" style="padding:0;border:none;background:none" id="pro-sub">
+        <p class="kicker" style="margin-bottom:8px">Subscription status</p>
+        <div class="kv" id="sub-kv"><p class="note" style="font-size:12px">connecting…</p></div>
+      </div>
+
+      <div class="card" style="padding:0;border:none;background:none;margin-top:16px" id="pro-usage">
+        <p class="kicker" style="margin-bottom:8px">Usage</p>
+        <div class="stats">
+          <div class="stat s-allow"><b id="u-allow">—</b><span>Allow</span></div>
+          <div class="stat s-confirm"><b id="u-confirm">—</b><span>Confirm</span></div>
+          <div class="stat s-deny"><b id="u-deny">—</b><span>Deny</span></div>
+        </div>
+        <p class="note" id="u-period" style="font-size:11px;margin-top:8px">connecting…</p>
+      </div>
+
+      <div class="card" style="padding:0;border:none;background:none;margin-top:16px" id="pro-audit">
+        <p class="kicker" style="margin-bottom:8px">Audit log</p>
+        <div class="feed" id="audit-feed" style="max-height:340px;overflow-y:auto"><p class="note" style="font-size:12px">connecting…</p></div>
+      </div>
     </div>
   </aside>
 
@@ -440,6 +460,73 @@
     if (/sign out/i.test(a.textContent)) {
       a.addEventListener("click", function(){ try { localStorage.removeItem("nibvok_session"); } catch(e){} });
     }
+  });
+})();
+});
+
+/* ---- Pro Dashboard: subscription status · usage · audit log (managed gateway on /api/premium) ---- */
+(function(){
+  function tok(){ try { return localStorage.getItem("nibvok_session"); } catch(e){ return null; } }
+  function h(){ var t = tok(); return t ? {"Authorization":"Bearer "+t} : {}; }
+  function esc(s){ return String(s).replace(/[&<>"]/g, function(m){ return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[m]; }); }
+  var BASES = ["/api/premium", "/api"];
+  function get(leaf){
+    var i = 0;
+    function attempt(){
+      return fetch(BASES[i] + leaf, {headers: h()}).then(function(r){
+        if (r.status === 404 && i < BASES.length - 1) { i++; return attempt(); }
+        if (!r.ok) throw new Error("http " + r.status);
+        return r.json();
+      });
+    }
+    return attempt();
+  }
+  var map = function(j){ return j && (j.data || j.premium || j.result || j); };
+
+  /* subscription */
+  get("/status").then(function(j){
+    j = map(j); var s = j.subscription || j.status || j;
+    var tier = s.tier || s.plan || s.name || "Premium";
+    var st = s.status || s.state || "active";
+    var renew = s.renews || s.renewal || s.next_billing || s.current_period_end || "";
+    document.getElementById("sub-kv").innerHTML =
+      "<b>Plan</b><span>" + esc(tier) + "</span>" +
+      "<b>Status</b><span style='color:var(--allow)'>" + esc(st) + "</span>" +
+      (renew ? "<b>Renews</b><span>" + esc(renew) + "</span>" : "");
+  }).catch(function(){
+    document.getElementById("sub-kv").innerHTML = "<p class='note' style='font-size:12px'>Subscription service not reachable yet — the managed gateway is being exposed.</p>";
+  });
+
+  /* usage */
+  get("/usage").then(function(j){
+    j = map(j); var u = j.usage || j;
+    var a = u.allow || u.allow_count, cf = u.confirm || u.confirm_count, d = u.deny || u.deny_count;
+    document.getElementById("u-allow").textContent = a != null ? a.toLocaleString() : "0";
+    document.getElementById("u-confirm").textContent = cf != null ? cf.toLocaleString() : "0";
+    document.getElementById("u-deny").textContent = d != null ? d.toLocaleString() : "0";
+    document.getElementById("u-period").textContent = (u.period || u.window || "current period") + " · every call classified, scored, logged";
+  }).catch(function(){
+    document.getElementById("u-period").textContent = "usage service not reachable yet";
+  });
+
+  /* audit log */
+  get("/audit").then(function(j){
+    j = map(j);
+    var list = j.entries || j.items || j.audit || (Array.isArray(j) ? j : null);
+    var feed = document.getElementById("audit-feed");
+    if (!list || !list.length) { feed.innerHTML = "<p class='note' style='font-size:12px'>No audit entries yet.</p>"; return; }
+    feed.innerHTML = list.slice(0, 30).map(function(e){
+      var t = e.timestamp || e.time || e.ts || "";
+      var what = e.action || e.event || e.message || e.summary || "";
+      var v = e.verdict || e.result || "";
+      return "<div class='feed-row' style='cursor:default'>" +
+        "<span class='t'>" + esc(String(t).slice(0, 19).replace("T", " ")) + "</span>" +
+        "<span>" + esc(what) + "</span>" +
+        (v ? "<span class='pill p-allow' style='justify-self:end'>" + esc(v) + "</span>" : "") +
+        "</div>";
+    }).join("");
+  }).catch(function(){
+    document.getElementById("audit-feed").innerHTML = "<p class='note' style='font-size:12px'>Audit service not reachable yet — entries appear here the moment the managed gateway is exposed.</p>";
   });
 })();
 </script>

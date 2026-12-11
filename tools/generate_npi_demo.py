@@ -292,7 +292,7 @@ GATE = shell(
 # ---------------------------------------------------------------- fleet
 FLEET = shell(
     "Fleet Overview — NIBVOK PQC Demo", "fleet",
-    '''<h1 id="fleet-title">NPI Sensor Fleet · connecting…</h1>
+    '''<h1 id="fleet-title">Governed Sensor Fleet · connecting…</h1>
       <div class="sub" data-alg-sub>Every reading is signed with post-quantum ML-DSA and sealed to the hash chain.</div>
       <div class="stat-pills" id="fleet-pills">
         <span class="pill p-allow">— online</span>
@@ -369,7 +369,7 @@ FLEET = shell(
   var feed=document.getElementById("feed"),attest=document.getElementById("attest"),trace=document.getElementById("attest-trace");
   api("/api/npi-demo/fleet").then(function(j){
     var f=j.fleet,c=j.cryptographic_integrity,d=j.data_pipeline;
-    document.getElementById("fleet-title").textContent="NPI Sensor Fleet · "+f.total_sensors+" sensors · governed";
+    document.getElementById("fleet-title").textContent="Governed Sensor Fleet · "+f.total_sensors+" sensors · governed";
     document.getElementById("fleet-pills").innerHTML=
       "<span class='pill p-allow'>"+f.online+" ONLINE — streaming</span>"+
       "<span class='pill p-confirm'>"+f.warning+" WARNING — needs attention</span>"+

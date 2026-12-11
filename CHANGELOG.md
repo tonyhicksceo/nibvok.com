@@ -1,5 +1,12 @@
 # NIBVOK Redesign — Version Log
 
+## 2026-12-11 — Pro Dashboard + premium gateway prep (per PREMIUM-DEPLOY.md relay)
+- Server outage resolved; full stack deployed live (verified: verified-auth gate + promo at /dashboard/, console meter + live chat, PQC demo on real API, agent counts, Enterprise demo button — all live; earlier 403s were probe-client artifacts, API healthy with browser headers).
+- Member dashboard blank panel is now the **Pro Dashboard**: subscription status (plan/status/renews), usage (Allow/Confirm/Deny + period), audit log (scrolling entries with verdicts). Wired to `/api/premium/{status,usage,audit}` with Bearer session, defensive field mapping (data/premium/result wrappers; tier/plan/name, entries/items/audit list shapes), and a BASES fallback (/api/premium → /api). Graceful "not reachable yet — the managed gateway is being exposed" states until nginx routes 8084.
+- QA: panel renders 4 sections, fallbacks on dead API, mocked data renders Premium plan + 1208/14/2 usage + audit rows; drag/collapse handle intact; no overflow.
+- ROUTE DECISION (flagged to owner): the spec said build the Pro Dashboard at /dashboard/index.html — that's the Member Gate's route (owner explicitly corrected this earlier today). Built at /dashboard/workspace/ instead; gate stays at /dashboard/.
+- checkout.html (served by the 8084 gateway, not in this repo): GW base `http://127.0.0.1:8084` → `/api` is a one-line change for whoever holds that file; provided the nginx snippet to the owner.
+
 ## 2026-12-11 — Agent-count consistency sweep (all pricing surfaces)
 - Fixed the contradiction the new counts created: pricing page lede/meta-line/footer said "unlimited agents on every tier" — now "unlimited agents on paid tiers; the free Runtime tier governs one agent", and the meta-line reads "$0 (1 agent) → $29.99 (unlimited) → $299 (unlimited) → custom".
 - Agents-page FAQ ("What does it cost to govern a fleet?") now names the policy: every paid tier flat per org with unlimited agents (Collaboration $29.99, Managed $299); Runtime free tier governs one agent.
