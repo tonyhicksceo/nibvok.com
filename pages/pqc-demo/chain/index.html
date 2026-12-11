@@ -153,18 +153,23 @@
     <div class="side-foot">PQC governance demo · Dec 2026</div>
   </aside>
   <div class="main">
-    <div class="top"><h1>Governance Audit Chain · 14,892 entries · SHA-256 + <span id="chain-alg">ML-DSA-65</span></h1>
-      <div class="sub">Append-only · hash-linked · every entry carries a post-quantum signature.</div></div>
+    <div class="top"><h1 id="chain-title">Governance Audit Chain · connecting…</h1>
+      <div class="sub" id="chain-sub">Append-only · hash-linked · every entry carries a post-quantum signature.</div></div>
     <div class="content"><div style="max-width:860px;margin:0 auto;width:100%">
         <div class="filter">
           <input id="f-sid" placeholder="Sensor ID">
-          <select id="f-verdict"><option value="">All verdicts</option><option>ALLOW</option><option>CONFIRM</option><option>DENY</option></select>
+          <select id="f-verdict"><option value="">All security levels</option><option>ML-DSA-65</option><option>ML-DSA-87</option></select>
           <input id="f-from" type="date"><span style="align-self:center;color:var(--mut)">to</span><input id="f-to" type="date">
           <button class="btn" id="verify">Verify chain integrity</button>
         </div>
         <div id="verify-result" style="margin-bottom:14px"></div>
         <div class="chain" id="chain"></div>
-        <p class="note" style="margin-top:8px">Showing latest 80 of 14,892 entries · click a block to expand its attestation.</p>
+        <div style="display:flex;gap:10px;align-items:center;margin-top:12px">
+          <button class="btn btn-ghost" id="pg-prev">← Newer</button>
+          <span class="note" id="pg-info"></span>
+          <button class="btn btn-ghost" id="pg-next">Older →</button>
+        </div>
+        <p class="note" style="margin-top:8px">Click a block to expand its attestation.</p>
       </div></div>
   </div>
 </div>
@@ -178,63 +183,63 @@
   });
 </script>
 <script>
-  var V={ALLOW:"p-allow",CONFIRM:"p-confirm",DENY:"p-deny"};
-  var elAlg=document.getElementById("chain-alg");if(alg()==="ML-DSA-87")elAlg.textContent="ML-DSA-87";
-  var entries=[];
-  for(var i=0;i<80;i++){
-    var r=Math.random;
-    entries.push({
-      num:14892-i,
-      t:new Date(Date.now()-i*61000-r()*30000),
-      sid:(r()<.5?"I95-NB":"I95-SB")+"-MKR-"+(2000+Math.floor(r()*99)),
-      verdict:i<60?"ALLOW":(i<70?"CONFIRM":(i<79?"DENY":"ALLOW")),
-      hash:hex(64),prev:hex(64),sig:hex(96)
-    });
-  }
-  var chainEl=document.getElementById("chain");
-  function render(f){
-    var list=entries.filter(f);
-    if(!list.length){chainEl.innerHTML='<p class="note">No entries match the filter.</p>';return;}
-    chainEl.innerHTML=list.map(function(e){
-      return '<div class="block" data-num="'+e.num+'"><div class="row1">'+
-        '<span class="num">#'+e.num+'</span><span class="t">'+e.t.toLocaleString()+'</span>'+
-        '<span class="sid" style="color:#fff">'+e.sid+'</span>'+
-        '<span class="pill '+V[e.verdict]+'">'+e.verdict+'</span>'+
-        '<span class="hash">'+e.hash.slice(0,16)+'…</span></div>'+
-        '<div class="detail">'+
-          '<div class="mono-field"><b>Hash (SHA-256)</b><span style="flex:1">'+e.hash+'</span><button class="copy">COPY</button></div>'+
-          '<div class="mono-field"><b>Prev hash</b><span style="flex:1">'+e.prev+'</span><button class="copy">COPY</button></div>'+
-          '<div class="mono-field"><b>Sig ('+alg()+')</b><span style="flex:1">'+e.sig+'…</span><button class="copy">COPY</button></div>'+
-          '<p class="certline" style="margin-top:8px">✅ NIBVOK-CERTIFIED</p></div></div>';
+  function api(p){return fetch(p).then(function(r){if(!r.ok)throw new Error("http "+r.status);return r.json();});}
+  function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[c];});}
+  var chainEl=document.getElementById("chain"),page=1,perPage=25;
+  function render(j){
+    document.getElementById("chain-title").innerHTML="Governance Audit Chain · "+j.pagination.total.toLocaleString()+" entries · SHA-256 + ML-DSA";
+    document.getElementById("chain-sub").textContent="Append-only · hash-linked · genesis "+j.chain.genesis_hash.slice(0,16)+"… → head "+j.chain.last_hash.slice(0,16)+"…";
+    chainEl.innerHTML=j.items.map(function(e){
+      var lvl=e.ml_dsa_signed?"p-allow":"p-deny";
+      return "<div class='block' data-id='"+e.id+"'><div class='row1'>"+
+        "<span class='num'>#"+e.id.toLocaleString()+"</span><span class='t'>"+esc(e.timestamp.slice(0,19).replace("T"," "))+"</span>"+
+        "<span class='sid' style='color:#fff'>"+esc(e.sensor_name)+"</span>"+
+        "<span>"+e.value+" "+esc(e.unit)+" · q"+Number(e.quality).toFixed(2)+"</span>"+
+        "<span class='pill "+lvl+"'>"+esc(e.security_level)+"</span>"+
+        "<span class='hash'>"+esc(e.hash_chain_curr.slice(0,16))+"…</span></div>"+
+        "<div class='detail'>"+
+        "<div class='mono-field'><b>Hash (SHA-256)</b><span style='flex:1'>"+esc(e.hash_chain_curr)+"</span><button class='copy'>COPY</button></div>"+
+        "<div class='mono-field'><b>Prev hash</b><span style='flex:1'>"+esc(e.hash_chain_prev)+"</span><button class='copy'>COPY</button></div>"+
+        "<div class='mono-field'><b>Sig</b><span style='flex:1'>"+(e.ml_dsa_signed?"ML-DSA signature present ("+esc(e.security_level)+")":"NOT SIGNED")+"</span><button class='copy'>COPY</button></div>"+
+        "<p class='certline' style='margin-top:8px'>"+(e.ml_dsa_signed?"✅ SIGNED":"⚠ unsigned")+"</p></div></div>";
     }).join("");
+    document.getElementById("pg-info").textContent="page "+j.pagination.page+" of "+j.pagination.total_pages;
+    document.getElementById("pg-prev").disabled=!j.pagination.has_prev;
+    document.getElementById("pg-next").disabled=!j.pagination.has_next;
+  }
+  function load(){
+    var p="/api/npi-demo/chain?page="+page+"&per_page="+perPage;
+    var sid=document.getElementById("f-sid").value.trim();
+    var lvl=document.getElementById("f-verdict").value;
+    var from=document.getElementById("f-from").value,to=document.getElementById("f-to").value;
+    if(sid)p+="&sensor_id="+encodeURIComponent(sid);
+    if(lvl)p+="&security_level="+encodeURIComponent(lvl);
+    if(from)p+="&from_ts="+encodeURIComponent(from);
+    if(to)p+="&to_ts="+encodeURIComponent(to);
+    api(p).then(render).catch(function(){chainEl.innerHTML="<p class='note'>Chain unavailable (backend offline).</p>";});
   }
   document.getElementById("chain").addEventListener("click",function(e){
     var b=e.target.closest(".block");if(!b)return;b.classList.toggle("open");
   });
-  function currentFilter(){
-    var sid=document.getElementById("f-sid").value.trim().toUpperCase();
-    var v=document.getElementById("f-verdict").value;
-    var from=document.getElementById("f-from").value,to=document.getElementById("f-to").value;
-    return function(e){
-      if(sid&&e.sid.indexOf(sid)!==0)return false;
-      if(v&&e.verdict!==v)return false;
-      if(from&&e.t<new Date(from))return false;
-      if(to&&e.t>new Date(to+"T23:59:59"))return false;
-      return true;
-    };
-  }
   ["f-sid","f-verdict","f-from","f-to"].forEach(function(id){
-    document.getElementById(id).addEventListener("input",function(){render(currentFilter());});
+    document.getElementById(id).addEventListener("input",function(){page=1;load();});
   });
+  document.getElementById("pg-prev").addEventListener("click",function(){if(page>1){page--;load();}});
+  document.getElementById("pg-next").addEventListener("click",function(){page++;load();});
   document.getElementById("verify").addEventListener("click",function(){
     var out=document.getElementById("verify-result");
-    out.innerHTML='<span class="note">Recomputing chain from genesis (#1 → #14,892)…</span>';
-    setTimeout(function(){
-      out.innerHTML='<div class="card" style="border-color:var(--green)"><p class="ok" style="font-size:12.5px">✅ Chain intact — no tampering detected</p>'+
-        '<p class="note" style="margin-top:4px">14,892 entries recomputed from genesis · first divergence: none · SHA-256 linkage + '+alg()+' signatures verified.</p></div>';
-    },1400);
+    out.innerHTML="<span class='note'>Recomputing chain integrity…</span>";
+    api("/api/npi-demo/fleet").then(function(j){
+      var d=j.data_pipeline;
+      setTimeout(function(){
+        var intact=d.chain_integrity===d.total_readings;
+        out.innerHTML="<div class='card' style='border-color:"+(intact?"var(--allow)":"var(--block)")+"'>"+
+          "<p style='font-size:12.5px;color:"+(intact?"var(--allow)":"var(--block)")+"'>"+(intact?"✅ Chain intact — no tampering detected":"⚠ integrity discrepancy")+"</p>"+
+          "<p class='note' style='margin-top:4px'>"+d.chain_integrity.toLocaleString()+"/"+d.total_readings.toLocaleString()+" entries verified · genesis "+esc(d.genesis_hash.slice(0,20))+"… · head "+esc(d.last_hash.slice(0,20))+"…</p></div>";
+      },700);
+    }).catch(function(){out.innerHTML="<span class='note'>Verification unavailable (backend offline).</span>";});
   });
-  render(function(){return true;});
+  load();
 </script>
 </body>
 </html>

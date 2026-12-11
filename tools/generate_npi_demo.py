@@ -292,13 +292,13 @@ GATE = shell(
 # ---------------------------------------------------------------- fleet
 FLEET = shell(
     "Fleet Overview — NIBVOK PQC Demo", "fleet",
-    '''<h1>I-95 Corridor Fleet · 1,247 sensors · governed</h1>
-      <div class="sub" data-alg-sub>Every reading classified, signed with ML-DSA-65, sealed to the audit chain.</div>
-      <div class="stat-pills">
-        <span class="pill p-allow">1,208 ALLOW — readings passed</span>
-        <span class="pill p-confirm">14 CONFIRM — required confirmation</span>
-        <span class="pill p-deny">2 DENY — blocked</span>
-        <span class="pill p-blue" id="signed-pill">1,247 PQC SIGNED — ML-DSA-65</span>
+    '''<h1 id="fleet-title">NPI Sensor Fleet · connecting…</h1>
+      <div class="sub" data-alg-sub>Every reading is signed with post-quantum ML-DSA and sealed to the hash chain.</div>
+      <div class="stat-pills" id="fleet-pills">
+        <span class="pill p-allow">— online</span>
+        <span class="pill p-confirm">— warning</span>
+        <span class="pill p-deny">— critical</span>
+        <span class="pill p-blue" id="signed-pill">— PQC SIGNED</span>
       </div>''',
     '''<div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:18px">
         <div class="card">
@@ -362,104 +362,103 @@ FLEET = shell(
         <a class="btn btn-ghost" style="display:block;text-align:center;margin-top:12px" href="npi-demo-chain.html">Verify on Ledger</a>
       </div>''',
     js=r"""
-  var algLabel=document.body.querySelector("[data-alg-sub]"),signedPill=document.getElementById("signed-pill");
-  if(alg()==="ML-DSA-87"){if(algLabel)algLabel.textContent="Every reading classified, signed with ML-DSA-87 (CNSA 2.0), sealed to the audit chain.";if(signedPill)signedPill.textContent="1,247 PQC SIGNED — ML-DSA-87";}
-  var V={ALLOW:"p-allow",CONFIRM:"p-confirm",DENY:"p-deny"};
+  function api(p){return fetch(p).then(function(r){if(!r.ok)throw new Error("http "+r.status);return r.json();});}
+  function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[c];});}
+  var SENSORS={},STATUS_C={active:"var(--allow)",warning:"var(--confirm)",critical:"var(--block)",offline:"var(--muted)"},
+      STATUS_P={active:"p-allow",warning:"p-confirm",critical:"p-deny",offline:"p-blue"};
   var feed=document.getElementById("feed"),attest=document.getElementById("attest"),trace=document.getElementById("attest-trace");
-  function reading(i){
-    var r=Math.random;
-    var verdict=i<8?"ALLOW":(i===8?"CONFIRM":"DENY");
-    var t=new Date(Date.now()-(i*47000+r()*40000));
-    return {
-      t:t,
-      sid:(r()<.5?"I95-NB":"I95-SB")+"-MKR-"+(2000+Math.floor(r()*99)),
-      val:(70+r()*10).toFixed(1)+"°F · "+(r()*0.8).toFixed(1)+"Hz",
-      verdict:verdict,
-      hash:hex(64),sig:hex(96),fp:hex(32)
-    };
-  }
-  var rows=[];for(var i=0;i<10;i++)rows.push(reading(i));
-  function fmtT(d){return d.toTimeString().slice(0,8);}
-  function render(){
-    feed.innerHTML=rows.map(function(r,i){
-      return '<div class="feed-row" data-i="'+i+'"><span class="t">'+fmtT(r.t)+'</span>'+
-        '<span class="sid">'+r.sid+'</span><span>'+r.val+'</span>'+
-        '<span style="display:flex;gap:8px;align-items:center"><span class="pill '+V[r.verdict]+'">'+r.verdict+'</span><button class="exp" title="Expand PQC signature">🔍</button></span></div>';
+  api("/api/npi-demo/fleet").then(function(j){
+    var f=j.fleet,c=j.cryptographic_integrity,d=j.data_pipeline;
+    document.getElementById("fleet-title").textContent="NPI Sensor Fleet · "+f.total_sensors+" sensors · governed";
+    document.getElementById("fleet-pills").innerHTML=
+      "<span class='pill p-allow'>"+f.online+" ONLINE — streaming</span>"+
+      "<span class='pill p-confirm'>"+f.warning+" WARNING — needs attention</span>"+
+      "<span class='pill p-deny'>"+f.critical+" CRITICAL — flagged</span>"+
+      "<span class='pill p-blue'>"+c.total_signed_readings.toLocaleString()+" PQC SIGNED — "+esc(c.security_level)+"</span>";
+    document.querySelector("[data-alg-sub]").textContent="Every reading is signed with "+esc(c.security_level)+" and sealed to the audit chain — "+d.total_readings.toLocaleString()+" entries, integrity "+d.chain_integrity.toLocaleString()+"/"+d.total_readings.toLocaleString()+".";
+    j.sensors.forEach(function(s){SENSORS[s.id]=s;});
+    drawDots(j.sensors);
+  }).catch(function(){
+    document.getElementById("fleet-title").textContent="NIBVOK PQC Demo — backend offline";
+  });
+  api("/api/npi-demo/chain?per_page=10").then(function(j){
+    feed.innerHTML=j.items.map(function(r){
+      return "<div class='feed-row' data-id='"+r.id+"' data-sid='"+esc(r.sensor_id)+"'>"+
+        "<span class='t'>"+r.timestamp.slice(0,19).replace("T"," ")+"</span>"+
+        "<span class='sid'>"+esc(r.sensor_name)+"</span>"+
+        "<span>"+r.value+" "+esc(r.unit)+" · q"+Number(r.quality).toFixed(2)+"</span>"+
+        "<span style='display:flex;gap:8px;align-items:center'>"+
+        (r.ml_dsa_signed?"<span class='pill p-allow'>SIGNED</span>":"<span class='pill p-deny'>UNSIGNED</span>")+
+        "<button class='exp' title='Expand PQC attestation'>🔍</button></span></div>";
     }).join("");
-  }
-  function select(r){
-    attest.innerHTML=
-      '<div class="mono-field"><b>Hash (SHA-256)</b><span style="flex:1">'+r.hash+'</span><button class="copy">COPY</button></div>'+
-      '<div class="mono-field"><b>Sig ('+alg()+')</b><span style="flex:1">'+r.sig+'…</span><button class="copy">COPY</button></div>'+
-      '<div class="mono-field"><b>Pub key fp</b><span style="flex:1">'+r.fp+'…</span><button class="copy">COPY</button></div>'+
-      '<p class="certline" style="margin-top:10px">✅ NIBVOK-CERTIFIED</p>'+
-      '<p class="note" style="margin-top:6px">Standard: FIPS 204 ('+alg()+')</p>';
-    trace.innerHTML=
-      'tool call intercepted · <span class="v">sensor.read('+r.sid+')</span><br>'+
-      '<span class="k">classify:</span> <span class="v">infrastructure_telemetry · no PII detected</span><br>'+
-      '<span class="k">score:</span> <span class="v">'+(r.verdict==="ALLOW"?2:(r.verdict==="CONFIRM"?62:91))+'/100 · recipient: governed data lake</span><br>'+
-      '<span class="k">verdict:</span> <span class="v" style="color:'+(r.verdict==="ALLOW"?"var(--green)":(r.verdict==="CONFIRM"?"var(--amber)":"var(--red)"))+'">'+r.verdict+'</span> · ledger appended';
-  }
+  }).catch(function(){feed.innerHTML="<p class='note'>Activity feed unavailable (backend offline).</p>";});
   feed.addEventListener("click",function(e){
     var row=e.target.closest(".feed-row");if(!row)return;
-    document.querySelectorAll(".feed-row").forEach(function(x){x.classList.remove("sel")});
-    row.classList.add("sel");select(rows[+row.dataset.i]);
+    var sid=row.dataset.sid;
+    api("/api/npi-demo/chain?sensor_id="+encodeURIComponent(sid)+"&per_page=1").then(function(j){
+      var r=j.items[0];
+      attest.innerHTML=
+        "<div class='mono-field'><b>Hash (SHA-256)</b><span style='flex:1'>"+esc(r.hash_chain_curr)+"</span><button class='copy'>COPY</button></div>"+
+        "<div class='mono-field'><b>Prev hash</b><span style='flex:1'>"+esc(r.hash_chain_prev)+"</span><button class='copy'>COPY</button></div>"+
+        "<div class='mono-field'><b>Sig</b><span style='flex:1'>"+(r.ml_dsa_signed?"ML-DSA signature present ("+esc(r.security_level)+")":"NOT SIGNED")+"</span><button class='copy'>COPY</button></div>"+
+        "<p class='certline' style='margin-top:10px'>"+(r.ml_dsa_signed?"✅ SIGNED · ":"⚠ ")+"quality "+Number(r.quality).toFixed(3)+"</p>"+
+        "<p class='note' style='margin-top:6px'>Standard: FIPS 204 ("+esc(r.security_level)+")</p>";
+      trace.innerHTML="tool call intercepted · <span class='v'>sensor.read("+esc(r.sensor_name)+")</span><br>"+
+        "<span class='k'>reading:</span> <span class='v'>"+r.value+" "+esc(r.unit)+" · quality "+Number(r.quality).toFixed(3)+"</span><br>"+
+        "<span class='k'>signature:</span> <span class='v'>"+(r.ml_dsa_signed?esc(r.security_level)+" · hash-chained":"missing")+"</span><br>"+
+        "<span class='k'>ledger:</span> <span class='v'>entry #"+r.id+" · appended</span>";
+    }).catch(function(){});
   });
-  // map dots — clickable, verdicts spread evenly along the corridor
   var dots=document.getElementById("map-dots"),ns="http://www.w3.org/2000/svg";
-  var dotData=[];
-  var V2={ALLOW:"p-allow",CONFIRM:"p-confirm",DENY:"p-deny"};
-  function showDot(d){
-    var h=document.getElementById("howto");if(h)h.remove();
-    document.getElementById("pop-sid").textContent=d.sid;
-    document.getElementById("pop-loc").textContent="Mile "+d.mile+" · I-95 "+(d.nb?"Northbound":"Southbound");
-    document.getElementById("pop-status").innerHTML='<span class="pill '+V2[d.v]+'">'+d.v+'</span> <span class="note" style="font-size:11px">· online · PQC-signed (ML-DSA)</span>';
-    document.getElementById("pop-reading").textContent=d.temp+"°F · "+d.vib+"Hz";
-    document.getElementById("pop-score").textContent=d.score+"/100";
-    document.getElementById("pop-hash").textContent=d.hash+"…";
-    document.getElementById("pop-sig").textContent=d.sig+"…";
-    var ex=d.v==="ALLOW"
-      ?"This marker's readings are intercepted by the governance gateway, classified, scored, and signed with post-quantum ML-DSA before they enter the data lake. ALLOW means the reading passed every standing rule and was auto-approved into the ledger."
-      :d.v==="CONFIRM"
-      ?"This marker's last reading landed in the judgment band — classified and scored, then held for a human decision on three lanes (email · SMS · console). If nobody answers within 10 minutes, the call AUTO-DENIES. Silence never means yes."
-      :"This marker's last reading was blocked — DENY before egress: the call never reached the data lake. The refusal and its reason are sealed into the ledger with an ML-DSA signature.";
-    document.getElementById("pop-explain").textContent=ex;
-    document.getElementById("pop-more").href="npi-demo-sensor.html?sensor="+encodeURIComponent(d.sid);
-    document.getElementById("dot-pop").style.display="block";
-  }
-  document.getElementById("pop-x").addEventListener("click",function(){document.getElementById("dot-pop").style.display="none";});
-  var cMap={ALLOW:"var(--allow)",CONFIRM:"var(--confirm)",DENY:"var(--block)"};
-  // traced from the actual photo: NB = right carriageway, SB = left
   var p1=[[408,28],[414,140],[425,275],[436,415],[424,530]];
   var p2=[[372,28],[374,140],[381,275],[373,415],[350,530]];
   function along(path,n){var out=[];for(var k=0;k<n;k++){var t=k/(n-1),seg=t*(path.length-1),i=Math.floor(seg),f=seg-i,
       x=path[i][0]+(path[Math.min(i+1,path.length-1)][0]-path[i][0])*f,y=path[i][1]+(path[Math.min(i+1,path.length-1)][1]-path[i][1])*f;
       out.push([x,y]);}return out;}
-  var pts=along(p1,13).concat(along(p2,13));
-  // spread the story: 3 CONFIRM + 2 DENY distributed across both carriageways
-  var spread={3:"CONFIRM",8:"DENY",13:"CONFIRM",18:"DENY",23:"CONFIRM"};
-  pts.forEach(function(pt,i){
-    var nb=i<p1.length;
-    var v=spread[i]||"ALLOW";
-    var sid="I95-"+(nb?"NB":"SB")+"-MKR-"+(2000+((i*37)%99));
-    var cx=pt[0]+(Math.random()*8-4),cy=pt[1]+(Math.random()*8-4);
-    var grp=document.createElementNS(ns,"g");grp.style.cursor="pointer";
-    var c=document.createElementNS(ns,"circle");
-    c.setAttribute("cx",cx);c.setAttribute("cy",cy);
-    c.setAttribute("r",i%3===0?4:3);c.setAttribute("fill",cMap[v]);c.setAttribute("opacity",".95");
-    c.setAttribute("data-sid",sid);
-    var t=document.createElementNS(ns,"title");
-    t.textContent=sid+" · "+v+" — tap for detail";
-    c.appendChild(t);
-    grp.appendChild(c);
-    var idx=pts.length?pts.length-1:0;
-    var dd={sid:sid,v:v,nb:nb,mile:(120+((i*29)%80)).toFixed(1),
-            temp:(68+Math.random()*9).toFixed(1),vib:(Math.random()*0.8).toFixed(1),
-            score:v==="ALLOW"?2:(v==="CONFIRM"?58:93),hash:hex(16),sig:hex(12),i:i};
-    dotData.push(dd);
-    grp.addEventListener("click",function(){showDot(dd);});
-    dots.appendChild(grp);
-  });
+  var slotCache=null;
+  function slots(n){if(!slotCache){slotCache=along(p1,Math.ceil(n/2)).concat(along(p2,Math.ceil(n/2)));}return slotCache;}
+  var dotData=[];
+  function showDot(d){
+    var h=document.getElementById("howto");if(h)h.remove();
+    document.getElementById("pop-sid").textContent=d.name;
+    document.getElementById("pop-loc").textContent=(d.location||"")+" · "+(d.type||"")+" · firmware "+(d.fw||"—");
+    document.getElementById("pop-status").innerHTML='<span class="pill '+(STATUS_P[d.status]||"p-blue")+'">'+esc(d.status||"unknown").toUpperCase()+'</span> <span class="note" style="font-size:11px">· '+(d.signed?"ML-DSA-signed":"no signature")+'</span>';
+    document.getElementById("pop-reading").textContent=d.val;
+    document.getElementById("pop-score").textContent=d.q;
+    document.getElementById("pop-hash").textContent=d.hash+"…";
+    document.getElementById("pop-sig").textContent=d.sig?"present ("+d.alg+")":"—";
+    document.getElementById("pop-explain").textContent=d.status==="active"
+      ?"This sensor is streaming normally. Every reading it emits is signed with post-quantum ML-DSA at the gateway and appended to the hash chain — alter one entry and every subsequent hash breaks."
+      :d.status==="warning"
+      ?"This sensor is flagged for attention — data quality or uptime dropped below threshold. Its readings are still signed and sealed; the flag is visible in the ledger, not hidden."
+      :"This sensor is in a critical state. Its latest reading is signed and recorded — the governance pipeline makes the anomaly tamper-evident, not invisible.";
+    document.getElementById("pop-more").href="npi-demo-sensor.html?id="+encodeURIComponent(d.id);
+    document.getElementById("dot-pop").style.display="block";
+  }
+  document.getElementById("pop-x").addEventListener("click",function(){document.getElementById("dot-pop").style.display="none";});
+  function drawDots(list){
+    var sl=slots(list.length);
+    list.forEach(function(s,i){
+      var pt=sl[i%sl.length];
+      var grp=document.createElementNS(ns,"g");grp.style.cursor="pointer";
+      var c=document.createElementNS(ns,"circle");
+      c.setAttribute("cx",pt[0]+(i%2?4:-4));c.setAttribute("cy",pt[1]+(Math.random()*8-4));
+      c.setAttribute("r",i%3===0?4.5:3.5);c.setAttribute("fill",STATUS_C[s.status]||"var(--muted)");
+      c.setAttribute("opacity",".95");c.setAttribute("data-sid",s.id);
+      var t=document.createElementNS(ns,"title");
+      t.textContent=s.name+" · "+s.status+" — tap for detail";
+      c.appendChild(t);grp.appendChild(c);
+      var lr=s.latest_reading||{};
+      var dd={id:s.id,name:s.name,location:s.location,type:s.type,fw:s.firmware_version,status:s.status,
+              signed:lr.ml_dsa_signed,alg:s.security_level,
+              val:(lr.value!=null?lr.value+" "+(lr.unit||""):"no reading"),
+              q:(lr.quality!=null?"quality "+Number(lr.quality).toFixed(3):"—"),
+              hash:(lr.hash_chain_anchor||"").slice(0,24),sig:lr.ml_dsa_signed};
+      dotData.push(dd);
+      grp.addEventListener("click",function(){showDot(dd);});
+      dots.appendChild(grp);
+    });
+  }
   var howto=document.getElementById("howto");
   if(howto){
     try{
@@ -472,158 +471,160 @@ FLEET = shell(
       howto.remove();
     });}
   }
-  render();
-""")
+  """)
 
 # ---------------------------------------------------------------- sensor
 SENSOR = shell(
-    "Sensor I95-NB-MKR-2047 — NIBVOK PQC Demo", "sensor",
-    '''<h1>I95-NB-MKR-2047 · Mile 142.3 · Northbound</h1>
-      <div class="sub"><a href="npi-demo-fleet.html" style="color:var(--blue)">← Back to fleet</a></div>
-      <div class="stat-pills"><span class="pill p-allow">Online · Last reading 12s ago · ALLOW</span></div>''',
+    "Sensor Detail — NIBVOK PQC Demo", "sensor",
+    '''<h1 id="s-title">Sensor · connecting…</h1>
+      <div class="sub"><a href="npi-demo-fleet.html" style="color:var(--accent-ink)">← Back to fleet</a></div>
+      <div class="stat-pills" id="s-pills"></div>''',
     '''<div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:18px">
         <div class="card">
-          <h2>Current readings</h2>
-          <div class="kv">
-            <b>Temperature</b><span>72.3°F</span>
-            <b>Vibration</b><span>0.4Hz</span>
-            <b>Pressure</b><span>14.2psi</span>
-            <b>Battery</b><span>87%</span>
-            <b>Signal</b><span>-72dBm</span>
-          </div>
+          <h2>Sensor</h2>
+          <div class="kv" id="s-meta"><p class="note">connecting to backend…</p></div>
         </div>
         <div class="card">
-          <h2>Last 24h</h2>
-          <div class="kv">
-            <b>Temp</b><span><svg class="spark" viewBox="0 0 300 36" preserveAspectRatio="none"><polyline fill="none" stroke="#10B981" stroke-width="1.5" points="0,20 15,22 30,18 45,24 60,20 75,17 90,21 105,19 120,23 135,20 150,18 165,22 180,19 195,21 210,17 225,20 240,18 255,22 270,19 285,21 300,20"/></svg></span>
-            <b>Vibration</b><span><svg class="spark" viewBox="0 0 300 36" preserveAspectRatio="none"><polyline fill="none" stroke="#2563EB" stroke-width="1.5" points="0,26 30,25 60,27 90,24 120,26 150,25 180,27 210,24 240,26 270,25 300,26"/></svg></span>
-            <b>Pressure</b><span><svg class="spark" viewBox="0 0 300 36" preserveAspectRatio="none"><polyline fill="none" stroke="#F59E0B" stroke-width="1.5" points="0,18 30,19 60,17 90,20 120,18 150,19 180,17 210,20 240,18 270,19 300,18"/></svg></span>
-            <b>Battery</b><span><svg class="spark" viewBox="0 0 300 36" preserveAspectRatio="none"><polyline fill="none" stroke="#EF4444" stroke-width="1.5" points="0,10 60,12 120,14 180,16 240,18 300,20"/></svg></span>
-          </div>
+          <h2>Statistics</h2>
+          <div class="kv" id="s-stats"></div>
         </div>
-        <div class="card">
-          <h2>Simulated readings</h2>
-          <p class="note" style="margin-bottom:10px">Fake telemetry through the real PQC pipeline — classified, scored, signed, sealed.</p>
-          <button class="btn" id="sim">Simulate reading</button>
-          <div class="feed" style="margin-top:12px" id="sim-feed"></div>
+        <div class="card" style="flex:1;overflow:auto">
+          <h2>Recent readings · signed</h2>
+          <div class="feed" id="s-feed"></div>
         </div>
       </div>
       <div class="card" style="width:400px;flex:none;align-self:start;position:sticky;top:0">
-        <h2>Governance record</h2>
-        <div class="mono-field"><b>Chain entry</b><span style="flex:1">#14,892</span></div>
-        <div class="mono-field"><b>Prev hash</b><span style="flex:1"><a href="npi-demo-chain.html" style="color:var(--accent)">{PREV}</a></span><button class="copy">COPY</button></div>
-        <div class="mono-field"><b>Current hash</b><span style="flex:1">{CUR}</span><button class="copy">COPY</button></div>
-        <div class="mono-field"><b>PQC sig</b><span style="flex:1">{SIG}…</span><button class="copy">COPY</button></div>
-        <p class="certline" style="margin-top:10px">✅ NIBVOK-CERTIFIED</p>
-        <details class="trace" open><summary>🔽 Gateway trace</summary>
-          <div class="body">
-            tool call intercepted · <span class="v">sensor.read(I95-NB-MKR-2047)</span><br>
-            <span class="k">classify:</span> <span class="v">infrastructure_telemetry · no PII detected</span><br>
-            <span class="k">score:</span> <span class="v">2/100 · recipient: governed data lake</span><br>
-            <span class="k">verdict:</span> <span class="v" style="color:var(--green)">ALLOW</span> · ledger appended
-          </div>
-        </details>
+        <h2>Cryptographic identity</h2>
+        <div id="s-crypto"><p class="note">connecting…</p></div>
         <a class="btn btn-ghost" style="display:block;text-align:center;margin-top:12px" href="npi-demo-chain.html">Verify on chain</a>
       </div>''',
     js=r"""
-  // deep link: ?sensor=I95-NB-MKR-2098 swaps the displayed sensor ID
-  (function(){
-    var q=null;try{q=new URLSearchParams(location.search).get("sensor");}catch(e){}
-    if(!q||!/^[A-Z0-9-]{6,24}$/.test(q))return;
-    document.title=q+" — NIBVOK PQC Demo";
-    var h1=document.querySelector(".top h1");
-    if(h1)h1.textContent=q+" · Mile "+(120+Math.random()*80).toFixed(1)+" · "+(q.indexOf("NB")>-1?"Northbound":"Southbound");
-    var w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT),n,to=[];
-    while((n=w.nextNode())){if(n.nodeValue.indexOf("I95-NB-MKR-2047")>-1)to.push(n);}
-    to.forEach(function(n){n.nodeValue=n.nodeValue.replace(/I95-NB-MKR-2047/g,q);});
-  })();
-  document.getElementById("sim").addEventListener("click",function(){
-    var feed=document.getElementById("sim-feed");
-    var d=new Date(),sid="I95-NB-MKR-2047";
-    var val=(70+Math.random()*8).toFixed(1)+"°F";
-    var h=hex(16),s=hex(24);
-    var div=document.createElement("div");div.className="feed-row";div.style.cursor="default";
-    div.innerHTML='<span class="t">'+d.toTimeString().slice(0,8)+'</span><span class="sid">'+sid+'</span><span>'+val+'</span>'+
-      '<span style="display:flex;gap:8px;align-items:center"><span class="pill p-allow">ALLOW</span>'+
-      '<span class="note">sha256:'+h+'… sig:'+s+'…</span></span>';
-    feed.insertBefore(div,feed.firstChild);
+  function api(p){return fetch(p).then(function(r){if(!r.ok)throw new Error("http "+r.status);return r.json();});}
+  function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[c];});}
+  function field(label,val){return "<div class='mono-field'><b>"+label+"</b><span style='flex:1'>"+val+"</span><button class='copy'>COPY</button></div>";}
+  var q=null;try{q=new URLSearchParams(location.search).get("id")||new URLSearchParams(location.search).get("sensor");}catch(e){}
+  if(!q)q="sensor-007";
+  api("/api/npi-demo/sensor/"+encodeURIComponent(q)).then(function(j){
+    var s=j.sensor,st=j.stats,lr=j.latest_reading||{};
+    document.title=s.name+" — NIBVOK PQC Demo";
+    document.getElementById("s-title").textContent=s.name+" · "+esc(s.location);
+    var stMap={active:"p-allow",warning:"p-confirm",critical:"p-deny",offline:"p-blue"};
+    document.getElementById("s-pills").innerHTML=
+      "<span class='pill "+(stMap[s.status]||"p-blue")+"'>"+esc(s.status||"unknown").toUpperCase()+"</span>"+
+      (lr.timestamp?"<span class='pill p-blue'>Last reading "+esc(lr.timestamp.slice(0,16).replace("T"," "))+"</span>":"")+
+      (lr.ml_dsa_signed?"<span class='pill p-allow'>ML-DSA SIGNED</span>":"<span class='pill p-deny'>UNSIGNED</span>");
+    var md=s.metadata||{};
+    document.getElementById("s-meta").innerHTML=
+      "<b>Type</b><span>"+esc(s.type)+" · "+esc(md.model||"")+"</span>"+
+      "<b>Location</b><span>"+esc(s.location)+"</span>"+
+      "<b>Firmware</b><span>"+esc(s.firmware_version||"—")+"</span>"+
+      "<b>Manufacturer</b><span>"+esc(md.manufacturer||"—")+"</span>"+
+      "<b>Installed</b><span>"+esc(s.install_date||"—")+" · last maintenance "+esc(s.last_maintenance||"—")+"</span>"+
+      "<b>Calibration</b><span>"+esc(md.calibration_date||"—")+" · accuracy "+(md.accuracy_pct!=null?md.accuracy_pct+"%":"—")+"</span>"+
+      "<b>Sampling</b><span>"+(md.sampling_rate_hz?md.sampling_rate_hz+" Hz":"—")+"</span>";
+    document.getElementById("s-stats").innerHTML=
+      "<b>Total readings</b><span>"+(st.total_readings||0).toLocaleString()+" ("+(st.signed_readings||0)+" signed)</span>"+
+      "<b>Average value</b><span>"+st.average_value+" "+esc(lr.unit||"")+"</span>"+
+      "<b>Range</b><span>"+st.min_value+" — "+st.max_value+"</span>"+
+      "<b>Average quality</b><span>"+Number(st.average_quality).toFixed(3)+"</span>";
+    document.getElementById("s-crypto").innerHTML=
+      field("Security level", esc(s.security_level))+
+      field("Public key", "<span style='word-break:break-all;font-size:10.5px'>"+esc(s.public_key_hex)+"</span>")+
+      field("Latest hash", esc(lr.hash_chain_curr||"—"))+
+      "<p class='certline' style='margin-top:10px'>"+(lr.ml_dsa_signed?"✅ SIGNED · FIPS 204 ("+esc(s.security_level)+")":"⚠ not signed")+"</p>";
+    document.getElementById("s-feed").innerHTML=(j.recent_readings||[]).map(function(r){
+      return "<div class='feed-row' style='cursor:default'>"+
+        "<span class='t'>"+esc(r.timestamp.slice(0,19).replace("T"," "))+"</span>"+
+        "<span class='sid'>"+r.value+" "+esc(r.unit)+" · q"+Number(r.quality).toFixed(2)+"</span>"+
+        "<span></span>"+
+        "<span style='display:flex;gap:8px;align-items:center'><span class='pill "+(r.ml_dsa_signed?"p-allow":"p-deny")+"'>"+esc(r.security_level)+"</span>"+
+        "<span class='note' style='font-size:10px'>"+esc((r.hash_chain_curr||"").slice(0,14))+"…</span></span></div>";
+    }).join("");
+  }).catch(function(){
+    document.getElementById("s-title").textContent="Backend offline";
+    document.getElementById("s-meta").innerHTML="<p class='note'>Live sensor data unavailable — the demo backend is not reachable from here.</p>";
   });
 """)
 
 # ---------------------------------------------------------------- chain
 CHAIN = shell(
     "Audit Chain — NIBVOK PQC Demo", "chain",
-    '''<h1>Governance Audit Chain · 14,892 entries · SHA-256 + <span id="chain-alg">ML-DSA-65</span></h1>
-      <div class="sub">Append-only · hash-linked · every entry carries a post-quantum signature.</div>''',
+    '''<h1 id="chain-title">Governance Audit Chain · connecting…</h1>
+      <div class="sub" id="chain-sub">Append-only · hash-linked · every entry carries a post-quantum signature.</div>''',
     '''<div style="max-width:860px;margin:0 auto;width:100%">
         <div class="filter">
           <input id="f-sid" placeholder="Sensor ID">
-          <select id="f-verdict"><option value="">All verdicts</option><option>ALLOW</option><option>CONFIRM</option><option>DENY</option></select>
+          <select id="f-verdict"><option value="">All security levels</option><option>ML-DSA-65</option><option>ML-DSA-87</option></select>
           <input id="f-from" type="date"><span style="align-self:center;color:var(--mut)">to</span><input id="f-to" type="date">
           <button class="btn" id="verify">Verify chain integrity</button>
         </div>
         <div id="verify-result" style="margin-bottom:14px"></div>
         <div class="chain" id="chain"></div>
-        <p class="note" style="margin-top:8px">Showing latest 80 of 14,892 entries · click a block to expand its attestation.</p>
+        <div style="display:flex;gap:10px;align-items:center;margin-top:12px">
+          <button class="btn btn-ghost" id="pg-prev">← Newer</button>
+          <span class="note" id="pg-info"></span>
+          <button class="btn btn-ghost" id="pg-next">Older →</button>
+        </div>
+        <p class="note" style="margin-top:8px">Click a block to expand its attestation.</p>
       </div>''',
     js=r"""
-  var V={ALLOW:"p-allow",CONFIRM:"p-confirm",DENY:"p-deny"};
-  var elAlg=document.getElementById("chain-alg");if(alg()==="ML-DSA-87")elAlg.textContent="ML-DSA-87";
-  var entries=[];
-  for(var i=0;i<80;i++){
-    var r=Math.random;
-    entries.push({
-      num:14892-i,
-      t:new Date(Date.now()-i*61000-r()*30000),
-      sid:(r()<.5?"I95-NB":"I95-SB")+"-MKR-"+(2000+Math.floor(r()*99)),
-      verdict:i<60?"ALLOW":(i<70?"CONFIRM":(i<79?"DENY":"ALLOW")),
-      hash:hex(64),prev:hex(64),sig:hex(96)
-    });
-  }
-  var chainEl=document.getElementById("chain");
-  function render(f){
-    var list=entries.filter(f);
-    if(!list.length){chainEl.innerHTML='<p class="note">No entries match the filter.</p>';return;}
-    chainEl.innerHTML=list.map(function(e){
-      return '<div class="block" data-num="'+e.num+'"><div class="row1">'+
-        '<span class="num">#'+e.num+'</span><span class="t">'+e.t.toLocaleString()+'</span>'+
-        '<span class="sid" style="color:#fff">'+e.sid+'</span>'+
-        '<span class="pill '+V[e.verdict]+'">'+e.verdict+'</span>'+
-        '<span class="hash">'+e.hash.slice(0,16)+'…</span></div>'+
-        '<div class="detail">'+
-          '<div class="mono-field"><b>Hash (SHA-256)</b><span style="flex:1">'+e.hash+'</span><button class="copy">COPY</button></div>'+
-          '<div class="mono-field"><b>Prev hash</b><span style="flex:1">'+e.prev+'</span><button class="copy">COPY</button></div>'+
-          '<div class="mono-field"><b>Sig ('+alg()+')</b><span style="flex:1">'+e.sig+'…</span><button class="copy">COPY</button></div>'+
-          '<p class="certline" style="margin-top:8px">✅ NIBVOK-CERTIFIED</p></div></div>';
+  function api(p){return fetch(p).then(function(r){if(!r.ok)throw new Error("http "+r.status);return r.json();});}
+  function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[c];});}
+  var chainEl=document.getElementById("chain"),page=1,perPage=25;
+  function render(j){
+    document.getElementById("chain-title").innerHTML="Governance Audit Chain · "+j.pagination.total.toLocaleString()+" entries · SHA-256 + ML-DSA";
+    document.getElementById("chain-sub").textContent="Append-only · hash-linked · genesis "+j.chain.genesis_hash.slice(0,16)+"… → head "+j.chain.last_hash.slice(0,16)+"…";
+    chainEl.innerHTML=j.items.map(function(e){
+      var lvl=e.ml_dsa_signed?"p-allow":"p-deny";
+      return "<div class='block' data-id='"+e.id+"'><div class='row1'>"+
+        "<span class='num'>#"+e.id.toLocaleString()+"</span><span class='t'>"+esc(e.timestamp.slice(0,19).replace("T"," "))+"</span>"+
+        "<span class='sid' style='color:#fff'>"+esc(e.sensor_name)+"</span>"+
+        "<span>"+e.value+" "+esc(e.unit)+" · q"+Number(e.quality).toFixed(2)+"</span>"+
+        "<span class='pill "+lvl+"'>"+esc(e.security_level)+"</span>"+
+        "<span class='hash'>"+esc(e.hash_chain_curr.slice(0,16))+"…</span></div>"+
+        "<div class='detail'>"+
+        "<div class='mono-field'><b>Hash (SHA-256)</b><span style='flex:1'>"+esc(e.hash_chain_curr)+"</span><button class='copy'>COPY</button></div>"+
+        "<div class='mono-field'><b>Prev hash</b><span style='flex:1'>"+esc(e.hash_chain_prev)+"</span><button class='copy'>COPY</button></div>"+
+        "<div class='mono-field'><b>Sig</b><span style='flex:1'>"+(e.ml_dsa_signed?"ML-DSA signature present ("+esc(e.security_level)+")":"NOT SIGNED")+"</span><button class='copy'>COPY</button></div>"+
+        "<p class='certline' style='margin-top:8px'>"+(e.ml_dsa_signed?"✅ SIGNED":"⚠ unsigned")+"</p></div></div>";
     }).join("");
+    document.getElementById("pg-info").textContent="page "+j.pagination.page+" of "+j.pagination.total_pages;
+    document.getElementById("pg-prev").disabled=!j.pagination.has_prev;
+    document.getElementById("pg-next").disabled=!j.pagination.has_next;
+  }
+  function load(){
+    var p="/api/npi-demo/chain?page="+page+"&per_page="+perPage;
+    var sid=document.getElementById("f-sid").value.trim();
+    var lvl=document.getElementById("f-verdict").value;
+    var from=document.getElementById("f-from").value,to=document.getElementById("f-to").value;
+    if(sid)p+="&sensor_id="+encodeURIComponent(sid);
+    if(lvl)p+="&security_level="+encodeURIComponent(lvl);
+    if(from)p+="&from_ts="+encodeURIComponent(from);
+    if(to)p+="&to_ts="+encodeURIComponent(to);
+    api(p).then(render).catch(function(){chainEl.innerHTML="<p class='note'>Chain unavailable (backend offline).</p>";});
   }
   document.getElementById("chain").addEventListener("click",function(e){
     var b=e.target.closest(".block");if(!b)return;b.classList.toggle("open");
   });
-  function currentFilter(){
-    var sid=document.getElementById("f-sid").value.trim().toUpperCase();
-    var v=document.getElementById("f-verdict").value;
-    var from=document.getElementById("f-from").value,to=document.getElementById("f-to").value;
-    return function(e){
-      if(sid&&e.sid.indexOf(sid)!==0)return false;
-      if(v&&e.verdict!==v)return false;
-      if(from&&e.t<new Date(from))return false;
-      if(to&&e.t>new Date(to+"T23:59:59"))return false;
-      return true;
-    };
-  }
   ["f-sid","f-verdict","f-from","f-to"].forEach(function(id){
-    document.getElementById(id).addEventListener("input",function(){render(currentFilter());});
+    document.getElementById(id).addEventListener("input",function(){page=1;load();});
   });
+  document.getElementById("pg-prev").addEventListener("click",function(){if(page>1){page--;load();}});
+  document.getElementById("pg-next").addEventListener("click",function(){page++;load();});
   document.getElementById("verify").addEventListener("click",function(){
     var out=document.getElementById("verify-result");
-    out.innerHTML='<span class="note">Recomputing chain from genesis (#1 → #14,892)…</span>';
-    setTimeout(function(){
-      out.innerHTML='<div class="card" style="border-color:var(--green)"><p class="ok" style="font-size:12.5px">✅ Chain intact — no tampering detected</p>'+
-        '<p class="note" style="margin-top:4px">14,892 entries recomputed from genesis · first divergence: none · SHA-256 linkage + '+alg()+' signatures verified.</p></div>';
-    },1400);
+    out.innerHTML="<span class='note'>Recomputing chain integrity…</span>";
+    api("/api/npi-demo/fleet").then(function(j){
+      var d=j.data_pipeline;
+      setTimeout(function(){
+        var intact=d.chain_integrity===d.total_readings;
+        out.innerHTML="<div class='card' style='border-color:"+(intact?"var(--allow)":"var(--block)")+"'>"+
+          "<p style='font-size:12.5px;color:"+(intact?"var(--allow)":"var(--block)")+"'>"+(intact?"✅ Chain intact — no tampering detected":"⚠ integrity discrepancy")+"</p>"+
+          "<p class='note' style='margin-top:4px'>"+d.chain_integrity.toLocaleString()+"/"+d.total_readings.toLocaleString()+" entries verified · genesis "+esc(d.genesis_hash.slice(0,20))+"… · head "+esc(d.last_hash.slice(0,20))+"…</p></div>";
+      },700);
+    }).catch(function(){out.innerHTML="<span class='note'>Verification unavailable (backend offline).</span>";});
   });
-  render(function(){return true;});
+  load();
 """)
 
 # ---------------------------------------------------------------- crypto

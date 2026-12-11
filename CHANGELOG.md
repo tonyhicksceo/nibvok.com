@@ -1,5 +1,13 @@
 # NIBVOK Redesign — Version Log
 
+## 2026-12-11 — NPI demo backend INTEGRATED (frontend now calls the real API)
+- Discovered + verified Atlas/Ryder's live API by probing: GET /api/npi-demo/fleet (50 sensors, 14,152 signed readings, statuses, latest readings), GET /api/npi-demo/sensor/{id} (identity, pubkey, stats, recent_readings with prev/curr hashes), GET /api/npi-demo/chain?page&per_page&sensor_id&security_level&from_ts&to_ts (14,152 entries, pagination 284 pages; 3,411 signed ML-DSA-87, 10,741 ML-DSA-65 — real split-plane evidence).
+- FLEET page: header + 4 status pills live from /fleet (ONLINE/WARNING/CRITICAL/SIGNED counts); 50 real sensor dots drawn along the corridor (color = status); activity feed = latest 10 real chain entries (value, unit, quality, SIGNED pill); row click fetches that sensor's real attestation (curr/prev hashes, security level, FIPS 204); dot popup shows real name/location/firmware/quality/hash with status-specific copy; "See more info" → sensor page ?id=.
+- SENSOR page: full rewrite to ?id= deep links — real identity (manufacturer, model, firmware, calibration, sampling rate, MQTT topic), stats (total/avg/range/quality), ML-DSA public key (copyable), latest hash, recent signed readings table.
+- CHAIN page: real blocks with real hashes + prev-hash linkage, security-level filter (replaces fake verdict filter), sensor/date filters → API params, Newer/Older pagination (284 pages), verify-integrity reports the backend's own chain_integrity vs total (genesis → head hashes shown).
+- All pages degrade gracefully to "backend offline" if the API is unreachable. Fake ALLOW/CONFIRM/DENY verdict fiction replaced by the real data model (status + quality + signatures).
+- NOTE: real backend data is NPI (Network Physics Inc.) infrastructure sensors (storage tanks, substations — current/temperature), so the fleet header now reads "NPI Sensor Fleet" and verdict pills became status pills; the I-95 aerial remains the map backdrop per owner's earlier directive.
+
 ## 2026-12-11 — Map tab "click a dot for info on marker" + overlay tightened to the road
 - NEW `.map-tab` on the LEFT of the southbound carriageway (left 3%, mid-photo): "▸ click a dot for info on marker" — cream chip, cobalt accent edge, pointer-events:none so it never blocks dots; visible on desktop and mobile, always inside the photo.
 - Overlay nudged flush to the road: left `min(52%, 100%−272px)` (was 54%/314px), max-width 258px — stays road-adjacent on narrower windows before the safety floor engages. Rationale documented for owner: pushing further left would cover the dots the overlay explains; the floor only engages when the popup would otherwise hang outside the photo.

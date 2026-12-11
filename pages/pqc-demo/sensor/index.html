@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Sensor I95-NB-MKR-2047 — NIBVOK PQC Demo</title>
+<title>Sensor Detail — NIBVOK PQC Demo</title>
 <style>
   :root{--paper:#FAF8F2;--paper-2:#F2EEE4;--card:#FFFDF8;--ink:#191611;--muted:#6F695B;
         --line:#E2DCCC;--line-2:#C9C0AA;--accent:#1F49D6;--accent-ink:#17328F;
@@ -153,51 +153,26 @@
     <div class="side-foot">PQC governance demo · Dec 2026</div>
   </aside>
   <div class="main">
-    <div class="top"><h1>I95-NB-MKR-2047 · Mile 142.3 · Northbound</h1>
-      <div class="sub"><a href="../fleet/index.html" style="color:var(--blue)">← Back to fleet</a></div>
-      <div class="stat-pills"><span class="pill p-allow">Online · Last reading 12s ago · ALLOW</span></div></div>
+    <div class="top"><h1 id="s-title">Sensor · connecting…</h1>
+      <div class="sub"><a href="../fleet/index.html" style="color:var(--accent-ink)">← Back to fleet</a></div>
+      <div class="stat-pills" id="s-pills"></div></div>
     <div class="content"><div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:18px">
         <div class="card">
-          <h2>Current readings</h2>
-          <div class="kv">
-            <b>Temperature</b><span>72.3°F</span>
-            <b>Vibration</b><span>0.4Hz</span>
-            <b>Pressure</b><span>14.2psi</span>
-            <b>Battery</b><span>87%</span>
-            <b>Signal</b><span>-72dBm</span>
-          </div>
+          <h2>Sensor</h2>
+          <div class="kv" id="s-meta"><p class="note">connecting to backend…</p></div>
         </div>
         <div class="card">
-          <h2>Last 24h</h2>
-          <div class="kv">
-            <b>Temp</b><span><svg class="spark" viewBox="0 0 300 36" preserveAspectRatio="none"><polyline fill="none" stroke="#10B981" stroke-width="1.5" points="0,20 15,22 30,18 45,24 60,20 75,17 90,21 105,19 120,23 135,20 150,18 165,22 180,19 195,21 210,17 225,20 240,18 255,22 270,19 285,21 300,20"/></svg></span>
-            <b>Vibration</b><span><svg class="spark" viewBox="0 0 300 36" preserveAspectRatio="none"><polyline fill="none" stroke="#2563EB" stroke-width="1.5" points="0,26 30,25 60,27 90,24 120,26 150,25 180,27 210,24 240,26 270,25 300,26"/></svg></span>
-            <b>Pressure</b><span><svg class="spark" viewBox="0 0 300 36" preserveAspectRatio="none"><polyline fill="none" stroke="#F59E0B" stroke-width="1.5" points="0,18 30,19 60,17 90,20 120,18 150,19 180,17 210,20 240,18 270,19 300,18"/></svg></span>
-            <b>Battery</b><span><svg class="spark" viewBox="0 0 300 36" preserveAspectRatio="none"><polyline fill="none" stroke="#EF4444" stroke-width="1.5" points="0,10 60,12 120,14 180,16 240,18 300,20"/></svg></span>
-          </div>
+          <h2>Statistics</h2>
+          <div class="kv" id="s-stats"></div>
         </div>
-        <div class="card">
-          <h2>Simulated readings</h2>
-          <p class="note" style="margin-bottom:10px">Fake telemetry through the real PQC pipeline — classified, scored, signed, sealed.</p>
-          <button class="btn" id="sim">Simulate reading</button>
-          <div class="feed" style="margin-top:12px" id="sim-feed"></div>
+        <div class="card" style="flex:1;overflow:auto">
+          <h2>Recent readings · signed</h2>
+          <div class="feed" id="s-feed"></div>
         </div>
       </div>
       <div class="card" style="width:400px;flex:none;align-self:start;position:sticky;top:0">
-        <h2>Governance record</h2>
-        <div class="mono-field"><b>Chain entry</b><span style="flex:1">#14,892</span></div>
-        <div class="mono-field"><b>Prev hash</b><span style="flex:1"><a href="../chain/index.html" style="color:var(--accent)">0x40…</a></span><button class="copy">COPY</button></div>
-        <div class="mono-field"><b>Current hash</b><span style="flex:1">0x40…</span><button class="copy">COPY</button></div>
-        <div class="mono-field"><b>PQC sig</b><span style="flex:1">0x60…</span><button class="copy">COPY</button></div>
-        <p class="certline" style="margin-top:10px">✅ NIBVOK-CERTIFIED</p>
-        <details class="trace" open><summary>🔽 Gateway trace</summary>
-          <div class="body">
-            tool call intercepted · <span class="v">sensor.read(I95-NB-MKR-2047)</span><br>
-            <span class="k">classify:</span> <span class="v">infrastructure_telemetry · no PII detected</span><br>
-            <span class="k">score:</span> <span class="v">2/100 · recipient: governed data lake</span><br>
-            <span class="k">verdict:</span> <span class="v" style="color:var(--green)">ALLOW</span> · ledger appended
-          </div>
-        </details>
+        <h2>Cryptographic identity</h2>
+        <div id="s-crypto"><p class="note">connecting…</p></div>
         <a class="btn btn-ghost" style="display:block;text-align:center;margin-top:12px" href="../chain/index.html">Verify on chain</a>
       </div></div>
   </div>
@@ -212,27 +187,50 @@
   });
 </script>
 <script>
-  // deep link: ?sensor=I95-NB-MKR-2098 swaps the displayed sensor ID
-  (function(){
-    var q=null;try{q=new URLSearchParams(location.search).get("sensor");}catch(e){}
-    if(!q||!/^[A-Z0-9-]{6,24}$/.test(q))return;
-    document.title=q+" — NIBVOK PQC Demo";
-    var h1=document.querySelector(".top h1");
-    if(h1)h1.textContent=q+" · Mile "+(120+Math.random()*80).toFixed(1)+" · "+(q.indexOf("NB")>-1?"Northbound":"Southbound");
-    var w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT),n,to=[];
-    while((n=w.nextNode())){if(n.nodeValue.indexOf("I95-NB-MKR-2047")>-1)to.push(n);}
-    to.forEach(function(n){n.nodeValue=n.nodeValue.replace(/I95-NB-MKR-2047/g,q);});
-  })();
-  document.getElementById("sim").addEventListener("click",function(){
-    var feed=document.getElementById("sim-feed");
-    var d=new Date(),sid="I95-NB-MKR-2047";
-    var val=(70+Math.random()*8).toFixed(1)+"°F";
-    var h=hex(16),s=hex(24);
-    var div=document.createElement("div");div.className="feed-row";div.style.cursor="default";
-    div.innerHTML='<span class="t">'+d.toTimeString().slice(0,8)+'</span><span class="sid">'+sid+'</span><span>'+val+'</span>'+
-      '<span style="display:flex;gap:8px;align-items:center"><span class="pill p-allow">ALLOW</span>'+
-      '<span class="note">sha256:'+h+'… sig:'+s+'…</span></span>';
-    feed.insertBefore(div,feed.firstChild);
+  function api(p){return fetch(p).then(function(r){if(!r.ok)throw new Error("http "+r.status);return r.json();});}
+  function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[c];});}
+  function field(label,val){return "<div class='mono-field'><b>"+label+"</b><span style='flex:1'>"+val+"</span><button class='copy'>COPY</button></div>";}
+  var q=null;try{q=new URLSearchParams(location.search).get("id")||new URLSearchParams(location.search).get("sensor");}catch(e){}
+  if(!q)q="sensor-007";
+  api("/api/npi-demo/sensor/"+encodeURIComponent(q)).then(function(j){
+    var s=j.sensor,st=j.stats,lr=j.latest_reading||{};
+    document.title=s.name+" — NIBVOK PQC Demo";
+    document.getElementById("s-title").textContent=s.name+" · "+esc(s.location);
+    var stMap={active:"p-allow",warning:"p-confirm",critical:"p-deny",offline:"p-blue"};
+    document.getElementById("s-pills").innerHTML=
+      "<span class='pill "+(stMap[s.status]||"p-blue")+"'>"+esc(s.status||"unknown").toUpperCase()+"</span>"+
+      (lr.timestamp?"<span class='pill p-blue'>Last reading "+esc(lr.timestamp.slice(0,16).replace("T"," "))+"</span>":"")+
+      (lr.ml_dsa_signed?"<span class='pill p-allow'>ML-DSA SIGNED</span>":"<span class='pill p-deny'>UNSIGNED</span>");
+    var md=s.metadata||{};
+    document.getElementById("s-meta").innerHTML=
+      "<b>Type</b><span>"+esc(s.type)+" · "+esc(md.model||"")+"</span>"+
+      "<b>Location</b><span>"+esc(s.location)+"</span>"+
+      "<b>Firmware</b><span>"+esc(s.firmware_version||"—")+"</span>"+
+      "<b>Manufacturer</b><span>"+esc(md.manufacturer||"—")+"</span>"+
+      "<b>Installed</b><span>"+esc(s.install_date||"—")+" · last maintenance "+esc(s.last_maintenance||"—")+"</span>"+
+      "<b>Calibration</b><span>"+esc(md.calibration_date||"—")+" · accuracy "+(md.accuracy_pct!=null?md.accuracy_pct+"%":"—")+"</span>"+
+      "<b>Sampling</b><span>"+(md.sampling_rate_hz?md.sampling_rate_hz+" Hz":"—")+"</span>";
+    document.getElementById("s-stats").innerHTML=
+      "<b>Total readings</b><span>"+(st.total_readings||0).toLocaleString()+" ("+(st.signed_readings||0)+" signed)</span>"+
+      "<b>Average value</b><span>"+st.average_value+" "+esc(lr.unit||"")+"</span>"+
+      "<b>Range</b><span>"+st.min_value+" — "+st.max_value+"</span>"+
+      "<b>Average quality</b><span>"+Number(st.average_quality).toFixed(3)+"</span>";
+    document.getElementById("s-crypto").innerHTML=
+      field("Security level", esc(s.security_level))+
+      field("Public key", "<span style='word-break:break-all;font-size:10.5px'>"+esc(s.public_key_hex)+"</span>")+
+      field("Latest hash", esc(lr.hash_chain_curr||"—"))+
+      "<p class='certline' style='margin-top:10px'>"+(lr.ml_dsa_signed?"✅ SIGNED · FIPS 204 ("+esc(s.security_level)+")":"⚠ not signed")+"</p>";
+    document.getElementById("s-feed").innerHTML=(j.recent_readings||[]).map(function(r){
+      return "<div class='feed-row' style='cursor:default'>"+
+        "<span class='t'>"+esc(r.timestamp.slice(0,19).replace("T"," "))+"</span>"+
+        "<span class='sid'>"+r.value+" "+esc(r.unit)+" · q"+Number(r.quality).toFixed(2)+"</span>"+
+        "<span></span>"+
+        "<span style='display:flex;gap:8px;align-items:center'><span class='pill "+(r.ml_dsa_signed?"p-allow":"p-deny")+"'>"+esc(r.security_level)+"</span>"+
+        "<span class='note' style='font-size:10px'>"+esc((r.hash_chain_curr||"").slice(0,14))+"…</span></span></div>";
+    }).join("");
+  }).catch(function(){
+    document.getElementById("s-title").textContent="Backend offline";
+    document.getElementById("s-meta").innerHTML="<p class='note'>Live sensor data unavailable — the demo backend is not reachable from here.</p>";
   });
 </script>
 </body>
