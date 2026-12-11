@@ -1,13 +1,13 @@
 # NIBVOK Redesign — Version Log
 
 ## 2026-12-11 — NEW: NIBVOK Manual ("what everything means")
-- `manual-v1.html` → `/pages/manual/` — single-page manual in the site design system: core model (brain vs boundary, deterministic/fail-closed/provable), verdicts table, classifier catches, ledger properties, PQC terms (ML-DSA-65/87, LMS, split-plane, attestation), agents & 13 rulesets (with 42-vs-48 rule note), site map, console control-by-control (sidebar groups, agents strip, traces, composer tools, panel handle), member dashboard vs console, sign-in logic (with honest "no real auth yet" note), NPI demo walkthrough, pricing ladder, 10-entry glossary.
+- `manual-v1.html` → `/pages/manual/` — single-page manual in the site design system: core model (brain vs boundary, deterministic/fail-closed/provable), verdicts table, classifier catches, ledger properties, PQC terms (ML-DSA-65/87, LMS, split-plane, attestation), agents & 13 rulesets (with 42-vs-48 rule note), site map, console control-by-control (sidebar groups, agents strip, traces, composer tools, panel handle), member dashboard vs console, sign-in logic (with honest "no real auth yet" note), PQC demo walkthrough, pricing ladder, 10-entry glossary.
 - Answers the owner's "do you know enough to write a manual?" — content fully sourced from built pages/specs; backend internals flagged as not-yet-built instead of invented.
 
-## 2026-12-11 — NEW: NPI PQC demo console (6 pages, generate_npi_demo.py)
-- **Owner's mid-build directive: "same theme as nibvok.com" — the attached spec's dark/mono infrastructure theme was REPLACED by the site design system** (cream #FAF8F2 + faint hairline grid, ink, cobalt accent, serif prose + sans chrome, site verdict colors, dark terminal blocks only inside gateway traces). Structure and copy follow the NPI spec.
-- Built as a generator family: `generate_npi_demo.py` → 6 flat pages, routed under the served `/pages/` prefix (top-level /npi/ would 404 on live nginx):
-  - `npi-demo-gate.html` → `/pages/npi/demo/` — wordmark card, "Enter the demo", footer "Demo environment · No real data · All signatures are real ML-DSA"
+## 2026-12-11 — NEW: PQC demo console (6 pages, generate_npi_demo.py)
+- **Owner's mid-build directive: "same theme as nibvok.com" — the attached spec's dark/mono infrastructure theme was REPLACED by the site design system** (cream #FAF8F2 + faint hairline grid, ink, cobalt accent, serif prose + sans chrome, site verdict colors, dark terminal blocks only inside gateway traces). Structure and copy follow the design spec.
+- Built as a generator family: `generate_npi_demo.py` → 6 flat pages, routed under the served `/pages/` prefix (top-level would 404 on live nginx):
+  - `npi-demo-gate.html` → `/pages/pqc-demo/` — wordmark card, "Enter the demo", footer "Demo environment · No real data · All signatures are real ML-DSA"
   - `npi-demo-fleet.html` → `…/fleet/` — I-95 header, 4 stat pills (1,208 ALLOW / 14 CONFIRM / 2 DENY / 1,247 PQC SIGNED), SVG corridor map (26 dots, green/amber/red), 10-row activity feed (click → live attestation panel: SHA-256 + ML-DSA sig + key fp + copy buttons + NIBVOK-CERTIFIED + FIPS 204), gateway trace, "Verify on Ledger" → chain
   - `npi-demo-sensor.html` → `…/sensor/` — I95-NB-MKR-2047 · Mile 142.3, readings card, 4 sparklines, "Simulate reading" (fake telemetry through the PQC pipeline, appends ALLOW row), governance record (#14,892, prev/current hash links + sig + copy), trace drawer, verify-on-chain
   - `npi-demo-chain.html` → `…/chain/` — 14,892-entry header, filter bar (sensor ID / verdict / date range), 80 generated blocks with expandable attestations, "Verify chain integrity" → 1.4s recompute → ✅ "Chain intact — no tampering detected"

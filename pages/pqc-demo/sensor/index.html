@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Compliance Report — NIBVOK NPI Demo</title>
+<title>Sensor I95-NB-MKR-2047 — NIBVOK PQC Demo</title>
 <style>
   :root{--paper:#FAF8F2;--paper-2:#F2EEE4;--card:#FFFDF8;--ink:#191611;--muted:#6F695B;
         --line:#E2DCCC;--line-2:#C9C0AA;--accent:#1F49D6;--accent-ink:#17328F;
@@ -91,50 +91,60 @@
     <a class="wordmark" href="../index.html">NIB<span>VOK</span></a>
     <nav class="nav">
       <a class="" href="../fleet/index.html">🛣️ Fleet Overview</a>
-      <a class="" href="../sensor/index.html">📡 Sensor Detail</a>
+      <a class="on" href="index.html">📡 Sensor Detail</a>
       <a class="" href="../fleet/index.html">📜 Audit Chain</a>
       <a class="" href="../fleet/index.html">⚙️ Cryptographic Profile</a>
-      <a class="on" href="../fleet/index.html">📋 Compliance Report</a>
+      <a class="" href="../fleet/index.html">📋 Compliance Report</a>
     </nav>
-    <div class="side-foot">Demo for NPI · Dec 2026</div>
+    <div class="side-foot">PQC governance demo · Dec 2026</div>
   </aside>
   <div class="main">
-    <div class="top"><h1>Compliance Report · NPI PQC Package mapping</h1>
-      <div class="sub">Three-tier conformance framework · status as of Dec 2026.</div></div>
-    <div class="content"><div style="max-width:860px;width:100%;display:grid;gap:18px">
+    <div class="top"><h1>I95-NB-MKR-2047 · Mile 142.3 · Northbound</h1>
+      <div class="sub"><a href="../fleet/index.html" style="color:var(--blue)">← Back to fleet</a></div>
+      <div class="stat-pills"><span class="pill p-allow">Online · Last reading 12s ago · ALLOW</span></div></div>
+    <div class="content"><div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:18px">
         <div class="card">
-          <h2><span class="ok">✅</span> Tier 1 — Algorithm Conformance · Complete</h2>
+          <h2>Current readings</h2>
           <div class="kv">
-            <b>ML-DSA-65</b><span class="ok">✅ Tested</span>
-            <b>ML-DSA-87</b><span class="ok">✅ Tested</span>
-            <b>SLH-DSA</b><span class="ok">✅ Tested</span>
-            <b>ML-KEM</b><span class="ok">✅ Tested</span>
-            <b>AES-256-GCM</b><span class="ok">✅ Tested</span>
+            <b>Temperature</b><span>72.3°F</span>
+            <b>Vibration</b><span>0.4Hz</span>
+            <b>Pressure</b><span>14.2psi</span>
+            <b>Battery</b><span>87%</span>
+            <b>Signal</b><span>-72dBm</span>
           </div>
         </div>
         <div class="card">
-          <h2><span class="warn">🔄</span> Tier 2 — Module Validation · Completing</h2>
+          <h2>Last 24h</h2>
           <div class="kv">
-            <b>OpenSSL FIPS Provider 3.5.9 (#5586)</b><span class="ok">✅ Compiled · 37/37 tests passing</span>
-            <b>Signing path routed through FIPS module</b><span class="warn">🔄 In progress (48h)</span>
+            <b>Temp</b><span><svg class="spark" viewBox="0 0 300 36" preserveAspectRatio="none"><polyline fill="none" stroke="#10B981" stroke-width="1.5" points="0,20 15,22 30,18 45,24 60,20 75,17 90,21 105,19 120,23 135,20 150,18 165,22 180,19 195,21 210,17 225,20 240,18 255,22 270,19 285,21 300,20"/></svg></span>
+            <b>Vibration</b><span><svg class="spark" viewBox="0 0 300 36" preserveAspectRatio="none"><polyline fill="none" stroke="#2563EB" stroke-width="1.5" points="0,26 30,25 60,27 90,24 120,26 150,25 180,27 210,24 240,26 270,25 300,26"/></svg></span>
+            <b>Pressure</b><span><svg class="spark" viewBox="0 0 300 36" preserveAspectRatio="none"><polyline fill="none" stroke="#F59E0B" stroke-width="1.5" points="0,18 30,19 60,17 90,20 120,18 150,19 180,17 210,20 240,18 270,19 300,18"/></svg></span>
+            <b>Battery</b><span><svg class="spark" viewBox="0 0 300 36" preserveAspectRatio="none"><polyline fill="none" stroke="#EF4444" stroke-width="1.5" points="0,10 60,12 120,14 180,16 240,18 300,20"/></svg></span>
           </div>
         </div>
         <div class="card">
-          <h2><span style="color:var(--blue)">🔧</span> Tier 3 — CNSA 2.0 Compliance · Configurable</h2>
-          <div class="kv">
-            <b>ML-DSA-87</b><span class="ok">✅ Available</span>
-            <b>ML-KEM-1024</b><span class="ok">✅ Available</span>
-            <b>SHA-384</b><span style="color:var(--blue)">🔧 Parameter change</span>
-          </div>
+          <h2>Simulated readings</h2>
+          <p class="note" style="margin-bottom:10px">Fake telemetry through the real PQC pipeline — classified, scored, signed, sealed.</p>
+          <button class="btn" id="sim">Simulate reading</button>
+          <div class="feed" style="margin-top:12px" id="sim-feed"></div>
         </div>
-        <div class="card">
-          <h2>Patent status</h2>
-          <div class="kv">
-            <b>64/213,458</b><span>Dec 6, 2026</span>
-            <b>64/216,665</b><span>Dec 10, 2026</span>
-            <b>64/217,380</b><span>Dec 11, 2026</span>
+      </div>
+      <div class="card" style="width:400px;flex:none;align-self:start;position:sticky;top:0">
+        <h2>Governance record</h2>
+        <div class="mono-field"><b>Chain entry</b><span style="flex:1">#14,892</span></div>
+        <div class="mono-field"><b>Prev hash</b><span style="flex:1"><a href="../chain/index.html" style="color:var(--accent)">0x40…</a></span><button class="copy">COPY</button></div>
+        <div class="mono-field"><b>Current hash</b><span style="flex:1">0x40…</span><button class="copy">COPY</button></div>
+        <div class="mono-field"><b>PQC sig</b><span style="flex:1">0x60…</span><button class="copy">COPY</button></div>
+        <p class="certline" style="margin-top:10px">✅ NIBVOK-CERTIFIED</p>
+        <details class="trace" open><summary>🔽 Gateway trace</summary>
+          <div class="body">
+            tool call intercepted · <span class="v">sensor.read(I95-NB-MKR-2047)</span><br>
+            <span class="k">classify:</span> <span class="v">infrastructure_telemetry · no PII detected</span><br>
+            <span class="k">score:</span> <span class="v">2/100 · recipient: governed data lake</span><br>
+            <span class="k">verdict:</span> <span class="v" style="color:var(--green)">ALLOW</span> · ledger appended
           </div>
-        </div>
+        </details>
+        <a class="btn btn-ghost" style="display:block;text-align:center;margin-top:12px" href="../chain/index.html">Verify on chain</a>
       </div></div>
   </div>
 </div>
@@ -147,6 +157,18 @@
     if(navigator.clipboard){navigator.clipboard.writeText(t).then(function(){var o=b.textContent;b.textContent="COPIED";setTimeout(function(){b.textContent=o;},1200);});}
   });
 </script>
-<script></script>
+<script>
+  document.getElementById("sim").addEventListener("click",function(){
+    var feed=document.getElementById("sim-feed");
+    var d=new Date(),sid="I95-NB-MKR-2047";
+    var val=(70+Math.random()*8).toFixed(1)+"°F";
+    var h=hex(16),s=hex(24);
+    var div=document.createElement("div");div.className="feed-row";div.style.cursor="default";
+    div.innerHTML='<span class="t">'+d.toTimeString().slice(0,8)+'</span><span class="sid">'+sid+'</span><span>'+val+'</span>'+
+      '<span style="display:flex;gap:8px;align-items:center"><span class="pill p-allow">ALLOW</span>'+
+      '<span class="note">sha256:'+h+'… sig:'+s+'…</span></span>';
+    feed.insertBefore(div,feed.firstChild);
+  });
+</script>
 </body>
 </html>

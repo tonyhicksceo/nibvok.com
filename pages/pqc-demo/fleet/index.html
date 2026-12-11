@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Sensor I95-NB-MKR-2047 — NIBVOK NPI Demo</title>
+<title>Fleet Overview — NIBVOK PQC Demo</title>
 <style>
   :root{--paper:#FAF8F2;--paper-2:#F2EEE4;--card:#FFFDF8;--ink:#191611;--muted:#6F695B;
         --line:#E2DCCC;--line-2:#C9C0AA;--accent:#1F49D6;--accent-ink:#17328F;
@@ -90,61 +90,52 @@
   <aside class="side">
     <a class="wordmark" href="../index.html">NIB<span>VOK</span></a>
     <nav class="nav">
-      <a class="" href="../fleet/index.html">🛣️ Fleet Overview</a>
-      <a class="on" href="index.html">📡 Sensor Detail</a>
-      <a class="" href="../fleet/index.html">📜 Audit Chain</a>
-      <a class="" href="../fleet/index.html">⚙️ Cryptographic Profile</a>
-      <a class="" href="../fleet/index.html">📋 Compliance Report</a>
+      <a class="on" href="index.html">🛣️ Fleet Overview</a>
+      <a class="" href="../sensor/index.html">📡 Sensor Detail</a>
+      <a class="" href="index.html">📜 Audit Chain</a>
+      <a class="" href="index.html">⚙️ Cryptographic Profile</a>
+      <a class="" href="index.html">📋 Compliance Report</a>
     </nav>
-    <div class="side-foot">Demo for NPI · Dec 2026</div>
+    <div class="side-foot">PQC governance demo · Dec 2026</div>
   </aside>
   <div class="main">
-    <div class="top"><h1>I95-NB-MKR-2047 · Mile 142.3 · Northbound</h1>
-      <div class="sub"><a href="../fleet/index.html" style="color:var(--blue)">← Back to fleet</a></div>
-      <div class="stat-pills"><span class="pill p-allow">Online · Last reading 12s ago · ALLOW</span></div></div>
+    <div class="top"><h1>I-95 Corridor Fleet · 1,247 sensors · governed</h1>
+      <div class="sub" data-alg-sub>Every reading classified, signed with ML-DSA-65, sealed to the audit chain.</div>
+      <div class="stat-pills">
+        <span class="pill p-allow">1,208 ALLOW — readings passed</span>
+        <span class="pill p-confirm">14 CONFIRM — required confirmation</span>
+        <span class="pill p-deny">2 DENY — blocked</span>
+        <span class="pill p-blue" id="signed-pill">1,247 PQC SIGNED — ML-DSA-65</span>
+      </div></div>
     <div class="content"><div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:18px">
         <div class="card">
-          <h2>Current readings</h2>
-          <div class="kv">
-            <b>Temperature</b><span>72.3°F</span>
-            <b>Vibration</b><span>0.4Hz</span>
-            <b>Pressure</b><span>14.2psi</span>
-            <b>Battery</b><span>87%</span>
-            <b>Signal</b><span>-72dBm</span>
+          <h2>I-95 Corridor · live sensor map</h2>
+          <svg viewBox="0 0 420 300" style="width:100%;max-height:340px" aria-label="Highway corridor sensor map">
+            <path d="M40,150 C120,40 260,40 380,120" stroke="#2A2A2A" stroke-width="10" fill="none"/>
+            <path d="M40,150 C120,40 260,40 380,120" stroke="#1A1A1A" stroke-width="7" fill="none" stroke-dasharray="10 8"/>
+            <path d="M40,180 C140,260 300,270 390,190" stroke="#2A2A2A" stroke-width="7" fill="none"/>
+            <text x="46" y="140" fill="#7A7A7A" font-size="9">I-95 NB</text>
+            <text x="46" y="205" fill="#7A7A7A" font-size="9">I-95 SB</text>
+            <g id="map-dots"></g>
+          </svg>
+          <div style="display:flex;gap:14px;margin-top:8px;font-size:10.5px;color:var(--mut)">
+            <span><span style="color:var(--green)">●</span> ALLOW</span>
+            <span><span style="color:var(--amber)">●</span> CONFIRM</span>
+            <span><span style="color:var(--red)">●</span> DENY</span>
           </div>
         </div>
-        <div class="card">
-          <h2>Last 24h</h2>
-          <div class="kv">
-            <b>Temp</b><span><svg class="spark" viewBox="0 0 300 36" preserveAspectRatio="none"><polyline fill="none" stroke="#10B981" stroke-width="1.5" points="0,20 15,22 30,18 45,24 60,20 75,17 90,21 105,19 120,23 135,20 150,18 165,22 180,19 195,21 210,17 225,20 240,18 255,22 270,19 285,21 300,20"/></svg></span>
-            <b>Vibration</b><span><svg class="spark" viewBox="0 0 300 36" preserveAspectRatio="none"><polyline fill="none" stroke="#2563EB" stroke-width="1.5" points="0,26 30,25 60,27 90,24 120,26 150,25 180,27 210,24 240,26 270,25 300,26"/></svg></span>
-            <b>Pressure</b><span><svg class="spark" viewBox="0 0 300 36" preserveAspectRatio="none"><polyline fill="none" stroke="#F59E0B" stroke-width="1.5" points="0,18 30,19 60,17 90,20 120,18 150,19 180,17 210,20 240,18 270,19 300,18"/></svg></span>
-            <b>Battery</b><span><svg class="spark" viewBox="0 0 300 36" preserveAspectRatio="none"><polyline fill="none" stroke="#EF4444" stroke-width="1.5" points="0,10 60,12 120,14 180,16 240,18 300,20"/></svg></span>
-          </div>
-        </div>
-        <div class="card">
-          <h2>Simulated readings</h2>
-          <p class="note" style="margin-bottom:10px">Fake telemetry through the real PQC pipeline — classified, scored, signed, sealed.</p>
-          <button class="btn" id="sim">Simulate reading</button>
-          <div class="feed" style="margin-top:12px" id="sim-feed"></div>
+        <div class="card" style="flex:1;overflow:auto">
+          <h2>Recent activity</h2>
+          <div class="feed" id="feed"></div>
         </div>
       </div>
-      <div class="card" style="width:400px;flex:none;align-self:start;position:sticky;top:0">
-        <h2>Governance record</h2>
-        <div class="mono-field"><b>Chain entry</b><span style="flex:1">#14,892</span></div>
-        <div class="mono-field"><b>Prev hash</b><span style="flex:1"><a href="../chain/index.html" style="color:var(--accent)">0x40…</a></span><button class="copy">COPY</button></div>
-        <div class="mono-field"><b>Current hash</b><span style="flex:1">0x40…</span><button class="copy">COPY</button></div>
-        <div class="mono-field"><b>PQC sig</b><span style="flex:1">0x60…</span><button class="copy">COPY</button></div>
-        <p class="certline" style="margin-top:10px">✅ NIBVOK-CERTIFIED</p>
-        <details class="trace" open><summary>🔽 Gateway trace</summary>
-          <div class="body">
-            tool call intercepted · <span class="v">sensor.read(I95-NB-MKR-2047)</span><br>
-            <span class="k">classify:</span> <span class="v">infrastructure_telemetry · no PII detected</span><br>
-            <span class="k">score:</span> <span class="v">2/100 · recipient: NPI data lake</span><br>
-            <span class="k">verdict:</span> <span class="v" style="color:var(--green)">ALLOW</span> · ledger appended
-          </div>
+      <div class="card" style="width:360px;flex:none;align-self:start;position:sticky;top:0">
+        <h2>Live cryptographic attestation</h2>
+        <div id="attest"><p class="note">Select a reading from the activity feed to view its attestation.</p></div>
+        <details class="trace"><summary>🔽 Gateway trace</summary>
+          <div class="body" id="attest-trace">Select a reading to view its gateway trace.</div>
         </details>
-        <a class="btn btn-ghost" style="display:block;text-align:center;margin-top:12px" href="../chain/index.html">Verify on chain</a>
+        <a class="btn btn-ghost" style="display:block;text-align:center;margin-top:12px" href="../chain/index.html">Verify on Ledger</a>
       </div></div>
   </div>
 </div>
@@ -158,17 +149,63 @@
   });
 </script>
 <script>
-  document.getElementById("sim").addEventListener("click",function(){
-    var feed=document.getElementById("sim-feed");
-    var d=new Date(),sid="I95-NB-MKR-2047";
-    var val=(70+Math.random()*8).toFixed(1)+"°F";
-    var h=hex(16),s=hex(24);
-    var div=document.createElement("div");div.className="feed-row";div.style.cursor="default";
-    div.innerHTML='<span class="t">'+d.toTimeString().slice(0,8)+'</span><span class="sid">'+sid+'</span><span>'+val+'</span>'+
-      '<span style="display:flex;gap:8px;align-items:center"><span class="pill p-allow">ALLOW</span>'+
-      '<span class="note">sha256:'+h+'… sig:'+s+'…</span></span>';
-    feed.insertBefore(div,feed.firstChild);
+  var algLabel=document.body.querySelector("[data-alg-sub]"),signedPill=document.getElementById("signed-pill");
+  if(alg()==="ML-DSA-87"){if(algLabel)algLabel.textContent="Every reading classified, signed with ML-DSA-87 (CNSA 2.0), sealed to the audit chain.";if(signedPill)signedPill.textContent="1,247 PQC SIGNED — ML-DSA-87";}
+  var V={ALLOW:"p-allow",CONFIRM:"p-confirm",DENY:"p-deny"};
+  var feed=document.getElementById("feed"),attest=document.getElementById("attest"),trace=document.getElementById("attest-trace");
+  function reading(i){
+    var r=Math.random;
+    var verdict=i<8?"ALLOW":(i===8?"CONFIRM":"DENY");
+    var t=new Date(Date.now()-(i*47000+r()*40000));
+    return {
+      t:t,
+      sid:(r()<.5?"I95-NB":"I95-SB")+"-MKR-"+(2000+Math.floor(r()*99)),
+      val:(70+r()*10).toFixed(1)+"°F · "+(r()*0.8).toFixed(1)+"Hz",
+      verdict:verdict,
+      hash:hex(64),sig:hex(96),fp:hex(32)
+    };
+  }
+  var rows=[];for(var i=0;i<10;i++)rows.push(reading(i));
+  function fmtT(d){return d.toTimeString().slice(0,8);}
+  function render(){
+    feed.innerHTML=rows.map(function(r,i){
+      return '<div class="feed-row" data-i="'+i+'"><span class="t">'+fmtT(r.t)+'</span>'+
+        '<span class="sid">'+r.sid+'</span><span>'+r.val+'</span>'+
+        '<span style="display:flex;gap:8px;align-items:center"><span class="pill '+V[r.verdict]+'">'+r.verdict+'</span><button class="exp" title="Expand PQC signature">🔍</button></span></div>';
+    }).join("");
+  }
+  function select(r){
+    attest.innerHTML=
+      '<div class="mono-field"><b>Hash (SHA-256)</b><span style="flex:1">'+r.hash+'</span><button class="copy">COPY</button></div>'+
+      '<div class="mono-field"><b>Sig ('+alg()+')</b><span style="flex:1">'+r.sig+'…</span><button class="copy">COPY</button></div>'+
+      '<div class="mono-field"><b>Pub key fp</b><span style="flex:1">'+r.fp+'…</span><button class="copy">COPY</button></div>'+
+      '<p class="certline" style="margin-top:10px">✅ NIBVOK-CERTIFIED</p>'+
+      '<p class="note" style="margin-top:6px">Standard: FIPS 204 ('+alg()+')</p>';
+    trace.innerHTML=
+      'tool call intercepted · <span class="v">sensor.read('+r.sid+')</span><br>'+
+      '<span class="k">classify:</span> <span class="v">infrastructure_telemetry · no PII detected</span><br>'+
+      '<span class="k">score:</span> <span class="v">'+(r.verdict==="ALLOW"?2:(r.verdict==="CONFIRM"?62:91))+'/100 · recipient: governed data lake</span><br>'+
+      '<span class="k">verdict:</span> <span class="v" style="color:'+(r.verdict==="ALLOW"?"var(--green)":(r.verdict==="CONFIRM"?"var(--amber)":"var(--red)"))+'">'+r.verdict+'</span> · ledger appended';
+  }
+  feed.addEventListener("click",function(e){
+    var row=e.target.closest(".feed-row");if(!row)return;
+    document.querySelectorAll(".feed-row").forEach(function(x){x.classList.remove("sel")});
+    row.classList.add("sel");select(rows[+row.dataset.i]);
   });
+  // map dots
+  var dots=document.getElementById("map-dots"),ns="http://www.w3.org/2000/svg";
+  var cols=["ALLOW","ALLOW","ALLOW","ALLOW","ALLOW","ALLOW","ALLOW","ALLOW","ALLOW","ALLOW","ALLOW","ALLOW","ALLOW","ALLOW","ALLOW","ALLOW","ALLOW","ALLOW","ALLOW","ALLOW","ALLOW","ALLOW","ALLOW","ALLOW","CONFIRM","CONFIRM","CONFIRM","ALLOW","DENY","DENY"];
+  var cMap={ALLOW:"#10B981",CONFIRM:"#F59E0B",DENY:"#EF4444"};
+  var p1=[[70,118],[100,92],[130,72],[160,60],[190,55],[220,57],[250,64],[280,76],[310,92],[340,108],[365,124]];
+  var p2=[[90,222],[120,236],[150,247],[180,253],[210,255],[240,252],[270,245],[300,233],[330,218],[355,203]];
+  var pts=p1.concat(p2);pts.push([110,105],[240,50],[320,82],[130,240],[280,238]);
+  pts.forEach(function(pt,i){
+    var c=document.createElementNS(ns,"circle");
+    c.setAttribute("cx",pt[0]+(Math.random()*8-4));c.setAttribute("cy",pt[1]+(Math.random()*8-4));
+    c.setAttribute("r",i%3===0?4:3);c.setAttribute("fill",cMap[cols[i%cols.length]]);c.setAttribute("opacity",".9");
+    dots.appendChild(c);
+  });
+  render();
 </script>
 </body>
 </html>

@@ -62,7 +62,7 @@
       <li><a href="#console">The console, control by control</a></li>
       <li><a href="#dashboard">Member dashboard &amp; preferences</a></li>
       <li><a href="#auth">Sign-in logic</a></li>
-      <li><a href="#npi">The NPI PQC demo, page by page</a></li>
+      <li><a href="#pqc">The PQC demo, page by page</a></li>
       <li><a href="#pricing">Pricing &amp; tiers</a></li>
       <li><a href="#glossary">Glossary</a></li>
     </ol>
@@ -102,7 +102,7 @@
     <tr><td>Verifiable by anyone</td><td>A free CLI recomputes the chain from genesis (entry #1) and reports the first divergence — no trust in NIBVOK required.</td></tr>
     <tr><td>Exportable</td><td>JSONL format, with a normalized security-event mapping for SIEM ingest.</td></tr>
   </table>
-  <p>On the console and the NPI demo, a “<b>Verify chain integrity</b>” button runs that recompute: “✅ Chain intact — no tampering detected.”</p>
+  <p>On the console and the PQC demo, a “<b>Verify chain integrity</b>” button runs that recompute: “✅ Chain intact — no tampering detected.”</p>
 
   <h2 id="pqc">4. Post-quantum signing (PQC)</h2>
   <p>Hash chains stop quiet edits. Quantum computers would threaten ordinary digital signatures. NIBVOK's signing layer uses <b>FIPS 204 (ML-DSA)</b> — the NIST post-quantum digital signature standard:</p>
@@ -141,7 +141,7 @@
     <tr><td>Sign-in (Member Gate)</td><td>/dashboard/</td><td>Entry point — see §9.</td></tr>
     <tr><td>Console</td><td>/console/</td><td>New-user first-run workspace — see §8.</td></tr>
     <tr><td>Your Dashboard</td><td>/dashboard/workspace/</td><td>Returning member's workspace — see §8.</td></tr>
-    <tr><td>NPI PQC demo</td><td>/pages/npi/demo/</td><td>Terrance's demo — see §10.</td></tr>
+    <tr><td>PQC demo</td><td>/pages/pqc-demo/</td><td>The post-quantum signing demo — see §10.</td></tr>
     <tr><td>Legal hub</td><td>/pages/legal/</td><td>Privacy, Terms, Refund, Disclaimer, Content license.</td></tr>
   </table>
 
@@ -173,8 +173,8 @@
   </table>
   <p class="note">Today the split is navigational (no real auth yet). When the backend adds a login endpoint, it should return the user's tier and the gate will route automatically. Credentials never travel in URLs — the gate's form uses a POST-style redirect, not a query string.</p>
 
-  <h2 id="npi">10. The NPI PQC demo, page by page</h2>
-  <p>Built for Terrance at NPI — a five-minute proof that NIBVOK governs a fleet of road sensors and signs every reading with post-quantum cryptography. Demo environment: no real data, all signatures are real ML-DSA.</p>
+  <h2 id="pqc">10. The PQC demo, page by page</h2>
+  <p>A five-minute proof that NIBVOK governs a fleet of road sensors and signs every reading with post-quantum cryptography. Demo environment: no real data, all signatures are real ML-DSA.</p>
   <table>
     <tr><th>Page</th><th>What it shows</th></tr>
     <tr><td>Gate</td><td>“Enter the demo” — no auth, it's a demo.</td></tr>
@@ -182,7 +182,7 @@
     <tr><td>Sensor Detail</td><td>One sensor deep-dive: live telemetry, 24h sparklines, and its governance record — chain entry number, hashes, signature. “Simulate reading” pushes fake telemetry through the real PQC pipeline.</td></tr>
     <tr><td>Audit Chain</td><td>The ledger as blocks: entry number, timestamp, sensor, verdict, hash. Filter by sensor/verdict/date; expand any block for its attestation; “Verify chain integrity” recomputes from genesis.</td></tr>
     <tr><td>Cryptographic Profile</td><td>Three security levels (§4). Switching Federal (ML-DSA-87) re-signs everything new at Category 5 while old entries stay verifiable — the split-plane demo.</td></tr>
-    <tr><td>Compliance Report</td><td>Maps to the NPI PQC Package: Tier 1 algorithms tested (ML-DSA-65/87, SLH-DSA, ML-KEM, AES-256-GCM), Tier 2 module validation (OpenSSL FIPS Provider, 37/37 tests), Tier 3 CNSA 2.0 configurability, patent filings (64/213,458 · 64/216,665 · 64/217,380).</td></tr>
+    <tr><td>Compliance Report</td><td>Three-tier framework: Tier 1 algorithms tested (ML-DSA-65/87, SLH-DSA, ML-KEM, AES-256-GCM), Tier 2 module validation (OpenSSL FIPS Provider, 37/37 tests), Tier 3 CNSA 2.0 configurability, patent filings (64/213,458 · 64/216,665 · 64/217,380).</td></tr>
   </table>
   <p><b>Walkthrough order:</b> Fleet → click a reading → open gateway trace → switch profile on Cryptographic Profile → verify integrity on the chain → Compliance Report.</p>
 

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""NPI PQC demo console generator — 6 dark-theme pages (npi-demo-*.html).
-Static prototype per the NPI design spec: no backend; sensor data, hashes and
+"""PQC demo console generator — 6 dark-theme pages (npi-demo-*.html).
+Static prototype per the design spec: no backend; sensor data, hashes and
 chain entries generated client-side at load; correct-length hex values."""
 import random, os
 
@@ -110,7 +110,7 @@ def sidebar(active):
     <nav class="nav">
 {rows}
     </nav>
-    <div class="side-foot">Demo for NPI · Dec 2026</div>
+    <div class="side-foot">PQC governance demo · Dec 2026</div>
   </aside>'''
 
 
@@ -139,11 +139,11 @@ def shell(title, active, top, content, js=""):
 
 # ---------------------------------------------------------------- gate
 GATE = shell(
-    "NIBVOK PQC Governance Demo — NPI Deployment", "",
+    "NIBVOK PQC Governance Demo", "",
     "", r'''  <div style="margin:auto;max-width:460px;text-align:center;padding:40px 20px">
     <div style="font-size:26px;font-weight:700;color:#fff;letter-spacing:.1em;margin-bottom:26px">NIB<span style="color:var(--blue)">VOK</span></div>
     <div class="card" style="text-align:left;padding:28px 30px">
-      <h2 style="font-size:15px;text-transform:none;letter-spacing:0;color:#fff;margin-bottom:10px">NIBVOK PQC Governance Demo — NPI Deployment</h2>
+      <h2 style="font-size:15px;text-transform:none;letter-spacing:0;color:#fff;margin-bottom:10px">NIBVOK PQC Governance Demo</h2>
       <p class="note" style="margin-bottom:20px;font-size:12px">A live demonstration of post-quantum signing for road infrastructure sensor data.</p>
       <a class="btn" style="width:100%;text-align:center;display:block" href="npi-demo-fleet.html">Enter the demo</a>
       <p class="note" style="margin-top:18px;text-align:center">Demo environment · No real data · All signatures are real ML-DSA</p>
@@ -154,7 +154,7 @@ GATE = shell(
 
 # ---------------------------------------------------------------- fleet
 FLEET = shell(
-    "Fleet Overview — NIBVOK NPI Demo", "fleet",
+    "Fleet Overview — NIBVOK PQC Demo", "fleet",
     '''<h1>I-95 Corridor Fleet · 1,247 sensors · governed</h1>
       <div class="sub" data-alg-sub>Every reading classified, signed with ML-DSA-65, sealed to the audit chain.</div>
       <div class="stat-pills">
@@ -229,7 +229,7 @@ FLEET = shell(
     trace.innerHTML=
       'tool call intercepted · <span class="v">sensor.read('+r.sid+')</span><br>'+
       '<span class="k">classify:</span> <span class="v">infrastructure_telemetry · no PII detected</span><br>'+
-      '<span class="k">score:</span> <span class="v">'+(r.verdict==="ALLOW"?2:(r.verdict==="CONFIRM"?62:91))+'/100 · recipient: NPI data lake</span><br>'+
+      '<span class="k">score:</span> <span class="v">'+(r.verdict==="ALLOW"?2:(r.verdict==="CONFIRM"?62:91))+'/100 · recipient: governed data lake</span><br>'+
       '<span class="k">verdict:</span> <span class="v" style="color:'+(r.verdict==="ALLOW"?"var(--green)":(r.verdict==="CONFIRM"?"var(--amber)":"var(--red)"))+'">'+r.verdict+'</span> · ledger appended';
   }
   feed.addEventListener("click",function(e){
@@ -255,7 +255,7 @@ FLEET = shell(
 
 # ---------------------------------------------------------------- sensor
 SENSOR = shell(
-    "Sensor I95-NB-MKR-2047 — NIBVOK NPI Demo", "sensor",
+    "Sensor I95-NB-MKR-2047 — NIBVOK PQC Demo", "sensor",
     '''<h1>I95-NB-MKR-2047 · Mile 142.3 · Northbound</h1>
       <div class="sub"><a href="npi-demo-fleet.html" style="color:var(--blue)">← Back to fleet</a></div>
       <div class="stat-pills"><span class="pill p-allow">Online · Last reading 12s ago · ALLOW</span></div>''',
@@ -297,7 +297,7 @@ SENSOR = shell(
           <div class="body">
             tool call intercepted · <span class="v">sensor.read(I95-NB-MKR-2047)</span><br>
             <span class="k">classify:</span> <span class="v">infrastructure_telemetry · no PII detected</span><br>
-            <span class="k">score:</span> <span class="v">2/100 · recipient: NPI data lake</span><br>
+            <span class="k">score:</span> <span class="v">2/100 · recipient: governed data lake</span><br>
             <span class="k">verdict:</span> <span class="v" style="color:var(--green)">ALLOW</span> · ledger appended
           </div>
         </details>
@@ -319,7 +319,7 @@ SENSOR = shell(
 
 # ---------------------------------------------------------------- chain
 CHAIN = shell(
-    "Audit Chain — NIBVOK NPI Demo", "chain",
+    "Audit Chain — NIBVOK PQC Demo", "chain",
     '''<h1>Governance Audit Chain · 14,892 entries · SHA-256 + <span id="chain-alg">ML-DSA-65</span></h1>
       <div class="sub">Append-only · hash-linked · every entry carries a post-quantum signature.</div>''',
     '''<div style="max-width:860px;margin:0 auto;width:100%">
@@ -395,7 +395,7 @@ CHAIN = shell(
 
 # ---------------------------------------------------------------- crypto
 CRYPTO = shell(
-    "Cryptographic Profile — NIBVOK NPI Demo", "crypto",
+    "Cryptographic Profile — NIBVOK PQC Demo", "crypto",
     '''<h1>Cryptographic Profile · Currently: <span id="cur">Commercial (ML-DSA-65)</span></h1>
       <div class="sub">Split-plane signing — switch security levels in real time; the ledger stays verifiable across profiles.</div>''',
     '''<div class="grid3">
@@ -469,8 +469,8 @@ CRYPTO = shell(
 
 # ---------------------------------------------------------------- compliance
 COMPLIANCE = shell(
-    "Compliance Report — NIBVOK NPI Demo", "compliance",
-    '''<h1>Compliance Report · NPI PQC Package mapping</h1>
+    "Compliance Report — NIBVOK PQC Demo", "compliance",
+    '''<h1>Compliance Report · PQC conformance framework</h1>
       <div class="sub">Three-tier conformance framework · status as of Dec 2026.</div>''',
     '''<div style="max-width:860px;width:100%;display:grid;gap:18px">
         <div class="card">
