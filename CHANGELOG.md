@@ -1,5 +1,11 @@
 # NIBVOK Redesign — Version Log
 
+## 2026-12-11 — Enterprise demo: owner-approval access flow
+- Gate is now request-and-approve: visitor enters email → `POST /api/demo/request` → owner gets a TEXT with requester email + tap-to-approve link (`/api/demo/approve?token=…`) → visitor's page polls `/api/demo/status` every 5s and reveals the 6-digit code on approval → enter code → fleet.
+- NO BACKEND YET: if `/api/demo/request` is absent, the gate gracefully falls back to the inline demo code (page never breaks). The moment the backend mounts, the approval flow takes over automatically — no frontend change needed.
+- NEW `backend/demo_gate.py` — drop-in FastAPI router (mount next to OpenClaw): request/status/approve endpoints, JSON-file storage, 24h TTL, Twilio (Channel B) or carrier email-to-SMS via SMTP (Channel A) texting, approval link logged to console if SMS unconfigured. Env vars documented in the file header.
+- QA: fallback path (no fetch endpoint) → inline code → fleet; simulated approved backend → pending → approved code reveal (654321) → fleet. Both green.
+
 ## 2026-12-11 — Fleet map: real I-95 aerial photo + clickable dots + email-code gate + explainer
 - Fleet map now uses a REAL aerial photograph of I-95 (near RI 165): "I-95 Aerial Near RI165" by formulanone (Flickr), **CC BY 2.0** — cropped to a landscape band (840×554, 68KB, committed at pages/pqc-demo/fleet/i95-aerial.jpg, copied by build_routes). Sensor dots pinned along the traced carriageway polylines; attribution caption with license link; "dots are illustrative demo sensors" honesty note.
 - Dots clickable: hover tooltip (sensor ID · verdict — click to open), click → /pages/pqc-demo/sensor/?sensor=ID deep link; sensor page swaps its ID/title/trace from the query param. White outline on dots for photo visibility. Verdict spread: 3 CONFIRM + 2 DENY distributed across both carriageways.

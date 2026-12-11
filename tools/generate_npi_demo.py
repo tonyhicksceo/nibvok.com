@@ -154,8 +154,10 @@ GATE = shell(
         <button class="btn" id="send-code" style="width:100%">Send access code</button>
       </div>
       <div id="step2" hidden>
-        <p style="font-size:13px">We emailed a 6-digit access code to <b id="email-echo" style="color:var(--accent-ink)"></b>.</p>
-        <p class="note" style="font-size:11.5px;margin:8px 0 12px">Demo environment — no mail server is wired yet, so your code is shown here: <b id="code-echo" style="color:var(--ink)"></b></p>
+        <p style="font-size:13px">Access requested for <b id="email-echo" style="color:var(--accent-ink)"></b>.</p>
+        <p class="note" style="font-size:12px;margin:8px 0 12px" id="pending-note">Your request is with us for approval — this page checks automatically and your code will appear here the moment it's approved.</p>
+        <p id="approved-note" style="display:none;font-size:13px;margin-bottom:10px">Approved. Your access code is: <b id="code-echo" style="color:var(--accent-ink);font-size:16px;letter-spacing:.15em"></b></p>
+        <p id="fallback-note" style="display:none" class="note">Demo environment — approval channel not connected yet, so your code is shown here: <b id="fallback-code" style="color:var(--ink)"></b></p>
         <input id="demo-code" inputmode="numeric" maxlength="6" placeholder="6-digit code" style="width:100%;font-family:var(--sans);font-size:14px;letter-spacing:.3em;padding:11px 12px;border:1px solid var(--line-2);border-radius:3px;background:var(--paper-2);color:var(--ink);margin-bottom:10px;text-align:center" required>
         <p id="code-err" style="display:none;color:var(--block);font-size:12px;margin-bottom:10px">That code does not match. Check the code and try again.</p>
         <button class="btn" id="enter-demo" style="width:100%">Enter the demo</button>
@@ -164,19 +166,52 @@ GATE = shell(
       <p class="note" style="margin-top:18px;text-align:center">Demo environment · No real data · All signatures are real ML-DSA</p>
     </div>
   </div>''', r"""
-  var code=(Math.floor(100000+Math.random()*900000)).toString();
   var step1=document.getElementById("step1"),step2=document.getElementById("step2");
+  var code=null,pollTimer=null,myEmail="";
+  function fallbackCode(){
+    code=(Math.floor(100000+Math.random()*900000)).toString();
+    document.getElementById("pending-note").style.display="none";
+    document.getElementById("fallback-code").textContent=code;
+    document.getElementById("fallback-note").style.display="block";
+    document.getElementById("demo-code").focus();
+  }
   document.getElementById("send-code").addEventListener("click",function(){
     var em=document.getElementById("demo-email").value.trim();
     if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)){document.getElementById("demo-email").focus();return;}
-    try{sessionStorage.setItem("pqc_demo_email",em);sessionStorage.setItem("pqc_demo_code",code);}catch(e){}
+    myEmail=em;code=null;
     document.getElementById("email-echo").textContent=em;
-    document.getElementById("code-echo").textContent=code;
-    step1.hidden=true;step2.hidden=false;document.getElementById("demo-code").focus();
+    document.getElementById("code-err").style.display="none";
+    document.getElementById("approved-note").style.display="none";
+    document.getElementById("fallback-note").style.display="none";
+    document.getElementById("pending-note").style.display="block";
+    document.getElementById("pending-note").textContent="Sending your request for approval…";
+    step1.hidden=true;step2.hidden=false;
+    try{sessionStorage.setItem("pqc_demo_email",em);}catch(e){}
+    fetch("/api/demo/request",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({email:em})})
+      .then(function(r){if(!r.ok)throw new Error("http "+r.status);return r.json();})
+      .then(function(j){
+        document.getElementById("pending-note").textContent="Your request is with us for approval — this page checks automatically and your code will appear here the moment it's approved.";
+        pollTimer=setInterval(checkStatus,5000);
+      })
+      .catch(function(){fallbackCode();});
   });
+  function checkStatus(){
+    fetch("/api/demo/status?email="+encodeURIComponent(myEmail))
+      .then(function(r){return r.json();})
+      .then(function(j){
+        if(j.status==="approved"&&j.code){
+          clearInterval(pollTimer);code=j.code;
+          document.getElementById("pending-note").style.display="none";
+          document.getElementById("code-echo").textContent=code;
+          document.getElementById("approved-note").style.display="block";
+          document.getElementById("demo-code").focus();
+        }
+      })
+      .catch(function(){});
+  }
   function tryEnter(){
     var v=document.getElementById("demo-code").value.trim();
-    if(v===code){location.href="npi-demo-fleet.html";}
+    if(code&&v===code){location.href="npi-demo-fleet.html";}
     else{document.getElementById("code-err").style.display="block";}
   }
   document.getElementById("enter-demo").addEventListener("click",tryEnter);
