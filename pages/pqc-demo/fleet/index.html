@@ -121,7 +121,11 @@
     input,select,textarea{font-size:16px!important;min-height:46px}
     .btn{min-height:46px;padding:12px 18px;font-size:14px}
     .copy{min-height:40px;min-width:52px;font-size:12px;padding:8px 12px}
+    .nav{mask-image:linear-gradient(90deg,#000 92%,transparent);-webkit-mask-image:linear-gradient(90deg,#000 92%,transparent)}
     .nav a{padding:12px;min-height:44px;display:flex;align-items:center}
+    .top h1{text-wrap:balance;font-size:18px}
+    .stat-pills{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+    .stat-pills .pill{text-align:center;white-space:normal}
     .feed-row{min-height:52px;padding:12px}
     .exp{padding:8px}
     .block{padding:16px 14px}
@@ -157,12 +161,14 @@
         <div class="card">
           <h2>I-95 Corridor · live sensor map</h2>
           <div style="position:relative">
+          <div class="photo-stack" style="position:relative;overflow:hidden">
             <img src="i95-aerial.jpg" alt="Aerial view of the I-95 corridor" style="width:100%;display:block;border-radius:4px">
             <svg viewBox="0 0 840 554" preserveAspectRatio="none" style="position:absolute;inset:0;width:100%;height:100%" aria-label="Sensor dots along the I-95 corridor">
               <text x="404" y="22" font-size="11" fill="#FFFDF8" font-weight="700" stroke="rgba(0,0,0,.55)" stroke-width="3" paint-order="stroke">I-95 NB</text>
               <text x="306" y="546" font-size="11" fill="#FFFDF8" font-weight="700" stroke="rgba(0,0,0,.55)" stroke-width="3" paint-order="stroke">I-95 SB</text>
               <g id="map-dots"></g>
             </svg>
+          </div>
             <div class="howto" id="howto" style="display:none">
           <span class="kicker">How to read this page</span>
           <ul>

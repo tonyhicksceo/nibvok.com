@@ -1,5 +1,11 @@
 # NIBVOK Redesign — Version Log
 
+## 2026-12-11 — CRITICAL mobile fix: dot overlay no longer bleeds over cards
+- ROOT CAUSE of "mobile looks horrible": after moving popups inside the photo wrapper, the absolute SVG overlay (inset:0) stretched over the WHOLE wrapper — on mobile the statically-flowing popup cards sit inside it, so sensor dots rendered smeared across the how-to/marker text and the invisible SVG intercepted taps.
+- FIX: img+svg now live in their own `.photo-stack` (overflow:hidden) — the overlay is mathematically confined to the photo. Popups are siblings: absolute over the photo on desktop, static blocks below it on mobile.
+- Also from the phone-critique pass: status pills now a tidy 2×2 grid; nav strip has a scroll fade affordance; h1 text-wrap:balance (no more "governed" orphan).
+- Verified numerically + visually: stack==img height, SVG confined, zero dot bleed, howto below photo and clean, popup buttons below the SVG (tappable), desktop overlay positioning unchanged, no overflow at 390×844 or 1440×900.
+
 ## 2026-12-11 — Demo mobile: easier INTERACTION + returning-visitor feed bug fix
 - Touch targets everywhere ≤760px: all buttons/inputs ≥46px min-height; inputs/selects forced to 16px font (prevents iOS focus-zoom); nav links 44px; feed rows 52px min; chain blocks, filter inputs, copy buttons enlarged.
 - Map dots: each sensor now renders inside a <g> (tappable group) and grows to r=7 on phones (desktop stays 3-4px); tap opens the marker popup — verified on a 390×844 emulation.
