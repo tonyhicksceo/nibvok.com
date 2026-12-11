@@ -1,5 +1,8 @@
 # NIBVOK Redesign — Version Log
 
+## 2026-12-11 — Homepage: agent counts made prominent
+- Pricing section lede now states counts explicitly: free tier = 1 agent; paid tiers = unlimited agents, flat per organization. (Card subtitles already carried them; owner reported not seeing — likely cache.)
+
 ## 2026-12-11 — Pro Dashboard + premium gateway prep (per PREMIUM-DEPLOY.md relay)
 - Server outage resolved; full stack deployed live (verified: verified-auth gate + promo at /dashboard/, console meter + live chat, PQC demo on real API, agent counts, Enterprise demo button — all live; earlier 403s were probe-client artifacts, API healthy with browser headers).
 - Member dashboard blank panel is now the **Pro Dashboard**: subscription status (plan/status/renews), usage (Allow/Confirm/Deny + period), audit log (scrolling entries with verdicts). Wired to `/api/premium/{status,usage,audit}` with Bearer session, defensive field mapping (data/premium/result wrappers; tier/plan/name, entries/items/audit list shapes), and a BASES fallback (/api/premium → /api). Graceful "not reachable yet — the managed gateway is being exposed" states until nginx routes 8084.
