@@ -1,5 +1,10 @@
 # NIBVOK Redesign — Version Log
 
+## 2026-12-11 — Map tab "click a dot for info on marker" + overlay tightened to the road
+- NEW `.map-tab` on the LEFT of the southbound carriageway (left 3%, mid-photo): "▸ click a dot for info on marker" — cream chip, cobalt accent edge, pointer-events:none so it never blocks dots; visible on desktop and mobile, always inside the photo.
+- Overlay nudged flush to the road: left `min(52%, 100%−272px)` (was 54%/314px), max-width 258px — stays road-adjacent on narrower windows before the safety floor engages. Rationale documented for owner: pushing further left would cover the dots the overlay explains; the floor only engages when the popup would otherwise hang outside the photo.
+- Verified: tab clear of the road, popup at 52% inside photo, dots clickable (26), no overflow desktop + 390×844.
+
 ## 2026-12-11 — CRITICAL mobile fix: dot overlay no longer bleeds over cards
 - ROOT CAUSE of "mobile looks horrible": after moving popups inside the photo wrapper, the absolute SVG overlay (inset:0) stretched over the WHOLE wrapper — on mobile the statically-flowing popup cards sit inside it, so sensor dots rendered smeared across the how-to/marker text and the invisible SVG intercepted taps.
 - FIX: img+svg now live in their own `.photo-stack` (overflow:hidden) — the overlay is mathematically confined to the photo. Popups are siblings: absolute over the photo on desktop, static blocks below it on mobile.
