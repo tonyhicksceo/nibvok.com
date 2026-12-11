@@ -1,5 +1,12 @@
 # NIBVOK Redesign — Version Log
 
+## 2026-12-10 — Console composer: attachments (+), model switcher, microphone
+- console-v4 + demo-v1 chat composer row is now: **[＋ attach] [textarea] [model ▾] [mic] [send]**.
+- Attach: multi-file picker (hidden input behind a paperclip button); selected files render as removable chips above the textarea (name + size + ×). UI-only until the backend accepts uploads.
+- Model switcher: `Auto · governed / GPT-5.2 / Claude Opus 4.5 / Gemini 3 Pro / Llama 4 · self-hosted` — UI-only select until the backend routes models.
+- Microphone: Web Speech API dictation (continuous, en-US) appending transcripts into the textarea; rec button pulses red with a "● listening… governed session" note; graceful inline fallback note when unsupported.
+- Verified: file chips add/remove via simulated DataTransfer, model options render, mic class toggles, no overflow at 1440×900; vision-checked composer row.
+
 ## 2026-12-10 — Console workspace panel: blanked + expandable left border (owner request)
 - console-v4 + demo-v1: 3rd-column workspace panel content REMOVED for now (tabs, $299 plan card, allow/confirm/deny stats, boundary rules, quick links) — panel is intentionally blank until real member data exists.
 - The panel's left border is now a drag handle: DRAG to resize width (220–720px), CLICK to collapse to a 14px rail, CLICK again to restore. Handle highlights cobalt on hover/drag; hidden panel keeps the handle live to reopen. Width uses a --panel-w CSS var on the 3-col grid.

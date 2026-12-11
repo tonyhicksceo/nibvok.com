@@ -85,6 +85,20 @@
   .input-row textarea:focus{outline:2px solid var(--accent);outline-offset:-1px}
   .send{width:46px;height:46px;border-radius:4px;border:none;background:var(--accent);color:#fff;cursor:pointer;display:grid;place-items:center}
   .send:hover{background:var(--accent-ink)}
+  .c-tool{width:46px;height:46px;border-radius:4px;border:1px solid var(--line-2);background:var(--card);color:var(--muted);cursor:pointer;display:grid;place-items:center;flex:none}
+  .c-tool:hover{border-color:var(--accent);color:var(--accent-ink)}
+  .c-tool.rec{border-color:var(--block);color:var(--block);position:relative}
+  .c-tool.rec::after{content:"";position:absolute;top:6px;right:6px;width:7px;height:7px;border-radius:50%;background:var(--block);animation:recpulse 1.1s ease infinite}
+  @keyframes recpulse{0%,100%{opacity:1}50%{opacity:.25}}
+  .model-sel{height:46px;border:1px solid var(--line-2);border-radius:4px;background:var(--card);color:#3C382E;font-family:var(--mono);font-size:12px;padding:0 8px;cursor:pointer;flex:none;max-width:150px}
+  .model-sel:hover{border-color:var(--accent)}
+  .attach-row{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+  .attach-row:empty{display:none}
+  .attach{display:inline-flex;align-items:center;gap:8px;font-family:var(--mono);font-size:11px;color:#3C382E;background:var(--card);border:1px solid var(--line-2);border-radius:3px;padding:6px 10px}
+  .attach b{font-weight:600;max-width:200px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .attach button{border:none;background:none;color:var(--muted);cursor:pointer;font-size:13px;line-height:1;padding:0}
+  .attach button:hover{color:var(--block)}
+  .mic-note{margin-top:6px;font-family:var(--mono);font-size:10px;color:var(--confirm);display:none}
   .composer .guard{margin-top:10px;font-family:var(--mono);font-size:10px;letter-spacing:.08em;color:var(--muted);text-align:center}
 
   /* ===== Workspace panel ===== */
@@ -216,10 +230,22 @@
         <button class="chip">Chase unpaid invoices</button>
         <button class="chip">Draft the board pack</button>
       </div>
+      <div class="attach-row" id="attach-row"></div>
       <div class="input-row">
+        <button class="c-tool" id="attach-btn" title="Attach files" aria-label="Attach files"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l8.57-8.57A4 4 0 1 1 18 8.84l-8.59 8.57a2 2 0 0 1-2.83-2.83l8.49-8.48"/></svg></button>
+        <input type="file" id="file-input" multiple hidden>
         <textarea placeholder="Delegate to Tally — plain language works…" aria-label="Message"></textarea>
+        <select class="model-sel" id="model-sel" aria-label="Model">
+          <option value="auto" selected>Auto · governed</option>
+          <option value="gpt">GPT-5.2</option>
+          <option value="claude">Claude Opus 4.5</option>
+          <option value="gemini">Gemini 3 Pro</option>
+          <option value="local">Llama 4 · self-hosted</option>
+        </select>
+        <button class="c-tool" id="mic-btn" title="Dictate" aria-label="Dictate"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10v1a7 7 0 0 0 14 0v-1"/><path d="M12 18v4"/></svg></button>
         <button class="send" aria-label="Send"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4z"/></svg></button>
       </div>
+      <p class="mic-note" id="mic-note">● listening… speak now — governed session</p>
       <div class="guard">every message governed · ALLOW · CONFIRM · DENY · sha256 ledger · fail-closed</div>
     </div>
   </main>
@@ -231,6 +257,35 @@
   </aside>
 
 </div>
+<script>
+(function(){
+  var attachBtn=document.getElementById("attach-btn"),fileInput=document.getElementById("file-input"),
+      row=document.getElementById("attach-row"),micBtn=document.getElementById("mic-btn"),
+      micNote=document.getElementById("mic-note"),ta=document.querySelector(".input-row textarea");
+  attachBtn.addEventListener("click",function(){fileInput.click();});
+  fileInput.addEventListener("change",function(){
+    Array.from(fileInput.files).forEach(function(f){
+      var chip=document.createElement("span");chip.className="attach";
+      var kb=f.size<1024?f.size+" B":(f.size/1024).toFixed(1)+" KB";
+      chip.innerHTML="<b></b><span>"+kb+"</span><button aria-label=\"Remove attachment\">×</button>";
+      chip.querySelector("b").textContent=f.name;
+      chip.querySelector("button").addEventListener("click",function(){chip.remove();});
+      row.appendChild(chip);
+    });
+    fileInput.value="";
+  });
+  var SR=window.SpeechRecognition||window.webkitSpeechRecognition,rec=null,on=false;
+  micBtn.addEventListener("click",function(){
+    if(!SR){micNote.textContent="voice input not supported in this browser";micNote.style.display="block";setTimeout(function(){micNote.style.display="none";},2600);return;}
+    if(on){rec.stop();return;}
+    rec=new SR();rec.continuous=true;rec.interimResults=false;rec.lang="en-US";
+    rec.onresult=function(e){var t=e.results[e.results.length-1][0].transcript.trim();if(t){ta.value=(ta.value?ta.value+" ":"")+t;}};
+    rec.onend=function(){on=false;micBtn.classList.remove("rec");micNote.style.display="none";};
+    rec.onerror=function(){on=false;micBtn.classList.remove("rec");micNote.style.display="none";};
+    try{rec.start();on=true;micBtn.classList.add("rec");micNote.textContent="\u25cf listening\u2026 speak now \u2014 governed session";micNote.style.display="block";}catch(err){}
+  });
+})();
+</script>
 <script>
   const st=document.querySelector(".side-toggle"),sd=document.querySelector(".side");
   st.addEventListener("click",()=>{
