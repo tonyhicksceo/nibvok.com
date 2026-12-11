@@ -148,7 +148,7 @@ GATE = shell(
     <div style="font-size:26px;font-weight:700;color:var(--ink);letter-spacing:.1em;margin-bottom:26px">NIB<span style="color:var(--accent)">VOK</span></div>
     <div class="card" style="text-align:left;padding:28px 30px">
       <h2 style="font-size:15px;text-transform:none;letter-spacing:0;color:var(--ink);margin-bottom:10px">NIBVOK PQC Governance Demo</h2>
-      <p class="note" style="margin-bottom:18px;font-size:12.5px">A live demonstration of post-quantum signing for road infrastructure sensor data. Enter your email — we send a 6-digit access code.</p>
+      <p class="note" style="margin-bottom:18px;font-size:12.5px">A live demonstration of post-quantum signing for infrastructure sensor data. Enter your email — we send a 6-digit access code.</p>
       <div id="step1">
         <input id="demo-email" type="email" placeholder="you@company.com" style="width:100%;font-family:var(--sans);font-size:13px;padding:11px 12px;border:1px solid var(--line-2);border-radius:3px;background:var(--paper-2);color:var(--ink);margin-bottom:10px" required>
         <button class="btn" id="send-code" style="width:100%">Send access code</button>
@@ -190,7 +190,7 @@ GATE = shell(
     fetch("/api/demo/request",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({email:em})})
       .then(function(r){if(!r.ok)throw new Error("http "+r.status);return r.json();})
       .then(function(j){
-        document.getElementById("pending-note").textContent="Your request is with us for approval — this page checks automatically and your code will appear here the moment it's approved.";
+        document.getElementById("pending-note").textContent="James — our gatekeeper agent — is verifying your request. Your code appears here the moment he approves it. This page checks automatically.";
         pollTimer=setInterval(checkStatus,5000);
       })
       .catch(function(){fallbackCode();});
@@ -235,7 +235,7 @@ FLEET = shell(
         <div class="howto" id="howto" style="display:none">
           <span class="kicker">How to read this page</span>
           <ul>
-            <li>Each <b>dot</b> is one road sensor — its color is the latest verdict: <span class="ok">green ALLOW</span> · <span class="warn">amber CONFIRM</span> · <span class="err">red DENY</span>.</li>
+            <li>Each <b>dot</b> is one sensor — its color is the latest verdict: <span class="ok">green ALLOW</span> · <span class="warn">amber CONFIRM</span> · <span class="err">red DENY</span>.</li>
             <li>Click any dot to open that sensor's detail page.</li>
             <li>Click an activity row to see its full PQC attestation.</li>
             <li>Then try: ⚙️ switch the cryptographic profile, and 📜 verify the chain.</li>

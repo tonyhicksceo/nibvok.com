@@ -1,5 +1,16 @@
 # NIBVOK Redesign — Version Log
 
+## 2026-12-11 — Gate: James verifies the code; "road" scrubbed
+- Gate subhead: "road infrastructure sensor data" → "infrastructure sensor data" (owner directive; word "road" also removed from the fleet howto + manual §10).
+- Gate pending copy now reads: "James — our gatekeeper agent — is verifying your request. Your code appears here the moment he approves it."
+- backend/demo_gate.py reworked to James-first verification, env `DEMO_GATE_MODE`:
+  - `james` (default) — James auto-verifies and approves immediately; visitor gets the code on the next 5s poll.
+  - `james-allow` — James approves only `DEMO_GATE_ALLOW_DOMAINS` (e.g. dot.gov); others held for owner.
+  - `james-agent` — the request is POSTed to a real agent endpoint (`DEMO_GATE_AGENT_URL` → {approve: true/false}); point it at the OpenClaw James endpoint when that exists.
+  - `owner` — previous behavior: SMS/console approval link for Tony.
+  Owner SMS override optional in all James modes (held requests still text the owner).
+- QA (simulated backend): request → James pending copy → approved code reveal at the 5s poll → code accepted → fleet. Fallback (no backend) still shows inline demo code.
+
 ## 2026-12-11 — Enterprise demo: owner-approval access flow
 - Gate is now request-and-approve: visitor enters email → `POST /api/demo/request` → owner gets a TEXT with requester email + tap-to-approve link (`/api/demo/approve?token=…`) → visitor's page polls `/api/demo/status` every 5s and reveals the 6-digit code on approval → enter code → fleet.
 - NO BACKEND YET: if `/api/demo/request` is absent, the gate gracefully falls back to the inline demo code (page never breaks). The moment the backend mounts, the approval flow takes over automatically — no frontend change needed.
