@@ -107,7 +107,10 @@ def sidebar(active):
     items = [("fleet", "🛣️ Fleet Overview"), ("sensor", "📡 Sensor Detail"),
              ("chain", "📜 Audit Chain"), ("crypto", "⚙️ Cryptographic Profile"),
              ("compliance", "📋 Compliance Report")]
-    links = [("npi-demo-fleet.html" if k != "sensor" else "npi-demo-sensor.html", label, "on" if k == active else "")
+    page = {"fleet": "npi-demo-fleet.html", "sensor": "npi-demo-sensor.html",
+            "chain": "npi-demo-chain.html", "crypto": "npi-demo-crypto.html",
+            "compliance": "npi-demo-compliance.html"}
+    links = [(page[k], label, "on" if k == active else "")
              for k, label in items]
     rows = "\n".join(f'      <a class="{on}" href="{href}">{label}</a>' for href, label, on in links)
     return f'''  <aside class="side">
