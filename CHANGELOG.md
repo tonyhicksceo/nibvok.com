@@ -1,5 +1,11 @@
 # NIBVOK Redesign — Version Log
 
+## 2026-12-11 — Demo mobile redesign (owner: easier reading, full highway picture)
+- New ≤760px layout for all 6 demo pages: sidebar collapses to a top wordmark + horizontally scrollable nav strip (active = underline); content full-width; type sizes up (16px body, 14px popups/kv, larger filter inputs); tables scroll instead of squashing.
+- Fleet: the I-95 aerial goes **edge-to-edge full-bleed** on phones (0→viewport width, verified at 390×844) — the full highway picture with no card chrome.
+- How-to + marker-detail popups switch from overlay to **static blocks directly below the photo** on mobile (nothing covers the highway; still readable at 14px). Dot popups verified below photo + in viewport.
+- All 6 pages verified at 390×844: zero horizontal overflow.
+
 ## 2026-12-11 — Popup beside the road; Compliance page → official report
 - Map popups (howto + marker detail) moved from the photo's far-right corner to LEFT ~54% — directly beside the road corridor (was ~470px away from the roadway; now adjacent, ~6% of photo width). Responsive: `left:min(54%, calc(100% - 314px))` keeps it inside the photo at all sizes.
 - Compliance page rebuilt as an official conformance report: report header block (Report No. NIBVOK-PQC-2026-001 · Rev. B · prepared-by/date/standards/status INTERIM), §1 executive summary, §2 methodology, §3 Tier 1 algorithm table (algorithm/standard/category/ACVP result), §4 Tier 2 module validation table, §5 Tier 3 CNSA 2.0 table, §6 patent filings table with subjects, §7 independent verification (CLI command + report SHA-256 + ML-DSA seal + NIBVOK-CERTIFIED line), demonstration-document footer.

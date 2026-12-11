@@ -90,6 +90,37 @@ CSS = """
   .kv b{color:var(--muted);font-weight:400}
   .kv span{color:var(--ink)}
   @media(max-width:1000px){.grid2{grid-template-columns:1fr}.content{flex-direction:column;overflow:auto}}
+  @media(max-width:760px){
+    body{font-size:16px}
+    .wrap{flex-direction:column}
+    .side{width:100%;flex-direction:column;border-right:none;border-bottom:1px solid var(--line)}
+    .wordmark{padding:14px 16px 8px;border-bottom:none;font-size:17px}
+    .nav{display:flex;flex-wrap:nowrap;overflow-x:auto;padding:0 10px 10px;gap:2px;-webkit-overflow-scrolling:touch}
+    .nav a{white-space:nowrap;padding:8px 10px;flex:none}
+    .nav a.on{box-shadow:inset 0 -2px 0 var(--accent)}
+    .side-foot{display:none}
+    .top{padding:12px 14px}
+    .top h1{font-size:17px}
+    .top .sub{font-size:11.5px}
+    .stat-pills{gap:8px}
+    .pill{font-size:10.5px;padding:3px 8px}
+    .content{padding:10px;gap:14px}
+    .card{padding:14px 12px}
+    /* full-bleed highway photo: edge-to-edge on phones */
+    .content > div:first-child > .card:first-child{padding:0;border:none;border-radius:0;margin:0 -10px}
+    .content > div:first-child > .card:first-child h2{padding:12px 12px 8px;margin:0}
+    .content > div:first-child > .card:first-child img{border-radius:0;display:block}
+    .grid3{grid-template-columns:1fr}
+    /* popups become readable blocks BELOW the photo — full highway picture stays visible */
+    .howto{position:static;max-width:none;margin-top:12px;box-shadow:none;border-left:3px solid var(--accent)}
+    .howto ul{font-size:14px}
+    .feed-row{grid-template-columns:1fr auto;gap:6px}
+    .feed-row .sid{grid-column:1/-1}
+    .kv{font-size:15px}
+    .filter input,.filter select{font-size:13px;padding:9px 10px}
+    .mono-field{font-size:12.5px}
+    table{font-size:14px;display:block;overflow-x:auto}
+  }
 """
 
 JS_SHARED = """
