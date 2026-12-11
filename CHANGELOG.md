@@ -1,5 +1,17 @@
 # NIBVOK Redesign — Version Log
 
+## 2026-12-11 — NEW: NPI PQC demo console (6 pages, generate_npi_demo.py)
+- **Owner's mid-build directive: "same theme as nibvok.com" — the attached spec's dark/mono infrastructure theme was REPLACED by the site design system** (cream #FAF8F2 + faint hairline grid, ink, cobalt accent, serif prose + sans chrome, site verdict colors, dark terminal blocks only inside gateway traces). Structure and copy follow the NPI spec.
+- Built as a generator family: `generate_npi_demo.py` → 6 flat pages, routed under the served `/pages/` prefix (top-level /npi/ would 404 on live nginx):
+  - `npi-demo-gate.html` → `/pages/npi/demo/` — wordmark card, "Enter the demo", footer "Demo environment · No real data · All signatures are real ML-DSA"
+  - `npi-demo-fleet.html` → `…/fleet/` — I-95 header, 4 stat pills (1,208 ALLOW / 14 CONFIRM / 2 DENY / 1,247 PQC SIGNED), SVG corridor map (26 dots, green/amber/red), 10-row activity feed (click → live attestation panel: SHA-256 + ML-DSA sig + key fp + copy buttons + NIBVOK-CERTIFIED + FIPS 204), gateway trace, "Verify on Ledger" → chain
+  - `npi-demo-sensor.html` → `…/sensor/` — I95-NB-MKR-2047 · Mile 142.3, readings card, 4 sparklines, "Simulate reading" (fake telemetry through the PQC pipeline, appends ALLOW row), governance record (#14,892, prev/current hash links + sig + copy), trace drawer, verify-on-chain
+  - `npi-demo-chain.html` → `…/chain/` — 14,892-entry header, filter bar (sensor ID / verdict / date range), 80 generated blocks with expandable attestations, "Verify chain integrity" → 1.4s recompute → ✅ "Chain intact — no tampering detected"
+  - `npi-demo-crypto.html` → `…/crypto/` — 3 profile cards (Commercial ML-DSA-65 active / Federal CNSA 2.0 ML-DSA-87 switchable / Infrastructure LMS "coming soon"); switching runs a 2.4s loading state, persists ML-DSA-87 to sessionStorage, exact toast per spec; fleet pill + chain header + attestation labels reflect the active profile across pages (split-plane demo)
+  - `npi-demo-compliance.html` → `…/compliance/` — Tier 1 conformance ✅ (ML-DSA-65/87, SLH-DSA, ML-KEM, AES-256-GCM tested), Tier 2 module validation 🔄 (OpenSSL FIPS 3.5.9 #5586 37/37), Tier 3 CNSA 2.0 🔧, patent status 64/213,458 · 64/216,665 · 64/217,380
+- QA (DOM, real interactions): gate→fleet nav, reading click populates attestation+trace, chain filters (DENY→9 blocks), block expand, integrity verify, profile switch (state+toast+sessionStorage persistence on fleet/chain), sensor simulate button, compliance render. All passed.
+- build_routes MAP += the 6 routes.
+
 ## 2026-12-11 — Console: frozen composer, sign-up welcome banner, top icon bar
 - console-v4 (first-run): composer explicitly pinned (sticky bottom + top shadow) — the chat input is always visible while the stream scrolls.
 - NEW welcome banner (dark, dismissible ✕) at top of stream: "Welcome to NIBVOK… free Runtime tier" + sub-line encouraging sign-up ("Create your account to unlock multi-agent teams, 13 industry rulesets, compliance evidence packs, 90-day retention") with **Sign up free →** (→ gate) + **See plans** (→ pricing) buttons.

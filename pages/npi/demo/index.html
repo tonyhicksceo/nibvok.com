@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NIBVOK PQC Governance Demo — NPI Deployment</title>
+<style>
+  :root{--paper:#FAF8F2;--paper-2:#F2EEE4;--card:#FFFDF8;--ink:#191611;--muted:#6F695B;
+        --line:#E2DCCC;--line-2:#C9C0AA;--accent:#1F49D6;--accent-ink:#17328F;
+        --allow:#1D7A46;--confirm:#9C6A00;--block:#C03325;--gold:#B98A1C;
+        --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,"Times New Roman",serif;
+        --sans:"Helvetica Neue",Helvetica,"Segoe UI",Arial,system-ui,sans-serif}
+  *{margin:0;padding:0;box-sizing:border-box}
+  html,body{height:100%}
+  body{background:var(--paper);color:var(--ink);font-family:var(--serif);font-size:16px;line-height:1.6;
+       background-image:linear-gradient(rgba(201,192,170,.16) 1px,transparent 1px),linear-gradient(90deg,rgba(201,192,170,.16) 1px,transparent 1px);
+       background-size:36px 36px;-webkit-font-smoothing:antialiased}
+  a{color:inherit;text-decoration:none}
+  .wrap{display:flex;min-height:100dvh}
+  .side{width:240px;flex:none;border-right:1px solid var(--line);background:var(--paper-2);display:flex;flex-direction:column}
+  .wordmark{display:block;padding:18px 20px 14px;color:var(--ink);font-family:var(--sans);font-size:19px;font-weight:700;letter-spacing:.06em;border-bottom:1px solid var(--line)}
+  .wordmark span{color:var(--accent)}
+  .nav{padding:14px 10px;display:grid;gap:2px}
+  .nav a{display:flex;gap:10px;align-items:center;padding:9px 12px;border-radius:3px;font-family:var(--sans);font-size:13.5px;color:#575146}
+  .nav a:hover{color:var(--ink);background:var(--paper)}
+  .nav a.on{color:var(--accent-ink);background:var(--paper);box-shadow:inset 2px 0 0 var(--accent)}
+  .side-foot{margin-top:auto;padding:14px 20px;border-top:1px solid var(--line);font-family:var(--sans);font-size:10.5px;color:var(--muted)}
+  .main{flex:1;min-width:0;padding:0;display:flex;flex-direction:column}
+  .top{padding:16px 24px;border-bottom:1px solid var(--line);background:var(--paper)}
+  .top h1{font-size:20px;font-weight:600}
+  .top .sub{font-family:var(--sans);font-size:12px;color:var(--muted);margin-top:2px}
+  .content{flex:1;padding:20px 24px;display:flex;gap:18px;min-height:0}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:16px 18px}
+  .card h2{font-family:var(--sans);font-size:12px;font-weight:600;color:var(--muted);letter-spacing:.12em;text-transform:uppercase;margin-bottom:12px}
+  .pill{display:inline-block;padding:3px 10px;border-radius:3px;font-family:var(--sans);font-size:11px;font-weight:600;letter-spacing:.04em}
+  .p-allow{background:rgba(29,122,70,.08);color:var(--allow);border:1px solid var(--allow)}
+  .p-confirm{background:rgba(156,106,0,.08);color:var(--confirm);border:1px solid var(--confirm)}
+  .p-deny{background:rgba(192,51,37,.08);color:var(--block);border:1px solid var(--block)}
+  .p-blue{background:rgba(31,73,214,.07);color:var(--accent-ink);border:1px solid var(--accent)}
+  .stat-pills{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+  .btn{display:inline-block;font-family:var(--sans);font-size:13px;padding:9px 16px;border-radius:3px;border:1px solid var(--accent);background:var(--accent);color:#fff;cursor:pointer}
+  .btn:hover{background:var(--accent-ink);border-color:var(--accent-ink)}
+  .btn[disabled]{opacity:.45;cursor:not-allowed}
+  .btn-ghost{background:transparent;border-color:var(--line-2);color:var(--accent-ink)}
+  .btn-ghost:hover{background:#fff;border-color:var(--accent)}
+  .mono-field{display:flex;gap:8px;align-items:center;justify-content:space-between;padding:9px 12px;background:var(--paper-2);border:1px solid var(--line);border-radius:4px;margin-bottom:8px;font-family:var(--sans);font-size:11.5px;word-break:break-all}
+  .mono-field b{color:var(--muted);font-weight:600;flex:none;margin-right:6px}
+  .copy{flex:none;background:none;border:1px solid var(--line-2);color:var(--muted);font:inherit;font-size:10px;padding:3px 8px;border-radius:3px;cursor:pointer}
+  .copy:hover{color:var(--accent-ink);border-color:var(--accent)}
+  .feed{display:grid;gap:6px}
+  .feed-row{display:grid;grid-template-columns:86px 1fr auto auto;gap:12px;align-items:center;padding:8px 12px;background:var(--paper-2);border:1px solid var(--line);border-radius:4px;cursor:pointer;font-family:var(--sans);font-size:12px}
+  .feed-row:hover,.feed-row.sel{border-color:var(--accent)}
+  .feed-row .t{color:var(--muted)}
+  .feed-row .sid{color:var(--ink);font-weight:600}
+  .exp{background:none;border:none;color:var(--muted);cursor:pointer;font-size:13px}
+  .exp:hover{color:var(--accent-ink)}
+  details.trace{border:1px solid var(--line-2);border-radius:4px;background:var(--paper-2);margin-top:10px}
+  details.trace summary{cursor:pointer;padding:9px 12px;font-family:var(--sans);font-size:11px;color:var(--muted);list-style:none;display:flex;gap:8px}
+  details.trace summary::-webkit-details-marker{display:none}
+  details.trace[open] summary{border-bottom:1px solid var(--line)}
+  details.trace .body{padding:10px 12px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12px;line-height:1.9;color:#CFC8B8;background:#211E18;border-radius:0 0 4px 4px}
+  details.trace .k{color:#8FA3E8}
+  details.trace .v{color:#EDE9DC}
+  .grid2{display:grid;grid-template-columns:1fr 360px;gap:18px;min-height:0}
+  .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  .ok{color:var(--allow)} .warn{color:var(--confirm)} .err{color:var(--block)}
+  .toast{position:fixed;bottom:22px;right:22px;max-width:420px;background:var(--card);border:1px solid var(--allow);border-radius:6px;padding:14px 18px;font-family:var(--sans);font-size:12.5px;color:var(--ink);box-shadow:0 12px 32px -14px rgba(25,22,17,.4);display:none;z-index:99}
+  .note{color:var(--muted);font-size:13px}
+  .filter{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px}
+  .filter input,.filter select{font-family:var(--sans);font-size:12px;background:var(--card);border:1px solid var(--line-2);border-radius:3px;color:var(--ink);padding:7px 10px}
+  .chain{max-width:860px}
+  .block{border:1px solid var(--line);border-left:3px solid var(--line-2);background:var(--card);border-radius:4px;padding:12px 16px;margin-bottom:8px;cursor:pointer}
+  .block:hover{border-color:var(--accent)}
+  .block .row1{display:flex;gap:14px;align-items:center;flex-wrap:wrap;font-family:var(--sans);font-size:12px}
+  .block .num{color:var(--ink);font-weight:600}
+  .block .t{color:var(--muted)}
+  .block .hash{color:var(--muted)}
+  .block .detail{display:none;margin-top:10px;padding-top:10px;border-top:1px solid var(--line)}
+  .block.open .detail{display:grid;gap:6px}
+  .certline{display:flex;gap:8px;align-items:center;font-family:var(--sans);font-size:11.5px;color:var(--gold)}
+  .spark{width:100%;height:36px}
+  .kv{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;font-size:14.5px}
+  .kv b{color:var(--muted);font-weight:400}
+  .kv span{color:var(--ink)}
+  @media(max-width:1000px){.grid2{grid-template-columns:1fr}.content{flex-direction:column;overflow:auto}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="main">
+    <div class="top"></div>
+    <div class="content">  <div style="margin:auto;max-width:460px;text-align:center;padding:40px 20px">
+    <div style="font-size:26px;font-weight:700;color:#fff;letter-spacing:.1em;margin-bottom:26px">NIB<span style="color:var(--blue)">VOK</span></div>
+    <div class="card" style="text-align:left;padding:28px 30px">
+      <h2 style="font-size:15px;text-transform:none;letter-spacing:0;color:#fff;margin-bottom:10px">NIBVOK PQC Governance Demo — NPI Deployment</h2>
+      <p class="note" style="margin-bottom:20px;font-size:12px">A live demonstration of post-quantum signing for road infrastructure sensor data.</p>
+      <a class="btn" style="width:100%;text-align:center;display:block" href="fleet/index.html">Enter the demo</a>
+      <p class="note" style="margin-top:18px;text-align:center">Demo environment · No real data · All signatures are real ML-DSA</p>
+    </div>
+  </div></div>
+  </div>
+</div>
+<script>
+  function hex(n){var s="";var c="0123456789abcdef";for(var i=0;i<n;i++)s+=c[Math.floor(Math.random()*16)];return s;}
+  function alg(){try{return sessionStorage.getItem("npi_alg")||"ML-DSA-65";}catch(e){return "ML-DSA-65";}}
+  document.addEventListener("click",function(e){
+    var b=e.target.closest(".copy");if(!b)return;
+    var t=b.parentElement.querySelector("span").textContent;
+    if(navigator.clipboard){navigator.clipboard.writeText(t).then(function(){var o=b.textContent;b.textContent="COPIED";setTimeout(function(){b.textContent=o;},1200);});}
+  });
+</script>
+<script></script>
+</body>
+</html>

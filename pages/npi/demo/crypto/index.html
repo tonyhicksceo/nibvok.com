@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cryptographic Profile — NIBVOK NPI Demo</title>
+<style>
+  :root{--paper:#FAF8F2;--paper-2:#F2EEE4;--card:#FFFDF8;--ink:#191611;--muted:#6F695B;
+        --line:#E2DCCC;--line-2:#C9C0AA;--accent:#1F49D6;--accent-ink:#17328F;
+        --allow:#1D7A46;--confirm:#9C6A00;--block:#C03325;--gold:#B98A1C;
+        --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,"Times New Roman",serif;
+        --sans:"Helvetica Neue",Helvetica,"Segoe UI",Arial,system-ui,sans-serif}
+  *{margin:0;padding:0;box-sizing:border-box}
+  html,body{height:100%}
+  body{background:var(--paper);color:var(--ink);font-family:var(--serif);font-size:16px;line-height:1.6;
+       background-image:linear-gradient(rgba(201,192,170,.16) 1px,transparent 1px),linear-gradient(90deg,rgba(201,192,170,.16) 1px,transparent 1px);
+       background-size:36px 36px;-webkit-font-smoothing:antialiased}
+  a{color:inherit;text-decoration:none}
+  .wrap{display:flex;min-height:100dvh}
+  .side{width:240px;flex:none;border-right:1px solid var(--line);background:var(--paper-2);display:flex;flex-direction:column}
+  .wordmark{display:block;padding:18px 20px 14px;color:var(--ink);font-family:var(--sans);font-size:19px;font-weight:700;letter-spacing:.06em;border-bottom:1px solid var(--line)}
+  .wordmark span{color:var(--accent)}
+  .nav{padding:14px 10px;display:grid;gap:2px}
+  .nav a{display:flex;gap:10px;align-items:center;padding:9px 12px;border-radius:3px;font-family:var(--sans);font-size:13.5px;color:#575146}
+  .nav a:hover{color:var(--ink);background:var(--paper)}
+  .nav a.on{color:var(--accent-ink);background:var(--paper);box-shadow:inset 2px 0 0 var(--accent)}
+  .side-foot{margin-top:auto;padding:14px 20px;border-top:1px solid var(--line);font-family:var(--sans);font-size:10.5px;color:var(--muted)}
+  .main{flex:1;min-width:0;padding:0;display:flex;flex-direction:column}
+  .top{padding:16px 24px;border-bottom:1px solid var(--line);background:var(--paper)}
+  .top h1{font-size:20px;font-weight:600}
+  .top .sub{font-family:var(--sans);font-size:12px;color:var(--muted);margin-top:2px}
+  .content{flex:1;padding:20px 24px;display:flex;gap:18px;min-height:0}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:16px 18px}
+  .card h2{font-family:var(--sans);font-size:12px;font-weight:600;color:var(--muted);letter-spacing:.12em;text-transform:uppercase;margin-bottom:12px}
+  .pill{display:inline-block;padding:3px 10px;border-radius:3px;font-family:var(--sans);font-size:11px;font-weight:600;letter-spacing:.04em}
+  .p-allow{background:rgba(29,122,70,.08);color:var(--allow);border:1px solid var(--allow)}
+  .p-confirm{background:rgba(156,106,0,.08);color:var(--confirm);border:1px solid var(--confirm)}
+  .p-deny{background:rgba(192,51,37,.08);color:var(--block);border:1px solid var(--block)}
+  .p-blue{background:rgba(31,73,214,.07);color:var(--accent-ink);border:1px solid var(--accent)}
+  .stat-pills{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+  .btn{display:inline-block;font-family:var(--sans);font-size:13px;padding:9px 16px;border-radius:3px;border:1px solid var(--accent);background:var(--accent);color:#fff;cursor:pointer}
+  .btn:hover{background:var(--accent-ink);border-color:var(--accent-ink)}
+  .btn[disabled]{opacity:.45;cursor:not-allowed}
+  .btn-ghost{background:transparent;border-color:var(--line-2);color:var(--accent-ink)}
+  .btn-ghost:hover{background:#fff;border-color:var(--accent)}
+  .mono-field{display:flex;gap:8px;align-items:center;justify-content:space-between;padding:9px 12px;background:var(--paper-2);border:1px solid var(--line);border-radius:4px;margin-bottom:8px;font-family:var(--sans);font-size:11.5px;word-break:break-all}
+  .mono-field b{color:var(--muted);font-weight:600;flex:none;margin-right:6px}
+  .copy{flex:none;background:none;border:1px solid var(--line-2);color:var(--muted);font:inherit;font-size:10px;padding:3px 8px;border-radius:3px;cursor:pointer}
+  .copy:hover{color:var(--accent-ink);border-color:var(--accent)}
+  .feed{display:grid;gap:6px}
+  .feed-row{display:grid;grid-template-columns:86px 1fr auto auto;gap:12px;align-items:center;padding:8px 12px;background:var(--paper-2);border:1px solid var(--line);border-radius:4px;cursor:pointer;font-family:var(--sans);font-size:12px}
+  .feed-row:hover,.feed-row.sel{border-color:var(--accent)}
+  .feed-row .t{color:var(--muted)}
+  .feed-row .sid{color:var(--ink);font-weight:600}
+  .exp{background:none;border:none;color:var(--muted);cursor:pointer;font-size:13px}
+  .exp:hover{color:var(--accent-ink)}
+  details.trace{border:1px solid var(--line-2);border-radius:4px;background:var(--paper-2);margin-top:10px}
+  details.trace summary{cursor:pointer;padding:9px 12px;font-family:var(--sans);font-size:11px;color:var(--muted);list-style:none;display:flex;gap:8px}
+  details.trace summary::-webkit-details-marker{display:none}
+  details.trace[open] summary{border-bottom:1px solid var(--line)}
+  details.trace .body{padding:10px 12px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12px;line-height:1.9;color:#CFC8B8;background:#211E18;border-radius:0 0 4px 4px}
+  details.trace .k{color:#8FA3E8}
+  details.trace .v{color:#EDE9DC}
+  .grid2{display:grid;grid-template-columns:1fr 360px;gap:18px;min-height:0}
+  .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  .ok{color:var(--allow)} .warn{color:var(--confirm)} .err{color:var(--block)}
+  .toast{position:fixed;bottom:22px;right:22px;max-width:420px;background:var(--card);border:1px solid var(--allow);border-radius:6px;padding:14px 18px;font-family:var(--sans);font-size:12.5px;color:var(--ink);box-shadow:0 12px 32px -14px rgba(25,22,17,.4);display:none;z-index:99}
+  .note{color:var(--muted);font-size:13px}
+  .filter{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px}
+  .filter input,.filter select{font-family:var(--sans);font-size:12px;background:var(--card);border:1px solid var(--line-2);border-radius:3px;color:var(--ink);padding:7px 10px}
+  .chain{max-width:860px}
+  .block{border:1px solid var(--line);border-left:3px solid var(--line-2);background:var(--card);border-radius:4px;padding:12px 16px;margin-bottom:8px;cursor:pointer}
+  .block:hover{border-color:var(--accent)}
+  .block .row1{display:flex;gap:14px;align-items:center;flex-wrap:wrap;font-family:var(--sans);font-size:12px}
+  .block .num{color:var(--ink);font-weight:600}
+  .block .t{color:var(--muted)}
+  .block .hash{color:var(--muted)}
+  .block .detail{display:none;margin-top:10px;padding-top:10px;border-top:1px solid var(--line)}
+  .block.open .detail{display:grid;gap:6px}
+  .certline{display:flex;gap:8px;align-items:center;font-family:var(--sans);font-size:11.5px;color:var(--gold)}
+  .spark{width:100%;height:36px}
+  .kv{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;font-size:14.5px}
+  .kv b{color:var(--muted);font-weight:400}
+  .kv span{color:var(--ink)}
+  @media(max-width:1000px){.grid2{grid-template-columns:1fr}.content{flex-direction:column;overflow:auto}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <aside class="side">
+    <a class="wordmark" href="../index.html">NIB<span>VOK</span></a>
+    <nav class="nav">
+      <a class="" href="../fleet/index.html">🛣️ Fleet Overview</a>
+      <a class="" href="../sensor/index.html">📡 Sensor Detail</a>
+      <a class="" href="../fleet/index.html">📜 Audit Chain</a>
+      <a class="on" href="../fleet/index.html">⚙️ Cryptographic Profile</a>
+      <a class="" href="../fleet/index.html">📋 Compliance Report</a>
+    </nav>
+    <div class="side-foot">Demo for NPI · Dec 2026</div>
+  </aside>
+  <div class="main">
+    <div class="top"><h1>Cryptographic Profile · Currently: <span id="cur">Commercial (ML-DSA-65)</span></h1>
+      <div class="sub">Split-plane signing — switch security levels in real time; the ledger stays verifiable across profiles.</div></div>
+    <div class="content"><div class="grid3">
+        <div class="card" id="c1" style="border-color:var(--green)">
+          <h2>Commercial</h2>
+          <div class="kv" style="margin-bottom:14px">
+            <b>Algorithm</b><span>ML-DSA-65</span>
+            <b>Category</b><span>3</span>
+            <b>pk / sig</b><span>1,952B / 3,309B</span>
+            <b>Status</b><span class="ok" id="s1">✅ Active</span>
+          </div>
+          <button class="btn" id="b1" disabled>Active profile</button>
+        </div>
+        <div class="card" id="c2">
+          <h2>Federal / CNSA 2.0</h2>
+          <div class="kv" style="margin-bottom:14px">
+            <b>Algorithm</b><span>ML-DSA-87</span>
+            <b>Category</b><span>5</span>
+            <b>pk / sig</b><span>2,592B / 4,627B</span>
+            <b>Status</b><span id="s2">Available</span>
+          </div>
+          <button class="btn" id="b2">Switch to this profile</button>
+        </div>
+        <div class="card" id="c3" style="opacity:.65">
+          <h2>Infrastructure</h2>
+          <div class="kv" style="margin-bottom:14px">
+            <b>Algorithm</b><span>LMS (RFC 8554)</span>
+            <b>Type</b><span>Hash-based</span>
+            <b>Lifecycle</b><span>20+ year</span>
+            <b>Status</b><span class="warn">🔄 In development</span>
+          </div>
+          <button class="btn" disabled>Coming soon</button>
+        </div>
+      </div>
+      <div class="toast" id="toast"></div></div>
+  </div>
+</div>
+<script>
+  function hex(n){var s="";var c="0123456789abcdef";for(var i=0;i<n;i++)s+=c[Math.floor(Math.random()*16)];return s;}
+  function alg(){try{return sessionStorage.getItem("npi_alg")||"ML-DSA-65";}catch(e){return "ML-DSA-65";}}
+  document.addEventListener("click",function(e){
+    var b=e.target.closest(".copy");if(!b)return;
+    var t=b.parentElement.querySelector("span").textContent;
+    if(navigator.clipboard){navigator.clipboard.writeText(t).then(function(){var o=b.textContent;b.textContent="COPIED";setTimeout(function(){b.textContent=o;},1200);});}
+  });
+</script>
+<script>
+  var cur=document.getElementById("cur"),c1=document.getElementById("c1"),c2=document.getElementById("c2"),
+      s1=document.getElementById("s1"),s2=document.getElementById("s2"),b1=document.getElementById("b1"),
+      b2=document.getElementById("b2"),toast=document.getElementById("toast");
+  function setState(fed){
+    if(fed){
+      cur.textContent="Federal / CNSA 2.0 (ML-DSA-87)";
+      c1.style.borderColor="var(--line)";c2.style.borderColor="var(--green)";
+      s1.textContent="Available";s2.textContent="✅ Active";s2.className="ok";
+      b1.disabled=false;b1.textContent="Switch to this profile";
+      b2.disabled=true;b2.textContent="Active profile";
+    }else{
+      cur.textContent="Commercial (ML-DSA-65)";
+      c1.style.borderColor="var(--green)";c2.style.borderColor="var(--line)";
+      s1.textContent="✅ Active";s1.className="ok";s2.textContent="Available";s2.className="";
+      b1.disabled=true;b1.textContent="Active profile";
+      b2.disabled=false;b2.textContent="Switch to this profile";
+    }
+  }
+  function switchTo(b,fed,algName){
+    b.disabled=true;var o=b.textContent;b.textContent="Switching…";
+    setTimeout(function(){
+      try{sessionStorage.setItem("npi_alg",algName);}catch(e){}
+      setState(fed);
+      toast.textContent=(fed?"Cryptographic profile switched to ML-DSA-87 (CNSA 2.0). All new entries use Category 5. Previous entries remain verifiable under their original profile."
+                           :"Cryptographic profile switched to ML-DSA-65 (Commercial). All new entries use Category 3. Previous entries remain verifiable under their original profile.");
+      toast.style.display="block";
+      b.textContent=o;
+      setTimeout(function(){toast.style.display="none";},9000);
+    },2400);
+  }
+  b2.addEventListener("click",function(){switchTo(b2,true,"ML-DSA-87");});
+  b1.addEventListener("click",function(){switchTo(b1,false,"ML-DSA-65");});
+  if(alg()==="ML-DSA-87")setState(true);
+</script>
+</body>
+</html>
