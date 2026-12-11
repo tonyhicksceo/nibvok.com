@@ -1,5 +1,15 @@
 # NIBVOK Redesign — Version Log
 
+## 2026-12-11 — MANDATORY email verification at sign-in (owner security spec)
+- Owner spec: one email = one user; every sign-in email is verified by a code sent to it; verification mandatory.
+- Probed the real backend first: `POST /api/auth/login` (real credential check) · `POST /api/auth/signup` {email,password,accept_terms,accept_content_license} → auto-sends verification email; duplicate email → "already registered but not verified" (one-email-per-user IS enforced backend-side) · `POST /api/auth/resend` {email} → re-sends · `POST /api/auth/verify` {token} → verifies. All live.
+- GATE rebuilt as a verified-auth state machine:
+  - **Sign in**: verified account → token → dashboard. "Not verified" backend responses jump straight to verification (auto-resend). 401 → inline error + "Create one" toggle.
+  - **Create account** (toggle): email + password + both acceptance checkboxes (Terms, Content Ownership & License Disclosure — real signup requirements discovered from the API) → signup → verification step.
+  - **Verify step** (mandatory): "We sent a verification code to {email}" → code entry → POST verify → auto re-login → dashboard. Wrong code → inline error. Resend link. Post-verify login failure returns to step 1 with a clear message (edge tightened).
+  - No path to the dashboard without a verified login. Demo fallback preserved only for backend-unreachable.
+- QA'd with a mocked backend: 401 inline, unverified→verify transition, email echo, bad-code error, verified→token→dashboard, mode toggle, checkboxes.
+
 ## 2026-12-11 — Free-chat meter: new users chat free up to 3¢, then upsell
 - Owner spec: new user → console (upsell path) · returning paying user → personal dashboard (unchanged, real auth).
 - CONSOLE: composer now carries a live **free-usage meter** — bar + "free chat usage: $X.XXX of $0.030 — new accounts chat free up to 3¢". Each sent message costs $0.005 (counted via a `nb_msg_sent` custom event fired by the chat integration — fixed an ordering bug where the meter read the already-cleared textarea). At $0.030: composer + chips hide, **upsell panel** replaces them: "You've used your free 3¢ of governed chat." + sign-up pitch + **Sign up free →** (gate) + **See plans** (pricing). Usage persists in localStorage (`nb_chat_usage`) so refresh doesn't reset the upsell.
