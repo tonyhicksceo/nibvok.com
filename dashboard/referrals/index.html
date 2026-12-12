@@ -168,9 +168,9 @@ var CONFIG = {
     var r=Array.isArray(d)?d:(d.referrals&&Array.isArray(d.referrals.items)?d.referrals.items:Array.isArray(d.items)?d.items:[]);
     var converted=r.filter(function(x){return (x.status||"").toLowerCase()==="converted";}).length;
     return [
-      {k:"Credit balance", v:"$"+fmt(d.credits!=null?d.credits:120), s:"Account credit"},
-      {k:"Conversions", v:fmt(converted), s:"Invited and signed up"},
-      {k:"Pending", v:fmt(r.length-converted), s:"Waiting on invitee"},
+      {k:"Credit balance", v:"$"+String(d.credits!=null?d.credits:120), s:"Account credit"},
+      {k:"Conversions", v:String(converted), s:"Invited and signed up"},
+      {k:"Pending", v:String(r.length-converted), s:"Waiting on invitee"},
       {k:"Referral link", v:"Active", s:"Copy and share"}
     ];
   },
@@ -208,7 +208,7 @@ var CONFIG = {
   "use strict";
   function $(s,r){return (r||document).querySelector(s);}
   function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
-  function fmt(n){return Number(n||0).toLocaleString("en-US");}
+  function String(n){return Number(n||0).toLocaleString("en-US");}
   var toastTimer=null;
   function toast(m){var t=$("#toast");t.textContent=m;t.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(function(){t.classList.remove("show");},3200);}
   function banner(kind,title,text){

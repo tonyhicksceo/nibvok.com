@@ -179,8 +179,8 @@ var CONFIG = {
     var ks=Array.isArray(d)?d:(Array.isArray(d.keys)?d.keys:Array.isArray(d.items)?d.items:[]);
     var active=ks.filter(function(k){return (k.status||"Active").toLowerCase()!=="revoked";}).length;
     return [
-      {k:"Active keys", v:fmt(active), s:"Live and test"},
-      {k:"Total issued", v:fmt(ks.length), s:"Including revoked"},
+      {k:"Active keys", v:String(active), s:"Live and test"},
+      {k:"Total issued", v:String(ks.length), s:"Including revoked"},
       {k:"Scopes", v:"3", s:"Read, write, admin"},
       {k:"Last used", v:ks.length?(ks[0].last||"—"):"—", s:"Most recent key"}
     ];
@@ -212,7 +212,7 @@ var CONFIG = {
   "use strict";
   function $(s,r){return (r||document).querySelector(s);}
   function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
-  function fmt(n){return Number(n||0).toLocaleString("en-US");}
+  function String(n){return Number(n||0).toLocaleString("en-US");}
   var toastTimer=null;
   function toast(m){var t=$("#toast");t.textContent=m;t.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(function(){t.classList.remove("show");},3200);}
   function banner(kind,title,text){

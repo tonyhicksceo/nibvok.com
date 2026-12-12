@@ -168,8 +168,8 @@ var CONFIG = {
     var c=d.connectors||d.items||d||[];
     var ok=c.filter(function(x){return (x.status||"").toLowerCase()==="connected";}).length;
     return [
-      {k:"Connected", v:fmt(ok), s:"Passing tests"},
-      {k:"Needs attention", v:fmt(c.length-ok), s:"Disconnected or auth errors"},
+      {k:"Connected", v:String(ok), s:"Passing tests"},
+      {k:"Needs attention", v:String(c.length-ok), s:"Disconnected or auth errors"},
       {k:"Types", v:"6", s:"CRM, support, data, storage, comms, custom"},
       {k:"Last sync", v:c.length?(c[0].sync||"—"):"—", s:"Most recent connector"}
     ];
@@ -199,7 +199,7 @@ var CONFIG = {
   "use strict";
   function $(s,r){return (r||document).querySelector(s);}
   function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
-  function fmt(n){return Number(n||0).toLocaleString("en-US");}
+  function String(n){return Number(n||0).toLocaleString("en-US");}
   var toastTimer=null;
   function toast(m){var t=$("#toast");t.textContent=m;t.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(function(){t.classList.remove("show");},3200);}
   function banner(kind,title,text){
