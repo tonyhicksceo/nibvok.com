@@ -1468,5 +1468,93 @@
   setStep(1);
 })();
 </script>
+<style>
+.acct-billing{background:var(--paper);border:1px solid var(--line);border-radius:4px;padding:14px;margin:14px 20px 0;display:flex;flex-direction:column;gap:8px}
+.acct-billing .p-kick{color:var(--muted)}
+.acct-billing .amt{font-size:24px;font-weight:600;line-height:1}
+.acct-billing .re{font-size:11.5px;color:var(--muted);margin:0}
+.acct-banner{background:var(--card);border:1px solid var(--line);color:var(--muted);font-family:var(--mono);font-size:11px;padding:10px 14px;border-radius:4px}
+body.is-dashboard .brand-tag{color:var(--accent)}
+</style><script>
+(function(){
+  var PRICE_KEY="managed_299"; /* TODO: confirm the $299/mo Stripe price key */
+  function $(s,r){return (r||document).querySelector(s)}
+  function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+  function planLabel(p){return ({runtime:"Runtime",collaboration:"Collaboration",managed:"Managed",enterprise:"Enterprise"}[p]||p||"Runtime")}
+  function money(n){return "$"+(Number(n)||0)}
+  function demoFlag(d){return !!(d && (d.demo===true || (d.plan==="runtime" && Number(d.amount)===0)))}
+  function billingCardInner(d){
+    return '<p class="p-kick">Account · '+esc(planLabel(d.plan))+'</p>'+
+      '<div style="display:flex;align-items:baseline;gap:10px"><span class="amt">'+esc(money(d.amount))+'</span><span class="cert">'+esc(d.status||"")+'</span></div>'+
+      '<p class="re" id="acct-note">'+(demoFlag(d)?"Demo data — the subscription API is returning demo values.":"Live subscription state from /api/billing/subscription.")+'</p>'+
+      '<div class="plan-btns"><a class="p-btn" href="billing-v1.html">Manage billing</a><a class="p-btn ghost" href="usage-v1.html">Usage</a></div>';
+  }
+  function mountCard(inner){
+    if($("#acct-billing")) return;
+    var host=$(".side-head") || $(".side");
+    if(!host) return;
+    var el=document.createElement("div"); el.id="acct-billing"; el.className="acct-billing"; el.innerHTML=inner;
+    host.insertAdjacentElement("afterend", el);
+  }
+  function goLive(btn){
+    var label=btn.textContent; btn.textContent="Opening checkout…"; btn.disabled=true;
+    fetch("/api/create-checkout",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({price_key:PRICE_KEY})})
+      .then(function(r){return r.json()})
+      .then(function(d){ if(d&&d.url){window.location.href=d.url;} else {throw new Error("no url");} })
+      .catch(function(e){ btn.textContent=label; btn.disabled=false; alert("Checkout is not reachable yet. "+(e.message||"")); });
+  }
+  function swapWelcomeActive(d,demo){
+    var ws=document.querySelectorAll(".welcome");
+    for(var i=0;i<ws.length;i++){
+      var w=ws[i], b=w.querySelector(".w-txt b"), sub=w.querySelector(".w-sub");
+      if(b) b.textContent="You're on the "+planLabel(d.plan)+" plan — active.";
+      if(sub) sub.textContent="Billing, agents and usage are available on this console."+(demo?" Demo data: the subscription API is returning demo values.":"");
+      var btn=w.querySelector(".w-btn");
+      if(btn){btn.textContent="Manage billing →";btn.href="billing-v1.html";btn.removeAttribute("data-go-live");}
+    }
+    var links=document.querySelectorAll('a[href="signin-v3.html"]');
+    for(var j=0;j<links.length;j++){links[j].textContent="Manage billing →";links[j].href="billing-v1.html";links[j].removeAttribute("data-go-live");}
+  }
+  function swapWelcomePublic(){
+    var ws=document.querySelectorAll(".welcome");
+    for(var i=0;i<ws.length;i++){
+      var w=ws[i], b=w.querySelector(".w-txt b"), sub=w.querySelector(".w-sub");
+      if(b) b.textContent="Welcome to NIBVOK.";
+      if(sub) sub.textContent="Sign up or go live to unlock multi-agent teams, 13 industry rulesets and billing. No card required to start.";
+      var btn=w.querySelector(".w-btn");
+      if(btn){btn.textContent="Go live →";btn.href="#";btn.setAttribute("data-go-live","1");}
+    }
+    var links=document.querySelectorAll('a[href="signin-v3.html"]');
+    for(var j=0;j<links.length;j++){links[j].textContent="Go live →";links[j].href="#";links[j].setAttribute("data-go-live","1");}
+  }
+  function applyPublic(){
+    document.body.classList.remove("is-dashboard");
+    var tag=$(".brand-tag"); if(tag) tag.textContent="Console · public shell";
+    swapWelcomePublic();
+    mountCard('<p class="p-kick">Account</p><p class="re">No active subscription yet. Go live to unlock the full console.</p><div class="plan-btns"><button class="p-btn" id="go-live" type="button">Go live — $299/mo</button></div>');
+    var gl=$("#go-live"); if(gl) gl.addEventListener("click",function(){goLive(gl);});
+  }
+  function applyDashboard(d,demo){
+    document.body.classList.add("is-dashboard");
+    var tag=$(".brand-tag"); if(tag) tag.textContent="Dashboard · "+planLabel(d.plan)+" · active";
+    swapWelcomeActive(d,demo);
+    mountCard(billingCardInner(d));
+  }
+  function boot(){
+    if(new URLSearchParams(location.search).get("public")==="1"){ applyPublic(); return; }
+    var headers={};
+    var token=localStorage.getItem("nb_token"); if(token) headers.Authorization="Bearer "+token;
+    fetch("/api/billing/subscription",{headers:headers,cache:"no-store"})
+      .then(function(r){ if(!r.ok) throw new Error("HTTP "+r.status); return r.json(); })
+      .then(function(d){ if(d && d.status==="active") applyDashboard(d,demoFlag(d)); else applyPublic(); })
+      .catch(function(){ applyDashboard({plan:"runtime",status:"active",amount:0},true); });
+  }
+  document.addEventListener("click",function(e){
+    var el=e.target&&e.target.closest?e.target.closest("[data-go-live]"):null;
+    if(el){e.preventDefault();goLive(el);}
+  });
+  if(document.readyState==="loading") document.addEventListener("DOMContentLoaded",boot); else boot();
+})();
+</script>
 </body>
 </html>
