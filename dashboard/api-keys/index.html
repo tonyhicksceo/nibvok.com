@@ -188,7 +188,7 @@ var CONFIG = {
       {k:"Last used", v:ks.length?(ks[0].last||"—"):"—", s:"Most recent key"}
     ];
   },
-  items:function(d){return d.keys||d.items||d||[];},
+  items:function(d){return Array.isArray(d)?d:(Array.isArray(d.keys)?d.keys:Array.isArray(d.items)?d.items:[]);},
   columns:[
     {label:"Name", render:function(d){return "<b>"+esc(d.name)+"</b>";}},
     {label:"Key", render:function(d){return '<span class="tag mono">'+(d.prefix||"nibvok_live_…")+"</span>";}},
