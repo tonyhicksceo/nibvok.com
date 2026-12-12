@@ -373,6 +373,7 @@ homepage → signin-v1.html → console-v1.html; console brand/homepage links ba
 - Backend merged their doctrine + legal-hub + products pages into main (conflict on pricing/index.html resolved in favor of the 4-tier ladder)
 
 ## 2026-12-12 — Tools pages
-- Added API Keys, Referrals, Connectors and Plugins landing pages (catalog of 90 plugins, search/filter, connect modal, loading/error/empty states).
-- Replaced the placeholder Policies sidebar item with Plugins; API Keys, Referrals and Connectors now point at their pages.
-- build_routes.py MAP extended with the four new routes.
+- Plugins page replaces the placeholder Policies item: 98-plugin catalog across 10 categories, search + category filters, connect modal with test/connect, loading/error/empty states, demo banner.
+- API Keys, Referrals and Connectors pages built with list tables, demo data, create modals, and retry/error states.
+- Fixed page render bugs: CONFIG/helpers scope, Array.prototype.keys collision, missing create buttons, and missing form fields.
+- build_routes.py MAP extended; console sidebar links updated (Policies → Plugins).
