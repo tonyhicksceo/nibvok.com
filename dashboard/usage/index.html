@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Usage — NIBVOK</title>
+<style>
+:root{
+  --paper:#FAF8F2; --paper-2:#F2EEE4; --card:#FFFDF8; --ink:#191611; --muted:#6F695B;
+  --line:#E2DCCC; --line-2:#C9C0AA; --accent:#1F49D6; --accent-ink:#17328F;
+  --allow:#1D7A46; --block:#C03325; --confirm:#9C6A00; --gold:#B98A1C;
+  --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,"Times New Roman",serif;
+  --sans:"Helvetica Neue",Helvetica,"Segoe UI",Arial,system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.5}
+a{color:var(--accent-ink);text-decoration:none}
+a:hover{text-decoration:underline}
+h1,h2{font-family:var(--serif);font-weight:600;margin:0;line-height:1.15}
+.wrap{max-width:1080px;margin:0 auto;padding:0 22px}
+.topbar{border-bottom:1px solid var(--line);background:rgba(250,248,242,.94);position:sticky;top:0;z-index:30}
+.topbar .wrap{display:flex;align-items:center;gap:18px;height:62px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:15px;color:var(--ink);text-decoration:none}
+.brand:hover{text-decoration:none}
+.brand .mark{width:26px;height:26px;border-radius:50%;background:radial-gradient(circle at 32% 30%, #7EA6FF, #1F49D6 68%);display:inline-block;box-shadow:inset 0 0 0 1px rgba(255,255,255,.35)}
+.brand small{display:block;font-weight:500;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);line-height:1.1}
+.topnav{margin-left:auto;display:flex;align-items:center;gap:16px;font-size:13.5px}
+.topnav a{color:var(--muted)}
+.topnav a:hover{color:var(--ink);text-decoration:none}
+.topnav .sep{width:1px;height:18px;background:var(--line-2)}
+main{padding:34px 0 70px}
+h1{font-size:40px;letter-spacing:-.01em}
+.sub{color:var(--muted);font-size:16.5px;margin:8px 0 0;max-width:64ch}
+.statusline{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:16px 0 0}
+.pill{display:inline-flex;align-items:center;gap:7px;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;
+  padding:5px 10px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--muted)}
+.pill .dot{width:7px;height:7px;border-radius:50%;background:var(--muted)}
+.pill.active{color:#14512c;border-color:#b9d6bf;background:#eef6ef}
+.pill.active .dot{background:var(--allow)}
+.pill.demo{color:var(--accent-ink);border-color:#b9c8f2;background:#eef2fe}
+.pill.demo .dot{background:var(--accent)}
+section.card{background:var(--card);border:1px solid var(--line);border-radius:7px;padding:24px 24px 22px;margin-top:22px}
+.sec-kick{font-size:11.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin:0 0 6px}
+.sec-title{font-size:24px}
+.sec-note{color:var(--muted);font-size:14px;margin:6px 0 0;max-width:78ch}
+.sec-body{margin-top:18px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.stat{border:1px solid var(--line);border-radius:6px;padding:16px;background:#fffdfd}
+.stat .k{font-size:11.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:0}
+.stat .v{font-size:30px;font-weight:700;letter-spacing:-.02em;margin:6px 0 0}
+.stat .s{font-size:12.5px;color:var(--muted);margin:4px 0 0}
+.stat.good .v{color:var(--allow)}
+.stat.bad .v{color:var(--block)}
+.stat.warn .v{color:var(--confirm)}
+table.hist{width:100%;border-collapse:collapse;font-size:13.5px}
+table.hist th{text-align:left;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:700;
+  padding:0 10px 10px 0;border-bottom:1px solid var(--line-2)}
+table.hist td{padding:12px 10px 12px 0;border-bottom:1px solid var(--line);vertical-align:middle}
+table.hist tr:last-child td{border-bottom:0}
+table.hist td.r,table.hist th.r{text-align:right}
+.tag{font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;padding:3px 7px;border-radius:3px;border:1px solid var(--line);color:var(--muted);white-space:nowrap}
+.tag.ok{color:#14512c;border-color:#b9d6bf;background:#eef6ef}
+.tag.warn{color:#6b4b05;border-color:#e3d2a4;background:#fbf4e2}
+.tag.bad{color:#7c231b;border-color:#e3c0ba;background:#fbefeb}
+.bar{height:8px;border-radius:999px;background:var(--paper-2);overflow:hidden;min-width:90px}
+.bar > i{display:block;height:100%;background:var(--accent)}
+.bar.ok > i{background:var(--allow)}
+.bar.warn > i{background:var(--confirm)}
+.bar.bad > i{background:var(--block)}
+.limits{display:grid;gap:14px}
+.lim{display:grid;grid-template-columns:1fr auto;gap:4px 16px;align-items:center}
+.lim .nm{font-size:14.5px;font-weight:600}
+.lim .ct{font-size:13px;color:var(--muted)}
+.lim .bar{grid-column:1/-1;margin-top:6px}
+.lim .ok{color:#14512c;font-size:13px;font-weight:600}
+.feed{display:grid;gap:0}
+.feed-row{display:flex;gap:14px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line);font-size:14px}
+.feed-row:last-child{border-bottom:0}
+.feed-row .when{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12px;color:var(--muted);width:110px;flex:none}
+.feed-row .grow{flex:1;min-width:0}
+.empty{border:1px dashed var(--line-2);border-radius:6px;padding:26px 20px;text-align:center;color:var(--muted)}
+.empty h3{font-size:19px;margin:0 0 6px;color:var(--ink)}
+.empty p{margin:0 0 14px;font-size:14px}
+.demo-note{margin-top:14px;font-size:12.5px;color:#4c463a;background:#fbf4e2;border:1px solid #e3d2a4;border-radius:4px;padding:10px 12px}
+.banner{display:flex;gap:12px;align-items:flex-start;margin-top:18px;border:1px solid #e3c0ba;background:#fbefeb;color:#7c231b;border-radius:6px;padding:14px 16px;font-size:14px}
+.banner .grow{flex:1}
+.banner.info{border-color:#b9c8f2;background:#eef2fe;color:#17328f}
+button{font-family:var(--sans);font-size:14px;border-radius:3px;cursor:pointer;border:1px solid transparent;padding:11px 16px;font-weight:600}
+.btn-primary{background:var(--accent);color:#fff}
+.btn-primary:hover{background:var(--accent-ink);text-decoration:none}
+.btn-ghost{background:transparent;border-color:var(--line-2);color:var(--ink)}
+.btn-ghost:hover{border-color:var(--ink);text-decoration:none}
+.btn-sm{padding:7px 12px;font-size:13px}
+.linkbtn{background:none;border:0;color:var(--accent-ink);padding:4px 0;font-weight:600;cursor:pointer;text-decoration:underline;text-underline-offset:2px}
+.skel{background:linear-gradient(90deg,#efeade 25%,#f7f3ea 37%,#efeade 63%);background-size:400% 100%;animation:sh 1.4s ease-in-out infinite;border-radius:4px}
+@keyframes sh{0%{background-position:100% 0}100%{background-position:0 0}}
+.skel-row{height:44px;margin-bottom:12px}
+.toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,20px);background:#191611;color:#EDE9DC;font-size:13.5px;
+  padding:11px 16px;border-radius:5px;opacity:0;pointer-events:none;transition:.2s;z-index:60;max-width:90vw}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+footer{border-top:1px solid var(--line);padding:22px 0 40px;color:var(--muted);font-size:13px}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+@media(max-width:900px){
+  .stats{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:620px){
+  h1{font-size:32px}
+  .topbar .wrap{height:56px;gap:10px}
+  .brand small{display:none}
+  .topnav{gap:12px;font-size:13px}
+  .topnav a{min-height:44px;display:inline-flex;align-items:center;padding:0 4px}
+  .topnav a.keep-secondary{display:none}
+  section.card{padding:18px 16px}
+  .stats{grid-template-columns:1fr 1fr}
+  .stat .v{font-size:24px}
+  table.hist{font-size:12.5px}
+  table.hist th:nth-child(2),table.hist td:nth-child(2){display:none}
+  .banner{flex-direction:column;gap:10px}
+  .banner button{align-self:flex-start}
+  button{min-height:44px;padding:12px 16px}
+}
+</style>
+</head>
+<body>
+<div class="topbar">
+  <div class="wrap">
+    <a class="brand" href="../../console/index.html"><span class="mark"></span><span>NIBVOK<small>Governed AI agents</small></span></a>
+    <nav class="topnav">
+      <a href="../../console/index.html">← Console</a>
+      <span class="sep"></span>
+      <a href="../billing/index.html" class="keep-secondary">Billing</a>
+      <a href="../agents/index.html" class="keep-secondary">Manage agents</a>
+      <a href="../index.html">Sign out</a>
+    </nav>
+  </div>
+</div>
+
+<main class="wrap">
+  <h1>Usage</h1>
+  <p class="sub">Every governed call, confirmation, and denial — counted by agent and by plan. Last 30 days unless stated.</p>
+  <div class="statusline">
+    <span class="pill" id="status-pill"><span class="dot"></span>Loading…</span>
+    <span class="pill" id="status-plan">—</span>
+    <span class="pill" id="status-period">—</span>
+  </div>
+
+  <div id="banner-host"></div>
+
+  <section class="card">
+    <p class="sec-kick">Overview</p>
+    <h2 class="sec-title">What your agents did</h2>
+    <div class="sec-body" id="stats-body">
+      <div class="skel skel-row"></div><div class="skel skel-row"></div>
+    </div>
+  </section>
+
+  <section class="card">
+    <p class="sec-kick">By agent</p>
+    <h2 class="sec-title">Usage per agent</h2>
+    <p class="sec-note">Runs, verdicts, and last activity for each agent on the account.</p>
+    <div class="sec-body" id="agents-body">
+      <div class="skel skel-row"></div><div class="skel skel-row"></div><div class="skel skel-row"></div>
+    </div>
+  </section>
+
+  <section class="card">
+    <p class="sec-kick">Plan limits</p>
+    <h2 class="sec-title">Quotas</h2>
+    <p class="sec-note">Usage against your plan's limits. When a quota is reached, new governed calls are held for review rather than blocked silently.</p>
+    <div class="sec-body" id="limits-body">
+      <div class="skel skel-row"></div><div class="skel skel-row"></div>
+    </div>
+  </section>
+
+  <section class="card">
+    <p class="sec-kick">Recent activity</p>
+    <h2 class="sec-title">Latest events</h2>
+    <div class="sec-body" id="feed-body">
+      <div class="skel skel-row"></div><div class="skel skel-row"></div>
+    </div>
+  </section>
+
+  <div style="margin-top:22px;display:flex;gap:10px;flex-wrap:wrap">
+    <button type="button" class="btn-ghost" id="refresh">Refresh usage</button>
+    <button type="button" class="btn-ghost" id="export">Export CSV (demo)</button>
+    <button type="button" class="linkbtn" id="billing">Billing &amp; plans</button>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>NIBVOK · Usage is derived from governed gateway logs.</span>
+    <span><a href="pages/terms/index.html">Terms</a> · <a href="pages/privacy/index.html">Privacy</a></span>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+(function(){
+  "use strict";
+  var $=function(s,r){return (r||document).querySelector(s);};
+  var el={banner:$("#banner-host"),stats:$("#stats-body"),agents:$("#agents-body"),limits:$("#limits-body"),feed:$("#feed-body"),
+    pill:$("#status-pill"),plan:$("#status-plan"),period:$("#status-period"),toast:$("#toast")};
+  var toastTimer=null;
+  function toast(m){el.toast.textContent=m;el.toast.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(function(){el.toast.classList.remove("show");},3200);}
+  function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
+  function fmt(n){return Number(n||0).toLocaleString("en-US");}
+  function pct(a,b){ if(!b) return 0; return Math.min(100, Math.round(a/b*100)); }
+
+  var DEMO=false;
+  function get(path){
+    return fetch(path,{headers:{Accept:"application/json"},cache:"no-store"}).then(function(r){
+      if(r.status===401||r.status===404||r.status===405) throw new Error("no-backend");
+      if(!r.ok) throw new Error("http "+r.status);
+      return r.json();
+    });
+  }
+
+  var DEMO_DATA={
+    summary:{runs:1284,allows:1102,confirms:118,denies:64,calls:3940,agents:5,period:"Last 30 days"},
+    by_agent:[
+      {name:"Lex",emoji:"⚖️",role:"Legal & Contracts",runs:412,allow:356,confirm:41,deny:15,last:"2h ago"},
+      {name:"Tally",emoji:"💰",role:"Books & Audit",runs:318,allow:281,confirm:27,deny:10,last:"1h ago"},
+      {name:"Ryder",emoji:"🚚",role:"Dispatch & Fleet",runs:246,allow:214,confirm:22,deny:10,last:"5m ago"},
+      {name:"Crystal",emoji:"📊",role:"Analytics & Reports",runs:187,allow:168,confirm:14,deny:5,last:"3h ago"},
+      {name:"James",emoji:"📥",role:"Executive Assistant",runs:121,allow:83,confirm:14,deny:24,last:"Yesterday"}
+    ],
+    limits:[
+      {label:"Active agents",used:5,max:null,text:"Unlimited on Collaboration"},
+      {label:"Runs / 30 days",used:1284,max:5000,text:"372 remaining"},
+      {label:"Confirmations / 30 days",used:118,max:400,text:"282 remaining"}
+    ],
+    feed:[
+      {when:"2 min ago",agent:"Ryder",action:"Release route manifest",verdict:"Allow"},
+      {when:"12 min ago",agent:"Tally",action:"Reconcile vendor invoices",verdict:"Confirm"},
+      {when:"1 h ago",agent:"Lex",action:"Review contract clause",verdict:"Allow"},
+      {when:"3 h ago",agent:"James",action:"Schedule standup",verdict:"Deny"},
+      {when:"Yesterday",agent:"Crystal",action:"Build Q4 report",verdict:"Allow"}
+    ]
+  };
+
+  function banner(kind,title,text){
+    var b=document.createElement("div");
+    b.className="banner "+(kind||"");
+    b.innerHTML='<div class="grow"><b>'+esc(title)+'</b><br>'+text+'</div><button type="button" class="btn-ghost btn-sm" data-retry>Retry</button>';
+    b.querySelector("[data-retry]").addEventListener("click",load);
+    el.banner.innerHTML="";el.banner.appendChild(b);
+  }
+  function clearBanner(){el.banner.innerHTML="";}
+
+  function renderLoading(){
+    el.stats.innerHTML='<div class="skel skel-row"></div><div class="skel skel-row"></div>';
+    el.agents.innerHTML='<div class="skel skel-row"></div><div class="skel skel-row"></div><div class="skel skel-row"></div>';
+    el.limits.innerHTML='<div class="skel skel-row"></div><div class="skel skel-row"></div>';
+    el.feed.innerHTML='<div class="skel skel-row"></div><div class="skel skel-row"></div>';
+    el.pill.className="pill";el.pill.innerHTML='<span class="dot"></span>Loading…';
+    el.plan.textContent="—";el.period.textContent="—";
+  }
+
+  function renderError(){
+    el.stats.innerHTML='<div class="empty"><h3>Usage unavailable</h3><p>We couldn\'t load usage metrics.</p><button type="button" class="btn-primary" data-retry>Try again</button></div>';
+    el.agents.innerHTML='<div class="empty"><h3>No agent data</h3></div>';
+    el.limits.innerHTML='<div class="empty"><h3>No quota data</h3></div>';
+    el.feed.innerHTML='<div class="empty"><h3>No events</h3></div>';
+    el.pill.className="pill";el.pill.innerHTML='<span class="dot"></span>Error';
+    el.plan.textContent="—";el.period.textContent="—";
+  }
+
+  function render(){
+    clearBanner();
+    var d=state.data; if(!d) return;
+    var s=d.summary||{}, by=d.by_agent||[], lims=d.limits||[], feed=d.feed||[];
+
+    el.pill.className="pill"+(DEMO?" demo":"");
+    el.pill.innerHTML='<span class="dot"></span>'+(DEMO?"DEMO DATA":"LIVE");
+    el.plan.textContent=d.plan?("Plan: "+d.plan):"Plan: —";
+    el.period.textContent=s.period||"Last 30 days";
+
+    var allowRate = s.runs ? Math.round((s.allows/s.runs)*100) : 0;
+    el.stats.innerHTML =
+      '<div class="stat"><p class="k">Agent runs</p><p class="v">'+fmt(s.runs)+'</p><p class="s">Governed executions</p></div>'+
+      '<div class=' + '"stat good"><p class="k">Allow</p><p class="v">'+fmt(s.allows)+'</p><p class="s">'+allowRate+'% of runs</p></div>'+
+      '<div class="stat warn"><p class="k">Confirm</p><p class="v">'+fmt(s.confirms)+'</p><p class="s">Routed to a lane</p></div>'+
+      '<div class="stat bad"><p class="k">Deny</p><p class="v">'+fmt(s.denies)+'</p><p class="s">Auto-DENY or blocked</p></div>';
+
+    if(!by.length){
+      el.agents.innerHTML='<div class="empty"><h3>No usage yet</h3><p>Runs and verdicts appear here once an agent executes a governed task.</p></div>';
+    } else {
+      el.agents.innerHTML='<table class="hist"><thead><tr>'+
+        '<th>Agent</th><th>Runs</th><th class="r">Allow</th><th class="r">Confirm</th><th class="r">Deny</th><th>Last active</th>'+
+      '</tr></thead><tbody>'+by.map(function(a){
+        var runs=a.runs||0;
+        return '<tr>'+
+          '<td><b>'+(a.emoji?a.emoji+" ":"")+esc(a.name)+'</b><br><span style="font-size:12px;color:var(--muted)">'+esc(a.role||"")+'</span></td>'+
+          '<td>'+fmt(runs)+'</td>'+
+          '<td class="r"><span class="tag ok">'+fmt(a.allow||0)+'</span></td>'+
+          '<td class="r"><span class="tag warn">'+fmt(a.confirm||0)+'</span></td>'+
+          '<td class="r"><span class="tag bad">'+fmt(a.deny||0)+'</span></td>'+
+          '<td>'+esc(a.last||"—")+'</td>'+
+        '</tr>';
+      }).join("")+'</tbody></table>';
+    }
+
+    if(!lims.length){
+      el.limits.innerHTML='<div class="empty"><h3>No quotas</h3></div>';
+    } else {
+      el.limits.innerHTML='<div class="limits">'+lims.map(function(l){
+        var hasMax = l.max && l.max>0;
+        var p = hasMax ? pct(l.used||0,l.max) : 0;
+        var cls = p>=100?"bad":(p>=80?"warn":"ok");
+        return '<div class="lim">'+
+          '<span class="nm">'+esc(l.label)+'</span>'+
+          '<span class="ct">'+(hasMax?fmt(l.used||0)+" / "+fmt(l.max):esc(l.text||""))+'</span>'+
+          (hasMax?'<div class="bar '+cls+'"><i style="width:'+p+'%"></i></div>':'')+
+          (hasMax?'<span class="'+(p>=100?"bad":(p>=80?"warn":"ok"))+'">'+(p>=100?"Limit reached":(100-p)+" remaining")+'</span>':'')+
+        '</div>';
+      }).join("")+'</div>';
+    }
+
+    if(!feed.length){
+      el.feed.innerHTML='<div class="empty"><h3>No events yet</h3></div>';
+    } else {
+      el.feed.innerHTML='<div class="feed">'+feed.map(function(f){
+        var v=f.verdict||"—";
+        var cls = v.toLowerCase()==="allow"?"ok":(v.toLowerCase()==="deny"?"bad":"warn");
+        return '<div class="feed-row">'+
+          '<span class="when">'+esc(f.when)+'</span>'+
+          '<span class="grow"><b>'+esc(f.agent||"—")+'</b> · '+esc(f.action||"")+'</span>'+
+          '<span class="tag '+cls+'">'+esc(v)+'</span>'+
+        '</div>';
+      }).join("")+'</div>';
+    }
+  }
+
+  var state={data:null,status:"loading"};
+  function load(){
+    state.status="loading";state.data=null;renderLoading();
+    get("/api/usage").then(function(j){
+      state.data={summary:j.summary||j,by_agent:j.by_agent||j.agents||[],limits:j.limits||j.quotas||[],feed:j.feed||j.events||[]};
+      state.status="ok";render();
+    }).catch(function(err){
+      if(err.message==="no-backend"){
+        DEMO=true;
+        state.data=DEMO_DATA;
+        try{ state.data.plan="Collaboration"; }catch(e){}
+        state.status="ok";render();
+        banner("info","Demo data","The usage service isn't reachable from this browser, so this page shows sample numbers. When the API is mounted, the same endpoint returns live records.");
+      } else {
+        state.status="error";renderError();
+        banner("warn","Couldn't load usage","We couldn't reach the usage service ("+esc(err&&err.message||"network error")+"). Your account is unaffected — try again below.");
+      }
+    });
+  }
+
+  $("#refresh").addEventListener("click",load);
+  $("#export").addEventListener("click",function(){ toast("CSV export would download here (demo)"); });
+  $("#billing").addEventListener("click",function(){ window.location.href="../billing/index.html"; });
+
+  load();
+})();
+</script>
+</body>
+</html>
