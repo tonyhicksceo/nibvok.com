@@ -489,9 +489,16 @@
     const open=sd.classList.toggle("open");
     st.textContent=open?"✕ Close":"☰ Roster";
   });
-  document.querySelectorAll(".side .side-link, .side .collective a").forEach(a=>a.addEventListener("click",()=>{
-    sd.classList.remove("open");st.textContent="☰ Roster";
-  }));
+  document.querySelectorAll(".side .side-link, .side .collective a").forEach(a=>{
+    a.addEventListener("click",function(e){
+      var href=a.getAttribute("href");
+      if(href && href!="#" && href.indexOf("javascript:")!==0){
+        e.preventDefault();
+        window.location.href = new URL(href, document.baseURI).href;
+      }
+      sd.classList.remove("open");st.textContent="☰ Roster";
+    });
+  });
 </script>
 <script>
 (function(){
