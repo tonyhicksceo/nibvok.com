@@ -371,3 +371,8 @@ homepage → signin-v1.html → console-v1.html; console brand/homepage links ba
 - Nav fully flattened: zero dropdowns site-wide (5 plain links); Resources -> /faq/, Security Governance -> /pages/security/
 - Footer: Products / GitHub (real repo) / doctrine / Legal hub links adopted
 - Backend merged their doctrine + legal-hub + products pages into main (conflict on pricing/index.html resolved in favor of the 4-tier ladder)
+
+## 2026-12-12 — Tools pages
+- Added API Keys, Referrals, Connectors and Plugins landing pages (catalog of 90 plugins, search/filter, connect modal, loading/error/empty states).
+- Replaced the placeholder Policies sidebar item with Plugins; API Keys, Referrals and Connectors now point at their pages.
+- build_routes.py MAP extended with the four new routes.

@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Connectors — NIBVOK</title>
+<style>
+:root{--paper:#FAF8F2;--paper-2:#F2EEE4;--card:#FFFDF8;--ink:#191611;--muted:#6F695B;--line:#E2DCCC;--line-2:#C9C0AA;--accent:#1F49D6;--accent-ink:#17328F;--allow:#1D7A46;--block:#C03325;--confirm:#9C6A00;--serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,"Times New Roman",serif;--sans:"Helvetica Neue",Helvetica,"Segoe UI",Arial,system-ui,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.5}
+a{color:var(--accent-ink);text-decoration:none} a:hover{text-decoration:underline}
+h1,h2{font-family:var(--serif);font-weight:600;margin:0;line-height:1.15}
+.wrap{max-width:1080px;margin:0 auto;padding:0 22px}
+.topbar{border-bottom:1px solid var(--line);background:rgba(250,248,242,.94);position:sticky;top:0;z-index:30}
+.topbar .wrap{display:flex;align-items:center;gap:18px;height:62px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:15px;color:var(--ink);text-decoration:none}
+.brand .mark{width:26px;height:26px;border-radius:50%;background:radial-gradient(circle at 32% 30%,#7EA6FF,#1F49D6 68%);display:inline-block}
+.brand small{display:block;font-weight:500;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);line-height:1.1}
+.topnav{margin-left:auto;display:flex;align-items:center;gap:14px;font-size:13px}
+.topnav a{color:var(--muted)} .topnav a:hover{color:var(--ink);text-decoration:none}
+.topnav .sep{width:1px;height:18px;background:var(--line-2)}
+main{padding:34px 0 70px}
+h1{font-size:40px;letter-spacing:-.01em}
+.sub{color:var(--muted);font-size:16.5px;margin:8px 0 0;max-width:68ch}
+.statusline{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:16px 0 0}
+.pill{display:inline-flex;align-items:center;gap:7px;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:5px 10px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--muted)}
+.pill .dot{width:7px;height:7px;border-radius:50%;background:var(--muted)}
+.pill.demo{color:var(--accent-ink);border-color:#b9c8f2;background:#eef2fe} .pill.demo .dot{background:var(--accent)}
+section.card{background:var(--card);border:1px solid var(--line);border-radius:7px;padding:24px 24px 22px;margin-top:22px}
+.sec-kick{font-size:11.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin:0 0 6px}
+.sec-title{font-size:24px}
+.sec-note{color:var(--muted);font-size:14px;margin:6px 0 0;max-width:82ch}
+.sec-body{margin-top:18px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.stat{border:1px solid var(--line);border-radius:6px;padding:16px;background:#fffdfd}
+.stat .k{font-size:11.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:0}
+.stat .v{font-size:30px;font-weight:700;letter-spacing:-.02em;margin:6px 0 0}
+.stat .s{font-size:12.5px;color:var(--muted);margin:4px 0 0}
+table.hist{width:100%;border-collapse:collapse;font-size:13.5px}
+table.hist th{text-align:left;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:700;padding:0 10px 10px 0;border-bottom:1px solid var(--line-2)}
+table.hist td{padding:12px 10px 12px 0;border-bottom:1px solid var(--line);vertical-align:middle}
+table.hist tr:last-child td{border-bottom:0}
+table.hist td.r,table.hist th.r{text-align:right}
+.tag{font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;padding:3px 7px;border-radius:3px;border:1px solid var(--line);color:var(--muted);white-space:nowrap}
+.tag.ok{color:#14512c;border-color:#b9d6bf;background:#eef6ef}
+.tag.warn{color:#6b4b05;border-color:#e3d2a4;background:#fbf4e2}
+.tag.bad{color:#7c231b;border-color:#e3c0ba;background:#fbefeb}
+.tag.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12px}
+.row-actions{display:flex;gap:8px;flex-wrap:wrap}
+button{font-family:var(--sans);font-size:14px;border-radius:3px;cursor:pointer;border:1px solid transparent;padding:11px 16px;font-weight:600}
+.btn-primary{background:var(--accent);color:#fff} .btn-primary:hover{background:var(--accent-ink);text-decoration:none}
+.btn-ghost{background:transparent;border-color:var(--line-2);color:var(--ink)} .btn-ghost:hover{border-color:var(--ink);text-decoration:none}
+.btn-danger{background:transparent;border-color:#d9a8a1;color:var(--block)} .btn-danger:hover{background:#fbefeb}
+.btn-sm{padding:7px 12px;font-size:13px}
+.linkbtn{background:none;border:0;color:var(--accent-ink);padding:4px 0;font-weight:600;cursor:pointer;text-decoration:underline;text-underline-offset:2px}
+.field{margin-bottom:14px}
+.field label{display:block;font-size:13px;font-weight:600;margin:0 0 6px}
+.field input,.field select{width:100%;border:1px solid var(--line-2);border-radius:4px;background:var(--card);padding:11px 14px;font-size:15px;font-family:var(--sans);color:var(--ink)}
+.field .hint{font-size:12.5px;color:var(--muted);margin:6px 0 0}
+.switch-row{display:flex;align-items:center;gap:12px;border:1px solid var(--line);border-radius:4px;padding:11px 14px;background:var(--card);margin-bottom:8px}
+.switch-row input{position:absolute;opacity:0;pointer-events:none}
+.switch-row .sw{margin-left:auto;width:40px;height:22px;border-radius:999px;background:var(--line-2);position:relative;flex:none}
+.switch-row .sw::after{content:"";position:absolute;top:3px;left:3px;width:16px;height:16px;border-radius:50%;background:#fff;transition:left .15s}
+.switch-row input:checked + .sw{background:var(--accent)}
+.switch-row input:checked + .sw::after{left:21px}
+.empty{border:1px dashed var(--line-2);border-radius:6px;padding:26px 20px;text-align:center;color:var(--muted)}
+.empty h3{font-size:19px;margin:0 0 6px;color:var(--ink)} .empty p{margin:0 0 14px;font-size:14px}
+.demo-note{margin-top:14px;font-size:12.5px;color:#4c463a;background:#fbf4e2;border:1px solid #e3d2a4;border-radius:4px;padding:10px 12px}
+.banner{display:flex;gap:12px;align-items:flex-start;margin-top:18px;border:1px solid #e3c0ba;background:#fbefeb;color:#7c231b;border-radius:6px;padding:14px 16px;font-size:14px}
+.banner .grow{flex:1} .banner.info{border-color:#b9c8f2;background:#eef2fe;color:#17328f}
+.skel{background:linear-gradient(90deg,#efeade 25%,#f7f3ea 37%,#efeade 63%);background-size:400% 100%;animation:sh 1.4s ease-in-out infinite;border-radius:4px}
+@keyframes sh{0%{background-position:100% 0}100%{background-position:0 0}}
+.skel-row{height:44px;margin-bottom:12px}
+.modal{position:fixed;inset:0;background:rgba(25,22,17,.45);display:none;align-items:flex-start;justify-content:center;z-index:80;padding:40px 18px;overflow:auto}
+.modal.open{display:flex}
+.modal-card{background:var(--card);border:1px solid var(--line);border-radius:7px;max-width:520px;width:100%;padding:22px}
+.modal-card h3{font-size:22px;margin:0 0 6px}
+.modal-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,20px);background:#191611;color:#EDE9DC;font-size:13.5px;padding:11px 16px;border-radius:5px;opacity:0;pointer-events:none;transition:.2s;z-index:90;max-width:90vw}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+footer{border-top:1px solid var(--line);padding:22px 0 40px;color:var(--muted);font-size:13px}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+@media(max-width:900px){.stats{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:620px){
+ h1{font-size:32px}
+ .topbar .wrap{height:56px;gap:10px}
+ .brand small{display:none}
+ .topnav{gap:12px;font-size:13px}
+ .topnav a{min-height:44px;display:inline-flex;align-items:center;padding:0 4px}
+ .topnav a.keep-secondary{display:none}
+ section.card{padding:18px 16px}
+ .stats{grid-template-columns:1fr 1fr}
+ .stat .v{font-size:24px}
+ table.hist{font-size:12.5px}
+ table.hist th:nth-child(2),table.hist td:nth-child(2){display:none}
+ .banner{flex-direction:column;gap:10px} .banner button{align-self:flex-start}
+ button{min-height:44px;padding:12px 16px}
+ .modal{padding:14px 10px} .modal-card{padding:18px}
+}
+</style>
+</head>
+<body>
+<div class="topbar">
+  <div class="wrap">
+    <a class="brand" href="../../console/index.html"><span class="mark"></span><span>NIBVOK<small>Governed AI agents</small></span></a>
+    <nav class="topnav">
+      <a href="../../console/index.html">← Console</a>
+      <span class="sep"></span>
+      <a href="../usage/index.html" class="keep-secondary">Usage</a>
+      <a href="../billing/index.html" class="keep-secondary">Billing</a>
+      <a href="../agents/index.html" class="keep-secondary">Manage agents</a>
+      <a href="../index.html">Sign out</a>
+    </nav>
+  </div>
+</div>
+<main class="wrap">
+  <h1>Connectors</h1>
+  <p class="sub">Connect the external systems your agents read from and write to. Test each connector before turning it on.</p>
+  <div class="statusline">
+    <span class="pill" id="status-pill"><span class="dot"></span>Loading…</span>
+    <span class="pill" id="status-note">—</span>
+  </div>
+  <div id="banner-host"></div>
+
+  
+<section class="card">
+  <p class="sec-kick">Overview</p>
+  <h2 class="sec-title">Connector inventory</h2>
+  <div class="sec-body" data-skel data-stats></div>
+</section>
+<section class="card">
+  <p class="sec-kick">Connectors</p>
+  <h2 class="sec-title">Connected systems</h2>
+  <p class="sec-note">Connectors are the external systems your agents read from and write to. Test before you rely on them.</p>
+  <div class="sec-body" data-skel data-rows></div>
+</section>
+
+
+  <div style="margin-top:22px;display:flex;gap:10px;flex-wrap:wrap">
+    <button type="button" class="btn-ghost" id="refresh">Refresh</button>
+    %%ACTIONS%
+  </div>
+</main>
+<footer>
+  <div class="wrap">
+    <span>NIBVOK · Live data when the API is mounted; otherwise clearly labelled demo data.</span>
+    <span><a href="pages/terms/index.html">Terms</a> · <a href="pages/privacy/index.html">Privacy</a></span>
+  </div>
+</footer>
+<div class="toast" id="toast" role="status"></div>
+<div class="modal" id="modal" aria-hidden="true">
+  <div class="modal-card" role="dialog" aria-modal="true">
+    <h3 id="modal-title">Create</h3>
+    <div id="modal-fields"></div>
+    <div class="modal-actions">
+      <button type="button" class="btn-primary" id="modal-save">Save</button>
+      <button type="button" class="btn-ghost" id="modal-cancel">Cancel</button>
+    </div>
+  </div>
+</div>
+<script>
+var CONFIG = var CONFIG = {
+  endpoint:"/api/connectors",
+  createUrl:"/api/connectors",
+  newTitle:"Connect a connector",
+  newSub:"Add an external system. Test the connection before turning it on for agents.",
+  stats:function(d){
+    var c=d.connectors||d.items||d||[];
+    var ok=c.filter(function(x){return (x.status||"").toLowerCase()==="connected";}).length;
+    return [
+      {k:"Connected", v:fmt(ok), s:"Passing tests"},
+      {k:"Needs attention", v:fmt(c.length-ok), s:"Disconnected or auth errors"},
+      {k:"Types", v:"6", s:"CRM, support, data, storage, comms, custom"},
+      {k:"Last sync", v:c.length?(c[0].sync||"—"):"—", s:"Most recent connector"}
+    ];
+  },
+  items:function(d){return d.connectors||d.items||d||[];},
+  columns:[
+    {label:"Name", render:function(d){return "<b>"+esc(d.name)+"</b>";}},
+    {label:"Type", render:function(d){return esc(d.type||"Custom");}},
+    {label:"Status", render:function(d){var s=(d.status||"Disconnected").toLowerCase();var cls=s==="connected"?"ok":(s==="error"?"bad":"warn");return '<span class="tag '+cls+'">'+esc(d.status||"Disconnected")+"</span>";}},
+    {label:"Last sync", render:function(d){return esc(d.sync||"—");}},
+    {label:"Endpoint", render:function(d){return '<span class="tag mono">'+esc(d.endpoint||"—")+"</span>";}}
+  ],
+  actions:[
+    {id:"test",label:"Test"},
+    {id:"disconnect",label:"Disconnect",danger:true,confirm:"Disconnect this connector? Agents will lose access."}
+  ],
+  demo:[
+    {id:"c_1",name:"Slack",type:"Communication",status:"Connected",sync:"2h ago",endpoint:"slack.com/api"},
+    {id:"c_2",name:"GitHub",type:"Development",status:"Connected",sync:"1h ago",endpoint:"api.github.com"},
+    {id:"c_3",name:"Postgres",type:"Database",status:"Connected",sync:"30m ago",endpoint:"db.internal:5432"},
+    {id:"c_4",name:"Stripe",type:"Finance",status:"Needs auth",sync:"3d ago",endpoint:"api.stripe.com"},
+    {id:"c_5",name:"Notion",type:"Productivity",status:"Disconnected",sync:"—",endpoint:"notion.so"}
+  ]
+};;
+
+(function(){
+  "use strict";
+  function $(s,r){return (r||document).querySelector(s);}
+  function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
+  function fmt(n){return Number(n||0).toLocaleString("en-US");}
+  var toastTimer=null;
+  function toast(m){var t=$("#toast");t.textContent=m;t.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(function(){t.classList.remove("show");},3200);}
+  function banner(kind,title,text){
+    var b=document.createElement("div");b.className="banner "+(kind||"");
+    b.innerHTML='<div class="grow"><b>'+esc(title)+'</b><br>'+text+'</div><button type="button" class="btn-ghost btn-sm" data-retry>Retry</button>';
+    b.querySelector("[data-retry]").addEventListener("click",load);
+    var h=$("#banner-host");h.innerHTML="";h.appendChild(b);
+  }
+  function clearBanner(){$("#banner-host").innerHTML="";}
+  function apiGet(path){
+    return fetch(path,{headers:{Accept:"application/json"},cache:"no-store"}).then(function(r){
+      if([401,404,405].indexOf(r.status)>=0) throw new Error("no-backend");
+      if(!r.ok) throw new Error("http "+r.status);
+      return r.json();
+    });
+  }
+  function apiPost(path,body){
+    return fetch(path,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body||{})}).then(function(r){
+      if(r.status===204) return {};
+      if([401,404,405].indexOf(r.status)>=0) throw new Error("no-backend");
+      if(!r.ok) throw new Error("http "+r.status);
+      return r.json();
+    });
+  }
+  var state={data:null,demo:false};
+
+  function renderLoading(){
+    $("#status-pill").className="pill";$("#status-pill").innerHTML='<span class="dot"></span>Loading…';
+    $("#status-note").textContent="—";
+    document.querySelectorAll("[data-skel]").forEach(function(el){el.innerHTML='<div class="skel skel-row"></div>';});
+  }
+  function renderError(){
+    $("#status-pill").className="pill";$("#status-pill").innerHTML='<span class="dot"></span>Error';
+    $("#status-note").textContent="—";
+    document.querySelectorAll("[data-skel]").forEach(function(el){el.innerHTML='<div class="empty"><h3>Unavailable</h3><p>Retry to load.</p></div>';});
+  }
+  function render(){
+    clearBanner();
+    if(!state.data)return;
+    $("#status-pill").className="pill"+(state.demo?" demo":"");
+    $("#status-pill").innerHTML='<span class="dot"></span>'+(state.demo?"DEMO DATA":"LIVE");
+    var statsEl=$("[data-stats]");
+    if(statsEl) statsEl.innerHTML=CONFIG.stats(state.data).map(function(s){return '<div class="stat"><p class="k">'+esc(s.k)+'</p><p class="v">'+esc(s.v)+'</p><p class="s">'+esc(s.s||"")+'</p></div>';}).join("");
+    var rowsEl=$("[data-rows]");
+    if(rowsEl){
+      var list=CONFIG.items(state.data)||[];
+      if(!list.length){
+        rowsEl.innerHTML='<div class="empty"><h3>Nothing here yet</h3><p>'+(CONFIG.emptyText||"Create a new item to get started.")+'</p><button type="button" class="btn-primary btn-sm" data-new>+ '+(CONFIG.newLabel||"Create")+'</button></div>';
+      } else {
+        rowsEl.innerHTML='<table class="hist"><thead><tr>'+CONFIG.columns.map(function(c){return '<th'+(c.rt?" class=\"r\"":"")+'>'+esc(c.label)+'</th>';}).join("")+'<th class="r">Actions</th></tr></thead><tbody>'+
+          list.map(function(d){
+            return '<tr>'+CONFIG.columns.map(function(c){return '<td'+(c.rt?" class=\"r\"":"")+'>'+(c.render?c.render(d):esc(d[c.key]))+'</td>';}).join("")+
+            '<td class="r"><div class="row-actions">'+CONFIG.actions.map(function(a){return '<button type="button" class="btn-sm '+(a.danger?'btn-danger':'btn-ghost')+'" data-act="'+a.id+'" data-id="'+esc(d.id||d._id)+'">'+esc(a.label)+'</button>';}).join("")+'</div></td></tr>';
+          }).join("")+'</tbody></table>';
+      }
+    }
+    var extraEl=$("[data-extra]");
+    if(extraEl&&CONFIG.extra) extraEl.innerHTML=CONFIG.extra(state.data);
+    var note=$("[data-note]");
+    if(note&&CONFIG.note) note.innerHTML=CONFIG.note(state.data);
+  }
+
+  function fieldHtml(f){
+    var req=f.required?" required":"";
+    if(f.type==="select"){
+      var opts=(f.options||[]).map(function(o){return '<option value="'+esc(o[1])+'">'+esc(o[0])+'</option>';}).join("");
+      return '<div class="field"><label for="f-'+f.k+'">'+esc(f.label)+'</label><select id="f-'+f.k+'"'+req+'>'+opts+'</select>'+(f.hint?'<div class="hint">'+esc(f.hint)+'</div>':'')+'</div>';
+    }
+    if(f.type==="checks"){
+      return '<div class="field"><label>'+esc(f.label)+'</label><div style="margin-top:4px">'+(f.options||[]).map(function(o){return '<label class="switch-row"><input type="checkbox" value="'+esc(o[1])+'" id="f-'+f.k+'-'+esc(o[1])+'"><span>'+esc(o[0])+'</span><i class="sw"></i></label>';}).join("")+'</div>'+(f.hint?'<div class="hint">'+esc(f.hint)+'</div>':'')+'</div>';
+    }
+    return '<div class="field"><label for="f-'+f.k+'">'+esc(f.label)+'</label><input type="'+(f.type||"text")+'" id="f-'+f.k+'" placeholder="'+(f.placeholder||"")+'"'+(f.value?' value="'+esc(f.value)+'"':'')+req+'>'+(f.hint?'<div class="hint">'+esc(f.hint)+'</div>':'')+'</div>';
+  }
+
+  function openModal(title,sub,onSubmit){
+    $("#modal-title").textContent=title;
+    $("#modal-fields").innerHTML=CONFIG.fields.map(fieldHtml).join("");
+    $("#modal-save").textContent="Save";
+    $("#modal").classList.add("open");$("#modal").setAttribute("aria-hidden","false");
+    var first=$("#modal-fields input, #modal-fields select");
+    if(first)setTimeout(function(){first.focus();},40);
+    $("#modal-save").onclick=function(e){
+      e.preventDefault();
+      var data={},ok=true;
+      CONFIG.fields.forEach(function(f){
+        if(f.type==="checks"){
+          data[f.k]=(f.options||[]).filter(function(o){var el=document.getElementById("f-"+f.k+"-"+o[1]);var on=!!(el&&el.checked);if(!on&&f.required)ok=false;return on;}).map(function(o){return o[1];});
+        } else if(f.type==="select"){
+          var s=document.getElementById("f-"+f.k);data[f.k]=s?s.value:"";if(!data[f.k]&&f.required)ok=false;
+        } else {
+          var i=document.getElementById("f-"+f.k);data[f.k]=i?i.value:"";if(!data[f.k]&&f.required)ok=false;
+        }
+      });
+      if(!ok){toast("Fill in the required fields");return;}
+      var btn=$("#modal-save");btn.disabled=true;btn.textContent="Saving…";
+      onSubmit(data).then(function(){
+        btn.disabled=false;btn.textContent="Save";$("#modal").classList.remove("open");$("#modal").setAttribute("aria-hidden","true");
+        toast("Saved");load();
+      }).catch(function(err){
+        btn.disabled=false;btn.textContent="Save";
+        toast("Save needs the backend ("+(err&&err.message||"unavailable")+") — nothing was written");
+      });
+    };
+    $("#modal-cancel").onclick=function(){$("#modal").classList.remove("open");$("#modal").setAttribute("aria-hidden","true");};
+    $("#modal").onclick=function(e){if(e.target==$("#modal")){$("#modal").classList.remove("open");$("#modal").setAttribute("aria-hidden","true");}};
+  }
+
+  function newItem(){
+    openModal(CONFIG.newTitle||"New", CONFIG.newSub||"", function(data){
+      return apiPost(CONFIG.createUrl||CONFIG.endpoint, data).then(function(){return null;});
+    });
+  }
+
+  document.addEventListener("click",function(e){
+    var newBtn=e.target.closest("[data-new]");
+    if(newBtn){newItem();return;}
+    var act=e.target.closest("[data-act]");
+    if(!act)return;
+    var id=act.getAttribute("data-id"), kind=act.getAttribute("data-act");
+    var action=CONFIG.actions.filter(function(a){return a.id===kind;})[0];
+    if(!action)return;
+    if(kind==="copy"){
+      var txt=act.getAttribute("data-copy")||"";
+      if(navigator.clipboard&&txt){navigator.clipboard.writeText(txt).then(function(){toast("Copied");});}
+      else toast("Copy not available in this browser");
+      return;
+    }
+    if(action.confirm&&!confirm(action.confirm))return;
+    var btn=act;btn.disabled=true;
+    apiPost(CONFIG.endpoint+"/"+id+"/"+kind,{}).then(function(){toast(action.toast||"Done");load();})
+      .catch(function(err){
+        if(err.message==="no-backend"){
+          // demo mutation
+          var list=CONFIG.items(state.data)||[];
+          var d=list.filter(function(x){return (x.id||x._id)===id;})[0];
+          if(d&&action.demo) action.demo(d);
+          toast(action.toast||"Updated (demo)");
+          load();
+        } else {
+          toast("Action needs the backend ("+(err&&err.message||"unavailable")+")");
+          load();
+        }
+      })
+      .then(function(){btn.disabled=false;});
+  });
+
+  $("#refresh").addEventListener("click",load);
+
+  window.nbNewItem = newItem;
+  load();
+})();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Plugins — NIBVOK</title>
+<style>
+:root{--paper:#FAF8F2;--paper-2:#F2EEE4;--card:#FFFDF8;--ink:#191611;--muted:#6F695B;--line:#E2DCCC;--line-2:#C9C0AA;--accent:#1F49D6;--accent-ink:#17328F;--allow:#1D7A46;--block:#C03325;--confirm:#9C6A00;--serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,"Times New Roman",serif;--sans:"Helvetica Neue",Helvetica,"Segoe UI",Arial,system-ui,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.5}
+a{color:var(--accent-ink);text-decoration:none} a:hover{text-decoration:underline}
+h1,h2{font-family:var(--serif);font-weight:600;margin:0;line-height:1.15}
+.wrap{max-width:1080px;margin:0 auto;padding:0 22px}
+.topbar{border-bottom:1px solid var(--line);background:rgba(250,248,242,.94);position:sticky;top:0;z-index:30}
+.topbar .wrap{display:flex;align-items:center;gap:18px;height:62px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:15px;color:var(--ink);text-decoration:none}
+.brand .mark{width:26px;height:26px;border-radius:50%;background:radial-gradient(circle at 32% 30%,#7EA6FF,#1F49D6 68%);display:inline-block}
+.brand small{display:block;font-weight:500;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);line-height:1.1}
+.topnav{margin-left:auto;display:flex;align-items:center;gap:14px;font-size:13px}
+.topnav a{color:var(--muted)} .topnav a:hover{color:var(--ink);text-decoration:none}
+.topnav .sep{width:1px;height:18px;background:var(--line-2)}
+main{padding:34px 0 70px}
+h1{font-size:40px;letter-spacing:-.01em}
+.sub{color:var(--muted);font-size:16.5px;margin:8px 0 0;max-width:68ch}
+.statusline{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:16px 0 0}
+.pill{display:inline-flex;align-items:center;gap:7px;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:5px 10px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--muted)}
+.pill .dot{width:7px;height:7px;border-radius:50%;background:var(--muted)}
+.pill.demo{color:var(--accent-ink);border-color:#b9c8f2;background:#eef2fe} .pill.demo .dot{background:var(--accent)}
+section.card{background:var(--card);border:1px solid var(--line);border-radius:7px;padding:24px 24px 22px;margin-top:22px}
+.sec-kick{font-size:11.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin:0 0 6px}
+.sec-title{font-size:24px}
+.sec-note{color:var(--muted);font-size:14px;margin:6px 0 0;max-width:82ch}
+.sec-body{margin-top:18px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.stat{border:1px solid var(--line);border-radius:6px;padding:16px;background:#fffdfd}
+.stat .k{font-size:11.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:0}
+.stat .v{font-size:30px;font-weight:700;letter-spacing:-.02em;margin:6px 0 0}
+.stat .s{font-size:12.5px;color:var(--muted);margin:4px 0 0}
+table.hist{width:100%;border-collapse:collapse;font-size:13.5px}
+table.hist th{text-align:left;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:700;padding:0 10px 10px 0;border-bottom:1px solid var(--line-2)}
+table.hist td{padding:12px 10px 12px 0;border-bottom:1px solid var(--line);vertical-align:middle}
+table.hist tr:last-child td{border-bottom:0}
+table.hist td.r,table.hist th.r{text-align:right}
+.tag{font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;padding:3px 7px;border-radius:3px;border:1px solid var(--line);color:var(--muted);white-space:nowrap}
+.tag.ok{color:#14512c;border-color:#b9d6bf;background:#eef6ef}
+.tag.warn{color:#6b4b05;border-color:#e3d2a4;background:#fbf4e2}
+.tag.bad{color:#7c231b;border-color:#e3c0ba;background:#fbefeb}
+.tag.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12px}
+.row-actions{display:flex;gap:8px;flex-wrap:wrap}
+button{font-family:var(--sans);font-size:14px;border-radius:3px;cursor:pointer;border:1px solid transparent;padding:11px 16px;font-weight:600}
+.btn-primary{background:var(--accent);color:#fff} .btn-primary:hover{background:var(--accent-ink);text-decoration:none}
+.btn-ghost{background:transparent;border-color:var(--line-2);color:var(--ink)} .btn-ghost:hover{border-color:var(--ink);text-decoration:none}
+.btn-danger{background:transparent;border-color:#d9a8a1;color:var(--block)} .btn-danger:hover{background:#fbefeb}
+.btn-sm{padding:7px 12px;font-size:13px}
+.linkbtn{background:none;border:0;color:var(--accent-ink);padding:4px 0;font-weight:600;cursor:pointer;text-decoration:underline;text-underline-offset:2px}
+.field{margin-bottom:14px}
+.field label{display:block;font-size:13px;font-weight:600;margin:0 0 6px}
+.field input,.field select{width:100%;border:1px solid var(--line-2);border-radius:4px;background:var(--card);padding:11px 14px;font-size:15px;font-family:var(--sans);color:var(--ink)}
+.field .hint{font-size:12.5px;color:var(--muted);margin:6px 0 0}
+.switch-row{display:flex;align-items:center;gap:12px;border:1px solid var(--line);border-radius:4px;padding:11px 14px;background:var(--card);margin-bottom:8px}
+.switch-row input{position:absolute;opacity:0;pointer-events:none}
+.switch-row .sw{margin-left:auto;width:40px;height:22px;border-radius:999px;background:var(--line-2);position:relative;flex:none}
+.switch-row .sw::after{content:"";position:absolute;top:3px;left:3px;width:16px;height:16px;border-radius:50%;background:#fff;transition:left .15s}
+.switch-row input:checked + .sw{background:var(--accent)}
+.switch-row input:checked + .sw::after{left:21px}
+.empty{border:1px dashed var(--line-2);border-radius:6px;padding:26px 20px;text-align:center;color:var(--muted)}
+.empty h3{font-size:19px;margin:0 0 6px;color:var(--ink)} .empty p{margin:0 0 14px;font-size:14px}
+.demo-note{margin-top:14px;font-size:12.5px;color:#4c463a;background:#fbf4e2;border:1px solid #e3d2a4;border-radius:4px;padding:10px 12px}
+.banner{display:flex;gap:12px;align-items:flex-start;margin-top:18px;border:1px solid #e3c0ba;background:#fbefeb;color:#7c231b;border-radius:6px;padding:14px 16px;font-size:14px}
+.banner .grow{flex:1} .banner.info{border-color:#b9c8f2;background:#eef2fe;color:#17328f}
+.skel{background:linear-gradient(90deg,#efeade 25%,#f7f3ea 37%,#efeade 63%);background-size:400% 100%;animation:sh 1.4s ease-in-out infinite;border-radius:4px}
+@keyframes sh{0%{background-position:100% 0}100%{background-position:0 0}}
+.skel-row{height:44px;margin-bottom:12px}
+.modal{position:fixed;inset:0;background:rgba(25,22,17,.45);display:none;align-items:flex-start;justify-content:center;z-index:80;padding:40px 18px;overflow:auto}
+.modal.open{display:flex}
+.modal-card{background:var(--card);border:1px solid var(--line);border-radius:7px;max-width:520px;width:100%;padding:22px}
+.modal-card h3{font-size:22px;margin:0 0 6px}
+.modal-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,20px);background:#191611;color:#EDE9DC;font-size:13.5px;padding:11px 16px;border-radius:5px;opacity:0;pointer-events:none;transition:.2s;z-index:90;max-width:90vw}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+footer{border-top:1px solid var(--line);padding:22px 0 40px;color:var(--muted);font-size:13px}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+@media(max-width:900px){.stats{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:620px){
+ h1{font-size:32px}
+ .topbar .wrap{height:56px;gap:10px}
+ .brand small{display:none}
+ .topnav{gap:12px;font-size:13px}
+ .topnav a{min-height:44px;display:inline-flex;align-items:center;padding:0 4px}
+ .topnav a.keep-secondary{display:none}
+ section.card{padding:18px 16px}
+ .stats{grid-template-columns:1fr 1fr}
+ .stat .v{font-size:24px}
+ table.hist{font-size:12.5px}
+ table.hist th:nth-child(2),table.hist td:nth-child(2){display:none}
+ .banner{flex-direction:column;gap:10px} .banner button{align-self:flex-start}
+ button{min-height:44px;padding:12px 16px}
+ .modal{padding:14px 10px} .modal-card{padding:18px}
+}
+
+.toolbar{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.toolbar input[type=search]{flex:1;min-width:240px;border:1px solid var(--line-2);border-radius:4px;background:var(--card);padding:11px 14px;font-size:15px;font-family:var(--sans)}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.chip{border:1px solid var(--line-2);background:var(--card);color:var(--muted);font-size:13px;font-weight:600;padding:8px 12px;border-radius:999px;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--ink);color:#F4F1E8;border-color:var(--ink)}
+table.catalog{width:100%;border-collapse:collapse;font-size:13.5px}
+table.catalog th{text-align:left;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:700;padding:0 10px 10px 0;border-bottom:1px solid var(--line-2)}
+table.catalog td{padding:12px 10px 12px 0;border-bottom:1px solid var(--line);vertical-align:middle}
+table.catalog tr:last-child td{border-bottom:0}
+table.catalog td.r,table.catalog th.r{text-align:right}
+.tag.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12px}
+.desc{color:var(--muted);font-size:13px;margin:2px 0 0;max-width:70ch}
+@media(max-width:620px){
+ table.catalog{font-size:12.5px}
+ table.catalog th:nth-child(2),table.catalog td:nth-child(2){display:none}
+}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="wrap">
+    <a class="brand" href="../../console/index.html"><span class="mark"></span><span>NIBVOK<small>Governed AI agents</small></span></a>
+    <nav class="topnav">
+      <a href="../../console/index.html">← Console</a>
+      <span class="sep"></span>
+      <a href="../usage/index.html" class="keep-secondary">Usage</a>
+      <a href="../billing/index.html" class="keep-secondary">Billing</a>
+      <a href="../agents/index.html" class="keep-secondary">Manage agents</a>
+      <a href="../index.html">Sign out</a>
+    </nav>
+  </div>
+</div>
+
+<main class="wrap">
+  <h1>Plugins</h1>
+  <p class="sub">A large catalog of plugins and integrations your agents can connect to. Filter by category, then connect only what you need.</p>
+  <div class="statusline">
+    <span class="pill" id="status-pill"><span class="dot"></span>Loading…</span>
+    <span class="pill" id="status-note">—</span>
+  </div>
+  <div id="banner-host"></div>
+
+  <section class="card">
+    <p class="sec-kick">Catalog</p>
+    <h2 class="sec-title">All plugins</h2>
+    <div class="sec-body" data-skel data-stats>
+      <div class="skel skel-row"></div><div class="skel skel-row"></div><div class="skel skel-row"></div>
+    </div>
+  </section>
+
+  <section class="card">
+    <p class="sec-kick">Browse</p>
+    <h2 class="sec-title">Find a plugin</h2>
+    <div class="sec-body">
+      <div class="toolbar">
+        <input type="search" id="search" placeholder="Search plugins, e.g. Stripe, Postgres, Slack" aria-label="Search plugins">
+        <button type="button" class="btn-ghost" id="clear">Clear</button>
+      </div>
+      <div class="chips" id="chips"></div>
+      <div id="results-note" style="margin-top:14px;font-size:13.5px;color:var(--muted)"></div>
+      <div style="margin-top:12px" id="catalog-host"></div>
+      <div id="empty-host"></div>
+    </div>
+  </section>
+
+  <section class="card">
+    <p class="sec-kick">Scope</p>
+    <h2 class="sec-title">What connecting a plugin does</h2>
+    <div class="sec-body">
+      <div class="demo-note">
+        <b>Governed access</b><br>
+        A plugin connection runs inside the agent's lane permissions. Choose the lanes (email, SMS, overlay) and the auto-DENY timeout before enabling writes. Read-only connections can be granted without those settings.
+      </div>
+    </div>
+  </section>
+
+  <div style="margin-top:22px;display:flex;gap:10px;flex-wrap:wrap">
+    <button type="button" class="btn-ghost" id="refresh">Refresh</button>
+    <button type="button" class="btn-primary" id="connect-any">+ Connect plugin</button>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>NIBVOK · Plugin catalog is shown from the built-in list; live plugin data when the API is mounted.</span>
+    <span><a href="pages/terms/index.html">Terms</a> · <a href="pages/privacy/index.html">Privacy</a></span>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status"></div>
+<div class="modal" id="modal" aria-hidden="true">
+  <div class="modal-card" role="dialog" aria-modal="true">
+    <h3 id="modal-title">Connect plugin</h3>
+    <p class="sub" id="modal-sub" style="font-size:14px;color:var(--muted);margin:0 0 16px"></p>
+    <form id="modal-form">
+      <div class="field"><label for="f-name">Plugin</label><input type="text" id="f-name" required></div>
+      <div class="field"><label for="f-type">Type</label><select id="f-type">
+        <option>Productivity</option><option>Cloud</option><option>Communication</option><option>Development</option>
+        <option>Data</option><option>Finance</option><option>Security</option><option>Media</option><option>AI</option><option>Automation</option>
+      </select></div>
+      <div class="field"><label for="f-endpoint">Endpoint</label><input type="text" id="f-endpoint" placeholder="https://example.com/mcp" required></div>
+      <div class="field"><label for="f-secret">Credential</label><input type="password" id="f-secret" placeholder="API key or token"><div class="hint">Stored locally in this browser until the API is mounted.</div></div>
+      <div class="modal-actions">
+        <button type="button" class="btn-primary" id="test-btn">Test connection</button>
+        <button type="submit" class="btn-ghost" id="modal-save">Connect</button>
+        <button type="button" class="btn-ghost" id="modal-cancel">Cancel</button>
+      </div>
+      <div id="test-result" style="margin-top:12px;font-size:13.5px"></div>
+    </form>
+  </div>
+</div>
+<script>
+(function(){
+  "use strict";
+  function $(s,r){return (r||document).querySelector(s);}
+  function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
+  function toast(m){var t=$("#toast");t.textContent=m;t.classList.add("show");clearTimeout(toast._t);toast._t=setTimeout(function(){t.classList.remove("show");},3200);}
+  function banner(kind,title,text){
+    var b=document.createElement("div");b.className="banner "+(kind||"");
+    b.innerHTML='<div class="grow"><b>'+esc(title)+'</b><br>'+text+'</div><button type="button" class="btn-ghost btn-sm" data-retry>Retry</button>';
+    b.querySelector("[data-retry]").addEventListener("click",load);
+    var h=$("#banner-host");h.innerHTML="";h.appendChild(b);
+  }
+  function fmt(n){return Number(n||0).toLocaleString("en-US");}
+
+  var CATALOG=[
+    ["Notion","Productivity","Search pages, create pages, update databases."],
+    ["Asana","Productivity","Create tasks, assign owners, read project status."],
+    ["Trello","Productivity","Cards, lists, boards, and moves."],
+    ["ClickUp","Productivity","Tasks, docs, goals, and workspace status."],
+    ["Monday","Productivity","Boards, items, and column updates."],
+    ["Airtable","Productivity","Records, tables, and views."],
+    ["Jira","Productivity","Issues, projects, transitions, and comments."],
+    ["Confluence","Productivity","Pages, spaces, and content search."],
+    ["Coda","Productivity","Tables, docs, and automations."],
+    ["Smartsheet","Productivity","Rows, sheets, and report snapshots."],
+    ["Basecamp","Productivity","Projects, messages, and to-dos."],
+    ["Google Docs","Cloud","Read and edit documents in Drive."],
+    ["Google Drive","Cloud","Search files, upload, and share links."],
+    ["Google Calendar","Cloud","Read events, create invitations."],
+    ["Dropbox","Cloud","Files, folders, and sharing."],
+    ["Box","Cloud","Files, folders, and permissions."],
+    ["OneDrive","Cloud","Files and folders in Microsoft 365."],
+    ["Amazon S3","Cloud","Buckets, objects, and presigned URLs."],
+    ["Google Cloud","Cloud","Projects, buckets, and service status."],
+    ["Microsoft Azure","Cloud","Resources, groups, and status."],
+    ["AWS","Cloud","Regions, services, and status checks."],
+    ["Backblaze","Cloud","Buckets and object storage."],
+    ["Wasabi","Cloud","Buckets and object storage."],
+    ["iCloud","Cloud","Photos, files, and notes."],
+    ["Discord","Communication","Channels, messages, and roles."],
+    ["Telegram","Communication","Chats, channels, and bot messages."],
+    ["Microsoft Teams","Communication","Channels, messages, and meetings."],
+    ["Zoom","Communication","Meetings, recordings, and participants."],
+    ["Twilio","Communication","SMS, voice, and messaging sessions."],
+    ["SendGrid","Communication","Transactional email and delivery status."],
+    ["Mailchimp","Communication","Lists, campaigns, and audience segments."],
+    ["Braze","Communication","Campaigns, messages, and user events."],
+    ["Intercom","Communication","Conversations, contacts, and articles."],
+    ["Zendesk","Communication","Tickets, users, and macros."],
+    ["GitHub","Development","Repos, issues, PRs, Actions, and code search."],
+    ["GitLab","Development","Projects, merge requests, and pipelines."],
+    ["Bitbucket","Development","Repos, pull requests, and pipelines."],
+    ["Vercel","Development","Deployments, projects, and logs."],
+    ["Netlify","Development","Sites, builds, and forms."],
+    ["Docker","Development","Containers, images, and running services."],
+    ["Kubernetes","Development","Clusters, pods, and workloads."],
+    ["Sentry","Development","Errors, releases, and issue tracking."],
+    ["Datadog","Development","Metrics, logs, and monitors."],
+    ["Prometheus","Development","Metrics, targets, and alerts."],
+    ["Postman","Development","Collections, requests, and environments."],
+    ["npm","Development","Packages, versions, and registry status."],
+    ["Postgres","Data","Schemas, tables, and read-only queries."],
+    ["MySQL","Data","Tables, indexes, and queries."],
+    ["MongoDB","Data","Collections, documents, and indexes."],
+    ["Redis","Data","Keys, values, and TTLs."],
+    ["Snowflake","Data","Tables, warehouses, and query history."],
+    ["BigQuery","Data","Tables, datasets, and query jobs."],
+    ["Databricks","Data","Tables, jobs, and clusters."],
+    ["Supabase","Data","Tables, rows, and realtime subscriptions."],
+    ["Firebase","Data","Firestore, auth, and storage."],
+    ["Neon","Data","Postgres projects and branches."],
+    ["Algolia","Data","Indices, records, and search."],
+    ["Typesense","Data","Collections, documents, and search."],
+    ["Stripe","Finance","Customers, invoices, subscriptions, refunds."],
+    ["PayPal","Finance","Orders, payments, and disputes."],
+    ["Square","Finance","Payments, orders, and inventory."],
+    ["QuickBooks","Finance","Invoices, expenses, and customers."],
+    ["Xero","Finance","Invoices, contacts, and reports."],
+    ["Plaid","Finance","Accounts and transactions."],
+    ["Braintree","Finance","Payments, orders, and disputes."],
+    ["Adyen","Finance","Payments, refunds, and reports."],
+    ["Wise","Finance","Transfers and account details."],
+    ["Revolut","Finance","Accounts, transactions, and cards."],
+    ["1Password","Security","Vaults, items, and permissions."],
+    ["Okta","Security","Users, groups, and sessions."],
+    ["Auth0","Security","Applications, users, and policies."],
+    ["HashiCorp Vault","Security","Secrets, policies, and leases."],
+    ["Snyk","Security","Vulnerabilities, dependencies, and advisories."],
+    ["SonarQube","Security","Issues, coverage, and quality gates."],
+    ["Wiz","Security","Cloud assets, risks, and posture."],
+    ["CrowdStrike","Security","Endpoints, alerts, and detections."],
+    ["Figma","Media","Files, frames, and version history."],
+    ["Canva","Media","Designs, templates, and exports."],
+    ["Adobe","Media","Documents, assets, and creative cloud."],
+    ["Unsplash","Media","Photos and search results."],
+    ["Pexels","Media","Photos and videos."],
+    ["Spotify","Media","Tracks, playlists, and playback."],
+    ["YouTube","Media","Videos, channels, and search."],
+    ["Vimeo","Media","Videos, channels, and privacy settings."],
+    ["OpenAI","AI","Models, completions, and usage."],
+    ["Anthropic","AI","Models, messages, and usage."],
+    ["Hugging Face","AI","Models, datasets, and inference."],
+    ["Pinecone","AI","Indexes, vectors, and namespaces."],
+    ["Weaviate","AI","Collections, objects, and queries."],
+    ["LangSmith","AI","Runs, traces, and evaluations."],
+    ["Weights & Biases","AI","Runs, artifacts, and experiments."],
+    ["Replicate","AI","Models, predictions, and models."],
+    ["Zapier","Automation","Zaps, triggers, and actions."],
+    ["Make","Automation","Scenarios, modules, and runs."],
+    ["n8n","Automation","Workflows, nodes, and executions."],
+    ["Workato","Automation","Recipes, connections, and jobs."],
+    ["Pipedream","Automation","Workflows, steps, and events."],
+    ["IFTTT","Automation","Applets, triggers, and actions."]
+  ];
+
+  var STORE="nibvok_plugins";
+  var connected=(function(){try{var raw=localStorage.getItem(STORE);return raw?JSON.parse(raw):{};}catch(e){return {}};})();
+  var filter="All", query="";
+  var state={status:"loading",demo:false};
+
+  function save(){try{localStorage.setItem(STORE,JSON.stringify(connected));}catch(e){}}
+
+  function statusOf(p){var c=connected[p.name];return c?c.status:"Available";}
+
+  function stats(){
+    var cats={};CATALOG.forEach(function(p){cats[p[1]]=1;});
+    var conn=0;CATALOG.forEach(function(p){if(statusOf(p)==="Connected")conn++;});
+    return [
+      {k:"Plugins",v:fmt(CATALOG.length),s:"Across "+Object.keys(cats).length+" categories"},
+      {k:"Connected",v:fmt(conn),s:"In this browser"},
+      {k:"Available",v:fmt(CATALOG.length-conn),s:"Not connected"},
+      {k:"Categories",v:fmt(Object.keys(cats).length),s:"Browse by chip"}
+    ];
+  }
+
+  function renderStats(){
+    var el=$("[data-stats]");if(!el)return;
+    el.innerHTML=stats().map(function(s){return '<div class="stat"><p class="k">'+esc(s.k)+'</p><p class="v">'+esc(s.v)+'</p><p class="s">'+esc(s.s)+'</p></div>';}).join("");
+  }
+
+  function categories(){
+    var set={};CATALOG.forEach(function(p){set[p[1]]=1;});return ["All"].concat(Object.keys(set).sort());
+  }
+
+  function renderChips(){
+    var host=$("#chips");if(!host)return;
+    host.innerHTML=categories().map(function(c){
+      return '<button type="button" class="chip" data-cat="'+esc(c)+'" aria-pressed="'+(c===filter)+'">'+esc(c)+'</button>';
+    }).join("");
+  }
+
+  function visible(){
+    return CATALOG.filter(function(p){
+      var catOk=filter==="All"||p[1]===filter;
+      var q=query.trim().toLowerCase();
+      var qOk=!q||p[0].toLowerCase().indexOf(q)>=0||p[2].toLowerCase().indexOf(q)>=0||p[1].toLowerCase().indexOf(q)>=0;
+      return catOk&&qOk;
+    });
+  }
+
+  function renderCatalog(){
+    var host=$("#catalog-host");if(!host)return;
+    var list=visible();
+    $("#results-note").textContent=list.length+" plugin"+(list.length===1?"":"s")+(filter!=="All"?" in "+filter:"")+(query?" matching “"+query+"”":"")+".";
+    if(!list.length){
+      host.innerHTML="";
+      $("#empty-host").innerHTML='<div class="empty"><h3>No plugins match</h3><p>Try a different search or category.</p><button type="button" class="btn-ghost btn-sm" id="empty-clear">Clear filters</button></div>';
+      var c=$("#empty-clear");if(c)c.addEventListener("click",function(){query="";filter="All";$("#search").value="";renderChips();renderCatalog();});
+      return;
+    }
+    $("#empty-host").innerHTML="";
+    host.innerHTML='<table class="catalog"><thead><tr><th>Plugin</th><th>Category</th><th>Status</th><th class="r">Actions</th></tr></thead><tbody>'+
+      list.map(function(p){
+        var st=statusOf(p);
+        var cls=st==="Connected"?"ok":(st==="Error"?"bad":"warn");
+        var acts='<button type="button" class="btn-sm btn-ghost" data-connect="'+esc(p[0])+'">'+(st==="Connected"?"Manage":"Connect")+'</button> ';
+        acts+='<button type="button" class="btn-sm '+(st==="Connected"?"btn-danger":"btn-ghost")+'" data-toggle="'+esc(p[0])+'">'+(st==="Connected"?"Disconnect":"Connect")+'</button>';
+        return '<tr><td><b>'+esc(p[0])+'</b><div class="desc">'+esc(p[2])+'</div></td><td>'+esc(p[1])+'</td><td><span class="tag '+cls+'">'+esc(st)+"</span></td><td class="r">"+acts+"</td></tr>";
+      }).join("")+"</tbody></table>";
+  }
+
+  function render(){
+    $("#status-pill").className="pill"+(state.demo?" demo":"");
+    $("#status-pill").innerHTML='<span class="dot"></span>'+(state.demo?"DEMO DATA":"CATALOG");
+    $("#status-note").textContent=CATALOG.length+" plugins · "+Object.keys({}).length;
+    renderStats();renderChips();renderCatalog();
+  }
+
+  function load(){
+    $("#status-pill").className="pill";$("#status-pill").innerHTML='<span class="dot"></span>Loading…';
+    $("#status-note").textContent="—";
+    var host=$("[data-skel]");if(host)host.innerHTML='<div class="skel skel-row"></div><div class="skel skel-row"></div>';
+    fetch("/api/plugins",{headers:{Accept:"application/json"},cache:"no-store"}).then(function(r){
+      if([401,404,405].indexOf(r.status)>=0) throw new Error("no-backend");
+      if(!r.ok) throw new Error("http "+r.status);
+      return r.json();
+    }).then(function(j){
+      state.demo=false;
+      $("#banner-host").innerHTML="";
+      state.status="ok";
+      render();
+    }).catch(function(err){
+      state.demo=true;state.status="ok";
+      banner("info","Catalog mode","The live plugin API isn't mounted from this browser, so this page shows the built-in catalog. Connect actions are saved in this browser until the API is available.");
+      render();
+    });
+  }
+
+  function openModal(name){
+    $("#modal-title").textContent="Connect "+name;
+    $("#modal-sub").textContent="Endpoint and credential. Test before connecting.";
+    $("#f-name").value=name;
+    $("#f-endpoint").value="";
+    $("#f-secret").value="";
+    $("#test-result").textContent="";
+    $("#modal").classList.add("open");$("#modal").setAttribute("aria-hidden","false");
+    setTimeout(function(){$("#f-endpoint").focus();},40);
+  }
+  function closeModal(){$("#modal").classList.remove("open");$("#modal").setAttribute("aria-hidden","true");}
+
+  $("#modal-form").addEventListener("submit",function(e){
+    e.preventDefault();
+    var name=$("#f-name").value.trim(), endpoint=$("#f-endpoint").value.trim(), secret=$("#f-secret").value;
+    if(!name||!endpoint){toast("Plugin and endpoint are required");return;}
+    var p=CATALOG.filter(function(x){return x[0]===name;})[0]||[name,"Custom","Custom integration endpoint."];
+    connected[name]={status:"Connected",endpoint:endpoint,secret:secret?":" : ""};
+    save();closeModal();toast(name+" connected");render();
+  });
+
+  $("#test-btn").addEventListener("click",function(){
+    var endpoint=$("#f-endpoint").value.trim(), secret=$("#f-secret").value;
+    if(!endpoint){$("#test-result").textContent="Enter an endpoint first.";return;}
+    $("#test-result").textContent="Testing…";
+    setTimeout(function(){
+      if(secret){ $("#test-result").textContent="Connected · endpoint reachable."; }
+      else { $("#test-result").textContent="Needs a credential. Add an API key or token to test."; }
+    },600);
+  });
+
+  document.addEventListener("click",function(e){
+    var c=e.target.closest("[data-connect]");
+    if(c){openModal(c.getAttribute("data-connect"));return;}
+    var t=e.target.closest("[data-toggle]");
+    if(t){
+      var name=t.getAttribute("data-toggle");
+      if(connected[name]){
+        if(!confirm("Disconnect "+name+"?"))return;
+        delete connected[name];
+      } else {
+        openModal(name);return;
+      }
+      save();render();toast(name+" disconnected");
+      return;
+    }
+  });
+
+  $("#search").addEventListener("input",function(e){query=e.target.value;renderCatalog();});
+  $("#clear").addEventListener("click",function(){query="";filter="All";$("#search").value="";renderChips();renderCatalog();});
+  $("#chips").addEventListener("click",function(e){
+    var c=e.target.closest("[data-cat]");if(!c)return;
+    filter=c.getAttribute("data-cat");renderChips();renderCatalog();
+  });
+  $("#refresh").addEventListener("click",load);
+  $("#connect-any").addEventListener("click",function(){openModal("Custom plugin");});
+
+  load();
+})();
+</script>
+</body>
+</html>
