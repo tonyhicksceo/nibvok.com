@@ -247,6 +247,7 @@ var CONFIG = {
   }
   function render(){
     clearBanner();
+    if(state.demo && !$('#banner-host').firstChild){banner('info','Demo data','The API isn't reachable from this browser, so this page shows sample records. When the endpoint is mounted it returns live data.');}
     if(!state.data)return;
     $("#status-pill").className="pill"+(state.demo?" demo":"");
     $("#status-pill").innerHTML='<span class="dot"></span>'+(state.demo?"DEMO DATA":"LIVE");
