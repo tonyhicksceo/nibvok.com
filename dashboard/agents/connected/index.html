@@ -1,0 +1,1292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Connected agents — NIBVOK</title>
+<style>
+:root{
+  --paper:#FAF8F2; --paper-2:#F2EEE4; --card:#FFFDF8; --ink:#191611; --muted:#6F695B;
+  --line:#E2DCCC; --line-2:#C9C0AA; --accent:#1F49D6; --accent-ink:#17328F;
+  --allow:#1D7A46; --block:#C03325; --confirm:#9C6A00; --gold:#B98A1C;
+  --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,"Times New Roman",serif;
+  --sans:"Helvetica Neue",Helvetica,"Segoe UI",Arial,system-ui,sans-serif;
+  --mono:ui-monospace,"SF Mono",SFMono-Regular,Menlo,Consolas,monospace;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.5}
+a{color:var(--accent-ink);text-decoration:none}
+a:hover{text-decoration:underline}
+h1,h2,h3{font-family:var(--serif);font-weight:600;margin:0;line-height:1.15}
+button{font-family:var(--sans);font-size:14px;border-radius:3px;cursor:pointer;border:1px solid transparent;padding:11px 16px;font-weight:600}
+button:disabled{cursor:not-allowed;opacity:.55}
+input,select,textarea{font-family:var(--sans);font-size:15px;color:var(--ink);background:#fff;border:1px solid var(--line-2);border-radius:3px;padding:11px 12px;min-width:0}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--accent);outline-offset:1px;border-color:var(--accent)}
+.wrap{max-width:1080px;margin:0 auto;padding:0 22px}
+.topbar{border-bottom:1px solid var(--line);background:rgba(250,248,242,.94);position:sticky;top:0;z-index:30}
+.topbar .wrap{display:flex;align-items:center;gap:18px;height:62px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:.02em;font-size:15px;color:var(--ink);text-decoration:none}
+.brand:hover{text-decoration:none}
+.brand .mark{width:26px;height:26px;border-radius:50%;background:radial-gradient(circle at 32% 30%, #7EA6FF, #1F49D6 68%);display:inline-block;box-shadow:inset 0 0 0 1px rgba(255,255,255,.35);flex:none}
+.brand small{display:block;font-weight:500;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);line-height:1.1}
+.topnav{margin-left:auto;display:flex;align-items:center;gap:16px;font-size:13.5px}
+.topnav a{color:var(--muted)}
+.topnav a:hover{color:var(--ink);text-decoration:none}
+.topnav a[aria-current="page"]{color:var(--ink)}
+.topnav .sep{width:1px;height:18px;background:var(--line-2)}
+main{padding:30px 0 64px}
+h1{font-size:40px;letter-spacing:-.01em}
+.sub{color:var(--muted);font-size:16.5px;margin:8px 0 0;max-width:72ch}
+.statusline{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:16px 0 0}
+.pill{display:inline-flex;align-items:center;gap:7px;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;
+  padding:5px 10px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--muted)}
+.pill .dot{width:7px;height:7px;border-radius:50%;background:var(--muted);flex:none}
+.pill.active{color:#14512c;border-color:#b9d6bf;background:#eef6ef}
+.pill.active .dot{background:var(--allow)}
+.pill.pending{color:#6b4b05;border-color:#e3d2a4;background:#fbf4e2}
+.pill.pending .dot{background:var(--confirm)}
+.pill.cancelled{color:#7c231b;border-color:#e3c0ba;background:#fbefeb}
+.pill.cancelled .dot{background:var(--block)}
+.pill.err{color:#7c231b;border-color:#e3c0ba;background:#fbefeb}
+.pill.err .dot{background:var(--block)}
+.pill.demo{color:var(--accent-ink);border-color:#b9c8f2;background:#eef2fe}
+.pill.demo .dot{background:var(--accent)}
+.pill.muted{color:#4c463a;border-color:var(--line-2);background:var(--paper-2)}
+
+section.card{background:var(--card);border:1px solid var(--line);border-radius:3px;padding:22px 22px 20px;margin-top:20px}
+.sec-kick{font-size:11.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin:0 0 6px}
+.sec-title{font-size:26px}
+.sec-note{color:var(--muted);font-size:14px;margin:6px 0 0;max-width:82ch}
+
+/* routing strip */
+.routing{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;justify-content:space-between;margin-top:16px;
+  background:var(--card);border:1px solid var(--line);border-radius:3px;padding:14px 16px}
+.routing-left{display:flex;align-items:center;gap:10px;flex-wrap:wrap;min-width:0}
+.routing-kicker{font-size:10.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+.routing-mode{font-size:14px;font-weight:700}
+.routing-sep{color:var(--line-2)}
+.routing-label{font-size:12.5px;color:var(--muted)}
+.routing-select{font-size:14px;padding:8px 34px 8px 10px;min-height:38px;max-width:260px}
+.routing-note{font-size:12.5px;color:var(--muted);margin:0;max-width:52ch}
+
+/* integration grid */
+.grid-head{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-top:18px}
+.grid-title{font-size:19px;margin:0}
+.grid-sub{font-size:13px;color:var(--muted);margin:3px 0 0}
+.grid-actions{display:flex;gap:8px;flex-wrap:wrap}
+#grid-body{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:16px}
+.agent-card{background:var(--card);border:1px solid var(--line);border-radius:3px;padding:16px;display:flex;flex-direction:column;gap:12px;min-width:0;position:relative;height:100%}
+.agent-card:hover{border-color:var(--line-2)}
+.agent-card.is-connecting{border-left:3px solid var(--confirm)}
+.agent-card.is-error{border-left:3px solid var(--block)}
+.ac-top{display:flex;gap:10px;align-items:flex-start;min-width:0}
+.status-dot{width:9px;height:9px;border-radius:50%;margin-top:5px;flex:none;background:var(--line-2)}
+.status-dot.connected{background:var(--allow);box-shadow:0 0 0 3px rgba(29,122,70,.14)}
+.status-dot.connecting{background:var(--confirm);animation:pulse 1.4s ease-in-out infinite}
+.status-dot.error{background:var(--block)}
+.status-dot.offline{background:var(--line-2)}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.3}}
+.ac-idwrap{min-width:0;flex:1}
+.ac-name{font-size:16px;line-height:1.25;overflow-wrap:anywhere}
+.ac-sub{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin-top:4px}
+.type-chip{font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);
+  border:1px solid var(--line);background:var(--paper-2);padding:3px 7px;border-radius:3px;white-space:nowrap}
+.ac-slug{font-family:var(--mono);font-size:11px;color:var(--muted);overflow-wrap:anywhere}
+.status-pill{display:inline-flex;align-items:center;gap:6px;font-size:10px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;
+  padding:4px 8px;border-radius:999px;border:1px solid var(--line);background:var(--paper-2);color:var(--muted);white-space:nowrap;flex:none}
+.status-pill .dot{width:6px;height:6px;border-radius:50%;background:currentColor;flex:none}
+.status-pill.connected{color:#14512c;border-color:#b9d6bf;background:#eef6ef}
+.status-pill.pending{color:#6b4b05;border-color:#e3d2a4;background:#fbf4e2}
+.status-pill.err{color:#7c231b;border-color:#e3c0ba;background:#fbefeb}
+.status-pill.off{color:#4c463a;border-color:var(--line-2);background:var(--paper-2)}
+.endpoint-wrap{min-width:0}
+.endpoint{display:flex;align-items:center;gap:8px;width:100%;text-align:left;font-family:var(--mono);font-size:11.5px;line-height:1.4;
+  color:#3b372e;background:var(--paper);border:1px solid var(--line);border-radius:3px;padding:8px 9px;cursor:pointer;min-width:0}
+.endpoint:hover{border-color:var(--line-2)}
+.endpoint .ep-text{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1;min-width:0}
+.endpoint .ep-icon{color:var(--muted);flex:none;font-size:10px}
+.endpoint.expanded .ep-text{overflow:visible;text-overflow:clip;white-space:normal;word-break:break-all}
+.ep-detail{display:flex;gap:8px;align-items:center;margin-top:6px}
+.ep-detail[hidden]{display:none}
+.ep-full{flex:1;font-family:var(--mono);font-size:11.5px;padding:7px 8px;min-width:0}
+.metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;border-top:1px solid var(--line);padding-top:10px}
+.metric{min-width:0}
+.metric .k{font-size:9.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.metric .v{font-size:14px;font-weight:700;margin-top:2px;overflow-wrap:anywhere}
+.metric .v.bad{color:var(--block);font-size:12.5px}
+.metric .v.warn{color:#7a5400}
+.metric .msub{font-size:10.5px;color:var(--muted);margin-top:1px;overflow-wrap:anywhere}
+.ac-foot{display:flex;justify-content:space-between;align-items:center;gap:8px;border-top:1px solid var(--line);padding-top:10px;font-size:11px;color:var(--muted);min-width:0;flex-wrap:wrap}
+.ac-foot>span{flex:1 1 120px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ac-actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:flex-end;flex:none}
+.linkbtn{background:none;border:0;color:var(--accent-ink);padding:2px 0;font-weight:600;cursor:pointer;text-decoration:underline;text-underline-offset:2px;font-size:11.5px}
+.linkbtn:hover{color:var(--accent)}
+.btn-ghost{background:transparent;border-color:var(--line-2);color:var(--ink)}
+.btn-ghost:hover{border-color:var(--ink);text-decoration:none}
+.btn-primary{background:var(--accent);color:#fff}
+.btn-primary:hover{background:var(--accent-ink);text-decoration:none}
+.btn-sm{padding:7px 12px;font-size:12.5px}
+.agent-card.is-error .retry{color:var(--block);border-color:#e3c0ba}
+.agent-card.is-connecting .retry{color:#6b4b05;border-color:#e3d2a4}
+
+/* empty */
+.empty{border:1px dashed var(--line-2);border-radius:3px;padding:34px 22px;text-align:center;color:var(--muted)}
+.empty h3{font-size:21px;margin:0 0 6px;color:var(--ink)}
+.empty p{margin:0 auto 16px;font-size:14px;max-width:52ch}
+.empty .row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.empty-ico{width:44px;height:44px;border-radius:50%;background:var(--paper-2);border:1px solid var(--line);display:grid;place-items:center;font-size:22px;color:var(--accent);margin:0 auto 12px}
+
+/* banners / notes */
+.banner{display:flex;gap:12px;align-items:flex-start;margin-top:16px;border:1px solid #e3c0ba;background:#fbefeb;color:#7c231b;border-radius:3px;padding:14px 16px;font-size:14px}
+.banner .grow{flex:1;min-width:0}
+.banner.warn{border-color:#e3d2a4;background:#fbf4e2;color:#6b4b05}
+.banner.info{border-color:#b9c8f2;background:#eef2fe;color:#17328f}
+.demo-note{margin-top:14px;font-size:12.5px;color:#4c463a;background:#fbf4e2;border:1px solid #e3d2a4;border-radius:3px;padding:10px 12px}
+.demo-note code{font-family:var(--mono);font-size:11.5px}
+.skel{background:linear-gradient(90deg,#efeade 25%,#f7f3ea 37%,#efeade 63%);background-size:400% 100%;animation:sh 1.4s ease-in-out infinite;border-radius:3px}
+@keyframes sh{0%{background-position:100% 0}100%{background-position:0 0}}
+.skel-card{height:236px;margin-bottom:16px}
+.skel-line{height:12px;margin-bottom:10px}
+.toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,20px);background:#191611;color:#EDE9DC;font-size:13.5px;
+  padding:11px 16px;border-radius:3px;opacity:0;pointer-events:none;transition:.2s;z-index:200;max-width:90vw}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* modal */
+.modal-layer{position:fixed;inset:0;background:rgba(25,22,17,.5);display:grid;place-items:center;z-index:150;padding:20px;overflow:auto}
+.modal{background:var(--card);border:1px solid var(--line);border-radius:3px;width:100%;max-width:660px;max-height:calc(100vh - 40px);
+  display:flex;flex-direction:column;box-shadow:0 30px 80px -20px rgba(25,22,17,.45)}
+.modal-head{padding:20px 22px 16px;border-bottom:1px solid var(--line);display:flex;gap:12px;align-items:flex-start}
+.modal-head .grow{flex:1;min-width:0}
+.modal-head h3{font-size:24px}
+.modal-sub{font-size:13.5px;color:var(--muted);margin:6px 0 0}
+.icon-btn{background:transparent;border:1px solid var(--line-2);color:var(--muted);width:38px;height:38px;flex:none;padding:0;font-size:16px;line-height:1}
+.icon-btn:hover{border-color:var(--ink);color:var(--ink)}
+.modal-body{padding:18px 22px;overflow:auto}
+.field{display:grid;gap:6px;margin-top:14px}
+.field>label,.field>.lbl{font-size:12.5px;font-weight:700;color:#3b372e}
+.field .opt{font-weight:500;color:var(--muted)}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
+.form-grid .field:last-child{grid-column:1/-1}
+.type-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:8px}
+.type-opt{border:1px solid var(--line);border-radius:3px;background:#fff;padding:11px;display:flex;gap:10px;align-items:flex-start;text-align:left;min-width:0;font-weight:400}
+.type-opt[aria-pressed="true"]{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent) inset;background:#f4f7ff}
+.type-mono{width:38px;height:30px;border-radius:3px;background:var(--paper-2);border:1px solid var(--line);display:grid;place-items:center;
+  font-size:10px;font-weight:800;letter-spacing:.04em;color:var(--accent-ink);flex:none}
+.type-opt[aria-pressed="true"] .type-mono{background:var(--accent);border-color:var(--accent);color:#fff}
+.type-txt{display:grid;gap:2px;min-width:0}
+.type-txt b{font-size:13.5px;font-weight:700}
+.type-txt small{font-size:11.5px;color:var(--muted);line-height:1.3}
+.key-row{display:flex;gap:8px}
+.key-row input{flex:1;font-family:var(--mono);font-size:14px;min-width:0}
+.reveal{min-width:76px;flex:none}
+.test-row{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:18px}
+.test-hint{font-size:12.5px;color:var(--muted)}
+.result{margin-top:14px;border:1px solid var(--line);border-radius:3px;padding:12px;display:flex;gap:12px;align-items:flex-start;font-size:13.5px}
+.result .grow{flex:1;min-width:0}
+.result b{display:block;margin-bottom:2px}
+.result.ok{border-color:#b9d6bf;background:#eef6ef;color:#14512c}
+.result.err{border-color:#e3c0ba;background:#fbefeb;color:#7c231b}
+.result.rate{border-color:#e3d2a4;background:#fbf4e2;color:#6b4b05}
+.result.loading{border-color:var(--line-2);background:var(--paper-2);color:var(--muted)}
+.result-tag{font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;border:1px solid currentColor;border-radius:999px;padding:3px 7px;flex:none;opacity:.85}
+.spinner{width:14px;height:14px;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;display:inline-block;vertical-align:-2px;animation:spin .7s linear infinite;margin-right:7px}
+@keyframes spin{to{transform:rotate(360deg)}}
+.modal-foot{padding:14px 22px;border-top:1px solid var(--line);display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap;background:var(--paper-2)}
+.modal-foot .spacer{flex:1}
+
+/* footer */
+footer{border-top:1px solid var(--line);padding:22px 0 40px;color:var(--muted);font-size:13px}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+
+@media(max-width:900px){
+  #grid-body{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:620px){
+  button{min-height:44px;padding:12px 16px}
+  input,select,textarea{font-size:16px}
+  .linkbtn{min-height:44px;padding:6px 0}
+  h1{font-size:32px}
+  .topbar .wrap{height:56px;gap:10px}
+  .brand small{display:none}
+  .topnav{gap:12px;font-size:13px}
+  .topnav a{min-height:44px;display:inline-flex;align-items:center;padding:0 4px}
+  .topnav a.keep-secondary{display:none}
+  .topnav .sep{display:none}
+  section.card{padding:18px 16px 16px}
+  .sec-title{font-size:23px}
+  #grid-body{grid-template-columns:1fr}
+  .routing{align-items:flex-start}
+  .routing-select{max-width:none;width:100%}
+  .routing-left{width:100%}
+  .metrics{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+  .metric .v{font-size:13px}
+  .ac-foot{flex-direction:column;align-items:flex-start;gap:6px}
+  .ac-actions{justify-content:flex-start}
+  .type-grid{grid-template-columns:1fr 1fr}
+  .type-opt{padding:9px}
+  .type-mono{width:32px;height:26px;font-size:9px}
+  .form-grid{grid-template-columns:1fr}
+  .form-grid .field:last-child{grid-column:auto}
+  .modal-layer{display:flex;align-items:flex-end;overflow:hidden;padding:0}
+  .modal{max-width:none;max-height:92vh;min-height:0;margin:0 0 0 auto;flex:0 1 auto;border-radius:0 0 3px 3px}
+  .modal-head{padding:18px 16px 14px}
+  .modal-body{padding:16px}
+  .modal-foot{padding:12px 16px;position:sticky;bottom:0}
+  .modal-foot .btn{flex:1}
+  .test-row{align-items:flex-start}
+  .test-row .btn{flex:1}
+  .endpoint{font-size:11px}
+  .banner{flex-direction:column;gap:10px}
+  .banner button{align-self:flex-start}
+}
+@media(max-width:380px){
+  .type-grid{grid-template-columns:1fr}
+  .grid-actions{width:100%}
+  .grid-actions .btn{flex:1}
+}
+@media(prefers-reduced-motion:reduce){
+  *{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}
+}
+</style>
+</head>
+<body>
+<div class="topbar">
+  <div class="wrap">
+    <a class="brand" href="../../../console/index.html"><span class="mark"></span><span>NIBVOK<small>Governed AI agents</small></span></a>
+    <nav class="topnav">
+      <a href="../../../console/index.html">← Console</a>
+      <span class="sep"></span>
+      <a href="../../billing/index.html" class="keep-secondary">Billing</a>
+      <a href="../../../agents/index.html" class="keep-secondary" aria-current="page">Manage agents</a>
+      <a href="../../index.html">Sign out</a>
+    </nav>
+  </div>
+</div>
+
+<main class="wrap">
+  <h1>Connected agents</h1>
+  <p class="sub">External integrations that NIBVOK routes through the governed gateway: MCP servers, AI models, IoT fleets, REST APIs, databases, and webhooks. Each connection is tested before it is saved, and failures stay visible instead of failing silently.</p>
+
+  <div class="statusline" role="status" aria-live="polite">
+    <span class="pill" id="status-pill"><span class="dot"></span>Loading…</span>
+    <span class="pill" id="status-count">—</span>
+    <span class="pill" id="status-source">—</span>
+  </div>
+
+  <div class="routing">
+    <div class="routing-left">
+      <span class="routing-kicker">Routing</span>
+      <span class="routing-mode" id="routing-mode">Auto — governed</span>
+      <span class="routing-sep">/</span>
+      <label class="routing-label" for="header-model">Model</label>
+      <select id="header-model" class="routing-select" aria-label="Model used for auto-routed sessions">
+        <option>Auto · governed</option>
+        <option>GPT-5.2</option>
+        <option>Claude Opus 4.5</option>
+        <option>Gemini 3 Pro</option>
+        <option>Llama 4</option>
+        <option>self-hosted</option>
+      </select>
+    </div>
+    <p class="routing-note" id="routing-label">Auto — governed · Auto · governed · new sessions and auto-routed tasks.</p>
+  </div>
+
+  <div id="banner-host"></div>
+
+  <section class="card">
+    <p class="sec-kick">01 · Integrations</p>
+    <h2 class="sec-title">Connected integrations</h2>
+    <p class="sec-note">Every row is a live connection target. Status reflects the last health check; latency and call volume are the current period. Endpoints are truncated on the card — click to reveal the full value.</p>
+
+    <div class="grid-head">
+      <div>
+        <h3 class="grid-title" id="grid-title">Integrations</h3>
+        <p class="grid-sub" id="grid-sub">Loading…</p>
+      </div>
+      <div class="grid-actions">
+        <button type="button" class="btn-ghost btn-sm" id="refresh">Refresh</button>
+        <button type="button" class="btn-primary" id="connect-new">+ Connect New</button>
+      </div>
+    </div>
+
+    <div id="grid-body">
+      <div class="agent-card skel-card"><div class="skel skel-line" style="width:40%"></div><div class="skel skel-line" style="width:70%"></div><div class="skel skel-line" style="width:90%"></div><div class="skel skel-line" style="width:55%"></div></div>
+      <div class="agent-card skel-card"><div class="skel skel-line" style="width:40%"></div><div class="skel skel-line" style="width:70%"></div><div class="skel skel-line" style="width:90%"></div><div class="skel skel-line" style="width:55%"></div></div>
+      <div class="agent-card skel-card"><div class="skel skel-line" style="width:40%"></div><div class="skel skel-line" style="width:70%"></div><div class="skel skel-line" style="width:90%"></div><div class="skel skel-line" style="width:55%"></div></div>
+      <div class="agent-card skel-card"><div class="skel skel-line" style="width:40%"></div><div class="skel skel-line" style="width:70%"></div><div class="skel skel-line" style="width:90%"></div><div class="skel skel-line" style="width:55%"></div></div>
+      <div class="agent-card skel-card"><div class="skel skel-line" style="width:40%"></div><div class="skel skel-line" style="width:70%"></div><div class="skel skel-line" style="width:90%"></div><div class="skel skel-line" style="width:55%"></div></div>
+      <div class="agent-card skel-card"><div class="skel skel-line" style="width:40%"></div><div class="skel skel-line" style="width:70%"></div><div class="skel skel-line" style="width:90%"></div><div class="skel skel-line" style="width:55%"></div></div>
+    </div>
+  </section>
+
+  <section class="card">
+    <p class="sec-kick">02 · Governance</p>
+    <h2 class="sec-title">How routing stays governed</h2>
+    <div class="sec-body" style="margin-top:14px">
+      <div style="display:grid;grid-template-columns:1.2fr 1fr;gap:22px;align-items:start">
+        <div>
+          <p style="margin:0;font-size:14.5px;color:#3b372e">Routing mode <b>Auto — governed</b> sends eligible traffic through the governed gateway. The model selector sets the default model for new sessions and auto-routed tasks; it does not bypass policy, approvals, or audit.</p>
+          <ul style="margin:12px 0 0;padding-left:18px;font-size:13.5px;color:#3b372e">
+            <li>Connections are tested before save; failed tests never create a live integration.</li>
+            <li>Errors and offline targets stay listed with their last error and a retry path.</li>
+            <li>Rate-limited responses surface a wait-and-retry warning instead of a generic failure.</li>
+          </ul>
+        </div>
+        <div style="border-left:1px solid var(--line);padding-left:20px">
+          <p class="sec-kick" style="margin:0 0 8px">Demo mode</p>
+          <p style="margin:0;font-size:13.5px;color:#3b372e">When the backend session is unavailable, this page falls back to sample integrations and says so in the status line and banner. Simulated connection tests are labeled <b>DEMO</b> and are never reported as live checks.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>NIBVOK · Connected agents · integrations are tested before they are saved.</span>
+    <span><a href="pages/terms/index.html">Terms</a> · <a href="pages/privacy/index.html">Privacy</a></span>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  "use strict";
+
+  var $ = function(s,r){ return (r||document).querySelector(s); };
+  var $$ = function(s,r){ return Array.prototype.slice.call((r||document).querySelectorAll(s)); };
+
+  var CACHE_KEY = "nibvok_connected";
+  var SEEN_KEY = "nibvok_connected_seen";
+  var ROUTING_KEY = "nibvok_routing";
+  var LIST = "/api/agents/connected";
+  var TEST = "/api/agents/connected/test";
+  var SAVE = "/api/agents/connected";
+
+  var MODELS = ["Auto · governed","GPT-5.2","Claude Opus 4.5","Gemini 3 Pro","Llama 4","self-hosted"];
+
+  var TYPES = {
+    "MCP Server": {desc:"Model Context Protocol server", placeholder:"https://mcp.example.com/sse", key:"API token / bearer"},
+    "AI Model": {desc:"Governed model routing", placeholder:"https://api.openai.com/v1", key:"API key"},
+    "IoT Fleet": {desc:"Device fleet gateway", placeholder:"mqtt://fleet-01.example.com:1883", key:"Device token"},
+    "REST API": {desc:"External REST endpoint", placeholder:"https://api.example.com/v1/agents", key:"API key / bearer"},
+    "Webhook": {desc:"Inbound webhook receiver", placeholder:"https://hooks.example.com/nibvok", key:"Signing secret"}
+  };
+
+  var TYPE_ORDER = ["MCP Server","AI Model","IoT Fleet","REST API","Webhook"];
+
+  var state = {
+    status: "loading",      // loading | ok | error
+    mode: "demo",           // live | demo
+    items: [],
+    demoReason: "",
+    testPassed: false,
+    lastTestLatency: null
+  };
+
+  var modal = null;
+  var modalEditingId = null;
+  var modalType = "MCP Server";
+  var testBusy = false;
+  var rateUntil = 0;
+  var rateTimer = null;
+
+  /* ---------- helpers ---------- */
+  function esc(s){
+    return String(s==null?"":s).replace(/[&<>"]/g,function(c){
+      return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];
+    });
+  }
+  function fmtNum(n){ return Number(n||0).toLocaleString("en-US"); }
+  function fmtMs(n){ return (n==null||n==="") ? "—" : Math.round(Number(n)) + " ms"; }
+  function timeAgo(iso){
+    if(!iso) return "—";
+    var t = new Date(iso).getTime();
+    if(isNaN(t)) return String(iso);
+    var d = Math.max(0, Date.now()-t);
+    var m = Math.floor(d/60000);
+    if(m<1) return "just now";
+    if(m<60) return m+"m ago";
+    var h = Math.floor(m/60);
+    if(h<24) return h+"h ago";
+    return Math.floor(h/24)+"d ago";
+  }
+  function toast(msg){
+    var el = $("#toast");
+    el.textContent = msg;
+    el.classList.add("show");
+    clearTimeout(toast._t);
+    toast._t = setTimeout(function(){ el.classList.remove("show"); }, 3600);
+  }
+  function banner(kind, title, text){
+    var host = $("#banner-host");
+    host.innerHTML = "";
+    var b = document.createElement("div");
+    b.className = "banner " + (kind || "");
+    b.innerHTML = '<div class="grow"><b>'+esc(title)+'</b><br>'+text+'</div><button type="button" class="btn-ghost btn-sm" data-retry-list>Retry</button>';
+    b.querySelector("[data-retry-list]").addEventListener("click", load);
+    host.appendChild(b);
+  }
+  function clearBanner(){ $("#banner-host").innerHTML = ""; }
+
+  function lsGet(key){
+    try { return localStorage.getItem(key); } catch(e){ return null; }
+  }
+  function lsSet(key, val){
+    try { localStorage.setItem(key, val); return true; } catch(e){ return false; }
+  }
+  function getToken(){
+    var raw = lsGet("nibvok_session");
+    if(!raw) return null;
+    var s = String(raw).trim();
+    if(!s) return null;
+    return /^bearer\s+/i.test(s) ? s : "Bearer " + s;
+  }
+  function authHeaders(extra){
+    var h = {};
+    if(extra) Object.keys(extra).forEach(function(k){ h[k]=extra[k]; });
+    h.Accept = "application/json";
+    var t = getToken();
+    if(t) h.Authorization = t;
+    return h;
+  }
+
+  /* ---------- API ---------- */
+  function request(path, options){
+    options = options || {};
+    var ctrl = new AbortController();
+    var timer = setTimeout(function(){ ctrl.abort(); }, 8000);
+    var opts = {
+      method: options.method || "GET",
+      headers: authHeaders(options.headers),
+      cache: "no-store",
+      signal: ctrl.signal
+    };
+    if(options.body !== undefined){
+      opts.headers["Content-Type"] = "application/json";
+      opts.body = JSON.stringify(options.body);
+    }
+    return fetch(path, opts).then(function(r){
+      clearTimeout(timer);
+      if(r.status === 204) return {};
+      if(r.status === 401 || r.status === 404 || r.status === 405){
+        var e = new Error("unavailable");
+        e.unavailable = true;
+        e.status = r.status;
+        throw e;
+      }
+      if(!r.ok){
+        var e2 = new Error("http " + r.status);
+        e2.http = true;
+        e2.status = r.status;
+        throw e2;
+      }
+      return r.json();
+    }).catch(function(e){
+      clearTimeout(timer);
+      if(e && (e.unavailable || e.http)) throw e;
+      var e3 = new Error("network");
+      e3.network = true;
+      throw e3;
+    });
+  }
+  function getJSON(path){ return request(path); }
+  function postJSON(path, body){ return request(path, {method:"POST", body:body}); }
+
+  /* ---------- demo data ---------- */
+  function demoData(){
+    var now = Date.now();
+    function mins(m){ return new Date(now - m*60000).toISOString(); }
+    return [
+      {id:"filesystem-mcp", type:"MCP Server", name:"Filesystem MCP", slug:"filesystem-mcp", status:"connected",
+       endpoint:"https://mcp.nibvok.com/v1/servers/filesystem", latency_ms:42, calls_today:1284, error_rate:0.2,
+       last_active:mins(2), last_error:null, model:"Auto · governed"},
+      {id:"governed-auto", type:"AI Model", name:"Auto governed", slug:"governed-auto", status:"connected",
+       endpoint:"https://api.nibvok.com/v1/router/governed", latency_ms:180, calls_today:3940, error_rate:0.4,
+       last_active:mins(0), last_error:null, model:"Auto · governed"},
+      {id:"fleet-01", type:"IoT Fleet", name:"Fleet 01", slug:"fleet-01", status:"connected",
+       endpoint:"mqtt://fleet-01.nibvok.com:1883", latency_ms:95, calls_today:620, error_rate:0.1,
+       last_active:mins(1), last_error:null, model:"Auto · governed"},
+      {id:"stripe-webhook", type:"Webhook", name:"Stripe webhook", slug:"stripe-webhook", status:"connected",
+       endpoint:"https://hooks.nibvok.com/stripe", latency_ms:31, calls_today:88, error_rate:0,
+       last_active:mins(4), last_error:null, model:"Auto · governed"},
+      {id:"postgres-primary", type:"Database", name:"Postgres primary", slug:"postgres-primary", status:"connecting",
+       endpoint:"postgresql://db-primary.nibvok.internal:5432/app", latency_ms:240, calls_today:1204, error_rate:1.8,
+       last_active:mins(0), last_error:null, model:"Auto · governed"},
+      {id:"internal-api", type:"REST API", name:"Internal API", slug:"internal-api", status:"error",
+       endpoint:"https://api.internal.nibvok.com/v1/agents", latency_ms:null, calls_today:0, error_rate:null,
+       last_active:mins(3), last_error:"HTTP 502 · gateway timeout", model:"Auto · governed"}
+    ];
+  }
+
+  function normStatus(s){
+    s = String(s||"").toLowerCase();
+    if(s==="connected"||s==="active"||s==="ok"||s==="healthy") return "connected";
+    if(s==="connecting"||s==="pending") return "connecting";
+    if(s==="error"||s==="failed"||s==="unavailable") return "error";
+    if(s==="offline"||s==="deactivated") return "offline";
+    return "error";
+  }
+  function normOne(raw){
+    if(!raw || typeof raw !== "object") return null;
+    var status = normStatus(raw.status || raw.state || raw.health);
+    var latency = raw.latency_ms != null ? raw.latency_ms : (raw.latency != null ? raw.latency : raw.latencyMs);
+    return {
+      id: String(raw.id || raw.slug || raw.name || "integration-" + Math.random().toString(36).slice(2,9)),
+      type: String(raw.type || raw.kind || "REST API"),
+      name: String(raw.name || raw.id || "Untitled integration"),
+      slug: String(raw.slug || raw.id || raw.name || ""),
+      status: status,
+      endpoint: String(raw.endpoint || raw.url || raw.target || ""),
+      latency_ms: latency == null ? null : Number(latency),
+      calls_today: raw.calls_today != null ? Number(raw.calls_today) : (raw.calls != null ? Number(raw.calls) : 0),
+      error_rate: raw.error_rate != null ? Number(raw.error_rate) : (raw.errorRate != null ? Number(raw.errorRate) : 0),
+      last_active: raw.last_active || raw.lastActive || raw.last_active_at || raw.lastSeen || null,
+      last_error: raw.last_error || raw.lastError || null,
+      model: raw.model || "Auto · governed",
+      local: !!raw.local
+    };
+  }
+  function normalizeList(data){
+    if(Array.isArray(data)) return data.map(normOne).filter(Boolean);
+    if(data && Array.isArray(data.integrations)) return data.integrations.map(normOne).filter(Boolean);
+    if(data && Array.isArray(data.agents)) return data.agents.map(normOne).filter(Boolean);
+    if(data && Array.isArray(data.data)) return data.data.map(normOne).filter(Boolean);
+    return [];
+  }
+  function readCache(){
+    var raw = lsGet(CACHE_KEY);
+    if(raw === null) return null;
+    try {
+      var d = JSON.parse(raw);
+      if(Array.isArray(d)) return {items:d, live:false};
+      if(d && Array.isArray(d.items)) return {items:d.items, live:!!d.live};
+      return null;
+    } catch(e){ return null; }
+  }
+  function writeCache(items, live){
+    lsSet(CACHE_KEY, JSON.stringify({items:items, live:!!live}));
+    lsSet(SEEN_KEY, "1");
+  }
+  function seen(){ return lsGet(SEEN_KEY) === "1"; }
+
+  /* ---------- load ---------- */
+  function load(){
+    state.status = "loading";
+    state.mode = "demo";
+    state.items = [];
+    state.testPassed = false;
+    renderStatus();
+    renderGrid();
+    clearBanner();
+
+    var started = Date.now();
+    function finish(fn){
+      var wait = Math.max(0, 450 - (Date.now() - started));
+      setTimeout(fn, wait);
+    }
+
+    getJSON(LIST).then(function(data){
+      var items = normalizeList(data);
+      finish(function(){
+        state.mode = "live";
+        state.items = items;
+        state.demoReason = "";
+        writeCache(items, true);
+        state.status = "ok";
+        clearBanner();
+        renderStatus();
+        renderGrid();
+      });
+    }).catch(function(err){
+      finish(function(){
+        var cached = readCache();
+        var seed;
+        if(cached && Array.isArray(cached.items)) seed = cached.items;
+        else if(!seen()) seed = demoData();
+        else seed = [];
+        state.mode = "demo";
+        state.items = seed;
+        state.demoReason = (err && err.unavailable) ? "session" : "network";
+        writeCache(seed, false);
+        state.status = "ok";
+        renderStatus();
+        renderGrid();
+        showDemoBanner(err);
+      });
+    });
+  }
+
+  function showDemoBanner(err){
+    var empty = state.items.length === 0;
+    if(err && err.unavailable){
+      banner("info", empty ? "Backend session unavailable — no integrations to show" : "Backend session unavailable — showing demo data",
+        "The connected-agents endpoint returned " + (err.status || "an error status") + ", so " + (empty ? "this page has no integrations to show" : "this page is showing sample integrations") + ". No live connection was verified." +
+        (empty ? " Add one with + Connect New." : " When the API is mounted, use Refresh to load your real integrations."));
+    } else if(err && err.http){
+      banner("warn", empty ? "Backend error — no integrations to show" : "Backend error — showing demo data",
+        "GET /api/agents/connected returned " + (err.status || "an error status") + ". " + (empty ? "This page has no integrations to show." : "Showing sample integrations; no live connection was verified.") + " Refresh to retry.");
+    } else {
+      banner("warn", empty ? "Backend unreachable — no integrations to show" : "Backend unreachable — showing demo data",
+        "Could not reach GET /api/agents/connected (" + ((err && err.message) || "network error") + "). " + (empty ? "This page has no integrations to show." : "Showing sample integrations; no live connection was verified.") + " Refresh to retry.");
+    }
+  }
+
+  /* ---------- render ---------- */
+  function statusSummary(items){
+    var counts = {connected:0, connecting:0, error:0, offline:0};
+    items.forEach(function(c){ if(counts[c.status] != null) counts[c.status]++; });
+    var parts = [];
+    if(counts.connected) parts.push(counts.connected + " connected");
+    if(counts.connecting) parts.push(counts.connecting + " connecting");
+    if(counts.error) parts.push(counts.error + " error" + (counts.error===1?"":"s"));
+    if(counts.offline) parts.push(counts.offline + " offline");
+    return parts.length ? parts.join(" · ") : "no status data";
+  }
+
+  function renderStatus(){
+    var pill = $("#status-pill"), count = $("#status-count"), source = $("#status-source");
+    if(state.status === "loading"){
+      pill.className = "pill";
+      pill.innerHTML = '<span class="dot"></span>Loading…';
+      count.textContent = "—";
+      source.textContent = "—";
+      return;
+    }
+    if(state.status === "error"){
+      pill.className = "pill err";
+      pill.innerHTML = '<span class="dot"></span>Error';
+      count.textContent = "—";
+      source.textContent = "Could not load";
+      return;
+    }
+    if(state.mode === "live"){
+      pill.className = "pill active";
+      pill.innerHTML = '<span class="dot"></span>Live API';
+      source.textContent = "Live · GET /api/agents/connected";
+    } else {
+      pill.className = "pill demo";
+      pill.innerHTML = '<span class="dot"></span>Demo data';
+      source.textContent = "Sample data — not from the API";
+    }
+    count.textContent = state.items.length + (state.items.length === 1 ? " integration" : " integrations") +
+      " · " + statusSummary(state.items);
+  }
+
+  function metricsFor(c){
+    if(c.status === "error"){
+      return [
+        {k:"Latency", v:"—"},
+        {k:"Calls today", v:fmtNum(c.calls_today || 0)},
+        {k:"Last error", v:(c.last_error ? String(c.last_error).split("·")[0].trim() : "Unknown"), bad:true,
+         sub:(c.last_error ? String(c.last_error).split("·").slice(1).join("·").trim() : "")}
+      ];
+    }
+    return [
+      {k:"Latency", v:fmtMs(c.latency_ms)},
+      {k:"Calls today", v:fmtNum(c.calls_today || 0)},
+      {k:"Error rate", v:(c.error_rate == null ? "—" : Number(c.error_rate).toFixed(1) + "%"), warn:(c.status==="connecting" && Number(c.error_rate) > 1)}
+    ];
+  }
+
+  function cardHTML(c){
+    var label = {connected:"Connected", connecting:"Connecting", error:"Error", offline:"Offline"}[c.status] || c.status;
+    var pillCls = {connected:"connected", connecting:"pending", error:"err", offline:"off"}[c.status] || "";
+    var cardCls = c.status === "error" ? "is-error" : (c.status === "connecting" ? "is-connecting" : "");
+    var metrics = metricsFor(c);
+    return '<article class="agent-card ' + cardCls + '" data-id="' + esc(c.id) + '">' +
+      '<div class="ac-top">' +
+        '<span class="status-dot ' + c.status + '" aria-hidden="true"></span>' +
+        '<div class="ac-idwrap">' +
+          '<h3 class="ac-name">' + esc(c.name) + '</h3>' +
+          '<div class="ac-sub">' +
+            '<span class="type-chip">' + esc(c.type) + '</span>' +
+            (c.slug ? '<span class="ac-slug">' + esc(c.slug) + '</span>' : '') +
+          '</div>' +
+        '</div>' +
+        '<span class="status-pill ' + pillCls + '"><span class="dot"></span>' + esc(label) + '</span>' +
+      '</div>' +
+      '<div class="endpoint-wrap">' +
+        '<button type="button" class="endpoint" data-endpoint="' + esc(c.endpoint) + '" aria-expanded="false" title="Click to show the full endpoint">' +
+          '<span class="ep-text">' + esc(c.endpoint) + '</span><span class="ep-icon" aria-hidden="true">▾</span>' +
+        '</button>' +
+        '<div class="ep-detail" hidden>' +
+          '<input class="ep-full mono" type="text" readonly value="' + esc(c.endpoint) + '" aria-label="Full endpoint for ' + esc(c.name) + '">' +
+          '<button type="button" class="btn-ghost btn-sm" data-copy-endpoint>Copy</button>' +
+        '</div>' +
+      '</div>' +
+      '<div class="metrics">' +
+        metrics.map(function(m){
+          return '<div class="metric"><div class="k">' + esc(m.k) + '</div>' +
+            '<div class="v ' + (m.bad ? "bad" : (m.warn ? "warn" : "")) + '" title="' + esc(m.v) + '">' + esc(m.v) + '</div>' +
+            (m.sub ? '<div class="msub">' + esc(m.sub) + '</div>' : '') +
+          '</div>';
+        }).join("") +
+      '</div>' +
+      '<div class="ac-foot">' +
+        '<span title="' + esc(c.last_active || "") + '">Last active ' + esc(timeAgo(c.last_active)) + '</span>' +
+        '<div class="ac-actions">' +
+          '<button type="button" class="linkbtn" data-copy-endpoint>Copy endpoint</button>' +
+          (c.status === "connected" ? "" :
+            '<button type="button" class="btn-ghost btn-sm retry" data-retry="' + esc(c.id) + '">' +
+              (c.status === "error" ? "Retry" : "Reconnect") + '</button>') +
+        '</div>' +
+      '</div>' +
+    '</article>';
+  }
+
+  function emptyHTML(){
+    return '<div class="empty">' +
+      '<div class="empty-ico" aria-hidden="true">+</div>' +
+      '<h3>No connected integrations</h3>' +
+      '<p>Connect an MCP server, AI model, IoT fleet, REST API, database, or webhook to start routing governed tasks.</p>' +
+      '<div class="row"><button type="button" class="btn-primary" data-connect>+ Connect New</button></div>' +
+    '</div>';
+  }
+
+  function renderGrid(){
+    var body = $("#grid-body");
+    if(state.status === "loading"){
+      body.innerHTML = '<div class="agent-card skel-card"><div class="skel skel-line" style="width:40%"></div><div class="skel skel-line" style="width:70%"></div><div class="skel skel-line" style="width:90%"></div><div class="skel skel-line" style="width:55%"></div></div>' +
+        '<div class="agent-card skel-card"><div class="skel skel-line" style="width:40%"></div><div class="skel skel-line" style="width:70%"></div><div class="skel skel-line" style="width:90%"></div><div class="skel skel-line" style="width:55%"></div></div>' +
+        '<div class="agent-card skel-card"><div class="skel skel-line" style="width:40%"></div><div class="skel skel-line" style="width:70%"></div><div class="skel skel-line" style="width:90%"></div><div class="skel skel-line" style="width:55%"></div></div>' +
+        '<div class="agent-card skel-card"><div class="skel skel-line" style="width:40%"></div><div class="skel skel-line" style="width:70%"></div><div class="skel skel-line" style="width:90%"></div><div class="skel skel-line" style="width:55%"></div></div>' +
+        '<div class="agent-card skel-card"><div class="skel skel-line" style="width:40%"></div><div class="skel skel-line" style="width:70%"></div><div class="skel skel-line" style="width:90%"></div><div class="skel skel-line" style="width:55%"></div></div>' +
+        '<div class="agent-card skel-card"><div class="skel skel-line" style="width:40%"></div><div class="skel skel-line" style="width:70%"></div><div class="skel skel-line" style="width:90%"></div><div class="skel skel-line" style="width:55%"></div></div>';
+      $("#grid-title").textContent = "Integrations";
+      $("#grid-sub").textContent = "Loading sample connections…";
+      return;
+    }
+    if(!state.items.length){
+      body.innerHTML = emptyHTML();
+      $("#grid-title").textContent = "Integrations";
+      $("#grid-sub").textContent = state.mode === "live" ? "The API returned no integrations." : "No sample integrations available.";
+      return;
+    }
+    body.innerHTML = state.items.map(cardHTML).join("");
+    $("#grid-title").textContent = "Integrations";
+    $("#grid-sub").textContent = state.items.length + " shown" +
+      (state.mode === "demo" ? " · sample data" : " · live data") +
+      " · click an endpoint to reveal the full value.";
+  }
+
+  function renderAll(){
+    renderStatus();
+    renderGrid();
+  }
+
+  /* ---------- grid events ---------- */
+  function copyText(text, okMsg){
+    function done(){ toast(okMsg || "Copied."); }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(done, function(){
+        fallbackCopy(text, done);
+      });
+    } else {
+      fallbackCopy(text, done);
+    }
+  }
+  function fallbackCopy(text, done){
+    var ta = document.createElement("textarea");
+    ta.value = text;
+    ta.setAttribute("readonly","");
+    ta.style.position = "fixed";
+    ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand("copy"); done(); }
+    catch(e){ toast("Copy failed — select the endpoint manually."); }
+    document.body.removeChild(ta);
+  }
+
+  function cardEndpoint(card){
+    return card.querySelector(".endpoint").getAttribute("data-endpoint") || "";
+  }
+
+  $("#grid-body").addEventListener("click", function(e){
+    var endpointBtn = e.target.closest("[data-endpoint]");
+    if(endpointBtn){
+      var wrap = endpointBtn.closest(".endpoint-wrap");
+      var detail = wrap.querySelector(".ep-detail");
+      var expanded = endpointBtn.getAttribute("aria-expanded") === "true";
+      endpointBtn.setAttribute("aria-expanded", expanded ? "false" : "true");
+      endpointBtn.classList.toggle("expanded", !expanded);
+      detail.hidden = expanded;
+      if(!expanded){
+        var input = detail.querySelector(".ep-full");
+        try { input.select(); } catch(err){}
+      }
+      return;
+    }
+    var copyBtn = e.target.closest("[data-copy-endpoint]");
+    if(copyBtn){
+      var card = copyBtn.closest(".agent-card");
+      copyText(cardEndpoint(card), "Endpoint copied.");
+      return;
+    }
+    var retry = e.target.closest("[data-retry]");
+    if(retry){
+      var id = retry.getAttribute("data-retry");
+      var item = state.items.filter(function(c){ return c.id === id; })[0];
+      if(item) openModal({editing:item});
+      return;
+    }
+    var connect = e.target.closest("[data-connect]");
+    if(connect){ openModal({}); return; }
+  });
+
+  $("#refresh").addEventListener("click", load);
+  $("#connect-new").addEventListener("click", function(){ openModal({}); });
+
+  /* ---------- routing ---------- */
+  function syncRoutingLabel(){
+    var m = $("#header-model").value;
+    $("#routing-label").textContent = "Auto — governed · " + m + " · new sessions and auto-routed tasks.";
+    try { lsSet(ROUTING_KEY, m); } catch(e){}
+  }
+  $("#header-model").addEventListener("change", function(){
+    syncRoutingLabel();
+    toast("Model set to " + $("#header-model").value + ". Routing stays Auto — governed; new sessions use this model.");
+  });
+  (function initRouting(){
+    var saved = null;
+    try { saved = lsGet(ROUTING_KEY); } catch(e){}
+    if(saved && MODELS.indexOf(saved) > -1) $("#header-model").value = saved;
+    syncRoutingLabel();
+  })();
+
+  /* ---------- modal ---------- */
+  function typeOptionsHTML(){
+    return TYPE_ORDER.map(function(t){
+      var mono = t === "MCP Server" ? "MCP" : (t === "AI Model" ? "AI" : (t === "IoT Fleet" ? "IoT" : (t === "REST API" ? "REST" : "WH")));
+      var desc = t === "MCP Server" ? "Model Context Protocol server" :
+                 (t === "AI Model" ? "Governed model routing" :
+                 (t === "IoT Fleet" ? "Device fleet gateway" :
+                 (t === "REST API" ? "External REST endpoint" : "Inbound webhook receiver")));
+      return '<button type="button" class="type-opt" data-type="' + esc(t) + '" aria-pressed="false">' +
+        '<span class="type-mono">' + mono + '</span>' +
+        '<span class="type-txt"><b>' + esc(t) + '</b><small>' + esc(desc) + '</small></span>' +
+      '</button>';
+    }).join("");
+  }
+
+  function openModal(opts){
+    opts = opts || {};
+    if(modal) return;
+    modalEditingId = opts.editing ? opts.editing.id : null;
+    var editing = !!opts.editing;
+    var src = opts.editing || null;
+
+    modal = document.createElement("div");
+    modal.className = "modal-layer";
+    modal.setAttribute("role", "dialog");
+    modal.setAttribute("aria-modal", "true");
+    modal.setAttribute("aria-labelledby", "connect-title");
+    modal.innerHTML =
+      '<div class="modal">' +
+        '<div class="modal-head">' +
+          '<div class="grow">' +
+            '<p class="sec-kick" style="margin:0 0 4px">' + (editing ? "Reconnect" : "New integration") + '</p>' +
+            '<h3 id="connect-title">' + (editing ? "Reconnect an integration" : "Connect a new integration") + '</h3>' +
+            '<p class="modal-sub">' + (editing ? "Update the target, then run a test. The change only saves after a successful test." : "Add an external source or destination. NIBVOK will test the connection before saving.") + '</p>' +
+          '</div>' +
+          '<button type="button" class="icon-btn" data-close aria-label="Close dialog">✕</button>' +
+        '</div>' +
+        '<div class="modal-body">' +
+          '<div class="field" style="margin-top:0">' +
+            '<div class="lbl" id="type-label">Connection type</div>' +
+            '<div class="type-grid" id="type-grid" role="group" aria-labelledby="type-label">' + typeOptionsHTML() + '</div>' +
+          '</div>' +
+          '<div class="form-grid" style="margin-top:6px">' +
+            '<label class="field"><span>Name</span><input id="m-name" type="text" placeholder="e.g. filesystem-mcp" autocomplete="off"></label>' +
+            '<label class="field"><span>Endpoint</span><input id="m-endpoint" type="text" class="mono" placeholder="https://example.com" autocomplete="off"></label>' +
+            '<label class="field"><span>API key / token <span class="opt">optional</span></span><span class="key-row"><input id="m-key" type="password" placeholder="••••••••" autocomplete="new-password"><button type="button" class="btn-ghost btn-sm reveal" data-reveal aria-pressed="false">Show</button></span></label>' +
+          '</div>' +
+          '<div class="field" id="m-model-field" hidden>' +
+            '<label for="m-model">Model</label>' +
+            '<select id="m-model">' + MODELS.map(function(m){ return '<option>' + esc(m) + '</option>'; }).join("") + '</select>' +
+          '</div>' +
+          '<div class="test-row">' +
+            '<button type="button" class="btn-primary" id="m-test">Test Connection</button>' +
+            '<span class="test-hint" id="m-test-hint">We test the endpoint before saving. A failed test never saves.</span>' +
+          '</div>' +
+          '<div id="m-result" class="result" hidden></div>' +
+        '</div>' +
+        '<div class="modal-foot">' +
+          '<button type="button" class="btn-ghost" data-close>Cancel</button>' +
+          '<span class="spacer"></span>' +
+          '<button type="button" class="btn-primary" id="m-save" disabled>' + (editing ? "Save changes" : "Save integration") + '</button>' +
+        '</div>' +
+      '</div>';
+
+    document.body.appendChild(modal);
+
+    // type selection + prefill
+    state.testPassed = false;
+    state.lastTestLatency = null;
+    function setType(t, focusEndpoint){
+      modalType = TYPES[t] ? t : "MCP Server";
+      $$("#type-grid [data-type]", modal).forEach(function(b){
+        b.setAttribute("aria-pressed", b.getAttribute("data-type") === modalType ? "true" : "false");
+      });
+      var cfg = TYPES[modalType];
+      $("#m-endpoint").placeholder = cfg.placeholder;
+      $("#m-key").placeholder = cfg.key;
+      $("#m-model-field").hidden = modalType !== "AI Model";
+      if(focusEndpoint) setTimeout(function(){ $("#m-endpoint").focus(); }, 0);
+    }
+    $$("#type-grid [data-type]", modal).forEach(function(b){
+      b.addEventListener("click", function(){ setType(b.getAttribute("data-type")); });
+    });
+
+    // reveal / hide the API key
+    $("[data-reveal]", modal).addEventListener("click", function(){
+      var inp = $("#m-key");
+      var show = inp.type === "password";
+      inp.type = show ? "text" : "password";
+      this.textContent = show ? "Hide" : "Show";
+      this.setAttribute("aria-pressed", show ? "true" : "false");
+    });
+
+    // re-test from result actions
+    modal.addEventListener("click", function(e){
+      if(e.target.closest("[data-reconnect]") || e.target.closest("[data-retry-rate]")){
+        e.preventDefault();
+        runTest();
+      }
+    });
+
+    // any field edit after a successful test requires a fresh test
+    ["#m-name","#m-endpoint","#m-key","#m-model"].forEach(function(sel){
+      var el = $(sel, modal);
+      if(!el) return;
+      ["input","change"].forEach(function(ev){
+        el.addEventListener(ev, function(){
+          if(state.testPassed){
+            state.testPassed = false;
+            $("#m-save").disabled = true;
+          }
+        });
+      });
+    });
+
+    // prefill / defaults
+    if(src){
+      $("#m-name").value = src.name || "";
+      $("#m-endpoint").value = src.endpoint || "";
+      $("#m-key").value = "";
+      setType(src.type, false);
+      if(modalType === "AI Model"){
+        var sel = $("#m-model");
+        var want = src.model || "Auto · governed";
+        if(MODELS.indexOf(want) > -1) sel.value = want;
+      }
+      $("#connect-title").textContent = "Reconnect · " + (src.name || "integration");
+      $("#m-save").textContent = "Save changes";
+    } else {
+      setType("MCP Server", false);
+      $("#m-model").value = "Auto · governed";
+    }
+
+    $("#m-test").addEventListener("click", runTest);
+    $("#m-save").addEventListener("click", saveIntegration);
+    $$("[data-close]", modal).forEach(function(b){ b.addEventListener("click", closeModal); });
+    modal.addEventListener("click", function(e){ if(e.target === modal) closeModal(); });
+    document.addEventListener("keydown", modalKeydown);
+
+    $("#m-name").focus();
+    setTimeout(function(){ $("#m-name").select(); }, 0);
+  }
+
+  function closeModal(){
+    if(!modal) return;
+    document.removeEventListener("keydown", modalKeydown);
+    if(rateTimer){ clearInterval(rateTimer); rateTimer = null; }
+    modal.remove();
+    modal = null;
+    modalEditingId = null;
+    modalType = "MCP Server";
+    testBusy = false;
+    state.testPassed = false;
+    var btn = $("#connect-new");
+    if(btn) btn.focus();
+  }
+
+  function modalKeydown(e){
+    if(e.key === "Escape"){ e.preventDefault(); closeModal(); return; }
+    if(e.key !== "Tab") return;
+    var focusables = $$('button:not([disabled]), input:not([disabled]), select:not([disabled]), a[href]', modal).filter(function(el){
+      return el.offsetParent !== null;
+    });
+    if(!focusables.length) return;
+    var first = focusables[0], last = focusables[focusables.length-1];
+    if(e.shiftKey && document.activeElement === first){ e.preventDefault(); last.focus(); }
+    else if(!e.shiftKey && document.activeElement === last){ e.preventDefault(); first.focus(); }
+  }
+
+  
+
+  function collectForm(){
+    return {
+      type: modalType,
+      name: $("#m-name").value.trim(),
+      endpoint: $("#m-endpoint").value.trim(),
+      api_key: $("#m-key").value,
+      model: modalType === "AI Model" ? $("#m-model").value : ($("#header-model") ? $("#header-model").value : "Auto · governed")
+    };
+  }
+
+  function validateForm(){
+    var f = collectForm();
+    if(!f.name) return "Enter a name for this integration.";
+    if(!f.endpoint) return "Enter an endpoint.";
+    return null;
+  }
+
+  function setTestBusy(busy){
+    testBusy = busy;
+    var btn = $("#m-test");
+    if(!btn) return;
+    btn.disabled = busy;
+    if(busy){
+      btn.innerHTML = '<span class="spinner"></span>Testing…';
+      btn.setAttribute("aria-busy","true");
+    } else {
+      btn.removeAttribute("aria-busy");
+      btn.innerHTML = "Test Connection";
+    }
+  }
+
+  function showResult(cls, html){
+    var el = $("#m-result");
+    el.hidden = false;
+    el.className = "result " + cls;
+    el.innerHTML = html;
+  }
+
+  function clearResult(){
+    var el = $("#m-result");
+    el.hidden = true;
+    el.className = "result";
+    el.innerHTML = "";
+    if(rateTimer){ clearInterval(rateTimer); rateTimer = null; }
+    rateUntil = 0;
+  }
+
+  function showTestSuccess(latency, simulated){
+    state.testPassed = true;
+    state.lastTestLatency = latency;
+    $("#m-save").disabled = false;
+    showResult("ok",
+      '<div class="result-icon" aria-hidden="true">✓</div>' +
+      '<div class="grow"><b>Connection verified</b><br><span>' +
+        (simulated
+          ? ("Demo simulation · " + fmtMs(latency) + " — not a live check.")
+          : ("Live check · " + fmtMs(latency) + "."))
+      + '</span></div>' +
+      (simulated ? '<span class="result-tag">Demo</span>' : '<span class="result-tag">Live</span>'));
+  }
+
+  function showTestError(message, simulated){
+    state.testPassed = false;
+    $("#m-save").disabled = true;
+    showResult("err",
+      '<div class="result-icon" aria-hidden="true">!</div>' +
+      '<div class="grow"><b>Connection failed</b><br><span>' + esc(message) + '</span></div>' +
+      '<button type="button" class="btn-ghost btn-sm" data-reconnect>Reconnect</button>');
+  }
+
+  function showRateLimit(seconds, message){
+    state.testPassed = false;
+    $("#m-save").disabled = true;
+    rateUntil = Date.now() + (seconds || 30) * 1000;
+    showResult("rate",
+      '<div class="result-icon" aria-hidden="true">!</div>' +
+      '<div class="grow"><b>Rate limit reached — wait a moment and retry</b><br><span>' +
+        esc(message || ("Try again in " + (seconds || 30) + "s.")) +
+      '</span></div>' +
+      '<button type="button" class="btn-ghost btn-sm" data-retry-rate>Retry in ' + (seconds || 30) + 's</button>');
+    if(rateTimer) clearInterval(rateTimer);
+    rateTimer = setInterval(function(){
+      var left = Math.max(0, Math.ceil((rateUntil - Date.now())/1000));
+      var btn = $("[data-retry-rate]", modal);
+      if(!btn){ clearInterval(rateTimer); rateTimer = null; return; }
+      if(left <= 0){
+        btn.textContent = "Retry";
+        btn.disabled = false;
+        clearInterval(rateTimer); rateTimer = null;
+        return;
+      }
+      btn.textContent = "Retry in " + left + "s";
+      btn.disabled = true;
+    }, 1000);
+  }
+
+  function simulateTest(payload){
+    var endpoint = (payload.endpoint || "").trim();
+    if(!endpoint) return {ok:false, message:"Enter an endpoint first."};
+    if(!/^[a-z][a-z0-9+.-]*:\/\/\S+$/i.test(endpoint) && modalType !== "MCP Server"){
+      return {ok:false, message:"Endpoint must be a full URL, e.g. https://api.example.com/v1/agents."};
+    }
+    var low = endpoint.toLowerCase();
+    if(/rate[-_ ]?limit|429/.test(low)) return {rateLimit:true, retry_after:30, message:"Rate limit reached — wait a moment and retry."};
+    if(/fail|refused|unreachable|timeout|down/.test(low)) return {ok:false, message:"Connection refused — the endpoint is not reachable."};
+    var hash = 0;
+    for(var i=0;i<endpoint.length;i++) hash = (hash*31 + endpoint.charCodeAt(i)) >>> 0;
+    return {ok:true, latency_ms: 28 + (hash % 55), simulated:true};
+  }
+
+  function runTest(){
+    if(testBusy) return;
+    var invalid = validateForm();
+    if(invalid){
+      showResult("err", '<div class="grow"><b>Check the form</b><br><span>' + esc(invalid) + '</span></div>');
+      return;
+    }
+    var payload = collectForm();
+    clearResult();
+    setTestBusy(true);
+    var started = Date.now();
+
+    postJSON(TEST, payload).then(function(j){
+      var latency = (j && (j.latency_ms != null ? j.latency_ms : (j.latency != null ? j.latency : j.latencyMs))) != null
+        ? Number(j.latency_ms != null ? j.latency_ms : (j.latency != null ? j.latency : j.latencyMs))
+        : Date.now() - started;
+      if(j && (j.ok === false || j.status === "error" || j.status === "failed")){
+        throw new Error((j.message || j.error || "The endpoint rejected the connection.") + "");
+      }
+      showTestSuccess(latency, false);
+    }).catch(function(err){
+      if(err && err.rateLimit){
+        showRateLimit(err.retry_after || 30, err.message);
+        return;
+      }
+      if(err && err.unavailable){
+        if(state.mode === "demo"){
+          var sim = simulateTest(payload);
+          if(sim.rateLimit) showRateLimit(sim.retry_after || 30, sim.message);
+          else if(sim.ok) showTestSuccess(sim.latency_ms, true);
+          else showTestError(sim.message, true);
+        } else {
+          showTestError("The backend is unavailable, so this test could not run. " + (err.message || "No connection was verified."), false);
+        }
+        return;
+      }
+      if(err && err.http){
+        if(state.mode === "demo"){
+          var sim2 = simulateTest(payload);
+          if(sim2.rateLimit) showRateLimit(sim2.retry_after || 30, sim2.message);
+          else if(sim2.ok) showTestSuccess(sim2.latency_ms, true);
+          else showTestError(sim2.message, true);
+        } else {
+          showTestError("Request failed (" + (err.status || "error") + "). " + (err.message || "No connection was verified."), false);
+        }
+        return;
+      }
+      if(state.mode === "demo"){
+        var sim3 = simulateTest(payload);
+        if(sim3.rateLimit) showRateLimit(sim3.retry_after || 30, sim3.message);
+        else if(sim3.ok) showTestSuccess(sim3.latency_ms, true);
+        else showTestError(sim3.message, true);
+      } else {
+        showTestError("Network error — the test service could not be reached. No connection was verified.", false);
+      }
+    }).finally(function(){
+      setTestBusy(false);
+    });
+  }
+
+  /* ---------- save ---------- */
+  function saveIntegration(){
+    if(testBusy) return;
+    if(!state.testPassed){ toast("Run Test Connection first — a failed test never saves."); return; }
+    var payload = collectForm();
+    var editing = !!modalEditingId;
+    if(editing) payload.id = modalEditingId;
+    var saveBtn = $("#m-save");
+    saveBtn.disabled = true;
+    saveBtn.textContent = editing ? "Saving…" : "Saving…";
+
+    function finishSave(msg){
+      saveBtn.disabled = !state.testPassed;
+      saveBtn.textContent = editing ? "Save changes" : "Save integration";
+      toast(msg);
+      closeModal();
+    }
+
+    function saveLocally(note){
+      var item = {
+        id: "local-" + Date.now().toString(36),
+        type: payload.type,
+        name: payload.name,
+        slug: payload.name,
+        status: "connected",
+        endpoint: payload.endpoint,
+        latency_ms: state.lastTestLatency || 42,
+        calls_today: 0,
+        error_rate: 0,
+        last_active: new Date().toISOString(),
+        last_error: null,
+        model: payload.model || "Auto · governed",
+        local: true
+      };
+      if(editing){
+        state.items = state.items.map(function(c){
+          return c.id === modalEditingId ? item : c;
+        });
+      } else {
+        state.items.push(item);
+      }
+      writeCache(state.items, false);
+      state.mode = "demo";
+      state.status = "ok";
+      renderStatus();
+      renderGrid();
+      closeModal();
+      banner("warn", "Saved in this browser only",
+        note + " The backend did not accept this connection, so it is not live. Other sample integrations still come from the demo list.");
+    }
+
+    if(state.mode === "live"){
+      postJSON(SAVE, payload).then(function(res){
+        var saved = (res && (res.integration || res.agent || res.item)) || {};
+        var item = normOne(Object.assign({}, payload, saved));
+        if(!item) item = normOne(payload);
+        item.status = "connected";
+        if(editing) item.id = modalEditingId;
+        if(editing){
+          state.items = state.items.map(function(c){ return c.id === modalEditingId ? item : c; });
+        } else {
+          state.items.push(item);
+        }
+        writeCache(state.items, true);
+        state.mode = "live";
+        state.status = "ok";
+        renderStatus();
+        renderGrid();
+        closeModal();
+        toast(editing ? "Integration updated." : "Integration connected.");
+      }).catch(function(err){
+        saveBtn.disabled = !state.testPassed;
+        saveBtn.textContent = editing ? "Save changes" : "Save integration";
+        if(err && err.unavailable){
+          saveLocally("Backend session unavailable — saved in this browser only.");
+        } else if(state.mode === "demo"){
+          saveLocally("Saved in this browser only (demo).");
+        } else {
+          showTestError("Save failed: " + ((err && err.message) || "unknown error") + " Nothing was saved.", false);
+        }
+      });
+    } else {
+      saveLocally("Saved in this browser only (demo).");
+    }
+  }
+
+  /* ---------- init ---------- */
+  load();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,1184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Manage agents — NIBVOK</title>
+<style>
+:root{
+  --paper:#FAF8F2; --paper-2:#F2EEE4; --card:#FFFDF8; --ink:#191611; --muted:#6F695B;
+  --line:#E2DCCC; --line-2:#C9C0AA; --accent:#1F49D6; --accent-ink:#17328F;
+  --allow:#1D7A46; --block:#C03325; --confirm:#9C6A00; --gold:#B98A1C;
+  --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,"Times New Roman",serif;
+  --sans:"Helvetica Neue",Helvetica,"Segoe UI",Arial,system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.5;-webkit-font-smoothing:antialiased}
+a{color:var(--accent-ink);text-decoration:none}
+a:hover{text-decoration:underline}
+h1,h2,h3{font-family:var(--serif);font-weight:600;margin:0;line-height:1.15}
+button{font-family:var(--sans);font-size:14px;border-radius:3px;cursor:pointer;border:1px solid transparent;padding:11px 16px;font-weight:600}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+[hidden]{display:none!important}
+
+.wrap{max-width:1080px;margin:0 auto;padding:0 22px}
+.topbar{border-bottom:1px solid var(--line);background:rgba(250,248,242,.94);position:sticky;top:0;z-index:30}
+.topbar .wrap{display:flex;align-items:center;gap:18px;height:62px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:.02em;font-size:15px;color:var(--ink);text-decoration:none}
+.brand:hover{text-decoration:none}
+.brand .mark{width:26px;height:26px;border-radius:50%;background:radial-gradient(circle at 32% 30%, #7EA6FF, #1F49D6 68%);display:inline-block;box-shadow:inset 0 0 0 1px rgba(255,255,255,.35)}
+.brand small{display:block;font-weight:500;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);line-height:1.1}
+.topnav{margin-left:auto;display:flex;align-items:center;gap:16px;font-size:13.5px}
+.topnav a{color:var(--muted)}
+.topnav a:hover{color:var(--ink);text-decoration:none}
+.topnav a[aria-current="page"]{color:var(--ink);font-weight:700}
+.topnav .sep{width:1px;height:18px;background:var(--line-2)}
+main{padding:32px 0 64px}
+h1{font-size:40px;letter-spacing:-.01em}
+.sub{color:var(--muted);font-size:16.5px;margin:8px 0 0;max-width:70ch}
+
+.statusline{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:16px 0 0}
+.pill{display:inline-flex;align-items:center;gap:7px;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;
+  padding:5px 10px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--muted)}
+.pill .dot{width:7px;height:7px;border-radius:50%;background:var(--muted)}
+.pill.demo{color:var(--accent-ink);border-color:#b9c8f2;background:#eef2fe}
+.pill.demo .dot{background:var(--accent)}
+.pill.offline{color:#6b4b05;border-color:#e3d2a4;background:#fbf4e2}
+.pill.offline .dot{background:var(--confirm)}
+.pill.error{color:#7c231b;border-color:#e3c0ba;background:#fbefeb}
+.pill.error .dot{background:var(--block)}
+.pill.live .dot{background:var(--allow)}
+
+.banner{display:flex;gap:12px;align-items:flex-start;margin-top:18px;border:1px solid #e3c0ba;background:#fbefeb;color:#7c231b;border-radius:3px;padding:14px 16px;font-size:14px}
+.banner .grow{flex:1;min-width:0}
+.banner.warn{border-color:#e3d2a4;background:#fbf4e2;color:#6b4b05}
+.banner.info{border-color:#b9c8f2;background:#eef2fe;color:#17328f}
+.banner b{font-weight:700}
+
+.agents-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:20px;align-items:stretch}
+.agent-card{background:var(--card);border:1px solid var(--line);border-radius:3px;padding:18px;display:flex;flex-direction:column;gap:14px;min-width:0}
+.ac-top{display:flex;gap:12px;align-items:flex-start}
+.ac-emoji{width:44px;height:44px;border-radius:3px;background:var(--paper-2);display:grid;place-items:center;font-size:22px;flex:none;line-height:1;font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji","Noto Emoji",sans-serif}
+.ac-id{flex:1;min-width:0}
+.ac-name{font-size:21px;margin:0;line-height:1.2;overflow-wrap:anywhere}
+.ac-role{font-size:12px;color:var(--muted);margin:3px 0 0;line-height:1.35;display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 8px}
+.ac-role-name{white-space:nowrap}
+.ac-role-rules{white-space:nowrap}
+.st{display:inline-flex;align-items:center;gap:6px;font-size:10.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:4px 8px;border-radius:999px;border:1px solid;white-space:nowrap;flex:none}
+.st .dot{width:7px;height:7px;border-radius:50%;background:currentColor}
+.st-active{color:#14512c;border-color:#b9d6bf;background:#eef6ef}
+.st-provisioning,.st-paused{color:#6b4b05;border-color:#e3d2a4;background:#fbf4e2}
+.st-error{color:#7c231b;border-color:#e3c0ba;background:#fbefeb}
+
+.ac-meta{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12px;color:var(--muted);border-top:1px solid var(--line);padding-top:11px}
+.ac-meta b{color:#3b372e;font-weight:600}
+
+.verdicts{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.v{border:1px solid var(--line);border-radius:3px;padding:8px 6px;text-align:center;background:#fff}
+.v b{display:block;font-size:18px;line-height:1.1;font-weight:700}
+.v span{display:block;font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-top:3px}
+.v-allow b{color:var(--allow)}
+.v-confirm b{color:var(--confirm)}
+.v-deny b{color:var(--block)}
+
+.ac-foot{margin-top:auto;display:flex;justify-content:space-between;align-items:center;gap:10px;border-top:1px solid var(--line);padding-top:12px;flex-wrap:wrap}
+.last{font-size:11.5px;color:var(--muted);min-width:0}
+.last b{color:#3b372e;font-weight:600}
+.tag{display:inline-block;font-size:10px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:2px 6px;border-radius:3px;border:1px solid var(--line);color:var(--muted);white-space:nowrap}
+.tag.demo{color:var(--accent-ink);border-color:#b9c8f2;background:#eef2fe}
+.tag.cached{color:#6b4b05;border-color:#e3d2a4;background:#fbf4e2}
+.ac-actions{display:flex;gap:8px;flex:none}
+.btn-sm{padding:8px 12px;font-size:13px;min-height:36px}
+.btn-primary{background:var(--accent);color:#fff}
+.btn-primary:hover{background:var(--accent-ink)}
+.btn-ghost{background:transparent;border-color:var(--line-2);color:var(--ink)}
+.btn-ghost:hover{border-color:var(--ink)}
+.btn-danger{background:transparent;border-color:#d9a8a1;color:var(--block)}
+.btn-danger:hover{background:#fbefeb}
+
+.page-actions{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:20px}
+.hint{font-size:12.5px;color:var(--muted)}
+
+.empty-state,.error-state{background:var(--card);border:1px solid var(--line);border-radius:3px;padding:44px 28px;text-align:center;margin-top:20px}
+.empty-state h2,.error-state h2{font-size:30px;margin:6px 0 10px}
+.empty-state p,.error-state p{color:var(--muted);font-size:15px;max-width:58ch;margin:0 auto 18px}
+.empty-actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.empty-note{margin:16px auto 0;font-size:12px;color:var(--muted);max-width:62ch}
+.empty-note code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:11.5px;color:#3b372e}
+
+.skel{background:linear-gradient(90deg,#efeade 25%,#f7f3ea 37%,#efeade 63%);background-size:400% 100%;animation:sh 1.4s ease-in-out infinite;border-radius:3px}
+@keyframes sh{0%{background-position:100% 0}100%{background-position:0 0}}
+
+/* ---- slide-over ---- */
+.scrim{position:fixed;inset:0;background:rgba(25,22,17,.45);z-index:90;opacity:0;pointer-events:none;transition:opacity .2s ease}
+.scrim.show{opacity:1;pointer-events:auto}
+.slide{position:fixed;top:0;right:0;bottom:0;width:min(420px,100vw);background:var(--card);border-left:1px solid var(--line-2);z-index:91;
+  padding:22px 22px 28px;overflow:hidden;overscroll-behavior:contain;transform:translateX(102%);visibility:hidden;
+  transition:transform .22s ease, visibility 0s linear .22s;display:flex;flex-direction:column}
+.slide-body{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:0 2px 28px 0}
+.slide-actions{flex:none;margin:0 -22px;padding:14px 22px 18px;border-top:1px solid var(--line);background:var(--card)}
+.slide.open{transform:translateX(0);visibility:visible;transition:transform .22s ease}
+.slide-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding-bottom:14px;border-bottom:1px solid var(--line)}
+.slide-head .kick{font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--accent-ink);margin:0 0 4px}
+.slide-head h2{font-size:24px;padding-right:8px}
+.icon-btn{width:44px;height:44px;display:grid;place-items:center;background:transparent;border:1px solid var(--line-2);border-radius:3px;color:var(--ink);font-size:16px;flex:none;padding:0}
+.icon-btn:hover{border-color:var(--ink)}
+
+.fld{display:block;margin-top:18px}
+.fld > span{display:block;font-size:11.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:7px}
+input[type=text],select{width:100%;font-family:var(--sans);font-size:16px;padding:11px 12px;border:1px solid var(--line-2);border-radius:3px;background:#fff;color:var(--ink)}
+input[type=text]:focus,select:focus{border-color:var(--accent)}
+input::placeholder{color:#9A927C}
+.emoji-row{display:flex;gap:6px;flex-wrap:wrap}
+.emoji-chip{width:44px;height:44px;display:grid;place-items:center;font-size:20px;background:#fff;border:1px solid var(--line-2);border-radius:3px;padding:0;line-height:1;font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji","Noto Emoji",sans-serif}
+.emoji-chip[aria-pressed="true"]{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent) inset;background:#eef2fe}
+.mini{display:block;margin-top:10px;font-size:12px;color:var(--muted)}
+.mini input{margin-top:6px}
+
+.switch-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:11px 0;border-top:1px solid var(--line);min-height:48px}
+.switch-row:first-of-type{border-top:0}
+.switch-row .sr-text b{display:block;font-size:14px}
+.switch-row .sr-text small{display:block;font-size:12px;color:var(--muted);margin-top:2px;line-height:1.35}
+.switch{appearance:none;-webkit-appearance:none;width:48px;height:28px;border-radius:999px;background:var(--line-2);position:relative;cursor:pointer;flex:none;margin:0;transition:background .15s ease}
+.switch::after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.3);transition:transform .15s ease}
+.switch:checked{background:var(--accent)}
+.switch:checked::after{transform:translateX(20px)}
+.switch:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+.keybox{display:flex;gap:8px;align-items:center;border:1px solid var(--line-2);border-radius:3px;padding:8px;background:#fff}
+.keybox .key{flex:1;min-width:0;font-size:12.5px;letter-spacing:.02em;color:#3b372e;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.keybox .key.plain{letter-spacing:0;white-space:normal;word-break:break-all;overflow:visible;text-overflow:auto}
+.keybox .key-note{font-size:11.5px;color:var(--muted);line-height:1.4;margin-top:6px}
+.keybox .kb-btn{padding:8px 10px;font-size:12.5px;min-height:36px;flex:none}
+
+.slide-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.slide-actions .confirm{grid-column:1/-1;margin:0 0 4px}
+.slide-actions .btn-primary{grid-column:1/-1}
+.slide-actions .btn-danger{grid-column:1/-1}
+.slide-actions .btn-ghost{min-width:0}
+.confirm{margin-top:14px;border:1px solid #e3c0ba;background:#fbefeb;color:#7c231b;border-radius:3px;padding:14px}
+.confirm p{margin:0 0 10px;font-size:13.5px;line-height:1.4}
+.confirm .row{display:flex;gap:8px;flex-wrap:wrap}
+.panel-note{margin-top:16px;font-size:12px;color:var(--muted);line-height:1.45}
+.field-error{margin-top:8px;font-size:12.5px;color:var(--block);font-weight:600}
+
+/* ---- chat ---- */
+.chat-layer{position:fixed;inset:0;z-index:95;background:rgba(25,22,17,.5);display:none;place-items:center;padding:18px}
+.chat-layer.show{display:grid}
+.chat-card{background:var(--card);border:1px solid var(--line-2);border-radius:3px;width:min(560px,100%);max-height:min(680px,88vh);display:flex;flex-direction:column;overflow:hidden}
+.chat-head{padding:16px 18px;border-bottom:1px solid var(--line);display:flex;gap:12px;align-items:center}
+.chat-head .ac-emoji{width:40px;height:40px;font-size:20px}
+.chat-head h2{font-size:20px}
+.chat-role{font-size:12px;color:var(--muted);margin:2px 0 0}
+.chat-body{padding:16px 18px;overflow-y:auto;display:flex;flex-direction:column;gap:10px;background:var(--paper)}
+.chat-msg{max-width:88%;padding:10px 12px;font-size:14px;border-radius:3px;line-height:1.45}
+.chat-msg.agent{align-self:flex-start;background:var(--card);border:1px solid var(--line)}
+.chat-msg.user{align-self:flex-end;background:var(--ink);color:#EDE9DC}
+.chat-msg .meta{font-size:11px;color:var(--muted);margin-bottom:4px}
+.chat-msg.user .meta{color:#9A927C}
+.chat-form{display:flex;gap:8px;padding:12px;border-top:1px solid var(--line);background:var(--card)}
+.chat-form input{flex:1;min-width:0}
+.chat-form button{flex:none}
+
+.toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,20px);background:#191611;color:#EDE9DC;font-size:13.5px;
+  padding:11px 16px;border-radius:3px;opacity:0;pointer-events:none;transition:.2s;z-index:120;max-width:90vw;text-align:center}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+footer{border-top:1px solid var(--line);padding:22px 0 40px;color:var(--muted);font-size:13px}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+
+@media(max-width:1000px){
+  .agents-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:640px){
+  .agents-grid{grid-template-columns:1fr}
+  .slide{left:0;right:0;top:auto;bottom:0;width:auto;max-height:92dvh;border-left:0;border-top:1px solid var(--line-2);border-radius:3px 3px 0 0;transform:translateY(102%);transition:opacity .18s ease, visibility 0s linear .18s}
+  .slide.open{transform:translateY(0);transition:opacity .18s ease}
+  .chat-layer{padding:0}
+  .chat-card{width:100%;max-height:100dvh;border-radius:0;border:0}
+  .btn-sm{min-height:44px;padding:11px 14px}
+  .ac-foot{flex-direction:column;align-items:stretch}
+  .ac-actions{justify-content:flex-end}
+  .ac-actions .btn-sm{flex:1}
+  .keybox{flex-wrap:wrap}
+  .keybox .key{flex-basis:100%}
+  .switch-row{min-height:52px}
+  .empty-state,.error-state{padding:34px 20px}
+  .empty-state h2,.error-state h2{font-size:25px}
+}
+@media(max-width:620px){
+  button{min-height:44px;padding:12px 16px}
+  .linkbtn{padding:8px 0}
+  h1{font-size:32px}
+  .topbar .wrap{height:56px;gap:10px}
+  .brand small{display:none}
+  .topnav{gap:12px;font-size:13px}
+  .topnav a{min-height:44px;display:inline-flex;align-items:center;padding:0 4px}
+  .topnav a.keep-secondary{display:none}
+  .topnav .sep{display:none}
+  .sub{font-size:15.5px}
+  .banner{flex-direction:column;gap:10px}
+  .banner button{align-self:flex-start}
+}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="wrap">
+    <a class="brand" href="../../console/index.html"><span class="mark"></span><span>NIBVOK<small>Governed AI agents</small></span></a>
+    <nav class="topnav" aria-label="Main">
+      <a href="../../console/index.html">← Console</a>
+      <span class="sep"></span>
+      <a href="../billing/index.html" class="keep-secondary">Billing</a>
+      <a href="../../agents/index.html" class="keep-secondary">Connected Agents</a>
+      <span class="sep"></span>
+      <a href="../index.html" id="signout">Sign out</a>
+    </nav>
+  </div>
+</div>
+
+<main class="wrap">
+  <h1>Manage agents</h1>
+  <p class="sub">Provision, configure, and watch the governed agents on this account. Each agent runs a ruleset, routes confirmations to a lane, and logs every allow, confirm, and deny.</p>
+
+  <div class="statusline" id="statusline">
+    <span class="pill" id="pill-status"><span class="dot"></span>Loading…</span>
+    <span class="pill" id="pill-plan">—</span>
+    <span class="pill" id="pill-count">—</span>
+  </div>
+
+  <div id="banner-host"></div>
+
+  <div class="agents-grid" id="grid" aria-busy="true"></div>
+
+  <div class="page-actions">
+    <button type="button" class="btn-ghost" id="refresh">Refresh roster</button>
+    <span class="hint">Configuration saves to localStorage <b>nb_agents</b> in this browser.</span>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>NIBVOK · Manage agents · demo data is stored in this browser.</span>
+    <span><a href="pages/terms/index.html">Terms</a> · <a href="pages/privacy/index.html">Privacy</a></span>
+  </div>
+</footer>
+
+<!-- Configure slide-over -->
+<div class="scrim" id="scrim"></div>
+<aside class="slide" id="slide" role="dialog" aria-modal="true" aria-labelledby="slide-title" aria-hidden="true">
+  <div class="slide-head">
+    <div>
+      <p class="kick">Configure agent</p>
+      <h2 id="slide-title">Agent</h2>
+    </div>
+    <button type="button" class="icon-btn" id="slide-close" aria-label="Close panel">✕</button>
+  </div>
+
+  <div class="slide-body">
+  <label class="fld">
+    <span>Name</span>
+    <input type="text" id="f-name" maxlength="40" autocomplete="off" placeholder="Agent name">
+  </label>
+
+  <div class="fld">
+    <span>Emoji</span>
+    <div class="emoji-row" id="emoji-row">
+      <button type="button" class="emoji-chip" data-emoji="⚖️" aria-pressed="false" aria-label="Legal scales">⚖️</button>
+      <button type="button" class="emoji-chip" data-emoji="💰" aria-pressed="false" aria-label="Money bag">💰</button>
+      <button type="button" class="emoji-chip" data-emoji="🚚" aria-pressed="false" aria-label="Truck">🚚</button>
+      <button type="button" class="emoji-chip" data-emoji="📊" aria-pressed="false" aria-label="Chart increasing">📊</button>
+      <button type="button" class="emoji-chip" data-emoji="📥" aria-pressed="false" aria-label="Inbox tray">📥</button>
+      <button type="button" class="emoji-chip" data-emoji="🔧" aria-pressed="false" aria-label="Wrench">🔧</button>
+      <button type="button" class="emoji-chip" data-emoji="🧾" aria-pressed="false" aria-label="Receipt">🧾</button>
+      <button type="button" class="emoji-chip" data-emoji="📦" aria-pressed="false" aria-label="Package">📦</button>
+      <button type="button" class="emoji-chip" data-emoji="🛡️" aria-pressed="false" aria-label="Shield">🛡️</button>
+    </div>
+    <label class="mini">Custom emoji
+      <input type="text" id="f-emoji-custom" maxlength="8" autocomplete="off" placeholder="Paste an emoji or short code">
+    </label>
+  </div>
+
+  <label class="fld">
+    <span>Role</span>
+    <select id="f-role">
+      <option value="Legal & Contracts">Legal & Contracts</option>
+      <option value="Books & Audit">Books & Audit</option>
+      <option value="Dispatch & Fleet">Dispatch & Fleet</option>
+      <option value="Analytics & Reports">Analytics & Reports</option>
+      <option value="Executive Assistant">Executive Assistant</option>
+      <option value="Custom">Custom</option>
+    </select>
+  </label>
+
+  <label class="fld">
+    <span>Industry ruleset</span>
+    <select id="f-ruleset">
+      <option value="Healthcare">Healthcare</option>
+      <option value="Financial Services">Financial Services</option>
+      <option value="Government">Government</option>
+      <option value="Legal">Legal</option>
+      <option value="Education">Education</option>
+      <option value="E-commerce">E-commerce</option>
+      <option value="Airlines">Airlines</option>
+      <option value="Construction">Construction</option>
+      <option value="Human Resources">Human Resources</option>
+      <option value="Logistics">Logistics</option>
+      <option value="Private">Private</option>
+      <option value="Real Estate">Real Estate</option>
+      <option value="Transportation">Transportation</option>
+    </select>
+  </label>
+
+  <div class="fld">
+    <span>Confirm lanes</span>
+    <label class="switch-row">
+      <span class="sr-text"><b>Email</b><small>Send confirmation requests by email</small></span>
+      <input type="checkbox" class="switch" id="f-lane-email">
+    </label>
+    <label class="switch-row">
+      <span class="sr-text"><b>SMS</b><small>Send confirmation requests by text message</small></span>
+      <input type="checkbox" class="switch" id="f-lane-sms">
+    </label>
+    <label class="switch-row">
+      <span class="sr-text"><b>Overlay</b><small>Show confirmation prompts in the agent overlay</small></span>
+      <input type="checkbox" class="switch" id="f-lane-overlay">
+    </label>
+  </div>
+
+  <label class="fld">
+    <span>Auto-DENY timeout</span>
+    <select id="f-timeout">
+      <option value="5s">5s</option>
+      <option value="10s">10s</option>
+      <option value="30s">30s</option>
+      <option value="1m">1m</option>
+      <option value="5m">5m</option>
+      <option value="15m">15m</option>
+      <option value="None">None</option>
+    </select>
+  </label>
+
+  <div class="fld">
+    <span>API key</span>
+    <div class="keybox">
+      <span class="key" id="f-key">••••••••</span>
+      <button type="button" class="kb-btn btn-ghost" id="f-reveal">Reveal</button>
+      <button type="button" class="kb-btn btn-ghost" id="f-rotate">Rotate</button>
+    </div>
+    <p class="key-note" id="f-key-note">Masked. Reveal shows the stored key for this browser session.</p>
+  </div>
+
+  <p class="field-error" id="f-error" hidden></p>
+  <p class="panel-note" id="f-note"></p>
+  </div><!-- /slide-body -->
+
+  <div class="slide-actions">
+    <div class="confirm" id="f-confirm" hidden>
+      <p id="f-confirm-text">Remove this agent? This deletes it from this browser.</p>
+      <div class="row">
+        <button type="button" class="btn-danger" id="f-confirm-yes">Remove agent</button>
+        <button type="button" class="btn-ghost" id="f-confirm-no">Cancel</button>
+      </div>
+    </div>
+    <button type="button" class="btn-primary" id="f-save">Save</button>
+    <button type="button" class="btn-ghost" id="f-reset">Reset</button>
+    <button type="button" class="btn-ghost" id="f-pause">Pause</button>
+    <button type="button" class="btn-danger" id="f-deactivate">Deactivate</button>
+  </div>
+</aside>
+
+<!-- Chat drawer -->
+<div class="chat-layer" id="chat-layer" aria-hidden="true">
+  <div class="chat-card" role="dialog" aria-modal="true" aria-labelledby="chat-title">
+    <div class="chat-head">
+      <span class="ac-emoji" id="chat-emoji">🤖</span>
+      <div style="flex:1;min-width:0">
+        <h2 id="chat-title">Agent</h2>
+        <p class="chat-role" id="chat-role"></p>
+      </div>
+      <button type="button" class="icon-btn" id="chat-close" aria-label="Close chat">✕</button>
+    </div>
+    <div class="chat-body" id="chat-body"></div>
+    <form class="chat-form" id="chat-form">
+      <input type="text" id="chat-input" placeholder="Message agent…" autocomplete="off" aria-label="Message agent">
+      <button type="submit" class="btn-primary" id="chat-send" disabled>Send</button>
+    </form>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+(function(){
+  "use strict";
+
+  var $ = function(s,r){ return (r||document).querySelector(s); };
+  var $$ = function(s,r){ return Array.prototype.slice.call((r||document).querySelectorAll(s)); };
+
+  var STORE_KEY = "nb_agents";
+  var SESSION_KEY = "nibvok_session";
+  var PLAN_KEY = "nb_billing_plan";
+  var MIN_LOAD_MS = 700;
+
+  var PICKER = ["⚖️","💰","🚚","📊","📥","🔧","🧾","📦","🛡️"];
+  var ROLES = ["Legal & Contracts","Books & Audit","Dispatch & Fleet","Analytics & Reports","Executive Assistant","Custom"];
+  var RULESETS = ["Healthcare","Financial Services","Government","Legal","Education","E-commerce","Airlines","Construction","Human Resources","Logistics","Private","Real Estate","Transportation"];
+  var TIMEOUTS = ["5s","10s","30s","1m","5m","15m","None"];
+  var LANES = ["email","sms","overlay"];
+  var LANE_LABEL = {email:"Email",sms:"SMS",overlay:"Overlay"};
+
+  var PLAN_LABELS = {runtime:"Runtime",collaboration:"Collaboration",managed:"Managed",enterprise:"Enterprise"};
+
+  var state = {
+    status:"loading", source:"loading", agents:[], error:"", offline:false,
+    planKey:"collaboration", bootedAt:0
+  };
+  var panel = null;        // { agent, original, keyVisible, lastTrigger }
+  var chatAgent = null;
+  var toastTimer = null;
+
+  var el = {
+    grid:$("#grid"), banner:$("#banner-host"), toast:$("#toast"),
+    pillStatus:$("#pill-status"), pillPlan:$("#pill-plan"), pillCount:$("#pill-count"),
+    scrim:$("#scrim"), slide:$("#slide"), slideTitle:$("#slide-title"),
+    fName:$("#f-name"), fEmojiCustom:$("#f-emoji-custom"), fRole:$("#f-role"), fRuleset:$("#f-ruleset"),
+    fEmail:$("#f-lane-email"), fSms:$("#f-lane-sms"), fOverlay:$("#f-lane-overlay"), fTimeout:$("#f-timeout"),
+    fKey:$("#f-key"), fKeyNote:$("#f-key-note"), fReveal:$("#f-reveal"), fRotate:$("#f-rotate"),
+    fSave:$("#f-save"), fReset:$("#f-reset"), fPause:$("#f-pause"), fDeactivate:$("#f-deactivate"),
+    fConfirm:$("#f-confirm"), fConfirmText:$("#f-confirm-text"), fConfirmYes:$("#f-confirm-yes"), fConfirmNo:$("#f-confirm-no"),
+    fError:$("#f-error"), fNote:$("#f-note"),
+    chatLayer:$("#chat-layer"), chatBody:$("#chat-body"), chatInput:$("#chat-input"), chatSend:$("#chat-send"),
+    chatForm:$("#chat-form"), chatTitle:$("#chat-title"), chatRole:$("#chat-role"), chatEmoji:$("#chat-emoji")
+  };
+
+  function esc(v){
+    return String(v == null ? "" : v).replace(/[&<>"]/g, function(c){
+      return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];
+    });
+  }
+  function num(v){
+    var n = typeof v === "number" ? v : Number(v);
+    return isFinite(n) && n >= 0 ? Math.floor(n) : 0;
+  }
+  function clone(o){ return JSON.parse(JSON.stringify(o)); }
+  function uid(prefix){
+    return (prefix||"agent_") + Math.random().toString(36).slice(2,10) + Date.now().toString(36).slice(-4);
+  }
+  function toast(msg){
+    el.toast.textContent = msg;
+    el.toast.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ el.toast.classList.remove("show"); }, 3400);
+  }
+
+  function isoAgo(minutes){
+    return new Date(Date.now() - minutes*60000).toISOString();
+  }
+
+  /* ---------- demo seed ---------- */
+  function seedDemo(){
+    var key = function(tag){
+      var chars = "abcdefghijkmnopqrstuvwxyz23456789";
+      var out = "";
+      var arr = new Uint8Array(24);
+      if (window.crypto && crypto.getRandomValues) crypto.getRandomValues(arr);
+      else for (var i=0;i<arr.length;i++) arr[i] = Math.floor(Math.random()*256);
+      for (var j=0;j<arr.length;j++) out += chars[arr[j] % chars.length];
+      return "nibvok_live_" + tag + "_" + out;
+    };
+    return [
+      {
+        id:"agent_lex", name:"Lex", emoji:"⚖️", role:"Legal & Contracts", industry_ruleset:"Healthcare",
+        status:"active", allow:412, confirm:6, deny:1, lastSeen:isoAgo(2),
+        lanes:{email:true,sms:false,overlay:true}, denyTimeout:"10s",
+        apiKey:key("lexa"), keyCreated:isoAgo(60*24*30)
+      },
+      {
+        id:"agent_tally", name:"Tally", emoji:"💰", role:"Books & Audit", industry_ruleset:"Financial Services",
+        status:"active", allow:1284, confirm:23, deny:4, lastSeen:isoAgo(18),
+        lanes:{email:true,sms:true,overlay:true}, denyTimeout:"30s",
+        apiKey:key("tlly"), keyCreated:isoAgo(60*24*30)
+      },
+      {
+        id:"agent_ryder", name:"Ryder", emoji:"🚚", role:"Dispatch & Fleet", industry_ruleset:"Logistics",
+        status:"provisioning", allow:96, confirm:2, deny:0, lastSeen:isoAgo(3),
+        lanes:{email:false,sms:false,overlay:true}, denyTimeout:"1m",
+        apiKey:key("ryder"), keyCreated:isoAgo(60*5)
+      },
+      {
+        id:"agent_crystal", name:"Crystal", emoji:"📊", role:"Analytics & Reports", industry_ruleset:"E-commerce",
+        status:"active", allow:356, confirm:11, deny:2, lastSeen:isoAgo(47),
+        lanes:{email:true,sms:false,overlay:true}, denyTimeout:"5m",
+        apiKey:key("cryst"), keyCreated:isoAgo(60*24*120)
+      },
+      {
+        id:"agent_james", name:"James", emoji:"📥", role:"Executive Assistant", industry_ruleset:"Private",
+        status:"error", allow:640, confirm:18, deny:1, lastSeen:isoAgo(180),
+        lanes:{email:true,sms:true,overlay:false}, denyTimeout:"None",
+        apiKey:key("jame"), keyCreated:isoAgo(60*24*30)
+      }
+    ];
+  }
+
+  /* ---------- normalisation ---------- */
+  function normalize(a, fallbackKey){
+    if(!a || typeof a !== "object") return null;
+    var lanes = a.lanes || {};
+    var hasLanes = lanes && typeof lanes === "object";
+    var status = String(a.status || "active").toLowerCase();
+    if(status !== "active" && status !== "provisioning" && status !== "paused" && status !== "error") status = "active";
+    var timeout = String(a.denyTimeout || a.deny_timeout || "10s");
+    if(TIMEOUTS.indexOf(timeout) === -1) timeout = "10s";
+    var role = String(a.role || "Custom");
+    if(ROLES.indexOf(role) === -1) role = "Custom";
+    var ruleset = String(a.industry_ruleset || a.ruleset || "Private");
+    if(RULESETS.indexOf(ruleset) === -1) ruleset = "Private";
+    return {
+      id:String(a.id || a.agent_id || uid()),
+      name:String(a.name || a.agent || "Unnamed agent").slice(0,40),
+      emoji:String(a.emoji || "🤖").slice(0,8),
+      role:role,
+      industry_ruleset:ruleset,
+      status:status,
+      allow:num(a.allow), confirm:num(a.confirm), deny:num(a.deny),
+      lastSeen:String(a.lastSeen || a.last_seen || a.updated_at || a.created || new Date().toISOString()),
+      lanes:{
+        email: hasLanes ? lanes.email === true : true,
+        sms: hasLanes ? lanes.sms === true : true,
+        overlay: hasLanes ? lanes.overlay === true : true
+      },
+      denyTimeout:timeout,
+      apiKey:String(a.apiKey || a.api_key || ""),
+      keyCreated:String(a.keyCreated || a.key_created || "")
+    };
+  }
+
+  function readStore(){
+    try {
+      var raw = localStorage.getItem(STORE_KEY);
+      if(raw === null) return null;
+      var parsed = JSON.parse(raw);
+      if(!Array.isArray(parsed)) return null;
+      return parsed.map(function(a){ return normalize(a, a.id); }).filter(Boolean);
+    } catch(e){ return null; }
+  }
+  function writeStore(list){
+    try { localStorage.setItem(STORE_KEY, JSON.stringify(list)); return true; }
+    catch(e){ return false; }
+  }
+
+  /* ---------- API ---------- */
+  function authHeaders(){
+    var h = {Accept:"application/json"};
+    try {
+      var t = localStorage.getItem(SESSION_KEY);
+      if(t) h.Authorization = "Bearer " + t;
+    } catch(e){}
+    return h;
+  }
+
+  function fetchRoster(){
+    return fetch("/api/agents/roster", {headers:authHeaders(), cache:"no-store"})
+      .then(function(r){
+        if(r.status === 401 || r.status === 404 || r.status === 405) return {kind:"auth", status:r.status};
+        if(!r.ok) return {kind:"http", status:r.status};
+        return r.json().then(function(j){
+          var list = j && (j.agents || j.roster || j.items || (Array.isArray(j) ? j : null));
+          if(!Array.isArray(list)) return {kind:"bad"};
+          return {kind:"ok", agents:list};
+        }).catch(function(){ return {kind:"bad"}; });
+      })
+      .catch(function(){ return {kind:"network"}; });
+  }
+
+  function load(){
+    state.status = "loading";
+    state.error = "";
+    state.offline = false;
+    el.grid.setAttribute("aria-busy","true");
+    renderLoading();
+    setPills("loading");
+
+    var started = Date.now();
+    fetchRoster().then(function(res){
+      var wait = Math.max(0, MIN_LOAD_MS - (Date.now() - started));
+      return new Promise(function(resolve){
+        setTimeout(function(){ resolve(res); }, wait);
+      });
+    }).then(function(res){
+      if(res.kind === "ok"){
+        var list = res.agents.map(function(a){ return normalize(a, a.id); }).filter(Boolean);
+        var cached = readStore() || [];
+        var cacheById = {};
+        cached.forEach(function(a){ cacheById[a.id] = a; });
+        list = list.map(function(a){
+          var c = cacheById[a.id];
+          if(!c) return a;
+          return {
+            id:a.id,
+            name:c.name, emoji:c.emoji, role:c.role, industry_ruleset:c.industry_ruleset,
+            status:c.status, allow:c.allow, confirm:c.confirm, deny:c.deny,
+            lastSeen:c.lastSeen, lanes:c.lanes, denyTimeout:c.denyTimeout,
+            apiKey:c.apiKey, keyCreated:c.keyCreated
+          };
+        });
+        state.agents = list;
+        state.source = "api";
+        state.status = "ok";
+        state.offline = false;
+        writeStore(list);
+        el.grid.setAttribute("aria-busy","false");
+        clearBanner();
+        renderAll();
+        return;
+      }
+
+      if(res.kind === "auth" || res.kind === "network"){
+        var cached = readStore();
+        if(cached && cached.length){
+          state.agents = cached;
+          state.source = res.kind === "network" ? "offline" : "local";
+          state.status = "ok";
+          state.offline = res.kind === "network";
+          el.grid.setAttribute("aria-busy","false");
+          renderAll();
+          if(res.kind === "network"){
+            banner("warn","Connection lost","Offline — showing cached/demo data. The agent service is unreachable, so this page is showing what is saved in this browser. Last-seen times keep aging and actions stay local until the connection returns.");
+          } else {
+            banner("info","Demo roster","Backend session unavailable — showing demo data from the saved roster in this browser, not live API records.");
+          }
+          return;
+        }
+        if(cached && cached.length === 0){
+          state.agents = [];
+          state.source = res.kind === "network" ? "offline" : "local";
+          state.status = "ok";
+          state.offline = res.kind === "network";
+          el.grid.setAttribute("aria-busy","false");
+          renderAll();
+          banner(res.kind === "network" ? "warn" : "info",
+            res.kind === "network" ? "Connection lost" : "No agents saved",
+            res.kind === "network" ? "Offline — showing cached/demo data. No agents are saved in this browser." : "Backend session unavailable — showing no agents. The saved roster in this browser is empty, and the roster endpoint returned " + res.status + ".");
+          return;
+        }
+        // no cache: demo roster
+        state.agents = seedDemo();
+        state.source = res.kind === "network" ? "offline" : "demo";
+        state.status = "ok";
+        state.offline = res.kind === "network";
+        writeStore(state.agents);
+        el.grid.setAttribute("aria-busy","false");
+        renderAll();
+        if(res.kind === "network"){
+          banner("warn","Connection lost","Offline — showing cached/demo data. The agent service is unreachable, so this page is using the built-in demo roster. Last-seen times keep aging and actions stay local until the connection returns.");
+        } else {
+          banner("info","Demo roster","Backend session unavailable — showing demo data. The roster endpoint returned " + res.status + ", so this page is using the built-in demo roster rather than live API records.");
+        }
+        return;
+      }
+
+      // HTTP 5xx / malformed: real error, retry required
+      state.status = "error";
+      state.source = "error";
+      state.error = res.kind === "http" ? ("HTTP " + res.status) : "invalid response";
+      el.grid.setAttribute("aria-busy","false");
+      setPills("error");
+      renderError();
+      banner("warn","Agents unavailable","We couldn't load the agent roster (" + esc(state.error) + "). Your account is unaffected — try again below.");
+    }).catch(function(){
+      state.status = "error";
+      state.source = "error";
+      state.error = "network error";
+      el.grid.setAttribute("aria-busy","false");
+      setPills("error");
+      renderError();
+      banner("warn","Agents unavailable","We couldn't load the agent roster (network error). Your account is unaffected — try again below.");
+    });
+  }
+
+  /* ---------- pills ---------- */
+  function setPills(mode){
+    if(mode === "loading"){
+      el.pillStatus.className = "pill";
+      el.pillStatus.innerHTML = '<span class="dot"></span>Loading…';
+      el.pillPlan.textContent = "—";
+      el.pillCount.textContent = "—";
+      return;
+    }
+    var map = {
+      api: ["Live", "pill live"],
+      demo: ["Demo · not from API", "pill demo"],
+      local: ["Cached · not from API", "pill offline"],
+      offline: ["Offline · cached", "pill offline"],
+      error: ["Error", "pill error"]
+    };
+    var entry = map[state.source] || ["—", "pill"];
+    el.pillStatus.className = entry[1];
+    el.pillStatus.innerHTML = '<span class="dot"></span>' + esc(entry[0]);
+    el.pillPlan.textContent = (PLAN_LABELS[state.planKey] || "Collaboration") + " plan";
+    el.pillCount.textContent = state.agents.length + (state.agents.length === 1 ? " agent" : " agents");
+  }
+
+  function renderPills(){
+    setPills(state.status);
+  }
+
+  /* ---------- status helpers ---------- */
+  function statusClass(s){
+    if(s === "provisioning") return "st-provisioning";
+    if(s === "paused") return "st-paused";
+    if(s === "error") return "st-error";
+    return "st-active";
+  }
+  function statusLabel(s){
+    if(s === "provisioning") return "Provisioning";
+    if(s === "paused") return "Paused";
+    if(s === "error") return "Error";
+    return "Active";
+  }
+  function laneSummary(a){
+    var on = LANES.filter(function(k){ return a.lanes && a.lanes[k] === true; })
+      .map(function(k){ return LANE_LABEL[k]; });
+    return on.length ? on.join(" · ") : "None";
+  }
+  function rel(iso){
+    var t = Date.parse(iso);
+    if(isNaN(t)) return "—";
+    var s = Math.floor((Date.now() - t) / 1000);
+    if(s < 45) return "just now";
+    var m = Math.floor(s / 60);
+    if(m < 60) return m + "m ago";
+    var h = Math.floor(m / 60);
+    if(h < 24) return h + "h" + (m % 60 ? " " + (m % 60) + "m" : "") + " ago";
+    var d = Math.floor(h / 24);
+    return d + "d ago";
+  }
+  function tickLastSeen(){
+    $$("[data-last]").forEach(function(node){
+      var id = node.getAttribute("data-last");
+      var a = null;
+      for (var i=0;i<state.agents.length;i++) if(state.agents[i].id === id){ a = state.agents[i]; break; }
+      if(a) node.textContent = rel(a.lastSeen);
+    });
+  }
+  setInterval(tickLastSeen, 30000);
+  document.addEventListener("visibilitychange", function(){ if(!document.hidden) tickLastSeen(); });
+
+  /* ---------- loading / error / empty ---------- */
+  function renderLoading(){
+    el.grid.innerHTML = [0,1,2,3,4].map(function(){
+      return '<div class="agent-card" aria-hidden="true">' +
+        '<div class="ac-top">' +
+          '<div class="skel" style="width:44px;height:44px;flex:none"></div>' +
+          '<div style="flex:1;min-width:0"><div class="skel" style="height:16px;width:58%"></div>' +
+          '<div class="skel" style="height:11px;width:40%;margin-top:8px"></div></div>' +
+          '<div class="skel" style="width:92px;height:24px;border-radius:999px;flex:none"></div>' +
+        '</div>' +
+        '<div class="skel" style="height:12px;width:100%;margin-top:16px"></div>' +
+        '<div class="verdicts">' +
+          '<div class="skel" style="height:52px"></div><div class="skel" style="height:52px"></div><div class="skel" style="height:52px"></div>' +
+        '</div>' +
+        '<div class="skel" style="height:38px;width:100%;margin-top:auto"></div>' +
+      '</div>';
+    }).join("");
+  }
+
+  function renderError(){
+    el.grid.innerHTML =
+      '<div class="error-state">' +
+        '<p class="sec-kick" style="font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--accent-ink);margin:0 0 6px">Couldn\'t load</p>' +
+        '<h2>Agents unavailable</h2>' +
+        '<p>We couldn\'t reach the agent roster' + (state.error ? " (" + esc(state.error) + ")" : "") + '. Your account is unaffected.</p>' +
+        '<button type="button" class="btn-primary" id="error-retry">Try again</button>' +
+      '</div>';
+    var retry = $("#error-retry");
+    if(retry) retry.addEventListener("click", load);
+  }
+
+  function renderEmpty(){
+    el.grid.innerHTML =
+      '<div class="empty-state">' +
+        '<p class="sec-kick" style="font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--accent-ink);margin:0 0 6px">No agents</p>' +
+        '<h2>No agents yet</h2>' +
+        '<p>Provision an agent from the console to start governing traffic with rulesets, confirm lanes, and audit-ready verdicts.</p>' +
+        '<div class="empty-actions">' +
+          '<button type="button" class="btn-primary" id="empty-provision">Provision an agent</button>' +
+          '<a class="btn-ghost" href="../console/index.html">Open console provisioning</a>' +
+        '</div>' +
+        '<p class="empty-note">The link uses <code>../console/index.html</code>, which maps to the console provisioning flow in the built site. In this flat preview it opens the console page. The inline button toasts the provisioning handoff.</p>' +
+      '</div>';
+    var btn = $("#empty-provision");
+    if(btn) btn.addEventListener("click", function(){ toast("Provision an agent from the console"); });
+  }
+
+  /* ---------- cards ---------- */
+  function verdict(n, label, cls){
+    return '<div class="v ' + cls + '"><b>' + n + '</b><span>' + label + '</span></div>';
+  }
+
+  function renderCards(){
+    if(!state.agents.length){ renderEmpty(); return; }
+    el.grid.innerHTML = state.agents.map(function(a){
+      return '<article class="agent-card" data-agent-id="' + esc(a.id) + '">' +
+        '<div class="ac-top">' +
+          '<span class="ac-emoji" aria-hidden="true">' + esc(a.emoji) + '</span>' +
+          '<div class="ac-id">' +
+            '<h2 class="ac-name">' + esc(a.name) + '</h2>' +
+            '<p class="ac-role"><span class="ac-role-name">' + esc(a.role) + '</span><span class="ac-role-rules">' + esc(a.industry_ruleset) + '</span></p>' +
+          '</div>' +
+          '<span class="st ' + statusClass(a.status) + '"><span class="dot"></span>' + esc(statusLabel(a.status)) + '</span>' +
+        '</div>' +
+        '<div class="ac-meta">' +
+          '<span><b>Ruleset</b> ' + esc(a.industry_ruleset) + '</span>' +
+          '<span><b>Lanes</b> ' + esc(laneSummary(a)) + '</span>' +
+        '</div>' +
+        '<div class="verdicts">' +
+          verdict(a.allow, "Allow", "v-allow") +
+          verdict(a.confirm, "Confirm", "v-confirm") +
+          verdict(a.deny, "Deny", "v-deny") +
+        '</div>' +
+        '<div class="ac-foot">' +
+          '<span class="last">Last seen <b data-last="' + esc(a.id) + '">' + esc(rel(a.lastSeen)) + '</b></span>' +
+          '<div class="ac-actions">' +
+            '<button type="button" class="btn-ghost btn-sm" data-configure="' + esc(a.id) + '">Configure</button>' +
+            '<button type="button" class="btn-primary btn-sm" data-chat="' + esc(a.id) + '">Chat</button>' +
+          '</div>' +
+        '</div>' +
+      '</article>';
+    }).join("");
+  }
+
+  function renderAll(){
+    renderPills();
+    if(state.status === "error") return;
+    if(!state.agents.length){ renderEmpty(); }
+    else renderCards();
+  }
+
+  /* ---------- banner ---------- */
+  function banner(kind, title, text){
+    var b = document.createElement("div");
+    b.className = "banner " + (kind || "");
+    b.innerHTML = '<div class="grow"><b>' + esc(title) + '</b><br>' + text + '</div>' +
+      '<button type="button" class="btn-ghost btn-sm" data-retry>Retry</button>';
+    b.querySelector("[data-retry]").addEventListener("click", load);
+    el.banner.innerHTML = "";
+    el.banner.appendChild(b);
+  }
+  function clearBanner(){ el.banner.innerHTML = ""; }
+
+  /* ---------- panel ---------- */
+  function openPanel(id){
+    var a = null;
+    for (var i=0;i<state.agents.length;i++) if(state.agents[i].id === id){ a = state.agents[i]; break; }
+    if(!a) return;
+    panel = { id:a.id, agent: clone(a), original: clone(a), keyVisible:false, lastTrigger: document.activeElement };
+    el.slideTitle.textContent = a.name;
+    fillPanel();
+    el.slide.classList.add("open");
+    el.scrim.classList.add("show");
+    el.slide.setAttribute("aria-hidden","false");
+    document.body.style.overflow = "hidden";
+    setTimeout(function(){ el.fName.focus(); }, 60);
+  }
+
+  function closePanel(){
+    if(!panel) return;
+    el.slide.classList.remove("open");
+    el.scrim.classList.remove("show");
+    el.slide.setAttribute("aria-hidden","true");
+    document.body.style.overflow = "";
+    var trigger = panel.lastTrigger;
+    panel = null;
+    if(trigger && typeof trigger.focus === "function"){ try{ trigger.focus(); }catch(e){} }
+  }
+
+  function fillPanel(){
+    var a = panel.agent;
+    el.slideTitle.textContent = a.name;
+    el.fName.value = a.name;
+    el.fEmojiCustom.value = PICKER.indexOf(a.emoji) === -1 ? a.emoji : "";
+    setEmoji(a.emoji);
+    el.fRole.value = a.role;
+    el.fRuleset.value = a.industry_ruleset;
+    el.fEmail.checked = a.lanes.email === true;
+    el.fSms.checked = a.lanes.sms === true;
+    el.fOverlay.checked = a.lanes.overlay === true;
+    el.fTimeout.value = a.denyTimeout;
+    el.fError.hidden = true;
+    el.fError.textContent = "";
+    el.fConfirm.hidden = true;
+    el.fPause.textContent = a.status === "paused" ? "Resume" : "Pause";
+    el.fNote.textContent = state.source === "api"
+      ? "Roster loaded from the API. Edits save to this browser (localStorage nb_agents) and override the cached API record; this build has no agent update endpoint."
+      : "Demo or cached data. Edits save to this browser (localStorage nb_agents).";
+    renderKey();
+  }
+
+  function setEmoji(e){
+    panel.agent.emoji = e;
+    $$(".emoji-chip").forEach(function(b){
+      b.setAttribute("aria-pressed", String(b.getAttribute("data-emoji") === e));
+    });
+    el.fEmojiCustom.value = PICKER.indexOf(e) === -1 ? e : "";
+  }
+
+  function maskKey(k){
+    if(!k) return "Not returned by roster API";
+    if(k.length <= 16) return "••••••••";
+    return k.slice(0,16) + "••••••••" + k.slice(-4);
+  }
+
+  function renderKey(){
+    var k = panel.agent.apiKey || "";
+    if(!k){
+      el.fKey.textContent = "Not returned by roster API";
+      el.fKey.classList.remove("plain");
+      el.fKeyNote.textContent = "The roster API does not return key material. Rotate to create a browser-only key, or check back when the backend supports key reads.";
+      return;
+    }
+    el.fKey.textContent = panel.keyVisible ? k : maskKey(k);
+    el.fKey.classList.toggle("plain", panel.keyVisible);
+    el.fReveal.textContent = panel.keyVisible ? "Hide" : "Reveal";
+    el.fKeyNote.textContent = panel.keyVisible
+      ? "Full key shown. This value is stored in this browser only."
+      : "Masked. Reveal shows the stored key for this browser session.";
+  }
+
+  function persistDraft(){
+    if(!panel) return;
+    var idx = -1;
+    for (var i=0;i<state.agents.length;i++) if(state.agents[i].id === panel.agent.id) idx = i;
+    if(idx >= 0) state.agents[idx] = clone(panel.agent);
+    var ok = writeStore(state.agents);
+    if(!ok) toast("Couldn't write to localStorage in this browser");
+  }
+
+  function randomKey(){
+    var chars = "abcdefghijkmnopqrstuvwxyz23456789";
+    var out = "";
+    var arr = new Uint8Array(24);
+    if (window.crypto && crypto.getRandomValues) crypto.getRandomValues(arr);
+    else for (var i=0;i<arr.length;i++) arr[i] = Math.floor(Math.random()*256);
+    for (var j=0;j<arr.length;j++) out += chars[arr[j] % chars.length];
+    return "nibvok_live_" + out;
+  }
+
+  function readDraft(){
+    panel.agent.name = el.fName.value.trim().slice(0,40);
+    panel.agent.role = el.fRole.value;
+    panel.agent.industry_ruleset = el.fRuleset.value;
+    panel.agent.denyTimeout = el.fTimeout.value;
+    panel.agent.lanes = {
+      email: el.fEmail.checked === true,
+      sms: el.fSms.checked === true,
+      overlay: el.fOverlay.checked === true
+    };
+  }
+
+  function savePanel(){
+    readDraft();
+    if(!panel.agent.name){
+      el.fError.hidden = false;
+      el.fError.textContent = "Name is required.";
+      el.fName.focus();
+      return;
+    }
+    el.fError.hidden = true;
+    panel.original = clone(panel.agent);
+    var savedName = panel.agent.name;
+    persistDraft();
+    renderCards();
+    closePanel();
+    toast("Saved " + savedName);
+  }
+
+  function resetPanel(){
+    panel.agent = clone(panel.original);
+    panel.keyVisible = false;
+    fillPanel();
+    persistDraft();
+    renderCards();
+    toast("Configuration restored");
+  }
+
+  function togglePause(){
+    if(!panel) return;
+    panel.agent.status = panel.agent.status === "paused" ? "active" : "paused";
+    panel.original = clone(panel.agent);
+    persistDraft();
+    el.fPause.textContent = panel.agent.status === "paused" ? "Resume" : "Pause";
+    renderCards();
+    toast(panel.agent.status === "paused" ? panel.agent.name + " paused" : panel.agent.name + " resumed");
+  }
+
+  function rotateKey(){
+    if(!panel) return;
+    panel.agent.apiKey = randomKey();
+    panel.agent.keyCreated = new Date().toISOString();
+    panel.keyVisible = false;
+    renderKey();
+    persistDraft();
+    toast("API key rotated (saved in this browser)");
+  }
+
+  function toggleConfirm(force){
+    if(force === false){ el.fConfirm.hidden = true; return; }
+    el.fConfirm.hidden = false;
+    el.fConfirmText.textContent = "Remove " + panel.agent.name + "? This deletes the agent from this browser and refreshes the grid.";
+    setTimeout(function(){ el.fConfirmYes.focus(); }, 30);
+  }
+
+  function removeAgent(id){
+    var a = null;
+    for (var i=0;i<state.agents.length;i++) if(state.agents[i].id === id){ a = state.agents[i]; break; }
+    if(!a) return;
+
+    if(state.source === "api"){
+      var headers = authHeaders();
+      headers["Content-Type"] = "application/json";
+      fetch("/api/agents/" + encodeURIComponent(id) + "/deactivate", {method:"DELETE", headers:headers})
+        .then(function(r){
+          if(!r.ok) throw new Error("HTTP " + r.status);
+          return r.json().catch(function(){ return {}; });
+        })
+        .then(function(){
+          state.agents = state.agents.filter(function(x){ return x.id !== id; });
+          writeStore(state.agents);
+          closePanel();
+          renderAll();
+          toast(a.name + " deactivated");
+          load();
+        })
+        .catch(function(){
+          state.agents = state.agents.filter(function(x){ return x.id !== id; });
+          writeStore(state.agents);
+          closePanel();
+          renderAll();
+          toast(a.name + " removed in this browser (API delete unavailable)");
+        });
+      return;
+    }
+
+    state.agents = state.agents.filter(function(x){ return x.id !== id; });
+    writeStore(state.agents);
+    closePanel();
+    renderAll();
+    toast(a.name + " deactivated");
+  }
+
+  /* ---------- panel events ---------- */
+  $$(".emoji-chip").forEach(function(b){
+    b.addEventListener("click", function(){ setEmoji(b.getAttribute("data-emoji")); });
+  });
+  el.fEmojiCustom.addEventListener("input", function(){
+    var v = el.fEmojiCustom.value.trim();
+    if(v) setEmoji(v.slice(0,8));
+  });
+  el.fReveal.addEventListener("click", function(){
+    if(!panel) return;
+    panel.keyVisible = !panel.keyVisible;
+    renderKey();
+  });
+  el.fRotate.addEventListener("click", rotateKey);
+  el.fSave.addEventListener("click", savePanel);
+  el.fReset.addEventListener("click", resetPanel);
+  el.fPause.addEventListener("click", togglePause);
+  el.fDeactivate.addEventListener("click", function(){
+    if(el.fConfirm.hidden) toggleConfirm(true);
+    else toggleConfirm(false);
+  });
+  el.fConfirmYes.addEventListener("click", function(){ removeAgent(panel ? panel.id : null); });
+  el.fConfirmNo.addEventListener("click", function(){ toggleConfirm(false); });
+  $("#slide-close").addEventListener("click", closePanel);
+  el.scrim.addEventListener("click", closePanel);
+
+  /* ---------- chat ---------- */
+  function openChat(id){
+    var a = null;
+    for (var i=0;i<state.agents.length;i++) if(state.agents[i].id === id){ a = state.agents[i]; break; }
+    if(!a) return;
+    chatAgent = a;
+    el.chatTitle.textContent = a.name;
+    el.chatRole.textContent = a.role + " · " + a.industry_ruleset + " · " + statusLabel(a.status);
+    el.chatEmoji.textContent = a.emoji;
+    el.chatBody.innerHTML =
+      '<div class="chat-msg agent"><div class="meta">NIBVOK · local demo</div><div>This is a local chat preview. The governed gateway is not mounted, so messages stay in this tab.</div></div>' +
+      '<div class="chat-msg agent"><div class="meta">' + esc(a.name) + ' · online · demo</div><div>Ready when you are. Ask me to summarize, draft, or check a rule.</div></div>';
+    el.chatInput.value = "";
+    el.chatSend.disabled = true;
+    el.chatLayer.classList.add("show");
+    el.chatLayer.setAttribute("aria-hidden","false");
+    setTimeout(function(){ el.chatInput.focus(); }, 60);
+  }
+
+  function closeChat(){
+    el.chatLayer.classList.remove("show");
+    el.chatLayer.setAttribute("aria-hidden","true");
+    chatAgent = null;
+  }
+
+  function appendChat(cls, text){
+    var d = document.createElement("div");
+    d.className = "chat-msg " + cls;
+    d.innerHTML = '<div class="meta">' + (cls === "user" ? "You · now" : esc(chatAgent ? chatAgent.name : "Agent") + " · now") + '</div><div>' + text + '</div>';
+    el.chatBody.appendChild(d);
+    el.chatBody.scrollTop = el.chatBody.scrollHeight;
+  }
+
+  el.chatForm.addEventListener("submit", function(e){
+    e.preventDefault();
+    if(!chatAgent) return;
+    var v = el.chatInput.value.trim();
+    if(!v) return;
+    appendChat("user", esc(v));
+    el.chatInput.value = "";
+    el.chatSend.disabled = true;
+    setTimeout(function(){
+      appendChat("agent", esc(chatAgent.name) + " received it. This is a local demo reply — no gateway call was made.");
+      el.chatInput.focus();
+    }, 350);
+  });
+  el.chatInput.addEventListener("input", function(){
+    el.chatSend.disabled = el.chatInput.value.trim().length === 0;
+  });
+  $("#chat-close").addEventListener("click", closeChat);
+  el.chatLayer.addEventListener("click", function(e){ if(e.target === el.chatLayer) closeChat(); });
+
+  /* ---------- grid delegation ---------- */
+  el.grid.addEventListener("click", function(e){
+    var cfg = e.target.closest ? e.target.closest("[data-configure]") : null;
+    if(cfg){ openPanel(cfg.getAttribute("data-configure")); return; }
+    var chat = e.target.closest ? e.target.closest("[data-chat]") : null;
+    if(chat){ openChat(chat.getAttribute("data-chat")); }
+  });
+
+  /* ---------- misc ---------- */
+  $("#refresh").addEventListener("click", load);
+  $("#signout").addEventListener("click", function(e){
+    e.preventDefault();
+    try { localStorage.removeItem(SESSION_KEY); } catch(err){}
+    toast("Session cleared — sign in again");
+    setTimeout(function(){ window.location.href = "signin-v3.html"; }, 700);
+  });
+
+  document.addEventListener("keydown", function(e){
+    if(e.key === "Escape"){
+      if(el.chatLayer.classList.contains("show")){ closeChat(); return; }
+      if(el.slide.classList.contains("open")) closePanel();
+    }
+  });
+
+  /* boot */
+  try {
+    var pk = localStorage.getItem(PLAN_KEY);
+    if(pk && PLAN_LABELS[pk]) state.planKey = pk;
+  } catch(e){}
+  state.bootedAt = Date.now();
+  load();
+})();
+</script>
+</body>
+</html>
