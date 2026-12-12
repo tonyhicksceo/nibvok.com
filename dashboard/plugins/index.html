@@ -391,7 +391,7 @@ table.catalog td.r,table.catalog th.r{text-align:right}
       rows.push("<tr><td><b>"+esc(p[0])+"</b><div class=\"desc\">"+esc(p[2])+"</div></td><td>"+esc(p[1])+"</td><td><span class=\"tag "+cls+"\">"+esc(st)+"</span></td><td class=\"r\">"+acts+"</td></tr>");
     });
     host.innerHTML='<table class="catalog"><thead><tr><th>Plugin</th><th>Category</th><th>Status</th><th class="r">Actions</th></tr></thead><tbody>'+rows.join("")+"</tbody></table>";
-  }}
+  }
 
   function render(){
     $("#status-pill").className="pill"+(state.demo?" demo":"");
