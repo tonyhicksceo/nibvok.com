@@ -170,6 +170,9 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
   </div>
 </div>
 <script>
+function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
+function fmt(n){return Number(n||0).toLocaleString("en-US");}
+
 var CONFIG = {
   endpoint:"/api/api-keys",
   createUrl:"/api/api-keys",
