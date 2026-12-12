@@ -308,7 +308,12 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
   function demoData(plan){
     return {
       subscription:{
-        plan:plan||"runtime", status:"active", next_billing: null,
+        plan:plan||"runtime", status:"active",
+        next_billing:(function(){
+          if((plan||"runtime")==="runtime") return null;
+          var d=new Date(); d.setDate(d.getDate()+30);
+          return d.toISOString().slice(0,10);
+        })(),
         payment_method:{brand:"Visa", last4:"4242", exp:"09/28", name:"Tony Hicks"}
       },
       invoices:[
@@ -563,7 +568,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
       state.plan=k; try{ localStorage.setItem(PLAN_KEY,k);}catch(e){}
       state.data.subscription.plan=k;
       state.data.subscription.status="active";
-      state.data.subscription.next_billing = k==="runtime" ? null : "2026-12-12";
+      state.data.subscription.next_billing = k==="runtime" ? null : (function(){var d=new Date(); d.setDate(d.getDate()+30); return d.toISOString().slice(0,10);})();
       toast("Switched to "+TIERS[k].name+" (demo)");
       render();
       banner("info", "Demo plan change", "This switch is saved in your browser only. The real change goes through the billing API and Stripe checkout when mounted.");
