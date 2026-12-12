@@ -355,7 +355,80 @@
       </figure>
     </div>
 
-    <!-- PROOF BAR -->
+      <!-- TRUST GAP -->
+  <section class="tg" id="trust-gap" aria-labelledby="tg-phrase">
+    <style>
+      .tg{--tg-cream:#EDE9DC;--tg-muted:#A79F8C;--tg-dim:#B9B1A0;--tg-line:rgba(237,233,220,.16);--tg-accent:#8FA3E8;--tg-allow:#5FD39A;background:#141210;color:var(--tg-cream);padding:clamp(64px,9vw,112px) 0;border-top:1px solid rgba(237,233,220,.10)}
+      .tg .wrap{max-width:1080px;margin:0 auto;padding:0 clamp(20px,5vw,64px)}
+      .tg-top{display:flex;justify-content:space-between;align-items:baseline;gap:18px;flex-wrap:wrap}
+      .tg-kicker{font-family:var(--mono);font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--tg-accent);margin:0}
+      .tg-meta{font-family:var(--mono);font-size:12px;color:var(--tg-muted);margin:0}
+      .tg-phrase{font-size:clamp(34px,4.7vw,62px);line-height:1.08;letter-spacing:-.015em;font-weight:600;margin:26px 0 0;max-width:1120px;color:#fff}
+      .tg-struck{text-decoration:line-through;text-decoration-color:var(--tg-accent);text-decoration-thickness:2px;color:#B9B1A0}
+      .tg-body{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(240px,.85fr);gap:40px;align-items:end;margin-top:34px}
+      .tg-copy{font-size:18px;line-height:1.65;color:#C9C2B2;max-width:56ch;margin:0}
+      .tg-sign{border-top:1px solid var(--tg-line);padding-top:18px;display:flex;flex-direction:column;gap:12px}
+      .tg-sign-line{display:block;width:56px;height:2px;background:var(--tg-accent)}
+      .tg-sign span:last-child{font-family:var(--mono);font-size:13px;line-height:1.5;color:var(--tg-accent)}
+      .tg-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:52px}
+      .tg-card{border:1px solid var(--tg-line);background:rgba(255,255,255,.025);border-radius:6px;padding:22px 22px 24px;transition:border-color .18s ease,background .18s ease}
+      .tg-card:hover{border-color:rgba(143,163,232,.5);background:rgba(143,163,232,.06)}
+      .tg-num{font-family:var(--mono);font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--tg-accent);margin:0}
+      .tg-card h3{font-size:22px;line-height:1.25;margin:14px 0 10px;color:#fff;font-weight:600}
+      .tg-card p:not(.tg-num):not(.tg-check){font-size:15px;line-height:1.6;color:var(--tg-dim);margin:0}
+      .tg-check{font-family:var(--mono);font-size:12px;color:var(--tg-allow);margin:16px 0 0;padding-top:14px;border-top:1px solid var(--tg-line)}
+      .tg-foot{display:flex;justify-content:space-between;align-items:baseline;gap:18px;flex-wrap:wrap;margin-top:40px;padding-top:24px;border-top:1px solid var(--tg-line)}
+      .tg-link{font-family:var(--mono);font-size:14px;color:var(--tg-accent);text-decoration:none}
+      .tg-link:hover{text-decoration:underline}
+      .tg-note{font-size:16px;font-style:italic;color:var(--tg-muted);margin:0}
+      @media (max-width:900px){.tg-body{grid-template-columns:1fr;gap:24px}.tg-grid{grid-template-columns:1fr}}
+    </style>
+    <div class="wrap">
+      <div class="tg-top">
+        <p class="tg-kicker">The trust gap</p>
+        <p class="tg-meta">Vendor assurance vs. client verification</p>
+      </div>
+      <h2 class="tg-phrase" id="tg-phrase">
+        A governance layer that asks a client to<br>
+        <span class="tg-struck">trust the vendor</span><br>
+        is not a governance layer.
+      </h2>
+      <div class="tg-body">
+        <p class="tg-copy">If the only proof of governance is the vendor's assurance, the client has outsourced the control. NIBVOK puts the evidence where the client can reach it: open policies, a hash-chained decision ledger, and a certification battery you can run yourself.</p>
+        <div class="tg-sign">
+          <span class="tg-sign-line"></span>
+          <span>Trust is a feeling.<br>Verification is a control.</span>
+        </div>
+      </div>
+      <div class="tg-grid">
+        <article class="tg-card">
+          <p class="tg-num">01 — Policy source</p>
+          <h3>Readable rulesets</h3>
+          <p>Open, versioned rulesets you can read: 13 industry rulesets, not a black box you have to take on faith.</p>
+          <p class="tg-check">✓ Checkable by the client</p>
+        </article>
+        <article class="tg-card">
+          <p class="tg-num">02 — Decision log</p>
+          <h3>A ledger you can verify</h3>
+          <p>Every call classified, scored, and logged — SHA-256 chained, 90-day retention, exportable. Nothing quietly rewritten.</p>
+          <p class="tg-check">✓ Verify the chain</p>
+        </article>
+        <article class="tg-card">
+          <p class="tg-num">03 — Outcome</p>
+          <h3>Evidence, not assurance</h3>
+          <p>Run the certification battery yourself. 40/44 certified, zero injection misses, fail-closed by default.</p>
+          <p class="tg-check">✓ Reproduce the result</p>
+        </article>
+      </div>
+      <div class="tg-foot">
+        <a class="tg-link" href="/pages/security/">See how verification works →</a>
+        <p class="tg-note">Governance the client can check is governance.</p>
+      </div>
+    </div>
+  </section>
+
+
+<!-- PROOF BAR -->
     <div class="proof" id="proof">
       <div class="wrap">
         <div>
@@ -406,33 +479,81 @@
     </div>
   </section>
 
-  <!-- HOW IT WORKS -->
-  <section id="how">
+  <!-- THE PROBLEM -->
+  <section id="problem">
+    <div class="wrap">
+      <div class="sec-head" style="text-align:center">
+        <p class="kicker"><b>The problem with security today</b></p>
+        <h2>Today's encryption has an expiration date.</h2>
+        <p class="measure" style="max-width:60ch;margin:0 auto">Every RSA key, every ECDSA signature, every TLS handshake you rely on right now will be broken by a sufficiently powerful quantum computer. Not "might be" — will be. Shor's algorithm breaks RSA in polynomial time. NIST says the migration starts now. The US government mandates it by 2030. If your infrastructure needs to be trusted in 10 years, the crypto you use today won't get you there.</p>
+      </div>
+      <div style="display:flex;gap:24px;margin-top:32px;flex-wrap:wrap;justify-content:center;text-align:center">
+        <div style="flex:1;min-width:200px;padding:20px;background:var(--surface);border-radius:12px">
+          <div style="font-size:48px;font-weight:700;color:var(--accent)">2030</div>
+          <p style="color:var(--muted);margin-top:8px">Federal mandate deadline for PQC migration</p>
+        </div>
+        <div style="flex:1;min-width:200px;padding:20px;background:var(--surface);border-radius:12px">
+          <div style="font-size:48px;font-weight:700;color:var(--accent)">20+</div>
+          <p style="color:var(--muted);margin-top:8px">Years your infrastructure data must stay verifiable</p>
+        </div>
+        <div style="flex:1;min-width:200px;padding:20px;background:var(--surface);border-radius:12px">
+          <div style="font-size:48px;font-weight:700;color:var(--accent)">7</div>
+          <p style="color:var(--muted);margin-top:8px">Layers of protection — not one lock that can be picked</p>
+        </div>
+      </div>
+      <div style="text-align:center;margin-top:24px">
+        <p style="color:var(--muted);font-size:14px">NIST FIPS 203, 204, 205 · CNSA 2.0 compliant · NSA-recommended hash-based signatures</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7 LAYERS OF PROTECTION -->
+  <section id="layers">
     <div class="wrap">
       <div class="sec-head">
-        <p class="kicker"><b>How it works</b></p>
-        <h2>A checkpoint at the execution boundary.</h2>
-        <p class="measure">NIBVOK sits between your agents and the systems they touch — files, shells, APIs, payment rails. Every action is judged against an explicit, machine-readable policy before it executes. Nothing is left to the model's goodwill.</p>
+        <p class="kicker"><b>7 layers of protection</b></p>
+        <h2>Security that outlasts the hardware.</h2>
+        <p class="measure">Most security dies when the math breaks. Quantum computers will break today's crypto. NIBVOK built seven layers — from NIST-standard post-quantum algorithms to credential isolation — so your infrastructure stays verifiable for 20+ years. Four layers have patents filed.</p>
       </div>
       <div class="pipeline">
         <div class="step">
-          <h3>Intercept</h3>
-          <p>The open-source gateway hooks every agent request at the execution boundary — lexical scan, URL classification, command classifier, semantic ensemble.</p>
+          <h3>1. Quantum-Proof Crypto</h3>
+          <p>NIST-standard ML-KEM, ML-DSA, and SLH-DSA replace RSA and ECC. Federal mandate requires this by 2030. We ship it today.</p>
         </div>
         <div class="step">
-          <h3>Judge</h3>
-          <p>A deterministic rules engine — the 48 standing rules — decides. Not vibes, not the model's judgement: a machine-readable policy, the same verdict every time.</p>
+          <h3>2. 20-Year Signatures</h3>
+          <p>LMS/XMSS hash-based signatures — NSA-recommended for infrastructure. Data you sign today will still verify in 2046. No lattice math, no quantum risk.</p>
         </div>
         <div class="step">
-          <h3>Record</h3>
-          <p>Every verdict is written to a SHA-256 hash-chained log an attacker cannot quietly rewrite. When a regulator asks who authorized that action, the answer is an entry in the chain.</p>
+          <h3>3. FIPS-Grade Validation</h3>
+          <p>Government-grade cryptographic boundary via OpenSSL FIPS 140-3 provider. DOT, DOD, and federal primes require it. Ours is live.</p>
+        </div>
+      </div>
+      <div class="pipeline" style="margin-top:0">
+        <div class="step">
+          <h3>4. Tamper-Proof Audit Chain</h3>
+          <p>Every action is hash-chained. Change one entry, every entry after it breaks. Gaps are flagged. Data becomes legally provable evidence.</p>
+        </div>
+        <div class="step">
+          <h3>5. Verdict-Gated Governance</h3>
+          <p>Every action passes a deterministic classifier: ALLOW, CONFIRM, or DENY. One compromised sensor can't poison the whole system.</p>
+        </div>
+        <div class="step">
+          <h3>6. Sovereign Data Lock</h3>
+          <p>Data bound to geographic jurisdiction — US stays in US, EU stays in EU. Enforced in software, not a line in the TOS. FedRAMP and GDPR, same system.</p>
+        </div>
+      </div>
+      <div class="pipeline" style="margin-top:0">
+        <div class="step" style="width:100%">
+          <h3>7. Credential Isolation</h3>
+          <p>The signing key never touches the data-collection device. A stolen sensor returns temperature readings, not cryptographic forgery. No keys to extract. No credentials to compromise.</p>
         </div>
       </div>
       <div class="verdicts">
-        <span class="verdict v-allow">ALLOW</span>
-        <span class="verdict v-confirm">CONFIRM</span>
-        <span class="verdict v-deny">DENY</span>
-        <span class="v-note">Deterministic — the same input gets the same verdict, every time.</span>
+        <span class="verdict v-allow" style="background:var(--accent);color:#fff">3 patents pending</span>
+        <span class="verdict v-confirm" style="background:var(--accent);color:#fff">NIST FIPS 203/204/205</span>
+        <span class="verdict v-deny" style="background:var(--accent);color:#fff">NSA-recommended</span>
+        <span class="v-note">Built for infrastructure that needs to last — roads, fleets, energy, defense.</span>
       </div>
     </div>
   </section>
