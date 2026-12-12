@@ -1365,7 +1365,7 @@
     rTier2.textContent=TIERS[a.tier]?TIERS[a.tier].note:(a.tier||"—");
     rId.textContent=a.id;
     rKey.value=a.key||"—";
-    rPrompt.textContent="First task: route this request as ALLOW, CONFIRM, or DENY using the "+a.ruleset+" ruleset. If anything is ambiguous, require human confirmation through the configured lane before acting.";
+    rPrompt.textContent="Route this request as ALLOW, CONFIRM, or DENY using the "+a.ruleset+" ruleset. If anything is ambiguous, require human confirmation through the configured lane before acting.";
     setStep(5);
     lastAgent=a;
     busy=false; submitBtn.disabled=false; submitBtn.textContent="Create agent";
