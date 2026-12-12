@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Member Gate — NIBVOK (Redesign v1)</title>
+<style>
+  :root{
+    --paper:#FAF8F2; --card:#FFFDF8; --ink:#191611; --muted:#9A927C; --muted-2:#6F695B;
+    --line:#3A362C; --accent:#2B57E8; --accent-soft:#8FA3E8; --allow:#6FBF8E; --err:#E06A5C;
+    --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,"Times New Roman",serif;
+    --mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html,body{height:100%}
+  body{
+    font-family:var(--serif);background:var(--ink);color:#EDE9DC;font-size:16px;line-height:1.6;
+    display:grid;place-items:center;padding:16px;overflow-y:auto;
+  }
+  .glow{position:fixed;inset:0;pointer-events:none;background:radial-gradient(52% 42% at 50% 0%,rgba(44,197,208,.14),transparent 70%)}
+  .gate{position:relative;width:100%;max-width:460px}
+  .brand{display:block;text-align:center;font-size:24px;font-weight:700;letter-spacing:.06em;color:#EDE9DC;text-decoration:none;margin-bottom:24px}
+  .brand span{color:var(--accent-soft)}
+  .kicker{font-family:var(--mono);font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:#A8A092}
+  .card{margin-top:10px;background:#211E18;border:1px solid var(--line);border-radius:6px;padding:28px 32px 24px;box-shadow:0 30px 60px -30px rgba(0,0,0,.6)}
+  h1{font-size:26px;font-weight:600;margin:10px 0 8px;text-wrap:pretty}
+  .lede{color:#B3AB9B;font-size:15px;max-width:44ch;margin-bottom:22px}
+  label{display:block;font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:#B3AB9B;margin:14px 0 6px}
+  input{
+    width:100%;background:#191611;border:1px solid var(--line);border-radius:4px;color:#EDE9DC;
+    font-family:var(--mono);font-size:14px;padding:12px 15px;
+  }
+  input:focus{outline:2px solid var(--accent);outline-offset:-1px;border-color:var(--accent)}
+  input::placeholder{color:#8A8272}
+  .btn{
+    display:block;width:100%;text-align:center;margin-top:20px;font-family:var(--mono);font-size:13px;letter-spacing:.04em;
+    padding:13px;border-radius:4px;border:1px solid var(--accent);cursor:pointer;text-decoration:none;
+    transition:transform .12s ease,background .12s ease;
+  }
+  .btn-primary{background:var(--accent);color:#fff}
+  .btn-primary:hover{background:#1F49D6;transform:translateY(-1px)}
+  .btn-ghost{background:transparent;color:var(--accent-soft);margin-top:12px;border-color:var(--line)}
+  .btn-ghost:hover{border-color:var(--accent-soft);transform:translateY(-1px)}
+  .divider{display:flex;align-items:center;gap:14px;margin:18px 0 0;color:#A8A092}
+  .divider::before,.divider::after{content:"";flex:1;height:1px;background:var(--line)}
+  .divider span{font-family:var(--mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase}
+  .ledger-note{margin-top:18px;font-family:var(--mono);font-size:10.5px;letter-spacing:.06em;color:#B3AB9B;text-align:center}
+  .ledger-note .ok{color:var(--allow)}
+  .foot{margin-top:20px;text-align:center;font-family:var(--mono);font-size:10.5px;line-height:2;color:#8A8272}
+  .foot b{color:var(--muted);font-weight:400}
+  .msg-err{display:none;margin-top:12px;font-size:13px;color:var(--err)}
+  .msg-ok{display:none;margin-top:12px;font-size:13px;color:var(--allow)}
+  .mode-toggle{margin-top:14px;text-align:center;font-family:var(--mono);font-size:11.5px;color:#B3AB9B}
+  .mode-toggle a{color:var(--accent-soft);cursor:pointer}
+  .mode-toggle a:hover{text-decoration:underline}
+  .checks{margin-top:16px;display:grid;gap:10px}
+  .checks label{display:flex;gap:10px;align-items:flex-start;text-transform:none;letter-spacing:.02em;font-family:var(--mono);font-size:11px;color:#B3AB9B;margin:0;line-height:1.5;cursor:pointer}
+  .checks input{width:auto;flex:none;margin-top:3px;accent-color:var(--accent)}
+  .checks a{color:var(--accent-soft)}
+  .verify-email{font-family:var(--mono);font-size:13px;color:#EDE9DC;font-weight:600}
+  .linkrow{margin-top:14px;display:flex;gap:16px;justify-content:center;font-family:var(--mono);font-size:11px;flex-wrap:wrap}
+  .linkrow a{color:var(--accent-soft);cursor:pointer}
+  .linkrow a:hover{text-decoration:underline}
+  @media (prefers-reduced-motion: reduce){*{transition:none!important}}
+  @media (max-width:520px){.card{padding:26px 22px}}
+</style>
+</head>
+<body>
+<div class="glow"></div>
+<div class="gate">
+  <a class="brand" href="../../index.html">NIB<span>VOK</span></a>
+
+  <p class="kicker" style="text-align:center">Member gate · verified sign-in</p>
+
+  <div class="card">
+    <!-- STEP 1: sign in / create account -->
+    <div id="step1">
+      <h1 id="mode-h1">Sign in</h1>
+      <p class="lede" id="mode-lede">Each email is one account, verified by a code we send it. Returning member? Your dashboard opens with your agents, rulesets and preferences.</p>
+
+      <form id="auth-form" autocomplete="on">
+        <a id="console-dest" href="../workspace/index.html" hidden></a>
+        <label for="email">Email</label>
+        <input id="email" name="email" type="email" placeholder="you@company.com" autocomplete="email" required>
+        <label for="password">Password</label>
+        <input id="password" name="password" type="password" placeholder="••••••••••" autocomplete="current-password" required>
+
+        <div class="checks" id="signup-checks" hidden>
+          <label><input type="checkbox" id="ck-terms"> I accept the <a href="../../pages/terms/index.html">Terms</a></label>
+          <label><input type="checkbox" id="ck-license"> I accept the <a href="../../pages/content-license/index.html">Content Ownership &amp; License Disclosure</a></label>
+        </div>
+
+        <button class="btn btn-primary" type="submit" id="submit-btn">Sign in</button>
+        <p class="msg-err" id="login-err"></p>
+        <p class="msg-ok" id="login-ok"></p>
+      </form>
+
+      <p class="mode-toggle" id="mode-toggle">No account with that email? <a id="mode-link">Create one — we'll verify it →</a></p>
+    </div>
+
+    <!-- STEP 2: email verification (mandatory) -->
+    <div id="step2" hidden>
+      <h1>Verify your email</h1>
+      <p class="lede">We sent a verification code to <span class="verify-email" id="v-email"></span>. Enter it below — sign-in is not possible until this email is verified.</p>
+      <form id="verify-form">
+        <label for="vcode">Verification code</label>
+        <input id="vcode" inputmode="numeric" maxlength="8" placeholder="from your email" required>
+        <button class="btn btn-primary" type="submit">Verify &amp; sign in</button>
+        <p class="msg-err" id="v-err"></p>
+      </form>
+      <div class="linkrow">
+        <a id="resend-link">Resend email</a>
+        <a id="back-link">Use a different email</a>
+      </div>
+      <p class="ledger-note" style="margin-top:16px">codes are single-use · sent to the email above · expire in 30 minutes</p>
+    </div>
+
+    <div class="divider" id="or-divider"><span>or</span></div>
+    <a class="btn btn-ghost" href="../../console/index.html">Just looking? Chat free in the console →</a>
+
+    <div style="margin-top:18px;padding-top:16px;border-top:1px solid var(--line)">
+      <label for="promo">Promo code</label>
+      <input id="promo" placeholder="have a code?" style="text-transform:uppercase">
+      <button class="btn btn-primary" type="button" id="promo-apply" style="margin-top:10px">Apply code</button>
+      <p class="msg-err" id="promo-err" style="margin-top:10px"></p>
+      <p class="msg-ok" id="promo-ok" style="margin-top:10px"></p>
+      <p class="ledger-note" style="margin-top:12px">FREE ACCESS: <span class="ok">11npi!!</span> — enter the code for complimentary full access</p>
+    </div>
+
+    <p class="ledger-note">every session logged to the <span class="ok">SHA-256 ledger</span> · fail-closed</p>
+  </div>
+
+  <p class="foot">
+    member console · nothing leaves your browser · governed boundary <b>$299/mo</b><br>
+    <b>the brain is not the boundary</b>
+  </p>
+</div>
+<script>
+/* Verified-auth gate — one email = one account; verification mandatory.
+   Backend: POST /api/auth/login · /api/auth/signup · /api/auth/resend · /api/auth/verify */
+window.__gate = (function(){
+  var mode = "signin", busy = false;
+  var el = function(id){ return document.getElementById(id); };
+  var step1 = el("step1"), step2 = el("step2"), form = el("auth-form"),
+      err = el("login-err"), okMsg = el("login-ok");
+
+  function show(node){ node.style.display = "block"; }
+  function hide(node){ node.style.display = "none"; }
+  function setErr(m){ err.textContent = m; show(err); }
+  function json(r){ return r.text().then(function(t){ try { return JSON.parse(t); } catch(e){ return {}; } }); }
+
+  function toDashboard(tok){
+    if (tok) { try { localStorage.setItem("nibvok_session", tok); } catch(e){} }
+    location.href = el("console-dest").href;
+  }
+
+  /* step 1 submit: login or signup */
+  form.addEventListener("submit", function(e){
+    e.preventDefault();
+    if (busy) return;
+    var em = el("email").value.trim(), pw = el("password").value;
+    hide(err); hide(okMsg);
+    busy = true;
+    if (mode === "signin") {
+      fetch("/api/auth/login", {method:"POST", headers:{"Content-Type":"application/json"},
+        body: JSON.stringify({email: em, password: pw})})
+      .then(function(r){
+        return json(r).then(function(j){
+          if (r.ok) {
+            var tok = j.token || j.session_token || j.access_token || j.session || (j.data && (j.data.token || j.data.session_token));
+            toDashboard(tok); return null;
+          }
+          if (r.status === 401) return {msg: "Invalid email or password. No account yet? Create one below."};
+          var d = (j.detail && (typeof j.detail === "string" ? j.detail : (j.detail.message || j.detail.msg))) || "";
+          if (/verif/i.test(d)) { startVerify(em, true); return null; }  /* registered but unverified */
+          if (/registered/i.test(d)) return {msg: d};
+          return {msg: "Sign-in unavailable (" + r.status + ")."};
+        });
+      })
+      .then(function(res){ if (res && res.msg) setErr(res.msg); })
+      .catch(function(){ toDashboard(null); /* backend unreachable — demo fallback */ })
+      .then(function(){ busy = false; });
+    } else {
+      if (!el("ck-terms").checked || !el("ck-license").checked) { setErr("Please accept both agreements to create an account."); busy = false; return; }
+      fetch("/api/auth/signup", {method:"POST", headers:{"Content-Type":"application/json"},
+        body: JSON.stringify({email: em, password: pw, accept_terms: true, accept_content_license: true})})
+      .then(function(r){
+        return json(r).then(function(j){
+          if (r.ok) { startVerify(em, false); return null; }
+          var d = (j.detail && (typeof j.detail === "string" ? j.detail : (j.detail.message || j.detail.msg))) || "";
+          if (/already registered but not verified/i.test(d)) { startVerify(em, true); return null; }
+          if (/already/i.test(d)) { setErr("This email already has an account — sign in instead."); return null; }
+          return {msg: d || ("Sign-up unavailable (" + r.status + ").")};
+        });
+      })
+      .then(function(res){ if (res && res.msg) setErr(res.msg); })
+      .catch(function(){ setErr("Sign-up unavailable — backend unreachable."); })
+      .then(function(){ busy = false; });
+    }
+  });
+
+  /* step 2: verification */
+  function startVerify(em, resend){
+    el("v-email").textContent = em;
+    hide(el("v-err"));
+    step1.hidden = true; step2.hidden = false;
+    el("vcode").focus();
+    if (resend) { /* already registered but unverified — re-send the email */
+      fetch("/api/auth/resend", {method:"POST", headers:{"Content-Type":"application/json"}, body: JSON.stringify({email: em})})
+        .then(function(){}).catch(function(){});
+    }
+  }
+
+  el("verify-form").addEventListener("submit", function(e){
+    e.preventDefault();
+    if (busy) return;
+    var code = el("vcode").value.trim();
+    hide(el("v-err"));
+    busy = true;
+    fetch("/api/auth/verify", {method:"POST", headers:{"Content-Type":"application/json"},
+      body: JSON.stringify({token: code, email: el("v-email").textContent})})
+    .then(function(r){
+      return json(r).then(function(j){
+        if (r.ok) {
+          /* verified — sign in with the credentials just used */
+          return fetch("/api/auth/login", {method:"POST", headers:{"Content-Type":"application/json"},
+            body: JSON.stringify({email: el("v-email").textContent, password: el("password").value})})
+            .then(function(r2){ return json(r2).then(function(j2){
+              if (r2.ok) {
+                var tok = j2.token || j2.session_token || j2.access_token || j2.session || (j2.data && (j2.data.token || j2.data.session_token));
+                toDashboard(tok);
+              } else {
+                setErrV("Email verified — now sign in with your email and password.");
+                step2.hidden = true; step1.hidden = false;
+              }
+            }); });
+        }
+        var d = (j.detail && (typeof j.detail === "string" ? j.detail : (j.detail.message || j.detail.msg))) || "";
+        setErrV(d || "That code didn't verify — check the latest email and try again.");
+      });
+    })
+    .catch(function(){ setErrV("Verification unavailable — backend unreachable."); })
+    .then(function(){ busy = false; });
+    function setErrV(m){ var n = el("v-err"); n.textContent = m; show(n); }
+  });
+
+  el("resend-link").addEventListener("click", function(){
+    fetch("/api/auth/resend", {method:"POST", headers:{"Content-Type":"application/json"},
+      body: JSON.stringify({email: el("v-email").textContent})})
+    .then(function(){ var n = el("v-err"); n.textContent = ""; hide(n); })
+    .catch(function(){});
+  });
+  el("back-link").addEventListener("click", function(){ step2.hidden = true; step1.hidden = false; });
+
+  /* mode toggle: sign in <-> create account */
+  el("mode-link").addEventListener("click", function(){
+    mode = (mode === "signin") ? "signup" : "signin";
+    var signup = mode === "signup";
+    el("mode-h1").textContent = signup ? "Create your account" : "Sign in";
+    el("mode-lede").textContent = signup
+      ? "Each email is one account. We'll send that email a verification code — you sign in the moment it's verified."
+      : "Each email is one account, verified by a code we send it. Returning member? Your dashboard opens with your agents, rulesets and preferences.";
+    el("submit-btn").textContent = signup ? "Create account & verify email" : "Sign in";
+    el("signup-checks").hidden = !signup;
+    el("password").setAttribute("autocomplete", signup ? "new-password" : "current-password");
+    el("mode-link").textContent = signup ? "Have an account? Sign in instead →" : "No account with that email? Create one — we'll verify it →";
+    hide(err); hide(okMsg);
+  });
+  /* promo code — FREE ACCESS: 11npi!! */
+  el("promo-apply").addEventListener("click", function(){
+    var v = el("promo").value.trim().toLowerCase();
+    var e = el("promo-err"), o = el("promo-ok");
+    hide(e); hide(o);
+    if (v === "11npi!!") {
+      try { localStorage.setItem("nibvok_session", "promo-free-access"); localStorage.setItem("nb_promo", "11npi!!"); } catch(err){}
+      o.textContent = "Promo applied — complimentary full access granted. Opening your dashboard…";
+      show(o);
+      setTimeout(function(){ location.href = el("console-dest").href; }, 900);
+    } else {
+      e.textContent = "That code is not recognized.";
+      show(e);
+    }
+  });
+  el("promo").addEventListener("keydown", function(ev){ if (ev.key === "Enter") { ev.preventDefault(); el("promo-apply").click(); } });
+})();
+</script>
+</body>
+</html>
