@@ -374,7 +374,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 
   /* ---------- render: error ---------- */
   function renderError(){
-    el.plan.innerHTML='<div class="empty"><h3>Billing unavailable</h3><p>We couldn't load your plan or invoices.</p><button type="button" class="btn-primary" data-retry>Try again</button></div>';
+    el.plan.innerHTML='<div class="empty"><h3>Billing unavailable</h3><p>We couldn\u2019t load your plan or invoices.</p><button type="button" class="btn-primary" data-retry>Try again</button></div>';
     el.opts.innerHTML='<div class="empty"><h3>Plans unavailable</h3><p>Retry to see the current tiers.</p></div>';
     el.inv.innerHTML='<div class="empty"><h3>No invoices loaded</h3><p>Invoices appear here once the first charge posts.</p></div>';
     el.method.innerHTML='<div class="empty"><h3>No payment method</h3><p>Add a card to enable paid plans.</p></div>';
