@@ -475,7 +475,20 @@ table.catalog td.r,table.catalog th.r{text-align:right}
   $("#refresh").addEventListener("click",load);
   $("#connect-any").addEventListener("click",function(){openModal("Custom plugin");});
 
-  load();
+  render();
+  setTimeout(function(){
+    fetch("/api/plugins",{headers:{Accept:"application/json"},cache:"no-store"}).then(function(r){
+      if([401,404,405].indexOf(r.status)>=0) throw new Error("no-backend");
+      if(!r.ok) throw new Error("http "+r.status);
+      return r.json();
+    }).then(function(){
+      $("#status-pill").className="pill demo";
+      $("#status-pill").innerHTML='<span class="dot"></span>LIVE';
+      $("#status-note").textContent="Live plugin data received";
+    }).catch(function(){
+      banner("info","Catalog mode","The live plugin API isn't mounted from this browser, so this page shows the built-in catalog of 90 plugins. Connect actions are saved in this browser until the API is available.");
+    });
+  },150);
 })();
 </script>
 </body>
