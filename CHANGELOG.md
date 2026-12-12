@@ -378,3 +378,5 @@ homepage → signin-v1.html → console-v1.html; console brand/homepage links ba
 - Fixed page render bugs: CONFIG/helpers scope, Array.prototype.keys collision, missing create buttons, and missing form fields.
 - build_routes.py MAP extended; console sidebar links updated (Policies → Plugins).
 - Console: composer moved out of the scroll stream so the full composer (pills, input row, guard line, usage bar) stays fully visible in the viewport.
+
+- Dashboard: /dashboard/ now redirects to the console; console and dashboard share the same sidebar and console look.
