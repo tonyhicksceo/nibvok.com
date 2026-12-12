@@ -315,6 +315,12 @@
   .prov-step .n{display:none}
   .prov-step{font-size:9.5px;padding:11px 2px}
 }
+
+  /* ===== Chat shell: keep the composer fully in view ===== */
+  main.chat{height:100dvh;max-height:100dvh;overflow:hidden;display:flex;flex-direction:column}
+  main.chat .stream{flex:1 1 auto;min-height:0;overflow-y:auto}
+  main.chat .composer{flex:0 0 auto;position:static}
+  main.chat .agents-bar{flex:0 0 auto}
 </style>
 </head>
 <body>
