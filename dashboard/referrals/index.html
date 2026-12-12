@@ -199,7 +199,11 @@ var CONFIG = {
   note:function(d){
     return '<div class="demo-note"><b>How it works</b> — Share your link or invite someone by email. When they sign up and complete a governed task, the conversion is recorded and your credit balance updates.</div>';
   },
-  demo:[
+  fields:[
+    {k:"email",label:"Email",required:true,placeholder:"person@example.com",hint:"Invite them by email."},
+    {k:"message",label:"Message (optional)",type:"text",placeholder:"Add a note"}
+  ],
+demo:[
     {id:"r_1",email:"maya@example.com",status:"Converted",reward:"$20 credit",date:"2026-11-02"},
     {id:"r_2",email:"dev@example.com",status:"Pending",reward:"$20 credit",date:"2026-12-01"},
     {id:"r_3",email:"ops@example.com",status:"Pending",reward:"$20 credit",date:"2026-12-08"}

@@ -189,7 +189,13 @@ var CONFIG = {
     {id:"test",label:"Test"},
     {id:"disconnect",label:"Disconnect",danger:true,confirm:"Disconnect this connector? Agents will lose access."}
   ],
-  demo:[
+  fields:[
+    {k:"name",label:"Name",required:true,placeholder:"e.g. Slack"},
+    {k:"type",label:"Type",type:"select",options:[["CRM","CRM"],["Support","Support"],["Storage","Storage"],["Communication","Communication"],["Database","Database"],["Custom","Custom"]],required:true},
+    {k:"endpoint",label:"Endpoint",required:true,placeholder:"https://example.com/mcp"},
+    {k:"credential",label:"Credential",type:"password",placeholder:"API key or token"}
+  ],
+demo:[
     {id:"c_1",name:"Slack",type:"Communication",status:"Connected",sync:"2h ago",endpoint:"slack.com/api"},
     {id:"c_2",name:"GitHub",type:"Development",status:"Connected",sync:"1h ago",endpoint:"api.github.com"},
     {id:"c_3",name:"Postgres",type:"Database",status:"Connected",sync:"30m ago",endpoint:"db.internal:5432"},
