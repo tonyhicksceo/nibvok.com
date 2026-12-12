@@ -498,6 +498,23 @@
       sd.classList.remove("open");st.textContent="☰ Roster";
     });
   });
+  var strip=document.querySelector(".agents-strip");
+  if(strip){
+    strip.addEventListener("click",function(e){
+      var b=e.target.closest(".agent-chip"); if(!b) return;
+      var name=b.dataset.agent||"";
+      document.querySelectorAll(".agent-chip").forEach(function(x){x.classList.toggle("active", x===b);});
+      var head=document.querySelector(".chat-head h1");
+      if(head){
+        var ic=b.querySelector(".ic"), r=b.querySelector(".r");
+        head.textContent=(ic?ic.textContent:"")+" "+name+(r?" · "+r.textContent:"");
+      }
+      var st=document.querySelector(".stream");
+      if(st) st.innerHTML='<div class="session-pill">CHAT WITH '+name.toUpperCase()+' · GOVERNED</div>';
+      var ta=document.querySelector(".composer textarea");
+      if(ta) ta.placeholder="Delegate to "+name+" — plain language works…";
+    });
+  }
 </script>
 <script>
 (function(){
