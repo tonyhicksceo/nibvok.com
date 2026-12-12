@@ -510,7 +510,12 @@
         head.textContent=(ic?ic.textContent:"")+" "+name+(r?" · "+r.textContent:"");
       }
       var st=document.querySelector(".stream");
-      if(st) st.innerHTML='<div class="session-pill">CHAT WITH '+name.toUpperCase()+' · GOVERNED</div>';
+      if(st){
+        var pill=document.createElement("div");
+        pill.className="session-pill";
+        pill.textContent="CHAT WITH "+name.toUpperCase()+" · GOVERNED";
+        st.insertBefore(pill, st.firstChild);
+      }
       var ta=document.querySelector(".composer textarea");
       if(ta) ta.placeholder="Delegate to "+name+" — plain language works…";
     });
