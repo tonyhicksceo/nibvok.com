@@ -199,7 +199,7 @@ var CONFIG = {
   "use strict";
   function $(s,r){return (r||document).querySelector(s);}
   function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
-  function String(n){return Number(n||0).toLocaleString("en-US");}
+  function fmt(n){return Number(n||0).toLocaleString("en-US");}
   var toastTimer=null;
   function toast(m){var t=$("#toast");t.textContent=m;t.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(function(){t.classList.remove("show");},3200);}
   function banner(kind,title,text){
