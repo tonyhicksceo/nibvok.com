@@ -182,6 +182,139 @@
     .agents-bar{padding:10px 16px 12px}
     .agent-chip .r{display:none}
   }
+/* ===== Add Agent flow ===== */
+.side-agent-block{margin:14px 12px 4px;padding:12px 10px 10px;border:1px solid var(--line);border-radius:4px;background:var(--card)}
+.side-agent-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px;padding:0 2px 8px}
+.side-agent-head .kicker{font-size:9.5px}
+.ag-count{font-family:var(--mono);font-size:10px;color:var(--muted)}
+.ag-count.full{color:var(--allow)}
+.side-add-agent{display:flex;align-items:center;justify-content:center;gap:7px;width:100%;padding:10px;border-radius:3px;border:1px solid var(--ink);background:var(--ink);color:var(--paper);font-family:var(--mono);font-size:11.5px;letter-spacing:.04em;cursor:pointer}
+.side-add-agent:hover{background:#000}
+.side-add-agent:disabled{opacity:.5;cursor:not-allowed}
+.side-add-agent.blocked{border-color:var(--gold);color:#5C4411;background:#F7EFD9}
+.side-add-agent.blocked:hover{background:#F1E3C2}
+.side-roster{margin-top:8px;display:flex;flex-direction:column;gap:2px;max-height:220px;overflow-y:auto}
+.ag-row{position:relative;display:flex;align-items:center;gap:9px;padding:8px 8px 8px 10px;border-radius:3px;font-size:13px;color:#3C382E;cursor:pointer}
+.ag-row:hover{background:var(--paper-2)}
+.ag-row .dot{width:8px;height:8px;border-radius:50%;background:var(--allow);flex:none}
+.ag-row .dot.provisioning{background:var(--confirm);animation:agpulse 1.1s ease infinite}
+.ag-row .dot.error{background:var(--block)}
+.ag-row .dot.paused{background:var(--line-2)}
+@keyframes agpulse{0%,100%{opacity:1}50%{opacity:.3}}
+.ag-row .who b{display:block;font-size:13px;line-height:1.25}
+.ag-row .who span{display:block;font-family:var(--mono);font-size:10px;color:var(--muted)}
+.ag-row .ag-act{margin-left:auto;display:flex;gap:2px;opacity:0}
+.ag-row:hover .ag-act,.ag-row:focus-within .ag-act{opacity:1}
+.ag-act button{border:none;background:none;color:var(--muted);cursor:pointer;font-size:14px;padding:3px 5px;border-radius:3px;line-height:1}
+.ag-act button:hover{color:var(--ink);background:var(--paper-2)}
+.ag-empty{padding:10px 6px;font-family:var(--mono);font-size:10.5px;color:var(--muted);line-height:1.6}
+.ag-more{position:absolute;right:6px;top:34px;z-index:60;min-width:200px;background:var(--card);border:1px solid var(--line-2);border-radius:4px;box-shadow:0 18px 40px -24px rgba(25,22,17,.6);padding:6px;display:none}
+.ag-more.open{display:block}
+.ag-more button{display:flex;width:100%;align-items:center;gap:9px;text-align:left;border:none;background:none;padding:9px 10px;border-radius:3px;font-family:var(--mono);font-size:11.5px;color:var(--ink);cursor:pointer}
+.ag-more button:hover{background:var(--paper-2)}
+.ag-more button.danger{color:var(--block)}
+.ag-more button.danger:hover{background:#F6E3DF}
+.ag-more .sep{height:1px;background:var(--line);margin:5px 4px}
+.ag-confirm{padding:8px 10px;font-size:12px;color:var(--ink);line-height:1.4}
+.ag-confirm .row{display:flex;gap:8px;margin-top:8px}
+.ag-confirm button{font-family:var(--mono);font-size:11px;padding:7px 10px;border-radius:3px;border:1px solid var(--line-2);background:var(--card);cursor:pointer}
+.ag-confirm button.danger{background:var(--block);border-color:var(--block);color:#fff}
+
+/* ===== Provision modal ===== */
+.modal{position:fixed;inset:0;z-index:400;display:none;align-items:flex-start;justify-content:center;padding:6vh 16px;overflow-y:auto;background:rgba(25,22,17,.55)}
+.modal.open{display:flex}
+.modal-card{background:var(--paper);border:1px solid var(--line-2);border-radius:6px;width:100%;max-width:620px;box-shadow:0 40px 90px -40px rgba(25,22,17,.7);overflow:hidden}
+.modal-head{display:flex;align-items:flex-start;gap:16px;padding:18px 22px 14px;border-bottom:1px solid var(--line)}
+.modal-head h2{font-size:20px;font-weight:600}
+.modal-x{margin-left:auto;background:none;border:none;font-size:20px;line-height:1;color:var(--muted);cursor:pointer;padding:4px 6px;border-radius:3px}
+.modal-x:hover{color:var(--ink);background:var(--paper-2)}
+.prov-steps{display:flex;gap:0;padding:0 22px;border-bottom:1px solid var(--line)}
+.prov-step{flex:1;text-align:center;font-family:var(--mono);font-size:10.5px;letter-spacing:.05em;color:var(--muted);padding:12px 4px;border-bottom:2px solid transparent}
+.prov-step .n{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;border:1px solid var(--line-2);margin-right:6px;font-size:10px}
+.prov-step.done{color:var(--allow);border-bottom-color:var(--allow)}
+.prov-step.done .n{background:var(--allow);border-color:var(--allow);color:#fff}
+.prov-step.active{color:var(--ink);border-bottom-color:var(--accent)}
+.prov-step.active .n{background:var(--accent);border-color:var(--accent);color:#fff}
+.modal-body{padding:22px}
+.modal-body[hidden]{display:none}
+.field{margin-bottom:16px}
+.field label{display:block;font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:7px}
+.field input[type=text],.field select{width:100%;border:1px solid var(--line-2);border-radius:4px;background:var(--card);padding:12px 14px;font-family:var(--serif);font-size:15px;color:var(--ink)}
+.field input[type=text]:focus,.field select:focus{outline:2px solid var(--accent);outline-offset:-1px}
+.field .hint{font-family:var(--mono);font-size:10.5px;color:var(--muted);margin-top:6px}
+.field .err{font-family:var(--mono);font-size:11px;color:var(--block);margin-top:6px;display:none}
+.field.invalid input[type=text],.field.invalid select{border-color:var(--block)}
+.field.invalid .err{display:block}
+.role-grid{display:flex;flex-wrap:wrap;gap:8px}
+.role-chip{border:1px solid var(--line-2);border-radius:999px;padding:9px 14px;background:var(--card);font-family:var(--mono);font-size:11.5px;cursor:pointer;color:#3C382E}
+.role-chip:hover{border-color:var(--accent)}
+.role-chip[aria-pressed=true]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.role-chip.custom{display:inline-flex;align-items:center;gap:6px}
+.role-chip.custom input{width:150px;border:1px solid var(--line-2);border-radius:3px;padding:5px 8px;font-family:var(--mono);font-size:11.5px;background:var(--paper-2);color:var(--ink)}
+.tiers{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.tier{border:1px solid var(--line-2);border-radius:4px;padding:11px 12px;background:var(--card);cursor:pointer;text-align:left}
+.tier b{display:block;font-size:13.5px}
+.tier span{display:block;font-family:var(--mono);font-size:10px;color:var(--muted);margin-top:3px}
+.tier .tag{display:inline-block;font-family:var(--mono);font-size:9px;letter-spacing:.08em;padding:2px 6px;border-radius:2px;background:var(--paper-2);color:var(--muted);margin-left:6px;vertical-align:middle}
+.tier.paid .tag{background:#E4EAFB;color:var(--accent-ink)}
+.tier[aria-pressed=true]{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
+.form-actions{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:4px}
+.btn-primary{border:none;background:var(--accent);color:#fff;font-family:var(--mono);font-size:12px;letter-spacing:.04em;padding:13px 20px;border-radius:3px;cursor:pointer}
+.btn-primary:hover{background:var(--accent-ink)}
+.btn-primary:disabled{opacity:.5;cursor:not-allowed}
+.btn-ghost2{border:1px solid var(--line-2);background:var(--card);color:var(--ink);font-family:var(--mono);font-size:12px;padding:13px 18px;border-radius:3px;cursor:pointer}
+.btn-ghost2:hover{border-color:var(--accent);color:var(--accent-ink)}
+.limit-note{border:1px solid var(--gold);background:#F7EFD9;color:#5C4411;border-radius:4px;padding:12px 14px;font-size:13px;line-height:1.5}
+.limit-note b{display:block;margin-bottom:4px}
+.limit-note .up{margin-top:8px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.limit-note button{font-family:var(--mono);font-size:11px;padding:9px 14px;border-radius:3px;border:1px solid #8A6A1E;background:#fff;color:#5C4411;cursor:pointer}
+/* progress */
+.prog-bar{height:8px;background:var(--paper-2);border:1px solid var(--line);border-radius:999px;overflow:hidden;margin:0 0 20px}
+.prog-bar>div{height:100%;width:0;background:var(--accent);transition:width .25s ease}
+.prog-steps{display:flex;flex-direction:column}
+.prog-step{display:flex;gap:12px;align-items:flex-start;padding:11px 0;border-bottom:1px solid var(--line)}
+.prog-step:last-child{border-bottom:none}
+.prog-step .ico{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-size:12px;flex:none;border:1px solid var(--line-2);color:var(--muted);background:var(--card);position:relative}
+.prog-step.done .ico{background:var(--allow);border-color:var(--allow);color:#fff}
+.prog-step.active .ico{border-color:var(--accent);color:var(--accent)}
+.prog-step.active .ico::after{content:"";position:absolute;width:24px;height:24px;border-radius:50%;border:1px solid var(--accent);animation:agpulse 1.1s ease infinite}
+.prog-step .txt b{display:block;font-size:14px}
+.prog-step .txt span{font-family:var(--mono);font-size:10.5px;color:var(--muted)}
+.demo-note{border:1px solid var(--line-2);background:var(--paper-2);border-radius:4px;padding:11px 14px;font-size:12px;color:#3C382E;margin-bottom:16px}
+.demo-note b{color:var(--accent-ink)}
+/* ready */
+.ready-status{display:flex;align-items:center;gap:10px;margin-bottom:16px;flex-wrap:wrap}
+.pill{display:inline-flex;align-items:center;gap:7px;font-family:var(--mono);font-size:10.5px;letter-spacing:.06em;padding:5px 11px;border-radius:999px;border:1px solid var(--line-2);background:var(--card)}
+.pill .dot{width:8px;height:8px;border-radius:50%;background:var(--allow)}
+.pill.active{border-color:var(--allow);color:var(--allow)}
+.ready-id{font-family:var(--mono);font-size:13px;background:var(--paper-2);border:1px solid var(--line);border-radius:4px;padding:12px 14px;margin-bottom:14px;word-break:break-all}
+.key-row{display:flex;gap:8px;margin-bottom:16px}
+.key-row input{flex:1;min-width:0;font-family:var(--mono);font-size:12px;border:1px solid var(--line-2);border-radius:4px;background:var(--paper-2);padding:12px 14px;color:var(--ink)}
+.copy-btn{flex:none;font-family:var(--mono);font-size:11.5px;padding:0 16px;border-radius:4px;border:1px solid var(--ink);background:var(--ink);color:var(--paper);cursor:pointer}
+.copy-btn:hover{background:#000}
+.ready-meta{display:grid;grid-template-columns:140px 1fr;gap:10px 16px;font-size:13.5px;margin-bottom:20px}
+.ready-meta dt{font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);padding-top:3px}
+.ready-meta dd{margin:0}
+.ready-nav{display:flex;gap:10px;flex-wrap:wrap}
+.toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%) translateY(20px);background:var(--ink);color:var(--paper);font-family:var(--mono);font-size:12px;padding:12px 18px;border-radius:4px;box-shadow:0 20px 50px -20px rgba(25,22,17,.7);opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:500;max-width:90vw}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+.agent-chip.add{border-style:dashed;color:var(--accent-ink)}
+@media (max-width:760px){
+  .modal{padding:0;align-items:flex-end}
+  .modal-card{border:none;border-radius:0;max-width:none;max-height:92vh;overflow-y:auto}
+  .modal-head{padding:16px 18px 12px}
+  .prov-steps{padding:0 18px}
+  .modal-body{padding:18px}
+  .tiers{grid-template-columns:1fr}
+  .ready-meta{grid-template-columns:1fr;gap:4px}
+  .ready-meta dd{margin-bottom:8px}
+  .key-row{flex-direction:column}
+  .copy-btn{padding:12px}
+}
+@media (max-width:420px){
+  .prov-step .n{display:none}
+  .prov-step{font-size:9.5px;padding:11px 2px}
+}
 </style>
 </head>
 <body>
@@ -194,6 +327,18 @@
       <div class="kicker brand-tag">Console · first run · Runtime $0</div>
     </div>
     <a class="side-new" href="#">+ New task</a>
+<!-- ===== Agents block (sidebar, above roster) ===== -->
+<div class="side-agent-block" id="side-agent-block">
+  <div class="side-agent-head">
+    <span class="kicker">Agents</span>
+    <span class="ag-count" id="ag-count">0 / 1 on Runtime</span>
+  </div>
+  <button class="side-add-agent" id="add-agent-btn" type="button">+ Add Agent</button>
+  <div class="side-roster" id="side-roster">
+    <p class="ag-empty">No agents provisioned yet.</p>
+  </div>
+</div>
+
     <nav class="side-sec" aria-label="Account"><p class="kicker side-kick">Account</p>
       <a class="side-link active" href="#">Billing</a>
       <a class="side-link" href="#">Usage</a>
@@ -202,7 +347,6 @@
       <a class="side-link" href="#">Referrals</a>
     </nav>
     <nav class="side-sec" aria-label="Cloud"><p class="kicker side-kick">Cloud</p>
-      <a class="side-link" href="#">Create Agent</a>
       <a class="side-link" href="#">Manage Agents</a>
       <a class="side-link" href="#">Connected Agents</a>
     </nav>
@@ -486,6 +630,623 @@
   }
   document.addEventListener("nb_msg_sent", function(){ set(get() + COST); render(); });
   render();
+})();
+</script>
+<!-- ===== Provision modal (4 steps: button -> form -> progress -> ready) ===== -->
+<div class="modal" id="prov-modal" aria-hidden="true">
+  <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="prov-title">
+    <div class="modal-head">
+      <div>
+        <p class="kicker">Agent provisioning</p>
+        <h2 id="prov-title">Add an agent</h2>
+      </div>
+      <button class="modal-x" id="prov-close" aria-label="Close">×</button>
+    </div>
+    <div class="prov-steps" id="prov-steps">
+      <div class="prov-step done" data-step="1"><span class="n">1</span>Open</div>
+      <div class="prov-step active" data-step="2"><span class="n">2</span>Form</div>
+      <div class="prov-step" data-step="3"><span class="n">3</span>Provisioning</div>
+      <div class="prov-step" data-step="4"><span class="n">4</span>Ready</div>
+    </div>
+    <div class="modal-body">
+      <!-- Step 1: form -->
+      <form id="prov-form" novalidate>
+        <div class="field" id="f-name">
+          <label for="p-name">Agent name</label>
+          <input type="text" id="p-name" placeholder="e.g. Inspector" autocomplete="off" maxlength="40">
+          <div class="err" id="p-name-err">Give your agent a name (no duplicates).</div>
+        </div>
+        <div class="field">
+          <label id="p-role-label">Role</label>
+          <div class="role-grid" id="p-roles">
+            <button type="button" class="role-chip" data-role="Legal &amp; Contracts">⚖️ Legal &amp; Contracts</button>
+            <button type="button" class="role-chip" data-role="Books &amp; Audit">💰 Books &amp; Audit</button>
+            <button type="button" class="role-chip" data-role="Dispatch &amp; Fleet">🚚 Dispatch &amp; Fleet</button>
+            <button type="button" class="role-chip" data-role="Analytics &amp; Reports">📊 Analytics &amp; Reports</button>
+            <button type="button" class="role-chip" data-role="Executive Assistant">📥 Executive Assistant</button>
+            <button type="button" class="role-chip custom" id="p-custom-btn">＋ Custom role</button>
+          </div>
+          <div style="margin-top:10px">
+            <input type="text" id="p-custom-role" placeholder="Custom role name" style="display:none;width:100%;border:1px solid var(--line-2);border-radius:4px;background:var(--card);padding:11px 14px;font-family:var(--mono);font-size:13px;color:var(--ink)">
+          </div>
+          <div class="err" id="p-role-err">Choose a role or type a custom one.</div>
+        </div>
+        <div class="field">
+          <label for="p-ruleset">Industry ruleset (13)</label>
+          <select id="p-ruleset">
+            <option value="">Select a ruleset…</option>
+            <option>Healthcare</option>
+            <option>Financial Services</option>
+            <option>Government</option>
+            <option>Legal</option>
+            <option>Education</option>
+            <option>E-commerce</option>
+            <option>Airlines</option>
+            <option>Construction</option>
+            <option>Human Resources</option>
+            <option>Logistics</option>
+            <option>Private</option>
+            <option>Real Estate</option>
+            <option>Transportation</option>
+          </select>
+          <div class="hint">Applies the 13 NIBVOK industry rulesets to every call this agent makes.</div>
+        </div>
+        <div class="field">
+          <label id="p-tier-label">Governance tier</label>
+          <div class="tiers" id="p-tiers">
+            <button type="button" class="tier" data-tier="runtime"><b>Runtime</b><span>Free · 1 agent<span class="tag">current</span></span></button>
+            <button type="button" class="tier paid" data-tier="collaboration"><b>Collaboration</b><span>Unlimited agents<span class="tag">paid</span></span></button>
+            <button type="button" class="tier paid" data-tier="managed"><b>Managed</b><span>Unlimited agents<span class="tag">paid</span></span></button>
+            <button type="button" class="tier paid" data-tier="enterprise"><b>Enterprise</b><span>Unlimited + custom rulesets<span class="tag">paid</span></span></button>
+          </div>
+        </div>
+        <div id="p-limit"></div>
+        <div class="form-actions">
+          <button type="submit" class="btn-primary" id="p-submit">Provision agent</button>
+          <button type="button" class="btn-ghost2" id="p-cancel">Cancel</button>
+        </div>
+      </form>
+
+      <!-- Step 2: progress -->
+      <div id="prov-progress" hidden>
+        <div class="prog-bar"><div id="prog-fill"></div></div>
+        <div class="prog-steps" id="prog-steps">
+          <div class="prog-step" data-i="0"><span class="ico">•</span><span class="txt"><b>Validate name &amp; ruleset</b><span>checking availability and tier limits</span></span></div>
+          <div class="prog-step" data-i="1"><span class="ico">•</span><span class="txt"><b>Allocate agent ID</b><span>reserving a unique fleet ID</span></span></div>
+          <div class="prog-step" data-i="2"><span class="ico">•</span><span class="txt"><b>Generate API key</b><span>ML-DSA-65 keypair · key shown once</span></span></div>
+          <div class="prog-step" data-i="3"><span class="ico">•</span><span class="txt"><b>Apply industry ruleset</b><span>binding the 13-rule policy to the agent</span></span></div>
+          <div class="prog-step" data-i="4"><span class="ico">•</span><span class="txt"><b>Activate agent</b><span>enrolling in the governed fleet</span></span></div>
+        </div>
+        <div style="margin-top:18px" id="prog-demo"></div>
+      </div>
+
+      <!-- Step 3: ready -->
+      <div id="prov-ready" hidden>
+        <div class="ready-status">
+          <span class="pill active"><span class="dot"></span>ACTIVE</span>
+          <span class="pill" id="r-tier">Runtime</span>
+        </div>
+        <div class="ready-id" id="r-id">agent_—</div>
+        <div class="field">
+          <label for="r-key">API key — shown once</label>
+          <div class="key-row">
+            <input type="text" id="r-key" readonly>
+            <button type="button" class="copy-btn" id="r-copy">Copy</button>
+          </div>
+        </div>
+        <dl class="ready-meta">
+          <dt>Role</dt><dd id="r-role">—</dd>
+          <dt>Ruleset</dt><dd id="r-ruleset">—</dd>
+          <dt>Tier</dt><dd id="r-tier2">—</dd>
+          <dt>Status</dt><dd>Active · governed fleet</dd>
+        </dl>
+        <div class="ready-nav">
+          <button type="button" class="btn-primary" id="r-open">Open in chat</button>
+          <button type="button" class="btn-ghost2" id="r-manage">Manage agents</button>
+          <button type="button" class="btn-ghost2" id="r-done">Done</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="ag-more" id="ag-more" role="menu" aria-label="Agent actions"></div>
+<div class="toast" id="toast" role="status"></div>
+<script>
+/* ===== Add Agent flow: button -> form -> progress -> ready ===== */
+(function(){
+  var PLAN_KEY="nb_plan", AGENTS_KEY="nb_agents", ACTIVE_KEY="nb_active_agent";
+  var TIERS={
+    runtime:{label:"Runtime",note:"Free · 1 agent",max:1,customRules:false},
+    collaboration:{label:"Collaboration",note:"Unlimited agents",max:Infinity,customRules:false},
+    managed:{label:"Managed",note:"Unlimited agents",max:Infinity,customRules:false},
+    enterprise:{label:"Enterprise",note:"Unlimited + custom rulesets",max:Infinity,customRules:true}
+  };
+  var ROLES=["Legal & Contracts","Books & Audit","Dispatch & Fleet","Analytics & Reports","Executive Assistant"];
+  var RULESETS=["Healthcare","Financial Services","Government","Legal","Education","E-commerce","Airlines","Construction","Human Resources","Logistics","Private","Real Estate","Transportation"];
+
+  function ls(k,d){try{var v=localStorage.getItem(k);return v?JSON.parse(v):d;}catch(e){return d;}}
+  function ss(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}}
+  function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
+  function tok(){try{return localStorage.getItem("nibvok_session");}catch(e){return null;}}
+  function authH(){var t=tok();return t?{Authorization:"Bearer "+t}:{};}
+  function plan(){var p=ls(PLAN_KEY,"runtime");return TIERS[p]?p:"runtime";}
+  function setPlan(p){ss(PLAN_KEY,p);renderBlock();}
+
+  var roster=(function(){
+    var raw=null; try{ raw=localStorage.getItem(AGENTS_KEY); }catch(e){}
+    if(raw===null){
+      var seed=[{id:"agent_tally",name:"Tally",role:"Books & Audit",emoji:"💰",status:"active",tier:"runtime",ruleset:"Financial Services",key:null,created:new Date().toISOString()}];
+      ss(AGENTS_KEY,seed); return seed;
+    }
+    try{ var r=JSON.parse(raw); return Array.isArray(r)?r:[]; }catch(e){ return []; }
+  })();
+  function saveRoster(){ss(AGENTS_KEY,roster);}
+  function activeId(){return ls(ACTIVE_KEY, roster[0]&&roster[0].id)||"";}
+
+  /* ---------- toast ---------- */
+  var toastEl=document.getElementById("toast"), toastTimer=null;
+  function toast(msg){
+    if(!toastEl)return;
+    toastEl.textContent=msg; toastEl.classList.add("show");
+    clearTimeout(toastTimer); toastTimer=setTimeout(function(){toastEl.classList.remove("show");},3200);
+  }
+
+  /* ---------- sidebar agents block ---------- */
+  var rosterEl=document.getElementById("side-roster"), countEl=document.getElementById("ag-count"),
+      addBtn=document.getElementById("add-agent-btn");
+
+  function statusMeta(s){
+    if(s==="provisioning")return{d:"dot provisioning",label:"Provisioning"};
+    if(s==="error")return{d:"dot error",label:"Error"};
+    if(s==="paused")return{d:"dot paused",label:"Paused"};
+    return{d:"dot",label:"Active"};
+  }
+
+  function renderBlock(){
+    var p=plan(), lim=TIERS[p].max;
+    if(countEl){
+      var used=roster.filter(function(a){return a.status!=="deactivated";}).length;
+      countEl.textContent=(lim===Infinity? used+" agent"+(used===1?"":"s") : used+" / "+lim+" on "+TIERS[p].label);
+      countEl.classList.toggle("full", lim!==Infinity && used>=lim);
+    }
+    if(addBtn) addBtn.classList.toggle("blocked", lim!==Infinity && roster.filter(function(a){return a.status!=="deactivated";}).length>=lim);
+    if(!rosterEl)return;
+    if(!roster.length){
+      rosterEl.innerHTML='<p class="ag-empty">No agents provisioned yet.<br>Use “+ Add Agent” to provision your first agent.</p>';
+      return;
+    }
+    rosterEl.innerHTML=roster.map(function(a){
+      var m=statusMeta(a.status);
+      var rowCls="ag-row"+(a.id===activeId()?" active":"");
+      var label = a.status==="deactivated" ? "Deactivated" : (a.status==="provisioning" ? "Provisioning" : (a.role||""));
+      return '<div class="'+rowCls+'" data-id="'+esc(a.id)+'" role="button" tabindex="0" style="'+(a.status==="deactivated"?"opacity:.45":"")+'">'+
+        '<span class="'+m.d+'"></span>'+
+        '<span class="who"><b>'+esc(a.name)+'</b><span>'+esc(label)+(a.ruleset&&a.status!=="deactivated"?' · '+esc(a.ruleset):'')+'</span></span>'+
+        '<span class="ag-act"><button type="button" data-act="menu" aria-label="Manage '+esc(a.name)+'">⋯</button></span>'+
+        '</div>';
+    }).join("");
+  }
+
+  rosterEl.addEventListener("click",function(e){
+    var row=e.target.closest(".ag-row"); if(!row)return;
+    var id=row.dataset.id;
+    if(e.target.closest('[data-act="menu"]')){ openMenu(row,id); return; }
+    activateAgent(id);
+  });
+  rosterEl.addEventListener("keydown",function(e){
+    if(e.key!=="Enter"&&e.key!==" ")return;
+    var row=e.target.closest(".ag-row"); if(!row)return;
+    e.preventDefault(); activateAgent(row.dataset.id);
+  });
+
+  function activateFirst(){
+    var next=null;
+    for(var i=0;i<roster.length;i++) if(roster[i].status!=="deactivated"){ next=roster[i]; break; }
+    if(next) ss(ACTIVE_KEY, next.id); else ss(ACTIVE_KEY, "");
+    renderBlock();
+  }
+  function activateAgent(id){
+    var a=null; for(var i=0;i<roster.length;i++) if(roster[i].id===id) a=roster[i];
+    if(!a||a.status==="deactivated")return;
+    ss(ACTIVE_KEY,id);
+    var chip=document.querySelector('.agent-chip[data-agent="'+CSS.escape(a.name)+'"]');
+    if(chip) setActiveChip(chip);
+    renderBlock(); updateHead(a);
+    toast(a.name+" is now the active agent");
+  }
+
+  function setActiveChip(chip){
+    document.querySelectorAll(".agent-chip").forEach(function(c){c.classList.toggle("active",c===chip);});
+    var name=chip.dataset.agent;
+    var head=document.querySelector(".chat-head h1");
+    if(head) head.textContent=chip.querySelector(".ic").textContent+" "+name+(chip.querySelector(".r")?" · "+chip.querySelector(".r").textContent:"");
+  }
+
+  function updateHead(a){
+    var head=document.querySelector(".chat-head h1");
+    if(head&&a) head.textContent=(a.emoji||"🤖")+" "+a.name+(a.role?" · "+a.role:"");
+  }
+
+  /* ---------- context menu ---------- */
+  var menu=document.getElementById("ag-more"), menuTarget=null;
+  function openMenu(row,id){
+    var a=null; for(var i=0;i<roster.length;i++) if(roster[i].id===id) a=roster[i];
+    if(!a)return;
+    menuTarget=id;
+    var hasKey=!!(a.key);
+    menu.innerHTML=
+      '<button type="button" data-act="open">💬 Open in chat</button>'+
+      (hasKey?'<button type="button" data-act="key">🔑 Copy API key</button>':'')+
+      '<div class="sep"></div>'+
+      '<button type="button" data-act="deactivate" class="danger">⏹ Deactivate agent</button>';
+    menu.classList.add("open");
+    var r=row.getBoundingClientRect();
+    menu.style.top=Math.min(window.innerHeight-180, r.bottom+6)+"px";
+    menu.style.left=Math.max(12, Math.min(window.innerWidth-230, r.right-210))+"px";
+  }
+  function closeMenu(){menu.classList.remove("open");menuTarget=null;}
+  var menuSuppressClose=false;
+  document.addEventListener("click",function(e){
+    if(menuSuppressClose) return;
+    if(!e.target.closest(".ag-more")&&!e.target.closest('[data-act="menu"]')) closeMenu();
+  });
+  document.addEventListener("keydown",function(e){if(e.key==="Escape")closeMenu();});
+
+  menu.addEventListener("click",function(e){
+    var okBtn=e.target.closest("button[data-ok]");
+    if(okBtn){
+      if(okBtn.dataset.ok==="1"){ var id1=menuTarget; closeMenu(); doDeactivate(id1); }
+      else { closeMenu(); if(menuTarget) renderMenuFor(menuTarget); }
+      return;
+    }
+    var b=e.target.closest("button[data-act]"); if(!b)return;
+    var id=menuTarget, a=null; for(var i=0;i<roster.length;i++) if(roster[i].id===id) a=roster[i];
+    var act=b.dataset.act;
+    if(act==="open"){ closeMenu(); if(a)activateAgent(id); }
+    if(act==="key"){
+      closeMenu();
+      if(!a||!a.key){toast("No API key stored for this agent");return;}
+      copyText(a.key, function(){ toast("API key copied for "+a.name); });
+    }
+    if(act==="deactivate"){
+      menuSuppressClose=true; setTimeout(function(){ menuSuppressClose=false; },0);
+      menu.innerHTML='<div class="ag-confirm">Deactivate <b>'+esc(a.name)+'</b>? It will stop receiving governed traffic.<div class="row"><button type="button" data-ok="1">Deactivate</button><button type="button" data-ok="0">Cancel</button></div></div>';
+      menu.classList.add("open");
+
+    }
+  });
+
+  function renderMenuFor(id){
+    var a=null; for(var i=0;i<roster.length;i++) if(roster[i].id===id) a=roster[i];
+    if(!a)return;
+    menu.innerHTML='<button type="button" data-act="open">💬 Open in chat</button>'+
+      (a.key?'<button type="button" data-act="key">🔑 Copy API key</button>':'')+
+      '<div class="sep"></div>'+
+      '<button type="button" data-act="deactivate" class="danger">⏹ Deactivate agent</button>';
+  }
+
+  function doDeactivate(id){
+    var a=null; for(var i=0;i<roster.length;i++) if(roster[i].id===id) a=roster[i];
+    if(!a)return;
+    var wasActive=(activeId()===id);
+    fetch("/api/agents/"+encodeURIComponent(id)+"/deactivate",{method:"DELETE",headers:authH()})
+      .then(function(r){
+        if(r.status===401||r.status===404||r.status===405) throw new Error("no-backend");
+        if(!r.ok) throw new Error("http "+r.status);
+        return r.json().catch(function(){return {};});
+      })
+      .then(function(){
+        removeAgent(a); toast(a.name+" deactivated and removed");
+      })
+      .catch(function(){
+        removeAgent(a); toast(a.name+" removed locally — backend session required to persist");
+      });
+  }
+
+  function removeAgent(a){
+    for(var i=roster.length-1;i>=0;i--) if(roster[i].id===a.id) roster.splice(i,1);
+    saveRoster();
+    if(activeId()===a.id) ss(ACTIVE_KEY, roster[0]?roster[0].id:"");
+    renderBlock();
+  }
+  function copyText(txt, ok){
+    function done(){ if(ok)ok(); }
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(txt).then(done, function(){
+        var ta=document.createElement("textarea"); ta.value=txt;
+        ta.style.position="fixed"; ta.style.opacity="0"; document.body.appendChild(ta);
+        ta.select(); try{document.execCommand("copy");}catch(e){}
+        ta.remove(); done();
+      });
+    } else {
+      var ta=document.createElement("textarea"); ta.value=txt;
+      ta.style.position="fixed"; ta.style.opacity="0"; document.body.appendChild(ta);
+      ta.select(); try{document.execCommand("copy");}catch(e){}
+      ta.remove(); done();
+    }
+  }
+
+  /* ---------- modal ---------- */
+  var modal=document.getElementById("prov-modal"), form=document.getElementById("prov-form"),
+      stepsEl=document.querySelectorAll("#prov-steps .prov-step"),
+      panelForm=document.getElementById("prov-form"),
+      panelProg=document.getElementById("prov-progress"),
+      panelReady=document.getElementById("prov-ready"),
+      nameInput=document.getElementById("p-name"),
+      customRole=document.getElementById("p-custom-role"),
+      customBtn=document.getElementById("p-custom-btn"),
+      ruleset=document.getElementById("p-ruleset"),
+      tierBtns=Array.prototype.slice.call(document.querySelectorAll("#p-tiers .tier")),
+      limitBox=document.getElementById("p-limit"),
+      submitBtn=document.getElementById("p-submit"),
+      progFill=document.getElementById("prog-fill"),
+      progSteps=Array.prototype.slice.call(document.querySelectorAll("#prog-steps .prog-step")),
+      progDemo=document.getElementById("prog-demo"),
+      rId=document.getElementById("r-id"), rKey=document.getElementById("r-key"),
+      rRole=document.getElementById("r-role"), rRuleset=document.getElementById("r-ruleset"),
+      rTier=document.getElementById("r-tier"), rTier2=document.getElementById("r-tier2");
+
+  var chosenRole="", customMode=false, busy=false;
+
+  function setStep(n){
+    stepsEl.forEach(function(el){
+      var s = +el.dataset.step;
+      el.classList.toggle("active", s===n);
+      el.classList.toggle("done", s<n);
+    });
+    panelForm.hidden = n!==1;
+    panelProg.hidden = n!==2;
+    panelReady.hidden = n!==3;
+    if(n===1) setTimeout(function(){nameInput.focus();},60);
+  }
+  function openModal(){ modal.classList.add("open"); modal.setAttribute("aria-hidden","false"); setStep(2); resetForm(); }
+  function closeModal(){ modal.classList.remove("open"); modal.setAttribute("aria-hidden","true"); closeMenu(); }
+  document.getElementById("prov-close").addEventListener("click",closeModal);
+  document.getElementById("p-cancel").addEventListener("click",closeModal);
+  modal.addEventListener("click",function(e){ if(e.target===modal) closeModal(); });
+  document.addEventListener("keydown",function(e){ if(e.key==="Escape"&&modal.classList.contains("open")) closeModal(); });
+
+  function resetForm(){
+    chosenRole=""; customMode=false; busy=false;
+    nameInput.value=""; customRole.value=""; customRole.style.display="none"; customBtn.setAttribute("aria-pressed","false");
+    ruleset.value="";
+    tierBtns.forEach(function(b){ b.setAttribute("aria-pressed", b.dataset.tier===plan()?"true":"false"); });
+    document.querySelectorAll(".role-chip[data-role]").forEach(function(b){ b.setAttribute("aria-pressed","false"); });
+    clearErrors();
+    limitBox.innerHTML="";
+    submitBtn.disabled=false; submitBtn.textContent="Provision agent";
+    renderLimit();
+  }
+  function clearErrors(){
+    ["f-name"].forEach(function(id){document.getElementById(id).classList.remove("invalid");});
+    document.getElementById("p-role-err").style.display="none";
+    var pe=document.getElementById("p-role-label"); if(pe)pe.style.color="";
+  }
+  function showNameErr(){ document.getElementById("f-name").classList.add("invalid"); }
+  function showRoleErr(){
+    document.getElementById("p-role-err").style.display="block";
+    var l=document.getElementById("p-role-label"); if(l)l.style.color="var(--block)";
+  }
+
+  /* role chips */
+  document.querySelectorAll("#p-roles .role-chip[data-role]").forEach(function(b){
+    b.addEventListener("click",function(){
+      document.querySelectorAll("#p-roles .role-chip[data-role]").forEach(function(x){x.setAttribute("aria-pressed","false");});
+      b.setAttribute("aria-pressed","true");
+      chosenRole=b.dataset.role.replace(/&amp;/g,"&");
+      customMode=false; customRole.style.display="none"; customBtn.setAttribute("aria-pressed","false");
+      document.getElementById("p-role-err").style.display="none";
+    });
+  });
+  customBtn.addEventListener("click",function(){
+    customMode=true; chosenRole="";
+    document.querySelectorAll("#p-roles .role-chip[data-role]").forEach(function(x){x.setAttribute("aria-pressed","false");});
+    customBtn.setAttribute("aria-pressed","true");
+    customRole.style.display="block";
+    document.getElementById("p-role-err").style.display="none";
+    customRole.focus();
+  });
+  customRole.addEventListener("input",function(){
+    var v=customRole.value.trim();
+    chosenRole=v;
+    if(v) document.getElementById("p-role-err").style.display="none";
+  });
+
+  /* tier selection */
+  tierBtns.forEach(function(b){
+    b.addEventListener("click",function(){
+      tierBtns.forEach(function(x){x.setAttribute("aria-pressed","false");});
+      b.setAttribute("aria-pressed","true");
+      setPlan(b.dataset.tier);
+      renderLimit();
+    });
+  });
+
+  function renderLimit(){
+    var p=plan(), lim=TIERS[p].max, used=roster.filter(function(a){return a.status!=="deactivated";}).length;
+    if(lim===Infinity){
+      limitBox.innerHTML='<div class="demo-note"><b>'+TIERS[p].label+' plan</b> · '+TIERS[p].note+' — '+(TIERS[p].customRules?'custom rulesets included.':'no agent limit.')+'</div>';
+      submitBtn.disabled=false;
+    } else if(used>=lim){
+      limitBox.innerHTML='<div class="limit-note"><b>Runtime limit reached</b>You have used all '+lim+' agent on the free Runtime plan.<br>Upgrade to Collaboration for unlimited agents (and Enterprise for custom rulesets).<div class="up"><button type="button" id="up-grade">Upgrade to Collaboration (demo)</button><span>or pick a paid tier above</span></div></div>';
+      var up=document.getElementById("up-grade");
+      if(up) up.addEventListener("click",function(){ setPlan("collaboration"); tierBtns.forEach(function(x){x.setAttribute("aria-pressed", x.dataset.tier==="collaboration"?"true":"false");}); renderLimit(); toast("Plan switched to Collaboration (demo) — unlimited agents"); });
+      submitBtn.disabled=true; submitBtn.textContent="Upgrade to provision";
+    } else {
+      limitBox.innerHTML='<div class="demo-note"><b>'+TIERS[p].label+' plan</b> · '+TIERS[p].note+' — '+(used<lim? (lim-used)+' agent slot free.':'no limit.')+'</div>';
+      submitBtn.disabled=false;
+    }
+  }
+
+  /* ---------- provisioning ---------- */
+  var STEPS=[
+    "Validate name & ruleset",
+    "Allocate agent ID",
+    "Generate API key",
+    "Apply industry ruleset",
+    "Activate agent"
+  ];
+
+  function runProvisioning(){
+    busy=true; submitBtn.disabled=true; submitBtn.textContent="Provisioning…";
+    progFill.style.width="0%";
+    progSteps.forEach(function(s){s.classList.remove("done","active");});
+    progDemo.innerHTML="";
+    var i=0;
+    function next(){
+      if(i>=STEPS.length){
+        progFill.style.width="100%";
+        progSteps[STEPS.length-1].classList.add("done");
+        finishProvisioning();
+        return;
+      }
+      var s=progSteps[i];
+      s.classList.add("active");
+      progFill.style.width=(Math.round((i/STEPS.length)*100)+10)+"%";
+      i++;
+      setTimeout(function(){
+        s.classList.remove("active"); s.classList.add("done");
+        next();
+      }, i===1?900:650);
+    }
+    next();
+
+    // real API call (may be unavailable -> demo mode)
+    var payload={
+      name:nameInput.value.trim(),
+      role:chosenRole,
+      industry_ruleset:ruleset.value,
+      tier:plan()
+    };
+    fetch("/api/agents/provision",{method:"POST",headers:Object.assign({"Content-Type":"application/json"},authH()),body:JSON.stringify(payload)})
+      .then(function(r){
+        if(r.status===401||r.status===404||r.status===405) throw new Error("no-backend");
+        if(!r.ok) throw new Error("http "+r.status);
+        return r.json();
+      })
+      .then(function(j){
+        var a=j.agent||j.data||j;
+        return {ok:true, agent:a};
+      })
+      .catch(function(err){
+        progDemo.innerHTML='<div class="demo-note"><b>Demo mode</b> — no backend session at <code>/api/agents/provision</code> ('+esc(err.message)+'). Provisioning locally in this browser; the key below is a demo key.</div>';
+        return {ok:false};
+      })
+      .then(function(res){
+        if(res&&res.ok&&res.agent){
+          var a=res.agent;
+          makeAgent({id:a.id||a.agent_id||("agent_"+Math.random().toString(36).slice(2,9)),
+            name:a.name||payload.name, role:a.role||payload.role,
+            emoji:emojiFor(a.role||payload.role), status:"active",
+            tier:a.tier||payload.tier, ruleset:a.industry_ruleset||a.ruleset||payload.industry_ruleset,
+            key:a.api_key||a.key||("nibvok_live_"+Math.random().toString(36).slice(2)),
+            created:new Date().toISOString()});
+        } else {
+          makeAgent({id:"agent_"+Math.random().toString(36).slice(2,9),
+            name:payload.name, role:payload.role, emoji:emojiFor(payload.role),
+            status:"active", tier:payload.tier, ruleset:payload.industry_ruleset,
+            key:"nibvok_live_"+Math.random().toString(36).slice(2,14)+Math.random().toString(36).slice(2,6),
+            created:new Date().toISOString()});
+        }
+      });
+  }
+
+  function emojiFor(role){
+    role=(role||"").toLowerCase();
+    if(role.indexOf("legal")>-1)return "⚖️";
+    if(role.indexOf("book")>-1||role.indexOf("audit")>-1)return "💰";
+    if(role.indexOf("dispatch")>-1||role.indexOf("fleet")>-1)return "🚚";
+    if(role.indexOf("analytics")>-1||role.indexOf("report")>-1)return "📊";
+    if(role.indexOf("executive")>-1||role.indexOf("assistant")>-1)return "📥";
+    return "🤖";
+  }
+
+  function makeAgent(a){
+    roster.push(a); saveRoster();
+    renderBlock();
+    // add to chat strip
+    var strip=document.querySelector(".agents-strip");
+    if(strip && !document.querySelector('.agent-chip[data-agent="'+CSS.escape(a.name)+'"]')){
+      var b=document.createElement("button");
+      b.className="agent-chip"; b.dataset.agent=a.name; b.type="button";
+      b.innerHTML='<span class="ic">'+esc(a.emoji||"🤖")+'</span> '+esc(a.name)+(a.role?'<span class="r">'+esc(a.role)+'</span>':'');
+      strip.appendChild(b);
+    }
+    // ready screen
+    rId.textContent=a.id;
+    rKey.value=a.key||"—";
+    rRole.textContent=a.role||"—";
+    rRuleset.textContent=a.ruleset||"—";
+    rTier.textContent=TIERS[a.tier]?TIERS[a.tier].label:(a.tier||"—");
+    rTier2.textContent=TIERS[a.tier]?TIERS[a.tier].note:(a.tier||"—");
+    setStep(4);
+    busy=false; submitBtn.disabled=false;
+  }
+
+  function finishProvisioning(){
+    // final progress state; ready screen populated in makeAgent via caller
+  }
+
+  form.addEventListener("submit",function(e){
+    e.preventDefault();
+    if(busy)return;
+    clearErrors();
+    var ok=true;
+    var name=nameInput.value.trim();
+    if(!name){ showNameErr(); ok=false; }
+    else if(roster.some(function(a){return a.name.toLowerCase()===name.toLowerCase()&&a.status!=="deactivated";})){
+      document.getElementById("f-name").classList.add("invalid");
+      document.getElementById("p-name-err").textContent="An agent with that name already exists.";
+      ok=false;
+    }
+    var role=customMode?customRole.value.trim():chosenRole;
+    if(!role){ showRoleErr(); ok=false; }
+    if(!ruleset.value){
+      // ruleset required
+      ruleset.style.borderColor="var(--block)";
+      ok=false;
+    } else ruleset.style.borderColor="";
+    if(!ok){ toast("Check the highlighted fields"); return; }
+    // re-read role at submit (custom may have been typed)
+    chosenRole=role;
+    setStep(3);
+    runProvisioning();
+  });
+
+  nameInput.addEventListener("input",function(){
+    document.getElementById("f-name").classList.remove("invalid");
+  });
+  ruleset.addEventListener("change",function(){ ruleset.style.borderColor=""; });
+
+  document.getElementById("r-copy").addEventListener("click",function(){
+    copyText(rKey.value, function(){ toast("API key copied"); });
+  });
+  document.getElementById("r-open").addEventListener("click",function(){
+    var a=roster[roster.length-1];
+    closeModal();
+    if(a) activateAgent(a.id);
+    toast("Opening chat with "+a.name);
+  });
+  document.getElementById("r-manage").addEventListener("click",function(){
+    closeModal();
+    var row=rosterEl&&rosterEl.querySelector(".ag-row");
+    if(row) row.scrollIntoView({block:"center"});
+    toast("Manage agents in the sidebar roster");
+  });
+  document.getElementById("r-done").addEventListener("click",function(){ closeModal(); });
+
+  /* ---------- wire sidebar links ---------- */
+  document.querySelectorAll(".side-link").forEach(function(a){
+    if(/create agent/i.test(a.textContent)) a.addEventListener("click",function(e){e.preventDefault(); openModal();});
+    if(/manage agents/i.test(a.textContent)) a.addEventListener("click",function(e){e.preventDefault(); closeModal(); var row=rosterEl&&rosterEl.querySelector(".ag-row"); if(row)row.scrollIntoView({block:"center"});});
+  });
+  if(addBtn) addBtn.addEventListener("click",function(){ openModal(); var p=plan(), lim=TIERS[p].max, used=roster.filter(function(a){return a.status!=="deactivated";}).length; if(lim!==Infinity && used>=lim) toast("Runtime limit reached — upgrade or pick a paid tier in the form"); });
+
+  /* ---------- init ---------- */
+  renderBlock();
+  renderLimit();
+  setStep(1);
 })();
 </script>
 </body>

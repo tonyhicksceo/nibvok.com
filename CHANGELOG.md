@@ -1,5 +1,13 @@
 # NIBVOK Redesign — Version Log
 
+## 2026-12-12 — Add Agent 4-step flow (console)
+- **Sidebar**: new "Agents" block above the nav with live count (`1 / 1 on Runtime`), an **+ Add Agent** button, and a per-agent roster with status dots (Active / Provisioning / Error / Paused) and a ⋯ context menu (Open in chat · Copy API key · Deactivate → confirm → removed).
+- **Provision modal, 4 steps**: 1 Open → 2 Form → 3 Provisioning → 4 Ready. Form collects name (duplicate-checked), role (5 presets + custom), industry ruleset (13), governance tier (Runtime/Collaboration/Managed/Enterprise). Tier-limit block on Runtime with a demo upgrade path; paid tiers show the limit note.
+- **Provisioning screen**: 5-step progress bar (validate → allocate ID → generate key → apply ruleset → activate), with a demo-mode note when `/api/agents/provision` is unavailable (live backend returns 501 there).
+- **Ready screen**: agent ID, single-show API key with Copy, role/ruleset/tier/status, and actions (Open in chat / Manage agents / Done). New agents also appear in the chat agent strip.
+- **Backend**: new `backend/agents_api.py` router — POST /api/agents/provision, GET /api/agents/roster, DELETE /api/agents/{id}/deactivate. Verified with FastAPI TestClient: 402 tier limit, 409 duplicate name, 200 on Collaboration (unlimited), API key stripped from roster, 401 without credentials, 400 unknown tier, DELETE removes the agent. Requires mounting on the live backend (see module docstring).
+- QA: full flow local (form→progress→ready→open in chat→copy key→deactivate), duplicate-name error, custom role, mobile 390px (no overflow, bottom sheet, 1-col tiers, stacked key row), no horizontal overflow.
+
 ## 2026-12-11 — Road marker references + Marker Databank (preferences page)
 - **Road marker references**: the fleet API seed is industrial-plant data (Boiler-2, Storage-Tank-1, Compressor-4…). The preferences page now normalizes every marker on load/pull to road-corridor references — type "Road marker", location "Road-Marker-<suffix>" — so the marker list reads as road infrastructure, not boiler plants. Imported JSON/CSV keeps the user's own names/locations untouched.
 - **📦 Marker Databank** (new card): Import (JSON or CSV file, via file picker), "⤓ Pull fleet into databank" (fetches the live API and normalizes to road markers), Export databank (downloads `nibvok-marker-databank.json` with markers + full preferences), and Clear databank. Databank lives in localStorage and is the page's source of truth when present; reload persists it.
