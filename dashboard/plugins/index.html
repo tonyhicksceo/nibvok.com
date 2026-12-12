@@ -373,7 +373,7 @@ table.catalog td.r,table.catalog th.r{text-align:right}
   function renderCatalog(){
     var host=$("#catalog-host");if(!host)return;
     var list=visible();
-    $("#results-note").textContent=list.length+" plugin"+(list.length===1?"":"s")+(filter!=="All"?" in "+filter:"")+(query?" matching “"+query+"”":"")+".";
+    $("#results-note").textContent=list.length+" plugin"+(list.length===1?"":"s")+(filter!=="All"?" in "+filter:"")+(query?" matching \u201c"+query+"\u201d":"")+".";
     if(!list.length){
       host.innerHTML="";
       $("#empty-host").innerHTML='<div class="empty"><h3>No plugins match</h3><p>Try a different search or category.</p><button type="button" class="btn-ghost btn-sm" id="empty-clear">Clear filters</button></div>';
@@ -381,15 +381,17 @@ table.catalog td.r,table.catalog th.r{text-align:right}
       return;
     }
     $("#empty-host").innerHTML="";
-    host.innerHTML='<table class="catalog"><thead><tr><th>Plugin</th><th>Category</th><th>Status</th><th class="r">Actions</th></tr></thead><tbody>'+
-      list.map(function(p){
-        var st=statusOf(p);
-        var cls=st==="Connected"?"ok":(st==="Error"?"bad":"warn");
-        var acts='<button type="button" class="btn-sm btn-ghost" data-connect="'+esc(p[0])+'">'+(st==="Connected"?"Manage":"Connect")+'</button> ';
-        acts+='<button type="button" class="btn-sm '+(st==="Connected"?"btn-danger":"btn-ghost")+'" data-toggle="'+esc(p[0])+'">'+(st==="Connected"?"Disconnect":"Connect")+'</button>';
-        return '<tr><td><b>'+esc(p[0])+'</b><div class="desc">'+esc(p[2])+'</div></td><td>'+esc(p[1])+'</td><td><span class="tag '+cls+'">'+esc(st)+"</span></td><td class="r">"+acts+"</td></tr>';
-      }).join("")+"</tbody></table>";
-  }
+    var rows=[];
+    list.forEach(function(p){
+      var st=statusOf(p);
+      var cls=st==="Connected"?"ok":(st==="Error"?"bad":"warn");
+      var label=(st==="Connected")?"Manage":"Connect";
+      var acts='<button type="button" class="btn-sm btn-ghost" data-connect="'+esc(p[0])+'">'+label+'</button> ';
+      acts+='<button type="button" class="btn-sm '+(st==="Connected"?"btn-danger":"btn-ghost")+'" data-toggle="'+esc(p[0])+'">'+(st==="Connected"?"Disconnect":"Connect")+'</button>';
+      rows.push("<tr><td><b>"+esc(p[0])+"</b><div class=\"desc\">"+esc(p[2])+"</div></td><td>"+esc(p[1])+"</td><td><span class=\"tag "+cls+"\">"+esc(st)+"</span></td><td class=\"r\">"+acts+"</td></tr>");
+    });
+    host.innerHTML='<table class="catalog"><thead><tr><th>Plugin</th><th>Category</th><th>Status</th><th class="r">Actions</th></tr></thead><tbody>'+rows.join("")+"</tbody></table>";
+  }}
 
   function render(){
     $("#status-pill").className="pill"+(state.demo?" demo":"");
