@@ -387,7 +387,7 @@ table.catalog td.r,table.catalog th.r{text-align:right}
         var cls=st==="Connected"?"ok":(st==="Error"?"bad":"warn");
         var acts='<button type="button" class="btn-sm btn-ghost" data-connect="'+esc(p[0])+'">'+(st==="Connected"?"Manage":"Connect")+'</button> ';
         acts+='<button type="button" class="btn-sm '+(st==="Connected"?"btn-danger":"btn-ghost")+'" data-toggle="'+esc(p[0])+'">'+(st==="Connected"?"Disconnect":"Connect")+'</button>';
-        return '<tr><td><b>'+esc(p[0])+'</b><div class="desc">'+esc(p[2])+'</div></td><td>'+esc(p[1])+'</td><td><span class="tag '+cls+'">'+esc(st)+"</span></td><td class="r">"+acts+"</td></tr>";
+        return '<tr><td><b>'+esc(p[0])+'</b><div class="desc">'+esc(p[2])+'</div></td><td>'+esc(p[1])+'</td><td><span class="tag '+cls+'">'+esc(st)+"</span></td><td class="r">"+acts+"</td></tr>';
       }).join("")+"</tbody></table>";
   }
 
