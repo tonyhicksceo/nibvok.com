@@ -1,0 +1,655 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Billing — NIBVOK</title>
+<style>
+:root{
+  --paper:#FAF8F2; --paper-2:#F2EEE4; --card:#FFFDF8; --ink:#191611; --muted:#6F695B;
+  --line:#E2DCCC; --line-2:#C9C0AA; --accent:#1F49D6; --accent-ink:#17328F;
+  --allow:#1D7A46; --block:#C03325; --confirm:#9C6A00; --gold:#B98A1C;
+  --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,"Times New Roman",serif;
+  --sans:"Helvetica Neue",Helvetica,"Segoe UI",Arial,system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.5}
+a{color:var(--accent-ink);text-decoration:none}
+a:hover{text-decoration:underline}
+h1,h2,h3{font-family:var(--serif);font-weight:600;margin:0;line-height:1.15}
+.wrap{max-width:1080px;margin:0 auto;padding:0 22px}
+.topbar{border-bottom:1px solid var(--line);background:rgba(250,248,242,.94);position:sticky;top:0;z-index:30}
+.topbar .wrap{display:flex;align-items:center;gap:18px;height:62px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:.02em;font-size:15px;color:var(--ink);text-decoration:none}
+.brand:hover{text-decoration:none}
+.brand .mark{width:26px;height:26px;border-radius:50%;background:radial-gradient(circle at 32% 30%, #7EA6FF, #1F49D6 68%);display:inline-block;box-shadow:inset 0 0 0 1px rgba(255,255,255,.35)}
+.brand small{display:block;font-weight:500;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);line-height:1.1}
+.topnav{margin-left:auto;display:flex;align-items:center;gap:16px;font-size:13.5px}
+.topnav a{color:var(--muted)}
+.topnav a:hover{color:var(--ink);text-decoration:none}
+.topnav .sep{width:1px;height:18px;background:var(--line-2)}
+main{padding:34px 0 70px}
+h1{font-size:40px;letter-spacing:-.01em}
+.sub{color:var(--muted);font-size:16.5px;margin:8px 0 0;max-width:64ch}
+.statusline{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:16px 0 0}
+.pill{display:inline-flex;align-items:center;gap:7px;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;
+  padding:5px 10px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--muted)}
+.pill .dot{width:7px;height:7px;border-radius:50%;background:var(--muted)}
+.pill.active{color:#14512c;border-color:#b9d6bf;background:#eef6ef}
+.pill.active .dot{background:var(--allow)}
+.pill.pending{color:#6b4b05;border-color:#e3d2a4;background:#fbf4e2}
+.pill.pending .dot{background:var(--confirm)}
+.pill.cancelled{color:#7c231b;border-color:#e3c0ba;background:#fbefeb}
+.pill.cancelled .dot{background:var(--block)}
+.pill.demo{color:var(--accent-ink);border-color:#b9c8f2;background:#eef2fe}
+.pill.demo .dot{background:var(--accent)}
+
+section.card{background:var(--card);border:1px solid var(--line);border-radius:7px;padding:24px 24px 22px;margin-top:22px}
+.sec-kick{font-size:11.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin:0 0 6px}
+.sec-title{font-size:24px}
+.sec-note{color:var(--muted);font-size:14px;margin:6px 0 0;max-width:78ch}
+.sec-body{margin-top:18px}
+
+.plan-grid{display:grid;grid-template-columns:1.35fr 1fr;gap:22px;align-items:start}
+.plan-name{font-size:30px}
+.plan-price{display:flex;align-items:baseline;gap:8px;margin-top:6px}
+.plan-price .amt{font-size:38px;font-weight:700;letter-spacing:-.02em}
+.plan-price .per{color:var(--muted);font-size:14px}
+.plan-meta{margin:14px 0 0;display:grid;gap:7px;font-size:14px}
+.plan-meta div{display:flex;justify-content:space-between;gap:16px;border-bottom:1px dashed var(--line);padding-bottom:7px}
+.plan-meta div:last-child{border-bottom:0}
+.plan-meta dt{color:var(--muted);margin:0}
+.plan-meta dd{margin:0;font-weight:600;text-align:right}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+button{font-family:var(--sans);font-size:14px;border-radius:3px;cursor:pointer;border:1px solid transparent;padding:11px 16px;font-weight:600}
+.btn-primary{background:var(--accent);color:#fff}
+.btn-primary:hover{background:var(--accent-ink);text-decoration:none}
+.btn-ghost{background:transparent;border-color:var(--line-2);color:var(--ink)}
+.btn-ghost:hover{border-color:var(--ink);text-decoration:none}
+.btn-danger{background:transparent;border-color:#d9a8a1;color:var(--block)}
+.btn-danger:hover{background:#fbefeb}
+.btn-sm{padding:7px 12px;font-size:13px}
+.linkbtn{background:none;border:0;color:var(--accent-ink);padding:4px 0;font-weight:600;cursor:pointer;text-decoration:underline;text-underline-offset:2px}
+.linkbtn:hover{color:var(--accent)}
+
+.opts{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:18px}
+.opt{border:1px solid var(--line);border-radius:6px;padding:18px 16px;background:#fffdfd;display:flex;flex-direction:column;gap:8px;position:relative}
+.opt.current{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent) inset}
+.opt .op-top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.opt .op-name{font-weight:700;font-size:15px}
+.opt .op-price{font-size:20px;font-weight:700;letter-spacing:-.01em}
+.opt .op-price span{font-size:12px;font-weight:500;color:var(--muted)}
+.opt ul{margin:2px 0 0;padding-left:16px;font-size:13px;color:#3b372e}
+.opt li{margin:3px 0}
+.opt .badge{position:absolute;top:-10px;right:12px;background:var(--accent);color:#fff;font-size:10.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:3px 8px;border-radius:999px}
+.opt .contact{background:#f2eee4;color:#4c463a;border-color:var(--line-2)}
+.opt .foot{margin-top:auto;display:flex;gap:8px;flex-wrap:wrap}
+
+table.hist{width:100%;border-collapse:collapse;font-size:13.5px}
+table.hist th{text-align:left;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:700;
+  padding:0 10px 10px 0;border-bottom:1px solid var(--line-2)}
+table.hist td{padding:12px 10px 12px 0;border-bottom:1px solid var(--line);vertical-align:top}
+table.hist tr:last-child td{border-bottom:0}
+table.hist td.r,table.hist th.r{text-align:right}
+table.hist td.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12.5px}
+.tag{font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;padding:3px 7px;border-radius:3px;border:1px solid var(--line);color:var(--muted);white-space:nowrap}
+.tag.ok{color:#14512c;border-color:#b9d6bf;background:#eef6ef}
+.tag.pending{color:#6b4b05;border-color:#e3d2a4;background:#fbf4e2}
+.hist-foot{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;margin-top:16px}
+.pager{display:flex;gap:8px;align-items:center;font-size:13px;color:var(--muted)}
+.pager button{min-width:34px;padding:7px 10px;font-size:13px}
+
+.method{display:grid;grid-template-columns:1fr auto;gap:18px;align-items:center}
+.card-visual{display:flex;gap:14px;align-items:center}
+.chip{width:46px;height:34px;border-radius:5px;display:grid;place-items:center;font-weight:800;font-size:15px;color:#fff;flex:none}
+.chip.visa{background:#1a1f71}
+.chip.master{background:#2d4bb5}
+.method-meta{font-size:14px;color:var(--muted)}
+.method-meta b{color:var(--ink);font-size:15px}
+.method-actions{display:flex;gap:10px;flex-wrap:wrap}
+
+.purch{display:grid;gap:0}
+.purch-row{display:flex;gap:16px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line)}
+.purch-row:last-child{border-bottom:0}
+.purch-row .ico{width:38px;height:38px;border-radius:5px;background:var(--paper-2);display:grid;place-items:center;font-size:18px;flex:none}
+.purch-row .grow{flex:1;min-width:0}
+.purch-row .t{font-weight:600;font-size:14.5px}
+.purch-row .m{font-size:12.5px;color:var(--muted);margin-top:2px}
+.purch-row .amt{font-weight:700;font-size:14px}
+
+.empty{border:1px dashed var(--line-2);border-radius:6px;padding:26px 20px;text-align:center;color:var(--muted)}
+.empty h3{font-size:19px;margin:0 0 6px;color:var(--ink)}
+.empty p{margin:0 0 14px;font-size:14px}
+.empty .row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+
+.demo-note{margin-top:14px;font-size:12.5px;color:#4c463a;background:#fbf4e2;border:1px solid #e3d2a4;border-radius:4px;padding:10px 12px}
+.demo-note code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:11.5px}
+.banner{display:flex;gap:12px;align-items:flex-start;margin-top:18px;border:1px solid #e3c0ba;background:#fbefeb;color:#7c231b;border-radius:6px;padding:14px 16px;font-size:14px}
+.banner .grow{flex:1}
+.banner.warn{border-color:#e3d2a4;background:#fbf4e2;color:#6b4b05}
+.banner.info{border-color:#b9c8f2;background:#eef2fe;color:#17328f}
+.skel{background:linear-gradient(90deg,#efeade 25%,#f7f3ea 37%,#efeade 63%);background-size:400% 100%;animation:sh 1.4s ease-in-out infinite;border-radius:4px}
+@keyframes sh{0%{background-position:100% 0}100%{background-position:0 0}}
+.skel-row{height:44px;margin-bottom:12px}
+.skel-card{height:150px;margin-bottom:22px}
+.toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,20px);background:#191611;color:#EDE9DC;font-size:13.5px;
+  padding:11px 16px;border-radius:5px;opacity:0;pointer-events:none;transition:.2s;z-index:60;max-width:90vw}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+footer{border-top:1px solid var(--line);padding:22px 0 40px;color:var(--muted);font-size:13px}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+@media(max-width:900px){
+  .opts{grid-template-columns:repeat(2,1fr)}
+  .plan-grid{grid-template-columns:1fr}
+}
+@media(max-width:620px){
+  h1{font-size:32px}
+  .topbar .wrap{height:56px;gap:10px}
+  .brand small{display:none}
+  .topnav{gap:10px;font-size:12.5px}
+  .topnav .sep{display:none}
+  section.card{padding:18px 16px}
+  .opts{grid-template-columns:1fr}
+  table.hist{font-size:12.5px}
+  table.hist th:nth-child(2),table.hist td:nth-child(2){display:none}
+  .method{grid-template-columns:1fr}
+  .method-actions{grid-column:1/-1}
+}
+</style>
+</head>
+<body>
+<div class="topbar">
+  <div class="wrap">
+    <a class="brand" href="../../console/index.html"><span class="mark"></span><span>NIBVOK<small>Governed AI agents</small></span></a>
+    <nav class="topnav">
+      <a href="../../console/index.html">← Console</a>
+      <span class="sep"></span>
+      <a href="../../agents/index.html">Agents</a>
+      <a href="../../pricing/index.html">Plans</a>
+      <a href="../index.html">Sign out</a>
+    </nav>
+  </div>
+</div>
+
+<main class="wrap">
+  <h1>Billing</h1>
+  <p class="sub">Your plan, invoices, and payment method — one place. Changes apply to the organization immediately.</p>
+  <div class="statusline" id="statusline">
+    <span class="pill" id="status-pill"><span class="dot"></span>Loading…</span>
+    <span class="pill" id="status-plan">—</span>
+    <span class="pill" id="status-next">—</span>
+  </div>
+
+  <div id="banner-host"></div>
+
+  <!-- 1 · CURRENT PLAN -->
+  <section class="card">
+    <p class="sec-kick">01 · Current plan</p>
+    <h2 class="sec-title">What you're on now</h2>
+    <div class="sec-body" id="plan-body">
+      <div class="skel skel-row"></div>
+      <div class="skel skel-row"></div>
+      <div class="skel skel-row"></div>
+    </div>
+  </section>
+
+  <!-- 2 · PLAN OPTIONS -->
+  <section class="card">
+    <p class="sec-kick">02 · Plan options</p>
+    <h2 class="sec-title">Choose a tier</h2>
+    <p class="sec-note">Runtime is free and includes one agent. Collaboration, Managed, and Enterprise are unlimited — see the <a href="../../pricing/index.html">full plan comparison</a>.</p>
+    <div class="opts" id="opts-body"></div>
+  </section>
+
+  <!-- 3 · PAYMENT HISTORY -->
+  <section class="card">
+    <p class="sec-kick">03 · Payment history</p>
+    <h2 class="sec-title">Invoices</h2>
+    <p class="sec-note">Past charges for this organization. Invoices are also emailed to the billing address on file.</p>
+    <div class="sec-body" id="invoices-body">
+      <div class="skel skel-row"></div><div class="skel skel-row"></div><div class="skel skel-row"></div>
+    </div>
+    <div class="hist-foot" id="invoices-foot" hidden>
+      <div class="pager">
+        <button type="button" class="btn-ghost btn-sm" id="inv-prev">← Previous</button>
+        <span id="inv-page">Page 1 of 1</span>
+        <button type="button" class="btn-ghost btn-sm" id="inv-next">Next →</button>
+      </div>
+      <button type="button" class="btn-ghost btn-sm" id="inv-all">View all invoices</button>
+    </div>
+  </section>
+
+  <!-- 4 · PAYMENT METHOD -->
+  <section class="card">
+    <p class="sec-kick">04 · Payment method</p>
+    <h2 class="sec-title">Card on file</h2>
+    <div class="sec-body" id="method-body">
+      <div class="skel skel-row"></div><div class="skel skel-row"></div>
+    </div>
+  </section>
+
+  <!-- 5 · PAST PURCHASES -->
+  <section class="card">
+    <p class="sec-kick">05 · Past purchases</p>
+    <h2 class="sec-title">One-time purchases</h2>
+    <p class="sec-note">Books, software, and bundles bought outside the monthly plan. Each has a receipt for your records.</p>
+    <div class="sec-body" id="purch-body">
+      <div class="skel skel-row"></div><div class="skel skel-row"></div>
+    </div>
+  </section>
+
+  <div style="margin-top:22px">
+    <button type="button" class="btn-ghost" id="refresh">Refresh billing</button>
+    <button type="button" class="linkbtn" id="contact">Contact billing support</button>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>NIBVOK · Billing is processed by Stripe.</span>
+    <span><a href="pages/terms/index.html">Terms</a> · <a href="pages/privacy/index.html">Privacy</a> · <a href="pages/refund/index.html">Refunds</a></span>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+(function(){
+  "use strict";
+  var $ = function(s,r){ return (r||document).querySelector(s); };
+  var $$ = function(s,r){ return Array.prototype.slice.call((r||document).querySelectorAll(s)); };
+
+  var TIERS = {
+    runtime:{name:"Runtime", price:0, priceLabel:"$0", per:"forever", desc:"One agent, three environments, core governance rules.", features:["1 agent","3 environments","Core rule engine","Community rulesets"], cta:"Current plan"},
+    collaboration:{name:"Collaboration", price:29.99, priceLabel:"$29.99", per:"/month", desc:"Unlimited agents with shared lanes and audit access.", features:["Unlimited agents","Shared confirm lanes","Full audit log","Priority support"], cta:"Switch"},
+    managed:{name:"Managed", price:299, priceLabel:"$299", per:"/month", desc:"Unlimited agents plus a governed review workflow and custom rulesets.", features:["Unlimited agents","Custom rulesets","Review workflow","Dedicated support"], cta:"Switch"},
+    enterprise:{name:"Enterprise", price:null, priceLabel:"Custom", per:"", desc:"Custom limits, private deployment, and named support.", features:["Custom limits","Private deployment","Named support","SSO / SCIM"], cta:"Contact us"}
+  };
+  var PLAN_KEY="nb_billing_plan";
+
+  var state = { status:"loading", error:null, data:null, page:1, showAll:false, plan:null };
+
+  var el = {
+    banner:$("#banner-host"), plan:$("#plan-body"), opts:$("#opts-body"), inv:$("#invoices-body"),
+    invFoot:$("#invoices-foot"), method:$("#method-body"), purch:$("#purch-body"),
+    pill:$("#status-pill"), planPill:$("#status-plan"), nextPill:$("#status-next"),
+    toast:$("#toast")
+  };
+  var toastTimer=null;
+  function toast(msg){ el.toast.textContent=msg; el.toast.classList.add("show"); clearTimeout(toastTimer); toastTimer=setTimeout(function(){el.toast.classList.remove("show");},3200); }
+
+  function esc(s){ return String(s==null?"":s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];}); }
+
+  /* ---------- API ---------- */
+  var DEMO = false;
+  function get(path){
+    return fetch(path, {headers:{Accept:"application/json"}, cache:"no-store"})
+      .then(function(r){
+        if(r.status===401||r.status===404||r.status===405) throw new Error("no-backend");
+        if(!r.ok) throw new Error("http "+r.status);
+        return r.json();
+      });
+  }
+  function post(path, body){
+    return fetch(path, {method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify(body||{})})
+      .then(function(r){
+        if(r.status===401||r.status===404||r.status===405) throw new Error("no-backend");
+        if(!r.ok) throw new Error("http "+r.status);
+        return r.json();
+      });
+  }
+
+  function demoData(plan){
+    return {
+      subscription:{
+        plan:plan||"runtime", status:"active", next_billing: null,
+        payment_method:{brand:"Visa", last4:"4242", exp:"09/28", name:"Tony Hicks"}
+      },
+      invoices:[
+        {id:"in_1A2B3C", date:"2026-11-12", description:"Collaboration — monthly subscription", amount:29.99, status:"paid"},
+        {id:"in_1A2B3D", date:"2026-10-12", description:"Collaboration — monthly subscription", amount:29.99, status:"paid"},
+        {id:"in_1A2B3E", date:"2026-09-12", description:"Collaboration — monthly subscription", amount:29.99, status:"paid"},
+        {id:"in_1A2B3F", date:"2026-08-12", description:"Collaboration — monthly subscription", amount:29.99, status:"paid"},
+        {id:"in_1A2B40", date:"2026-07-12", description:"Collaboration — monthly subscription", amount:29.99, status:"paid"},
+        {id:"in_1A2B41", date:"2026-06-12", description:"Collaboration — monthly subscription", amount:29.99, status:"paid"}
+      ],
+      purchases:[
+        {id:"rc_9F2", title:"The AI Collective That Governs Itself", kind:"Book", date:"2026-02-14", amount:29, receipt:"/receipts/rc_9F2.pdf"},
+        {id:"rc_9F3", title:"Zero to Getting Paid with AI Agents", kind:"Book", date:"2026-01-30", amount:19.99, receipt:"/receipts/rc_9F3.pdf"},
+        {id:"rc_9F4", title:"R42 Rules for All AI Agents", kind:"Software", date:"2025-11-08", amount:49, receipt:"/receipts/rc_9F4.pdf"}
+      ]
+    };
+  }
+
+  function load(){
+    state.status="loading"; state.error=null; state.plan=null;
+    renderLoading();
+    Promise.all([
+      get("/api/billing/subscription"),
+      get("/api/billing/invoices?page=1&per_page=5"),
+      get("/api/billing/purchases")
+    ]).then(function(res){
+      var sub = res[0].subscription || res[0] || {};
+      var inv = res[1].invoices || res[1] || [];
+      var pur = res[2].purchases || res[2] || [];
+      state.data = { subscription:sub, invoices:inv, purchases:pur };
+      state.plan = sub.plan || "runtime";
+      try { localStorage.setItem(PLAN_KEY, state.plan); } catch(e){}
+      state.status="ok"; render();
+    }).catch(function(err){
+      if(err && err.message === "no-backend"){
+        DEMO = true;
+        state.data = demoData(state.plan || localStorage.getItem(PLAN_KEY) || "runtime");
+        state.plan = state.data.subscription.plan;
+        state.status="ok";
+        render();
+        banner("info", "Demo data", "The billing service isn't reachable from this browser, so this page is showing sample data. When the API is mounted, the same endpoints return live records.");
+      } else {
+        state.status="error";
+        renderError();
+        banner("warn", "Couldn't load billing", "We couldn't reach the billing service ("+esc(err&&err.message||"network error")+"). Your account is unaffected — try again below.");
+      }
+    });
+  }
+
+  function banner(kind, title, text){
+    var b=document.createElement("div");
+    b.className="banner "+(kind||"");
+    b.innerHTML='<div class="grow"><b>'+esc(title)+'</b><br>'+text+'</div><button type="button" class="btn-ghost btn-sm" data-retry>Retry</button>';
+    b.querySelector("[data-retry]").addEventListener("click", load);
+    el.banner.innerHTML=""; el.banner.appendChild(b);
+  }
+  function clearBanner(){ el.banner.innerHTML=""; }
+
+  /* ---------- render: loading ---------- */
+  function renderLoading(){
+    el.plan.innerHTML='<div class="skel skel-row"></div><div class="skel skel-row"></div><div class="skel skel-row"></div>';
+    el.opts.innerHTML='<div class="skel skel-row" style="height:190px"></div><div class="skel skel-row" style="height:190px"></div><div class="skel skel-row" style="height:190px"></div><div class="skel skel-row" style="height:190px"></div>';
+    el.inv.innerHTML='<div class="skel skel-row"></div><div class="skel skel-row"></div><div class="skel skel-row"></div>';
+    el.method.innerHTML='<div class="skel skel-row"></div><div class="skel skel-row"></div>';
+    el.purch.innerHTML='<div class="skel skel-row"></div><div class="skel skel-row"></div>';
+    el.pill.className="pill"; el.pill.innerHTML='<span class="dot"></span>Loading…';
+    el.planPill.textContent="—"; el.nextPill.textContent="—";
+  }
+
+  /* ---------- render: error ---------- */
+  function renderError(){
+    el.plan.innerHTML='<div class="empty"><h3>Billing unavailable</h3><p>We couldn't load your plan or invoices.</p><button type="button" class="btn-primary" data-retry>Try again</button></div>';
+    el.opts.innerHTML='<div class="empty"><h3>Plans unavailable</h3><p>Retry to see the current tiers.</p></div>';
+    el.inv.innerHTML='<div class="empty"><h3>No invoices loaded</h3><p>Invoices appear here once the first charge posts.</p></div>';
+    el.method.innerHTML='<div class="empty"><h3>No payment method</h3><p>Add a card to enable paid plans.</p></div>';
+    el.purch.innerHTML='<div class="empty"><h3>No purchases</h3></div>';
+    el.pill.className="pill"; el.pill.innerHTML='<span class="dot"></span>Error';
+    el.planPill.textContent="—"; el.nextPill.textContent="—";
+  }
+
+  /* ---------- render: data ---------- */
+  function render(){
+    clearBanner();
+    if(!state.data || state.status!=="ok") return;
+    var d=state.data, sub=d.subscription||{}, p=state.plan||sub.plan||"runtime";
+    var t=TIERS[p]||TIERS.runtime;
+    var active = sub.status!=="cancelled" && sub.status!=="pending";
+
+    /* status pills */
+    el.pill.className="pill "+(sub.status||"active");
+    el.pill.innerHTML='<span class="dot"></span>'+(sub.status||"active").toUpperCase();
+    el.planPill.textContent = t.name + (DEMO ? " · demo" : "");
+    el.nextPill.textContent = sub.next_billing ? ("Next charge " + fmtDate(sub.next_billing)) : "No scheduled charge";
+
+    /* 1 · current plan */
+    var pm = sub.payment_method || {brand:"Visa", last4:"4242", exp:"—"};
+    el.plan.innerHTML =
+      '<div class="plan-grid">'+
+        '<div>'+
+          '<div class="plan-name">'+esc(t.name)+'</div>'+
+          '<div class="plan-price"><span class="amt">'+esc(t.priceLabel)+'</span><span class="per">'+(t.per||"—")+'</span></div>'+
+          '<dl class="plan-meta">'+
+            '<div><dt>Status</dt><dd>'+(sub.status||"active").toUpperCase()+'</dd></div>'+
+            '<div><dt>Next billing</dt><dd>'+(sub.next_billing?fmtDate(sub.next_billing):"None (free plan)")+'</dd></div>'+
+            '<div><dt>Payment method</dt><dd>'+esc(pm.brand||"—")+' · •••• '+esc(pm.last4||"—")+'</dd></div>'+
+            '<div><dt>Billing address</dt><dd>'+esc(sub.billing_address||"On file")+'</dd></div>'+
+          '</dl>'+
+          '<div class="actions">'+
+            '<button type="button" class="btn-ghost" data-go="options">Change plan</button>'+
+            '<button type="button" class="btn-ghost" data-go="method">Update payment</button>'+
+            '<button type="button" class="btn-danger" data-go="cancel">Cancel subscription</button>'+
+          '</div>'+
+        '</div>'+
+        '<div style="border-left:1px solid var(--line);padding-left:20px">'+
+          '<p class="sec-kick" style="margin:0 0 8px">This month</p>'+
+          '<p style="margin:0;font-size:14px;color:#3b372e">'+(t.desc||"")+'</p>'+
+          '<ul style="margin:10px 0 0;padding-left:18px;font-size:13.5px;color:#3b372e">'+
+            (t.features||[]).map(function(f){return "<li>"+esc(f)+"</li>";}).join("")+
+          '</ul>'+
+          '<p style="margin:14px 0 0;font-size:12.5px;color:var(--muted)">'+
+            (p==="runtime" ? "Free plan — no charge until you upgrade." : "Billed "+fmtMoney(t.price)+" "+t.per+". Taxes may apply.")+
+          '</p>'+
+        '</div>'+
+      '</div>';
+
+    $$("#plan-body [data-go]", el.plan).forEach(function(b){
+      b.addEventListener("click", function(){
+        var a=b.getAttribute("data-go");
+        if(a==="options"){ $("#opts-body").scrollIntoView({behavior:"smooth", block:"start"}); }
+        else if(a==="method"){ $("#method-body").scrollIntoView({behavior:"smooth", block:"start"}); }
+        else if(a==="cancel"){ cancelFlow(); }
+      });
+    });
+
+    /* 2 · plan options */
+    el.opts.innerHTML = Object.keys(TIERS).map(function(k){
+      var x=TIERS[k];
+      var isCur = k===p;
+      var action = isCur ? '<span class="pill active" style="cursor:default"><span class="dot"></span>Current plan</span>'
+        : (k==="enterprise" ? '<button type="button" class="btn-ghost btn-sm" data-plan="enterprise">Contact us</button>'
+          : '<button type="button" class="btn-primary btn-sm" data-plan="'+k+'">'+x.cta+'</button>');
+      return '<div class="opt'+(isCur?" current":"")+'">'+
+        (isCur?'<span class="badge">Current</span>':'')+
+        '<div class="op-top"><span class="op-name">'+esc(x.name)+'</span><span class="op-price">'+esc(x.priceLabel)+(x.per?'<span> '+esc(x.per)+'</span>':'')+'</span></div>'+
+        '<p style="margin:0;font-size:13px;color:var(--muted)">'+esc(x.desc)+'</p>'+
+        '<ul>'+x.features.map(function(f){return "<li>"+esc(f)+"</li>";}).join("")+'</ul>'+
+        '<div class="foot">'+action+'</div>'+
+      '</div>';
+    }).join("");
+
+    $$("#opts-body [data-plan]", el.opts).forEach(function(b){
+      b.addEventListener("click", function(){
+        var k=b.getAttribute("data-plan");
+        if(k==="enterprise"){ toast("Enterprise: contact sales to scope a custom plan"); return; }
+        switchPlan(k);
+      });
+    });
+
+    /* 3 · invoices */
+    renderInvoices();
+
+    /* 4 · payment method */
+    el.method.innerHTML =
+      '<div class="method">'+
+        '<div class="card-visual">'+
+          '<span class="chip visa">V</span>'+
+          '<div><b>'+esc(pm.brand||"Card")+' •••• '+esc(pm.last4||"—")+'</b><div class="method-meta">Expires '+esc(pm.exp||"—")+' · '+esc(pm.name||"Account holder")+'</div></div>'+
+        '</div>'+
+        '<div class="method-actions"><button type="button" class="btn-ghost" data-update="1">Update card</button></div>'+
+      '</div>'+
+      '<div class="demo-note">'+(DEMO ? "Demo card on file (Visa •••• 4242). In production this is the Stripe payment method attached to your customer." : "Brought to you by Stripe. Update a card and the next invoice uses the new one.")+'</div>';
+
+    $$("#method-body [data-update]", el.method).forEach(function(b){ b.addEventListener("click", updateCardFlow); });
+
+    /* 5 · purchases */
+    var pur = d.purchases||[];
+    if(!pur.length){
+      el.purch.innerHTML='<div class="empty"><h3>No past purchases</h3><p>One-time books and software you buy appear here with a receipt link.</p></div>';
+    } else {
+      el.purch.innerHTML = pur.map(function(p){
+        return '<div class="purch-row">'+
+          '<span class="ico">'+(p.kind==="Software"?"💻":"📕")+'</span>'+
+          '<div class="grow"><div class="t">'+esc(p.title)+'</div><div class="m">'+esc(p.kind||"Purchase")+' · '+esc(fmtDate(p.date))+' · '+esc(p.id||"")+'</div></div>'+
+          '<span class="amt">'+fmtMoney(p.amount)+'</span>'+
+          (p.receipt ? '<button type="button" class="btn-ghost btn-sm" data-receipt="'+esc(p.receipt)+'">View receipt</button>' : '')+
+        '</div>';
+      }).join("");
+      $$("#purch-body [data-receipt]", el.purch).forEach(function(b){
+        b.addEventListener("click", function(){ receiptModal(b.getAttribute("data-receipt")); });
+      });
+    }
+  }
+
+  function fmtMoney(n){ return "$"+Number(n||0).toFixed(2); }
+  function fmtDate(iso){
+    if(!iso) return "—";
+    var d=new Date(String(iso).slice(0,10)+"T00:00:00Z");
+    if(isNaN(d.getTime())) return String(iso);
+    return d.toLocaleDateString("en-US",{month:"short",day:"numeric",year:"numeric",timeZone:"UTC"});
+  }
+
+  /* ---------- invoices with pagination ---------- */
+  var PAGE_SIZE=5;
+  function renderInvoices(){
+    var list=(state.data&&state.data.invoices)||[];
+    if(!list.length){
+      el.inv.innerHTML='<div class="empty"><h3>No invoices yet</h3><p>Your first invoice will appear here after your first charge.</p></div>';
+      el.invFoot.hidden=true; return;
+    }
+    el.invFoot.hidden=false;
+    if(state.showAll){
+      el.inv.innerHTML = tableHTML(list, 0, list.length);
+      $("#inv-page").textContent = "All "+list.length+" invoices";
+      $("#inv-prev").disabled=true; $("#inv-next").disabled=true;
+      return;
+    }
+    var pages=Math.max(1, Math.ceil(list.length/PAGE_SIZE));
+    state.page = Math.min(Math.max(1,state.page||1), pages);
+    var start=(state.page-1)*PAGE_SIZE, slice=list.slice(start, start+PAGE_SIZE);
+    el.inv.innerHTML = tableHTML(slice, start, start+slice.length);
+    $("#inv-page").textContent = "Page "+state.page+" of "+pages;
+    $("#inv-prev").disabled = state.page<=1;
+    $("#inv-next").disabled = state.page>=pages;
+  }
+  function tableHTML(rows, offset, end){
+    if(!rows.length) return '<div class="empty"><h3>No invoices on this page</h3></div>';
+    return '<table class="hist"><thead><tr>'+
+      '<th style="width:118px">Date</th><th>Description</th><th style="width:130px">Invoice</th>'+
+      '<th class="r" style="width:110px">Amount</th><th class="r" style="width:110px">Status</th>'+
+    '</tr></thead><tbody>'+rows.map(function(r,i){
+      return '<tr>'+
+        '<td>'+esc(fmtDate(r.date))+'</td>'+
+        '<td>'+esc(r.description||"Subscription")+'</td>'+
+        '<td class="mono">'+esc(r.id||"—")+'</td>'+
+        '<td class="r">'+fmtMoney(r.amount)+'</td>'+
+        '<td class="r"><span class="tag '+(r.status==="paid"?"ok":"pending")+'">'+(r.status||"—")+'</span></td>'+
+      '</tr>';
+    }).join("")+'</tbody></table>';
+  }
+
+  /* ---------- actions ---------- */
+  function switchPlan(k){
+    if(!TIERS[k]) return;
+    var cur = state.plan;
+    if(k===cur){ toast("You're already on "+TIERS[k].name); return; }
+    if(DEMO){
+      // demo: persist and re-render with a clear note
+      state.plan=k; try{ localStorage.setItem(PLAN_KEY,k);}catch(e){}
+      state.data.subscription.plan=k;
+      state.data.subscription.status="active";
+      state.data.subscription.next_billing = k==="runtime" ? null : "2026-12-12";
+      toast("Switched to "+TIERS[k].name+" (demo)");
+      render();
+      banner("info", "Demo plan change", "This switch is saved in your browser only. The real change goes through the billing API and Stripe checkout when mounted.");
+      return;
+    }
+    post("/api/billing/portal", {action:"change_plan", plan:k}).then(function(j){
+      state.plan=k;
+      if(state.data){ state.data.subscription.plan=k; }
+      render();
+      toast("Plan switched to "+TIERS[k].name);
+      if(j && j.url){ window.location.href=j.url; }
+    }).catch(function(err){
+      toast("Plan change needs the billing service ("+(err&&err.message||"unavailable")+")");
+    });
+  }
+
+  function cancelFlow(){
+    if(!confirm("Cancel your subscription?\n\nYou'll keep access until the end of the current period. Free plan: nothing to cancel.")) return;
+    if(DEMO){
+      state.data.subscription.status="cancelled";
+      state.data.subscription.next_billing=null;
+      toast("Subscription cancelled (demo)");
+      render();
+      banner("warn", "Cancelled (demo)", "Access ends at the end of the current period. You can resubscribe any time.");
+      return;
+    }
+    post("/api/billing/portal", {action:"cancel"}).then(function(){
+      state.data.subscription.status="cancelled";
+      render(); toast("Subscription cancelled");
+    }).catch(function(err){ toast("Cancellation needs the billing service ("+(err&&err.message||"unavailable")+")"); });
+  }
+
+  function updateCardFlow(){
+    var host=document.createElement("div");
+    host.innerHTML='<div class="empty" style="text-align:left">'+
+      '<h3>Update card</h3>'+
+      '<p style="margin:0 0 12px">Demo card editor — production saves through Stripe Customer Portal.</p>'+
+      '<div style="display:grid;gap:10px;text-align:left;max-width:380px">'+
+        '<label style="font-size:13px;color:var(--muted)">Card number<input id="uc-num" value="4242 4242 4242 4242" style="width:100%;padding:10px;border:1px solid var(--line-2);border-radius:4px;font-size:15px"></label>'+
+        '<div style="display:flex;gap:10px">'+
+          '<label style="font-size:13px;color:var(--muted);flex:1">Expiry<input id="uc-exp" value="09/28" style="width:100%;padding:10px;border:1px solid var(--line-2);border-radius:4px;font-size:15px"></label>'+
+          '<label style="font-size:13px;color:var(--muted);flex:1">CVC<input id="uc-cvc" value="123" style="width:100%;padding:10px;border:1px solid var(--line-2);border-radius:4px;font-size:15px"></label>'+
+        '</div>'+
+      '</div>'+
+      '<div style="margin-top:16px;display:flex;gap:10px">'+
+        '<button type="button" class="btn-primary" id="uc-save">Save card</button>'+
+        '<button type="button" class="btn-ghost" id="uc-cancel">Cancel</button>'+
+      '</div></div>';
+    var layer=document.createElement("div");
+    layer.style.cssText="position:fixed;inset:0;background:rgba(25,22,17,.45);display:grid;place-items:center;z-index:80;padding:20px";
+    layer.appendChild(host); document.body.appendChild(layer);
+    function close(){ layer.remove(); }
+    $("#uc-cancel",host).addEventListener("click",close);
+    $("#uc-save",host).addEventListener("click",function(){
+      var n=$("#uc-num",host).value.replace(/\s/g,"");
+      if(n.length<12){ toast("Enter a valid card number"); return; }
+      var exp=$("#uc-exp",host).value.trim();
+      if(!/^\d{2}\/\d{2}$/.test(exp)){ toast("Use MM/YY for expiry"); return; }
+      if(DEMO){
+        pm.last4=n.slice(-4); pm.exp=exp; pm.brand="Visa";
+        if(state.data){ state.data.subscription.payment_method=pm; }
+        render(); close(); toast("Card updated (demo)");
+        return;
+      }
+      post("/api/billing/portal",{action:"update_card", last4:n.slice(-4), exp:exp})
+        .then(function(){ if(state.data){state.data.subscription.payment_method=pm;} render(); close(); toast("Card updated"); })
+        .catch(function(err){ toast("Update needs the billing service ("+(err&&err.message||"unavailable")+")"); });
+    });
+  }
+
+  function receiptModal(url){
+    var layer=document.createElement("div");
+    layer.style.cssText="position:fixed;inset:0;background:rgba(25,22,17,.5);display:grid;place-items:center;z-index:90;padding:20px";
+    layer.innerHTML='<div style="background:var(--card);border:1px solid var(--line);border-radius:7px;max-width:440px;width:100%;padding:24px">'+
+      '<p class="sec-kick" style="margin:0 0 6px">Receipt</p>'+
+      '<h3 style="font-size:22px;margin:0 0 10px">Payment receipt</h3>'+
+      '<p style="font-size:14px;margin:0 0 16px">This is a demo receipt viewer. In production it renders the Stripe receipt PDF for this purchase.</p>'+
+      '<p style="font-size:13px;color:var(--muted);margin:0 0 18px">'+esc(url)+'</p>'+
+      '<div style="display:flex;gap:10px"><button type="button" class="btn-primary" id="rc-open">Open receipt</button><button type="button" class="btn-ghost" id="rc-close">Close</button></div>'+
+      '</div>';
+    layer.appendChild(document.body.appendChild(document.createElement("div")));
+    document.body.appendChild(layer);
+    function close(){ layer.remove(); }
+    $("#rc-close",layer).addEventListener("click",close);
+    $("#rc-open",layer).addEventListener("click",function(){ toast("Receipt PDF would open here (demo)"); });
+  }
+
+  /* ---------- init ---------- */
+  $("#refresh").addEventListener("click", load);
+  $("#contact").addEventListener("click", function(){ toast("Billing support: billing@nibvok.com (demo)"); });
+  $("#inv-prev").addEventListener("click", function(){ if(state.page>1){ state.page--; renderInvoices(); } });
+  $("#inv-next").addEventListener("click", function(){ state.page++; renderInvoices(); });
+  $("#inv-all").addEventListener("click", function(){ state.showAll=!state.showAll; if(state.showAll) state.page=1; renderInvoices(); });
+
+  load();
+})();
+</script>
+</body>
+</html>
