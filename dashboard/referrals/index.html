@@ -165,7 +165,7 @@ var CONFIG = {
   newTitle:"Invite someone",
   newSub:"Send an invite link or email. Both sides get the referral credit when they convert.",
   stats:function(d){
-    var r=(d.referrals&&d.referrals.items)||d.items||d||[];
+    var r=Array.isArray(d)?d:(d.referrals&&Array.isArray(d.referrals.items)?d.referrals.items:Array.isArray(d.items)?d.items:[]);
     var converted=r.filter(function(x){return (x.status||"").toLowerCase()==="converted";}).length;
     return [
       {k:"Credit balance", v:"$"+fmt(d.credits!=null?d.credits:120), s:"Account credit"},

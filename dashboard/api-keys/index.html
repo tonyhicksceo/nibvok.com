@@ -176,7 +176,7 @@ var CONFIG = {
   newTitle:"New API key",
   newSub:"Keys are shown once. Store them in a secret manager, not in chat.",
   stats:function(d){
-    var ks=d.keys||d.items||d||[];
+    var ks=Array.isArray(d)?d:(Array.isArray(d.keys)?d.keys:Array.isArray(d.items)?d.items:[]);
     var active=ks.filter(function(k){return (k.status||"Active").toLowerCase()!=="revoked";}).length;
     return [
       {k:"Active keys", v:fmt(active), s:"Live and test"},
