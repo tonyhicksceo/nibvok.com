@@ -632,7 +632,7 @@
   render();
 })();
 </script>
-<!-- ===== Provision modal (4 steps: button -> form -> progress -> ready) ===== -->
+<!-- ===== Provision modal (5 steps: Identity -> Role & Ruleset -> Access & Governance -> Provisioning -> Ready) ===== -->
 <div class="modal" id="prov-modal" aria-hidden="true">
   <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="prov-title">
     <div class="modal-head">
@@ -643,19 +643,38 @@
       <button class="modal-x" id="prov-close" aria-label="Close">×</button>
     </div>
     <div class="prov-steps" id="prov-steps">
-      <div class="prov-step done" data-step="1"><span class="n">1</span>Open</div>
-      <div class="prov-step active" data-step="2"><span class="n">2</span>Form</div>
-      <div class="prov-step" data-step="3"><span class="n">3</span>Provisioning</div>
-      <div class="prov-step" data-step="4"><span class="n">4</span>Ready</div>
+      <div class="prov-step active" data-step="1"><span class="n">1</span>Identity</div>
+      <div class="prov-step" data-step="2"><span class="n">2</span>Role &amp; Ruleset</div>
+      <div class="prov-step" data-step="3"><span class="n">3</span>Access &amp; Governance</div>
+      <div class="prov-step" data-step="4"><span class="n">4</span>Provisioning</div>
+      <div class="prov-step" data-step="5"><span class="n">5</span>Ready</div>
     </div>
     <div class="modal-body">
-      <!-- Step 1: form -->
+      <!-- Step 1: Identity -->
       <form id="prov-form" novalidate>
         <div class="field" id="f-name">
           <label for="p-name">Agent name</label>
           <input type="text" id="p-name" placeholder="e.g. Inspector" autocomplete="off" maxlength="40">
           <div class="err" id="p-name-err">Give your agent a name (no duplicates).</div>
         </div>
+        <div class="field">
+          <label id="p-emoji-label">Emoji</label>
+          <div class="emoji-grid" id="p-emojis"></div>
+          <input type="text" id="p-emoji-custom" class="emoji-custom" placeholder="Or paste an emoji" maxlength="8">
+          <div class="hint">Shown on the agent card, the chat strip, and the ready screen.</div>
+        </div>
+        <div class="field">
+          <label for="p-desc">Description <span class="opt">(optional)</span></label>
+          <textarea id="p-desc" rows="2" maxlength="160" placeholder="What does this agent do, and what should it refuse?"></textarea>
+        </div>
+        <div class="form-actions">
+          <button type="button" class="btn-primary" id="p-next-role">Next: Role →</button>
+          <button type="button" class="btn-ghost2" id="p-cancel">Cancel</button>
+        </div>
+      </form>
+
+      <!-- Step 2: Role & Ruleset -->
+      <div id="prov-role" hidden>
         <div class="field">
           <label id="p-role-label">Role</label>
           <div class="role-grid" id="p-roles">
@@ -664,11 +683,9 @@
             <button type="button" class="role-chip" data-role="Dispatch &amp; Fleet">🚚 Dispatch &amp; Fleet</button>
             <button type="button" class="role-chip" data-role="Analytics &amp; Reports">📊 Analytics &amp; Reports</button>
             <button type="button" class="role-chip" data-role="Executive Assistant">📥 Executive Assistant</button>
-            <button type="button" class="role-chip custom" id="p-custom-btn">＋ Custom role</button>
+            <button type="button" class="role-chip custom" id="p-custom-btn">＋ Custom…</button>
           </div>
-          <div style="margin-top:10px">
-            <input type="text" id="p-custom-role" placeholder="Custom role name" style="display:none;width:100%;border:1px solid var(--line-2);border-radius:4px;background:var(--card);padding:11px 14px;font-family:var(--mono);font-size:13px;color:var(--ink)">
-          </div>
+          <input type="text" id="p-custom-role" class="custom-role-input" placeholder="Custom role name" style="display:none">
           <div class="err" id="p-role-err">Choose a role or type a custom one.</div>
         </div>
         <div class="field">
@@ -691,40 +708,74 @@
           </select>
           <div class="hint">Applies the 13 NIBVOK industry rulesets to every call this agent makes.</div>
         </div>
+        <div class="form-actions">
+          <button type="button" class="btn-ghost2" id="p-back-id">← Back</button>
+          <button type="button" class="btn-primary" id="p-next-access">Next: Access →</button>
+        </div>
+      </div>
+
+      <!-- Step 3: Access & Governance -->
+      <div id="prov-access" hidden>
         <div class="field">
           <label id="p-tier-label">Governance tier</label>
           <div class="tiers" id="p-tiers">
             <button type="button" class="tier" data-tier="runtime"><b>Runtime</b><span>Free · 1 agent<span class="tag">current</span></span></button>
-            <button type="button" class="tier paid" data-tier="collaboration"><b>Collaboration</b><span>Unlimited agents<span class="tag">paid</span></span></button>
-            <button type="button" class="tier paid" data-tier="managed"><b>Managed</b><span>Unlimited agents<span class="tag">paid</span></span></button>
-            <button type="button" class="tier paid" data-tier="enterprise"><b>Enterprise</b><span>Unlimited + custom rulesets<span class="tag">paid</span></span></button>
+            <button type="button" class="tier paid" data-tier="collaboration"><b>Collaboration</b><span>$29.99/mo · unlimited agents<span class="tag">paid</span></span></button>
+            <button type="button" class="tier paid" data-tier="managed"><b>Managed</b><span>$299/mo · unlimited agents<span class="tag">paid</span></span></button>
+            <button type="button" class="tier paid" data-tier="enterprise"><b>Enterprise</b><span>Custom · custom rulesets<span class="tag">contact</span></span></button>
           </div>
         </div>
         <div id="p-limit"></div>
-        <div class="form-actions">
-          <button type="submit" class="btn-primary" id="p-submit">Provision agent</button>
-          <button type="button" class="btn-ghost2" id="p-cancel">Cancel</button>
+        <div class="field">
+          <label id="p-lanes-label">Confirm lanes</label>
+          <div class="lane-list" id="p-lanes">
+            <label class="lane"><input type="checkbox" id="p-lane-email" checked><span><b>Email</b><small>A person replies before the action runs</small></span><i class="switch"></i></label>
+            <label class="lane"><input type="checkbox" id="p-lane-sms" checked><span><b>SMS</b><small>Same confirmation by text</small></span><i class="switch"></i></label>
+            <label class="lane"><input type="checkbox" id="p-lane-overlay" checked><span><b>Overlay</b><small>In-product approval card</small></span><i class="switch"></i></label>
+          </div>
         </div>
-      </form>
+        <div class="field">
+          <label for="p-timeout">Auto-DENY timeout</label>
+          <select id="p-timeout">
+            <option value="5">5 seconds</option>
+            <option value="10">10 seconds</option>
+            <option value="30" selected>30 seconds</option>
+            <option value="60">1 minute</option>
+            <option value="300">5 minutes</option>
+            <option value="0">No auto-DENY</option>
+          </select>
+          <div class="hint">Ambiguous calls are DENIED automatically after this window.</div>
+        </div>
+        <div class="form-actions">
+          <button type="button" class="btn-ghost2" id="p-back-role">← Back</button>
+          <button type="button" class="btn-primary" id="p-submit">Create agent</button>
+        </div>
+      </div>
 
-      <!-- Step 2: progress -->
+      <!-- Step 4: Provisioning -->
       <div id="prov-progress" hidden>
         <div class="prog-bar"><div id="prog-fill"></div></div>
         <div class="prog-steps" id="prog-steps">
-          <div class="prog-step" data-i="0"><span class="ico">•</span><span class="txt"><b>Validate name &amp; ruleset</b><span>checking availability and tier limits</span></span></div>
-          <div class="prog-step" data-i="1"><span class="ico">•</span><span class="txt"><b>Allocate agent ID</b><span>reserving a unique fleet ID</span></span></div>
-          <div class="prog-step" data-i="2"><span class="ico">•</span><span class="txt"><b>Generate API key</b><span>ML-DSA-65 keypair · key shown once</span></span></div>
-          <div class="prog-step" data-i="3"><span class="ico">•</span><span class="txt"><b>Apply industry ruleset</b><span>binding the 13-rule policy to the agent</span></span></div>
-          <div class="prog-step" data-i="4"><span class="ico">•</span><span class="txt"><b>Activate agent</b><span>enrolling in the governed fleet</span></span></div>
+          <div class="prog-step" data-i="0"><span class="ico">•</span><span class="txt"><b>Identity</b><span>name, emoji and description checked</span></span></div>
+          <div class="prog-step" data-i="1"><span class="ico">•</span><span class="txt"><b>Key</b><span>API key generated — shown once</span></span></div>
+          <div class="prog-step" data-i="2"><span class="ico">•</span><span class="txt"><b>Ruleset</b><span>industry ruleset and confirm lanes applied</span></span></div>
+          <div class="prog-step" data-i="3"><span class="ico">•</span><span class="txt"><b>Deploy</b><span>agent enrolled in the governed fleet</span></span></div>
         </div>
         <div style="margin-top:18px" id="prog-demo"></div>
       </div>
 
-      <!-- Step 3: ready -->
+      <!-- Step 5: Ready -->
       <div id="prov-ready" hidden>
         <div class="ready-status">
           <span class="pill active"><span class="dot"></span>ACTIVE</span>
           <span class="pill" id="r-tier">Runtime</span>
+        </div>
+        <div class="ready-card">
+          <div class="ready-emoji" id="r-emoji">🤖</div>
+          <div class="ready-head">
+            <h3 id="r-name">New agent</h3>
+            <p id="r-role">—</p>
+          </div>
         </div>
         <div class="ready-id" id="r-id">agent_—</div>
         <div class="field">
@@ -734,21 +785,64 @@
             <button type="button" class="copy-btn" id="r-copy">Copy</button>
           </div>
         </div>
+        <div class="first-task">
+          <p class="ft-kick">First task</p>
+          <p id="r-prompt">Send your first request to this agent.</p>
+        </div>
         <dl class="ready-meta">
-          <dt>Role</dt><dd id="r-role">—</dd>
+          <dt>Role</dt><dd id="r-role2">—</dd>
           <dt>Ruleset</dt><dd id="r-ruleset">—</dd>
           <dt>Tier</dt><dd id="r-tier2">—</dd>
           <dt>Status</dt><dd>Active · governed fleet</dd>
         </dl>
         <div class="ready-nav">
-          <button type="button" class="btn-primary" id="r-open">Open in chat</button>
-          <button type="button" class="btn-ghost2" id="r-manage">Manage agents</button>
+          <button type="button" class="btn-primary" id="r-open">Go to Chat</button>
+          <button type="button" class="btn-ghost2" id="r-create">Create Another</button>
           <button type="button" class="btn-ghost2" id="r-done">Done</button>
         </div>
       </div>
     </div>
   </div>
 </div>
+
+<style>
+  .emoji-grid{display:flex;flex-wrap:wrap;gap:8px}
+  .emoji-btn{width:44px;height:44px;border:1px solid var(--line-2);background:var(--card);border-radius:4px;font-size:20px;line-height:1;display:grid;place-items:center;padding:0}
+  .emoji-btn:hover{border-color:var(--ink)}
+  .emoji-btn.on{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent) inset;background:#eef2fe}
+  .emoji-custom{margin-top:8px;width:100%;border:1px solid var(--line-2);border-radius:4px;background:var(--card);padding:10px 14px;font-size:16px;color:var(--ink)}
+  #p-desc{width:100%;border:1px solid var(--line-2);border-radius:4px;background:var(--card);padding:11px 14px;font-family:var(--sans);font-size:14px;color:var(--ink);resize:vertical}
+  #p-desc:focus{outline:2px solid var(--accent);outline-offset:1px}
+  .field .opt{color:var(--muted);font-weight:400}
+  .lane-list{display:grid;gap:8px}
+  .lane{display:flex;align-items:center;gap:12px;border:1px solid var(--line);border-radius:4px;padding:11px 14px;cursor:pointer;background:var(--card)}
+  .lane input{position:absolute;opacity:0;pointer-events:none}
+  .lane b{font-size:14px;display:block}
+  .lane small{font-size:12.5px;color:var(--muted)}
+  .lane .switch{margin-left:auto;width:40px;height:22px;border-radius:999px;background:var(--line-2);position:relative;flex:none;transition:background .15s}
+  .lane .switch::after{content:"";position:absolute;top:3px;left:3px;width:16px;height:16px;border-radius:50%;background:#fff;transition:left .15s}
+  .lane input:checked + .switch{background:var(--accent)}
+  .lane input:checked + .switch::after{left:21px}
+  .lane:has(input:checked){border-color:var(--accent)}
+  .ready-card{display:flex;gap:14px;align-items:center;border:1px solid var(--line);border-radius:6px;padding:16px;background:var(--card);margin-top:4px}
+  .ready-emoji{width:54px;height:54px;border-radius:50%;background:var(--paper-2);display:grid;place-items:center;font-size:28px;flex:none}
+  .ready-head h3{font-size:20px;margin:0}
+  .ready-head p{margin:2px 0 0;font-size:13.5px;color:var(--muted)}
+  .first-task{border:1px dashed var(--line-2);border-radius:4px;padding:14px 16px;margin:14px 0 0;background:var(--paper)}
+  .ft-kick{font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin:0 0 6px}
+  .first-task p{margin:0;font-size:14px;color:#3b372e}
+  .ready-nav{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+  .ready-nav button{flex:1 1 auto}
+  .prov-steps{flex-wrap:wrap}
+  .prov-step{font-size:12px}
+  @media(max-width:620px){
+    .prov-step{font-size:11px}
+    .ready-nav button{flex:1 1 100%}
+    .emoji-btn{width:42px;height:42px}
+    .modal-card button{min-height:44px}
+    .lane{padding:12px 14px}
+  }
+</style>
 
 <div class="ag-more" id="ag-more" role="menu" aria-label="Agent actions"></div>
 <div class="toast" id="toast" role="status"></div>
@@ -806,11 +900,11 @@
   function renderBlock(){
     var p=plan(), lim=TIERS[p].max;
     if(countEl){
-      var used=roster.filter(function(a){return a.status!=="deactivated";}).length;
+      var used=roster.filter(function(a){return a.tier===p && a.status!=="deactivated";}).length;
       countEl.textContent=(lim===Infinity? used+" agent"+(used===1?"":"s") : used+" / "+lim+" on "+TIERS[p].label);
       countEl.classList.toggle("full", lim!==Infinity && used>=lim);
     }
-    if(addBtn) addBtn.classList.toggle("blocked", lim!==Infinity && roster.filter(function(a){return a.status!=="deactivated";}).length>=lim);
+    if(addBtn) addBtn.classList.toggle("blocked", lim!==Infinity && roster.filter(function(a){return a.tier===p && a.status!=="deactivated";}).length>=lim);
     if(!rosterEl)return;
     if(!roster.length){
       rosterEl.innerHTML='<p class="ag-empty">No agents provisioned yet.<br>Use “+ Add Agent” to provision your first agent.</p>';
@@ -971,9 +1065,14 @@
   var modal=document.getElementById("prov-modal"), form=document.getElementById("prov-form"),
       stepsEl=document.querySelectorAll("#prov-steps .prov-step"),
       panelForm=document.getElementById("prov-form"),
+      panelRole=document.getElementById("prov-role"),
+      panelAccess=document.getElementById("prov-access"),
       panelProg=document.getElementById("prov-progress"),
       panelReady=document.getElementById("prov-ready"),
       nameInput=document.getElementById("p-name"),
+      descInput=document.getElementById("p-desc"),
+      emojiGrid=document.getElementById("p-emojis"),
+      emojiCustom=document.getElementById("p-emoji-custom"),
       customRole=document.getElementById("p-custom-role"),
       customBtn=document.getElementById("p-custom-btn"),
       ruleset=document.getElementById("p-ruleset"),
@@ -984,53 +1083,100 @@
       progSteps=Array.prototype.slice.call(document.querySelectorAll("#prog-steps .prog-step")),
       progDemo=document.getElementById("prog-demo"),
       rId=document.getElementById("r-id"), rKey=document.getElementById("r-key"),
-      rRole=document.getElementById("r-role"), rRuleset=document.getElementById("r-ruleset"),
-      rTier=document.getElementById("r-tier"), rTier2=document.getElementById("r-tier2");
+      rName=document.getElementById("r-name"), rEmoji=document.getElementById("r-emoji"),
+      rRole=document.getElementById("r-role"), rRole2=document.getElementById("r-role2"),
+      rRuleset=document.getElementById("r-ruleset"), rTier=document.getElementById("r-tier"),
+      rTier2=document.getElementById("r-tier2"), rPrompt=document.getElementById("r-prompt");
 
-  var chosenRole="", customMode=false, busy=false;
+  var EMOJIS=["⚖️","💰","🚚","📊","📥","🔧","🧾","📦","🛡️","📎","🧠","🎧"];
+  var chosenRole="", customMode=false, busy=false, chosenEmoji="⚖️",
+      lanes={email:true,sms:true,overlay:true}, timeoutSec=30, lastAgent=null;
 
+  function currentRole(){ return customMode ? customRole.value.trim() : chosenRole; }
+
+  /* ---------- stepper ---------- */
   function setStep(n){
     stepsEl.forEach(function(el){
-      var s = +el.dataset.step;
+      var s=+el.dataset.step;
       el.classList.toggle("active", s===n);
       el.classList.toggle("done", s<n);
     });
     panelForm.hidden = n!==1;
-    panelProg.hidden = n!==2;
-    panelReady.hidden = n!==3;
-    if(n===1) setTimeout(function(){nameInput.focus();},60);
+    panelRole.hidden  = n!==2;
+    panelAccess.hidden= n!==3;
+    panelProg.hidden  = n!==4;
+    panelReady.hidden = n!==5;
+    if(n===1) setTimeout(function(){ nameInput.focus(); },60);
   }
-  function openModal(){ modal.classList.add("open"); modal.setAttribute("aria-hidden","false"); setStep(2); resetForm(); }
-  function closeModal(){ modal.classList.remove("open"); modal.setAttribute("aria-hidden","true"); closeMenu(); }
+  function openModal(){ modal.classList.add("open"); modal.setAttribute("aria-hidden","false"); resetForm(); setStep(1); }
+  function closeModal(){ modal.classList.remove("open"); modal.setAttribute("aria-hidden","true"); closeMenu(); progDemo.innerHTML=""; }
+
   document.getElementById("prov-close").addEventListener("click",closeModal);
   document.getElementById("p-cancel").addEventListener("click",closeModal);
   modal.addEventListener("click",function(e){ if(e.target===modal) closeModal(); });
   document.addEventListener("keydown",function(e){ if(e.key==="Escape"&&modal.classList.contains("open")) closeModal(); });
 
+  /* ---------- emoji picker ---------- */
+  function renderEmojiPicker(){
+    emojiGrid.innerHTML=EMOJIS.map(function(e){
+      return '<button type="button" class="emoji-btn'+(e===chosenEmoji?" on":"")+'" data-emoji="'+e+'" aria-label="Emoji '+e+'">'+e+'</button>';
+    }).join("");
+    Array.prototype.forEach.call(emojiGrid.querySelectorAll(".emoji-btn"),function(b){
+      b.addEventListener("click",function(){
+        chosenEmoji=b.dataset.emoji;
+        Array.prototype.forEach.call(emojiGrid.querySelectorAll(".emoji-btn"),function(x){x.classList.toggle("on",x===b);});
+        emojiCustom.value="";
+      });
+    });
+  }
+  renderEmojiPicker();
+  emojiCustom.addEventListener("input",function(){
+    var v=emojiCustom.value.trim();
+    if(v){
+      chosenEmoji=v.slice(0,2);
+      Array.prototype.forEach.call(emojiGrid.querySelectorAll(".emoji-btn"),function(x){x.classList.remove("on");});
+    }
+  });
+
+  /* ---------- form state ---------- */
   function resetForm(){
-    chosenRole=""; customMode=false; busy=false;
-    nameInput.value=""; customRole.value=""; customRole.style.display="none"; customBtn.setAttribute("aria-pressed","false");
+    chosenRole=""; customMode=false; busy=false; lastAgent=null;
+    nameInput.value=""; descInput.value="";
+    emojiCustom.value=""; chosenEmoji="⚖️";
+    renderEmojiPicker();
+    customRole.value=""; customRole.style.display="none"; customBtn.setAttribute("aria-pressed","false");
     ruleset.value="";
     tierBtns.forEach(function(b){ b.setAttribute("aria-pressed", b.dataset.tier===plan()?"true":"false"); });
+    lanes={email:true,sms:true,overlay:true};
+    ["p-lane-email","p-lane-sms","p-lane-overlay"].forEach(function(id){
+      var x=document.getElementById(id); if(x) x.checked=true;
+    });
+    timeoutSec=30;
+    var ts=document.getElementById("p-timeout"); if(ts) ts.value="30";
     document.querySelectorAll(".role-chip[data-role]").forEach(function(b){ b.setAttribute("aria-pressed","false"); });
     clearErrors();
     limitBox.innerHTML="";
-    submitBtn.disabled=false; submitBtn.textContent="Provision agent";
+    submitBtn.disabled=false; submitBtn.textContent="Create agent";
     renderLimit();
   }
   function clearErrors(){
     ["f-name"].forEach(function(id){document.getElementById(id).classList.remove("invalid");});
+    document.getElementById("p-name-err").textContent="Give your agent a name (no duplicates).";
     document.getElementById("p-role-err").style.display="none";
-    var pe=document.getElementById("p-role-label"); if(pe)pe.style.color="";
+    var l=document.getElementById("p-role-label"); if(l)l.style.color="";
+    ruleset.style.borderColor="";
   }
-  function showNameErr(){ document.getElementById("f-name").classList.add("invalid"); }
+  function showNameErr(msg){
+    document.getElementById("f-name").classList.add("invalid");
+    document.getElementById("p-name-err").textContent=msg||"Give your agent a name (no duplicates).";
+  }
   function showRoleErr(){
     document.getElementById("p-role-err").style.display="block";
     var l=document.getElementById("p-role-label"); if(l)l.style.color="var(--block)";
   }
 
-  /* role chips */
-  document.querySelectorAll("#p-roles .role-chip[data-role]").forEach(function(b){
+  /* ---------- role chips ---------- */
+  Array.prototype.forEach.call(document.querySelectorAll("#p-roles .role-chip[data-role]"),function(b){
     b.addEventListener("click",function(){
       document.querySelectorAll("#p-roles .role-chip[data-role]").forEach(function(x){x.setAttribute("aria-pressed","false");});
       b.setAttribute("aria-pressed","true");
@@ -1053,7 +1199,7 @@
     if(v) document.getElementById("p-role-err").style.display="none";
   });
 
-  /* tier selection */
+  /* ---------- tier selection ---------- */
   tierBtns.forEach(function(b){
     b.addEventListener("click",function(){
       tierBtns.forEach(function(x){x.setAttribute("aria-pressed","false");});
@@ -1064,10 +1210,10 @@
   });
 
   function renderLimit(){
-    var p=plan(), lim=TIERS[p].max, used=roster.filter(function(a){return a.status!=="deactivated";}).length;
+    var p=plan(), lim=TIERS[p].max, used=roster.filter(function(a){return a.tier===p && a.status!=="deactivated";}).length;
     if(lim===Infinity){
       limitBox.innerHTML='<div class="demo-note"><b>'+TIERS[p].label+' plan</b> · '+TIERS[p].note+' — '+(TIERS[p].customRules?'custom rulesets included.':'no agent limit.')+'</div>';
-      submitBtn.disabled=false;
+      submitBtn.disabled=false; submitBtn.textContent="Create agent";
     } else if(used>=lim){
       limitBox.innerHTML='<div class="limit-note"><b>Runtime limit reached</b>You have used all '+lim+' agent on the free Runtime plan.<br>Upgrade to Collaboration for unlimited agents (and Enterprise for custom rulesets).<div class="up"><button type="button" id="up-grade">Upgrade to Collaboration (demo)</button><span>or pick a paid tier above</span></div></div>';
       var up=document.getElementById("up-grade");
@@ -1079,46 +1225,62 @@
     }
   }
 
+  /* ---------- validation ---------- */
+  function validateName(){
+    var n=nameInput.value.trim();
+    if(!n){ showNameErr("Give your agent a name."); return false; }
+    if(roster.some(function(a){return a.name.toLowerCase()===n.toLowerCase()&&a.status!=="deactivated";})){
+      showNameErr("An agent with that name already exists.");
+      return false;
+    }
+    return true;
+  }
+  function validateRole(){
+    var r=currentRole();
+    if(!r){ showRoleErr(); return false; }
+    return true;
+  }
+  function validateRuleset(){
+    if(!ruleset.value){ ruleset.style.borderColor="var(--block)"; return false; }
+    ruleset.style.borderColor="";
+    return true;
+  }
+
+  /* ---------- navigation ---------- */
+  document.getElementById("p-next-role").addEventListener("click",function(){
+    if(busy) return;
+    if(!validateName()){ toast("Add a name first"); return; }
+    setStep(2);
+  });
+  document.getElementById("p-next-access").addEventListener("click",function(){
+    if(busy) return;
+    if(!validateRole()){ toast("Choose a role or type a custom one"); return; }
+    if(!validateRuleset()){ toast("Pick an industry ruleset"); return; }
+    setStep(3);
+  });
+  document.getElementById("p-back-id").addEventListener("click",function(){ setStep(1); });
+  document.getElementById("p-back-role").addEventListener("click",function(){ setStep(2); });
+
   /* ---------- provisioning ---------- */
-  var STEPS=[
-    "Validate name & ruleset",
-    "Allocate agent ID",
-    "Generate API key",
-    "Apply industry ruleset",
-    "Activate agent"
-  ];
+  var STEPS=["Identity","Key","Ruleset","Deploy"];
 
   function runProvisioning(){
     busy=true; submitBtn.disabled=true; submitBtn.textContent="Provisioning…";
     progFill.style.width="0%";
     progSteps.forEach(function(s){s.classList.remove("done","active");});
     progDemo.innerHTML="";
-    var i=0;
-    function next(){
-      if(i>=STEPS.length){
-        progFill.style.width="100%";
-        progSteps[STEPS.length-1].classList.add("done");
-        finishProvisioning();
-        return;
-      }
-      var s=progSteps[i];
-      s.classList.add("active");
-      progFill.style.width=(Math.round((i/STEPS.length)*100)+10)+"%";
-      i++;
-      setTimeout(function(){
-        s.classList.remove("active"); s.classList.add("done");
-        next();
-      }, i===1?900:650);
-    }
-    next();
-
-    // real API call (may be unavailable -> demo mode)
     var payload={
       name:nameInput.value.trim(),
-      role:chosenRole,
+      role:currentRole(),
       industry_ruleset:ruleset.value,
-      tier:plan()
+      tier:plan(),
+      lanes:lanes,
+      auto_deny_timeout:Number(timeoutSec),
+      description:descInput.value.trim()
     };
+    var apiInfo=null;
+
+    // real API call (falls back to demo when unavailable)
     fetch("/api/agents/provision",{method:"POST",headers:Object.assign({"Content-Type":"application/json"},authH()),body:JSON.stringify(payload)})
       .then(function(r){
         if(r.status===401||r.status===404||r.status===405) throw new Error("no-backend");
@@ -1127,39 +1289,59 @@
       })
       .then(function(j){
         var a=j.agent||j.data||j;
-        return {ok:true, agent:a};
+        apiInfo={ok:true, agent:a};
       })
       .catch(function(err){
-        progDemo.innerHTML='<div class="demo-note"><b>Demo mode</b> — no backend session at <code>/api/agents/provision</code> ('+esc(err.message)+'). Provisioning locally in this browser; the key below is a demo key.</div>';
-        return {ok:false};
-      })
-      .then(function(res){
-        if(res&&res.ok&&res.agent){
-          var a=res.agent;
-          makeAgent({id:a.id||a.agent_id||("agent_"+Math.random().toString(36).slice(2,9)),
-            name:a.name||payload.name, role:a.role||payload.role,
-            emoji:emojiFor(a.role||payload.role), status:"active",
-            tier:a.tier||payload.tier, ruleset:a.industry_ruleset||a.ruleset||payload.industry_ruleset,
-            key:a.api_key||a.key||("nibvok_live_"+Math.random().toString(36).slice(2)),
-            created:new Date().toISOString()});
-        } else {
-          makeAgent({id:"agent_"+Math.random().toString(36).slice(2,9),
-            name:payload.name, role:payload.role, emoji:emojiFor(payload.role),
-            status:"active", tier:payload.tier, ruleset:payload.industry_ruleset,
-            key:"nibvok_live_"+Math.random().toString(36).slice(2,14)+Math.random().toString(36).slice(2,6),
-            created:new Date().toISOString()});
-        }
+        apiInfo={ok:false, fatal:!(err.message==="no-backend"||err.message==="http 501"), msg:err.message};
       });
+
+    var i=0;
+    var pms=(typeof window.__provMs==="number")?window.__provMs:7500;
+    function next(){
+      if(i>=progSteps.length){
+        progFill.style.width="100%";
+        progSteps[progSteps.length-1].classList.add("done");
+        finishProvisioning(payload, apiInfo);
+        return;
+      }
+      var s=progSteps[i];
+      s.classList.add("active");
+      progFill.style.width=(Math.round((i/progSteps.length)*100)+8)+"%";
+      i++;
+      setTimeout(function(){
+        s.classList.remove("active"); s.classList.add("done");
+        next();
+      }, i===progSteps.length? 600 : pms);
+    }
+    next();
   }
 
-  function emojiFor(role){
-    role=(role||"").toLowerCase();
-    if(role.indexOf("legal")>-1)return "⚖️";
-    if(role.indexOf("book")>-1||role.indexOf("audit")>-1)return "💰";
-    if(role.indexOf("dispatch")>-1||role.indexOf("fleet")>-1)return "🚚";
-    if(role.indexOf("analytics")>-1||role.indexOf("report")>-1)return "📊";
-    if(role.indexOf("executive")>-1||role.indexOf("assistant")>-1)return "📥";
-    return "🤖";
+  function finishProvisioning(payload, apiInfo){
+    if(apiInfo && apiInfo.fatal){
+      progDemo.innerHTML='<div class="limit-note"><b>Provisioning failed</b>'+esc(apiInfo.msg)+
+        '<div class="up"><button type="button" id="prog-retry">Retry</button><span>or fix the endpoint and try again</span></div></div>';
+      var rt=document.getElementById("prog-retry");
+      if(rt) rt.addEventListener("click",function(){ progDemo.innerHTML=""; runProvisioning(); });
+      busy=false; submitBtn.disabled=false; submitBtn.textContent="Create agent";
+      return;
+    }
+    var a=(apiInfo&&apiInfo.ok&&apiInfo.agent)?apiInfo.agent:null;
+    var agent={
+      id:a&&(a.id||a.agent_id)?(a.id||a.agent_id):("agent_"+Math.random().toString(36).slice(2,9)),
+      name:payload.name,
+      role:payload.role,
+      emoji:chosenEmoji,
+      status:"active",
+      tier:payload.tier,
+      ruleset:payload.industry_ruleset,
+      key:a&&a.api_key?a.api_key:("nibvok_live_"+Math.random().toString(36).slice(2,14)+Math.random().toString(36).slice(2,6)),
+      description:payload.description||"",
+      created:new Date().toISOString()
+    };
+    makeAgent(agent);
+    if(!apiInfo || !apiInfo.ok){
+      progDemo.innerHTML='<div class="demo-note"><b>Demo mode</b> — no backend session at <code>/api/agents/provision</code> ('+esc(apiInfo?apiInfo.msg:"unreachable")+'). Provisioning locally in this browser; the key below is a demo key.</div>';
+    }
   }
 
   function makeAgent(a){
@@ -1174,44 +1356,45 @@
       strip.appendChild(b);
     }
     // ready screen
-    rId.textContent=a.id;
-    rKey.value=a.key||"—";
+    rName.textContent=a.name;
+    rEmoji.textContent=a.emoji||"🤖";
     rRole.textContent=a.role||"—";
+    rRole2.textContent=a.role||"—";
     rRuleset.textContent=a.ruleset||"—";
     rTier.textContent=TIERS[a.tier]?TIERS[a.tier].label:(a.tier||"—");
     rTier2.textContent=TIERS[a.tier]?TIERS[a.tier].note:(a.tier||"—");
-    setStep(4);
-    busy=false; submitBtn.disabled=false;
+    rId.textContent=a.id;
+    rKey.value=a.key||"—";
+    rPrompt.textContent="First task: route this request as ALLOW, CONFIRM, or DENY using the "+a.ruleset+" ruleset. If anything is ambiguous, require human confirmation through the configured lane before acting.";
+    setStep(5);
+    lastAgent=a;
+    busy=false; submitBtn.disabled=false; submitBtn.textContent="Create agent";
   }
 
-  function finishProvisioning(){
-    // final progress state; ready screen populated in makeAgent via caller
+  function startProvisioning(){
+    if(busy) return;
+    clearErrors();
+    if(!validateName()){ toast("Check the highlighted fields"); return; }
+    if(!validateRole()){ toast("Choose a role or type a custom one"); return; }
+    if(!validateRuleset()){ toast("Pick an industry ruleset"); return; }
+    setStep(4);
+    runProvisioning();
   }
+  document.getElementById("p-submit").addEventListener("click",startProvisioning);
 
   form.addEventListener("submit",function(e){
     e.preventDefault();
-    if(busy)return;
-    clearErrors();
-    var ok=true;
-    var name=nameInput.value.trim();
-    if(!name){ showNameErr(); ok=false; }
-    else if(roster.some(function(a){return a.name.toLowerCase()===name.toLowerCase()&&a.status!=="deactivated";})){
-      document.getElementById("f-name").classList.add("invalid");
-      document.getElementById("p-name-err").textContent="An agent with that name already exists.";
-      ok=false;
+    if(busy) return;
+    if(!panelForm.hidden){                 // step 1: Enter goes to Role
+      if(!validateName()){ toast("Add a name first"); return; }
+      setStep(2); return;
     }
-    var role=customMode?customRole.value.trim():chosenRole;
-    if(!role){ showRoleErr(); ok=false; }
-    if(!ruleset.value){
-      // ruleset required
-      ruleset.style.borderColor="var(--block)";
-      ok=false;
-    } else ruleset.style.borderColor="";
-    if(!ok){ toast("Check the highlighted fields"); return; }
-    // re-read role at submit (custom may have been typed)
-    chosenRole=role;
-    setStep(3);
-    runProvisioning();
+    if(!panelRole.hidden){                 // step 2: Enter goes to Access
+      if(!validateRole()){ toast("Choose a role or type a custom one"); return; }
+      if(!validateRuleset()){ toast("Pick an industry ruleset"); return; }
+      setStep(3); return;
+    }
+    startProvisioning();
   });
 
   nameInput.addEventListener("input",function(){
@@ -1223,16 +1406,14 @@
     copyText(rKey.value, function(){ toast("API key copied"); });
   });
   document.getElementById("r-open").addEventListener("click",function(){
-    var a=roster[roster.length-1];
+    var a=lastAgent||roster[roster.length-1];
     closeModal();
     if(a) activateAgent(a.id);
-    toast("Opening chat with "+a.name);
+    toast("Opening chat with "+(a?a.name:""));
   });
-  document.getElementById("r-manage").addEventListener("click",function(){
-    closeModal();
-    var row=rosterEl&&rosterEl.querySelector(".ag-row");
-    if(row) row.scrollIntoView({block:"center"});
-    toast("Manage agents in the sidebar roster");
+  document.getElementById("r-create").addEventListener("click",function(){
+    resetForm(); setStep(1);
+    toast("Starting a new agent");
   });
   document.getElementById("r-done").addEventListener("click",function(){ closeModal(); });
 
