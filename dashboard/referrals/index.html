@@ -357,6 +357,22 @@ var CONFIG = var CONFIG = {
 
   $("#refresh").addEventListener("click",load);
 
+  function load(){
+    state.data=null; renderLoading();
+    apiGet(CONFIG.endpoint).then(function(j){
+      state.data=(j&&j.data)?j.data:j;
+      state.demo=false; render();
+    }).catch(function(err){
+      if(err.message==="no-backend"){
+        state.demo=true; state.data=CONFIG.demo; render();
+        banner("info","Demo data","The API isn't reachable from this browser, so this page shows sample records. When the endpoint is mounted it returns live data.");
+      } else {
+        state.data=null; renderError();
+        banner("warn","Couldn't load","We couldn't reach the service ("+(err&&err.message||"network error")+"). Nothing was changed — try again below.");
+      }
+    });
+  }
+
   window.nbNewItem = newItem;
   load();
 })();
