@@ -97,6 +97,9 @@
 
     .diagram-beige{padding:0;background:#FAF8F2;border:1px solid #DED5C2;overflow:hidden}
   .diagram-beige svg{display:block;width:100%;height:auto}
+  .hero-grid{grid-template-columns:minmax(0,1fr)}
+  .diagram-wide{padding:10px clamp(16px,4vw,40px)}
+  .diagram-wide svg{width:min(1200px,100%);height:auto;display:block;margin:0 auto;border:1px solid #DED5C2;border-radius:6px;background:#FAF8F2}
 
 /* ---------- Proof bar ---------- */
   .proof{border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-top:56px;background:var(--paper-2)}
@@ -289,7 +292,10 @@
         <p class="hero-note">Free &amp; open source · deterministic verdicts · every decision sealed to a hash-chained ledger</p>
       </div>
 
-      <figure class="diagram diagram-beige" aria-label="NIBVOK execution boundary diagram">
+      
+    </div>
+
+  <div class="diagram-wide">
 <svg class="diag" viewBox="0 0 1200 940" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="NIBVOK execution boundary: the brain passes requests through a security engine that enforces 48 rules; allowed and blocked verdicts are sealed into a hash-chained SHA-256 audit ledger.">
   <defs>
     <pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse">
@@ -426,8 +432,7 @@
   <!-- footer -->
   <text x="600" y="925" class="foot" text-anchor="middle">DETERMINISTIC VERDICTS · FAIL-CLOSED BY DEFAULT · 90-DAY RETENTION</text>
 </svg>
-</figure>
-    </div>
+  </div>
 
       <!-- TRUST GAP -->
   <section class="tg" id="trust-gap" aria-labelledby="tg-phrase">
