@@ -299,7 +299,7 @@
     </div>
 
   <div class="diagram-wide">
-<svg class="diag" viewBox="0 0 1200 940" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="NIBVOK execution boundary: the brain passes requests through a security engine that enforces 48 rules; allowed and blocked verdicts are sealed into a hash-chained SHA-256 audit ledger.">
+<svg width="1200" height="940" viewBox="0 0 1200 940" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="NIBVOK execution boundary: the brain passes requests through a security engine that enforces 48 rules; allowed and blocked verdicts are sealed into a hash-chained SHA-256 audit ledger.">
   <defs>
     <pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse">
       <circle cx="1" cy="1" r="1" fill="#191611" opacity="0.045"/>
@@ -327,6 +327,8 @@
       .card-sub{font:400 12px ui-monospace,SFMono-Regular,Menlo,monospace;fill:#6F695B;letter-spacing:.4px}
       .panel-title{font:600 13px ui-monospace,SFMono-Regular,Menlo,monospace;fill:#191611;letter-spacing:2px}
       .panel-sub{font:400 11px ui-monospace,SFMono-Regular,Menlo,monospace;fill:#8A8372;letter-spacing:.5px}
+      .engine-title{font:600 20px Georgia,"Times New Roman",serif;fill:#191611;letter-spacing:.4px}
+      .engine-sub{font:400 12px ui-monospace,SFMono-Regular,Menlo,monospace;fill:#6F695B;letter-spacing:.3px}
       .chip{font:400 12px ui-monospace,SFMono-Regular,Menlo,monospace;fill:#3C382E}
       .state{font:600 11px ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:2.2px}
       .outcome-title{font:600 20px Georgia,"Times New Roman",serif;fill:#191611}
@@ -362,8 +364,8 @@
 
   <!-- engine -->
   <rect x="100" y="350" width="1000" height="210" rx="18" fill="#FFFDF8" stroke="#DED5C2"/>
-  <text x="132" y="392" class="panel-title">NIBVOK SECURITY ENGINE</text>
-  <text x="132" y="416" class="panel-sub">enforced in code · deterministic verdicts</text>
+  <text x="600" y="398" class="engine-title" text-anchor="middle">NIBVOK SECURITY ENGINE</text>
+  <text x="600" y="424" class="engine-sub" text-anchor="middle">enforced in code · deterministic verdicts</text>
   <rect x="940" y="372" width="120" height="32" rx="16" fill="#F2EEE4" stroke="#DED5C2"/>
   <text x="1000" y="393" class="badge-sm" text-anchor="middle">48 RULES</text>
 
