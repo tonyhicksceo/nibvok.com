@@ -377,16 +377,14 @@
   <div class="mega-large" id="products-mega" role="region" aria-label="NIBVOK products">
     <div class="mega-large-inner wrap">
       <div class="mega-head"><div><p class="kicker">Products</p><h2>Our products</h2></div><a class="btn btn-ghost" href="#library">All products →</a></div>
-      <div class="mega-cols">
-        <div class="mega-col"><h3>Software &amp; governance</h3><div data-mega-col="software"></div></div>
-        <div class="mega-col"><h3>Books</h3><div data-mega-col="books"></div></div>
-        <div class="mega-col"><h3>Free &amp; open source</h3>
-          <div class="mega-item"><button type="button" class="mega-main" data-goto="gateway"><span class="mega-name">NIBVOK Gateway</span><span class="mega-desc">Open-source CLI gateway for AI tool access control.</span></button><div class="mega-side"><span class="mega-price">Free</span><a class="mini-add" href="downloads/index.html">Download</a></div></div>
-          <div class="mega-bundle"><span class="mega-name">All books bundle</span><span class="mega-desc">Every book in the catalog — one price.</span><span class="mega-price">$19.99</span><span class="pending-tag">Pending</span></div>
-          <a class="btn btn-primary mega-cta" href="#library">See the full catalog →</a>
+            <div class="mega-cols">
+        <div class="mega-col"><h3>Core software</h3><div data-mega-col="core"></div></div>
+        <div class="mega-col"><h3>Audit &amp; post-quantum</h3><div data-mega-col="auditpq"></div></div>
+        <div class="mega-col"><h3>Compliance &amp; data</h3><div data-mega-col="compliance"></div>
+          <a class="btn btn-primary mega-cta" href="/contact/">Contact sales →</a>
         </div>
       </div>
-      <div class="mega-foot"><span>12 products · one price list</span><a href="industries/healthcare/index.html#industries">AI industries →</a></div>
+      <div class="mega-foot"><span>15 products · pricing on each</span><a href="industries/healthcare/index.html#industries">AI industries →</a></div>
     </div>
   </div>
 </header>
@@ -655,8 +653,8 @@
           <tr><th style="width:34px">#</th><th>Product</th><th>Type</th><th style="text-align:right">Price</th><th style="text-align:right"></th></tr>
         </thead>
         <tbody>
-          <tr id="row-proxy"><td class="num">01</td><td><span class="pname">AI Security Proxy</span><span class="pdesc">Runtime gateway for AI agents — sandbox, classify, and block.</span></td><td class="ptype">SaaS + Extension</td><td class="price">Free / $29</td><td class="act"><button type="button" class="cart-add" data-add="proxy">Add to cart</button></td></tr>
-          <tr id="row-gateway"><td class="num">02</td><td><span class="pname">NIBVOK Gateway</span><span class="pdesc">Open-source CLI gateway for AI tool access control.</span></td><td class="ptype">Open Source</td><td class="price">Free</td><td class="act"><a href="downloads/index.html">Download →</a></td></tr>
+          <tr id="row-proxy"><td class="num">01</td><td><span class="pname">AI Security Proxy</span><span class="pdesc">Runtime gateway for AI agents — sandbox, classify, and block.</span></td><td class="ptype">SaaS + Extension</td><td class="price">Free / $29/mo</td><td class="act"><button type="button" class="cart-add" data-add="proxy">Add to cart</button></td></tr>
+          <tr id="row-gateway"><td class="num">02</td><td><span class="pname">NIBVOK Gateway</span><span class="pdesc">Open-source CLI gateway for AI tool access control.</span></td><td class="ptype">Open Source</td><td class="price">Free (MIT-0)</td><td class="act"><a href="downloads/index.html">Download →</a></td></tr>
           <tr id="row-audit"><td class="num">03</td><td><span class="pname">Audit Trail</span><span class="pdesc">Per-agent action-level logging and compliance trail.</span></td><td class="ptype">Software</td><td class="price">$49</td><td class="act"><button type="button" disabled title="Pending Stripe price ID">Pending</button></td></tr>
           <tr id="row-court"><td class="num">04</td><td><span class="pname">Court System</span><span class="pdesc">Rule enforcement with arbitration and appeals.</span></td><td class="ptype">Software</td><td class="price">$49</td><td class="act"><button type="button" disabled title="Pending Stripe price ID">Pending</button></td></tr>
           <tr id="row-rules"><td class="num">05</td><td><span class="pname">48 Rules for All AI Agents</span><span class="pdesc">The foundational governance framework — 48 standing rules.</span></td><td class="ptype">Book</td><td class="price">$5.99</td><td class="act"><button type="button" class="cart-add" data-add="rules">Add to cart</button></td></tr>
@@ -860,21 +858,30 @@
 
 <script>
 (function(){
-  var PRODUCTS={
-    proxy:{name:"AI Security Proxy",desc:"Runtime gateway for AI agents — sandbox, classify, and block.",price:29,priceLabel:"$29",key:"starter_49",pending:false,free:false},
-    gateway:{name:"NIBVOK Gateway",desc:"Open-source CLI gateway for AI tool access control.",price:0,priceLabel:"Free",key:null,pending:false,free:true},
-    audit:{name:"Audit Trail",desc:"Per-agent action-level logging and compliance trail.",price:49,priceLabel:"$49",key:null,pending:true,free:false},
-    court:{name:"Court System",desc:"Rule enforcement with arbitration and appeals.",price:49,priceLabel:"$49",key:null,pending:true,free:false},
+    var PRODUCTS={
+    proxy:{name:"AI Security Proxy",desc:"Runtime gateway that intercepts and classifies every AI agent tool call in real time.",price:29,priceLabel:"$29/mo",key:"starter_49",pending:false,free:false,cta:"add"},
+    gateway:{name:"NIBVOK Gateway",desc:"Open-source CLI gateway for AI tool access control with per-tool policies.",price:0,priceLabel:"Free (MIT-0)",key:null,pending:false,free:true,cta:"none"},
+    audit:{name:"Audit Trail",desc:"Immutable per-agent action logging with SIEM export and session replay.",price:49,priceLabel:"$49",key:null,pending:true,free:false,cta:"pending"},
+    court:{name:"Court System",desc:"Automated rule enforcement with proportionate consequences and human-in-the-loop appeals.",price:49,priceLabel:"$49",key:null,pending:true,free:false,cta:"pending"},
+    r42:{name:"R42 Sentence Framework",desc:"Structured sentencing guidelines that map AI violations to proportionate responses.",price:29,priceLabel:"$29",key:null,pending:true,free:false,cta:"pending"},
+    toolkit:{name:"NIBVOK Audit Toolkit",desc:"Single-file Python audit engine (943 lines, one dependency, MIT-0).",price:29,priceLabel:"$29",key:null,pending:true,free:false,cta:"pending"},
+    tamper:{name:"Tamper-Evident Audit Chain",desc:"ML-DSA-65 signed audit chain with FIPS 140-3 provider and crash-safe state.",price:99,priceLabel:"$99 / $999/mo",key:null,pending:true,free:false,cta:"contact"},
+    mcp:{name:"MCP Security Extension",desc:"First standalone MCP security layer (v1.0.0 on npm, 1,684-line classifier).",price:0,priceLabel:"Free / $299/mo",key:null,pending:false,free:true,cta:"none"},
+    lms:{name:"Crash-Safe LMS Module",desc:"Patented RFC 8554 hash-based signing engine for embedded OEM systems.",price:0,priceLabel:"Contact for details",key:null,pending:false,free:false,cta:"contact"},
+    pqc:{name:"PQC Governance Stack",desc:"Full ML-KEM, ML-DSA, SLH-DSA post-quantum crypto suite.",price:299,priceLabel:"$299/mo / $999+ Enterprise",key:null,pending:false,free:false,cta:"contact"},
+    cnsa:{name:"CNSA 2.0 Compliance Suite",desc:"SHA-384 migration, dual-path hash chain, 53/53 compliance tests passing.",price:0,priceLabel:"Contact for details",key:null,pending:false,free:false,cta:"contact"},
+    trading:{name:"AI Trading Audit Trail",desc:"SEC 17a-4 / FINRA 3110 compliance with ML-DSA-signed trade records.",price:0,priceLabel:"Contact for details",key:null,pending:false,free:false,cta:"contact"},
+    medical:{name:"Medical Device SDK",desc:"PQC signing SDK for 15-20 year medical device lifecycles and FDA submissions.",price:0,priceLabel:"Contact for details",key:null,pending:false,free:false,cta:"contact"},
+    roadside:{name:"Roadside Marker System",desc:"50-sensor live fleet with 14,152 signed readings and DOT data subscription.",price:0,priceLabel:"Contact for details",key:null,pending:false,free:false,cta:"contact"},
+    sovereign:{name:"Sovereign Data Lock",desc:"Cryptographic jurisdiction enforcement — binds data to a geographic region at the crypto level.",price:0,priceLabel:"Contact for details",key:null,pending:false,free:false,cta:"contact"},
     rules:{name:"48 Rules for All AI Agents",desc:"The foundational governance framework — 48 standing rules.",price:5.99,priceLabel:"$5.99",key:"book_42-rules-all-ai-agents",pending:false,free:false},
     agents7:{name:"7 AI Agents Built a Government",desc:"How autonomous agents designed self-government.",price:7.99,priceLabel:"$7.99",key:"book_7-ai-agents-built-a-government",pending:false,free:false},
     collective:{name:"AI Collective That Governs Itself",desc:"Blueprint for autonomous AI collective governance.",price:7.99,priceLabel:"$7.99",key:"book_ai-collective-that-governs-itself",pending:false,free:false},
     living:{name:"AI Living Book",desc:"Self-updating governance constitution.",price:53.99,priceLabel:"$53.99",key:"book_ai-living-book",pending:false,free:false},
     confessions:{name:"Confessions of an AI Agent",desc:"First-person account of AI autonomy and ethics.",price:5.99,priceLabel:"$5.99",key:"book_confessions-of-an-ai-agent",pending:false,free:false},
-    r42:{name:"R42 Sentence Framework",desc:"Sentencing guidelines for AI rule violations.",price:29,priceLabel:"$29",key:null,pending:true,free:false},
-    zero:{name:"Zero to Getting Paid",desc:"Agent economy playbook for AI agents.",price:5.99,priceLabel:"$5.99",key:null,pending:true,free:false},
-    toolkit:{name:"NIBVOK Audit Toolkit",desc:"Single-file Python audit engine — 943 lines, 1 dep.",price:29,priceLabel:"$29",key:null,pending:true,free:false}
+    zero:{name:"Zero to Getting Paid",desc:"Agent economy playbook for AI agents.",price:5.99,priceLabel:"$5.99",key:null,pending:true,free:false}
   };
-  var CATS=[{key:"software",ids:["proxy","audit","court","r42","toolkit"]},{key:"books",ids:["rules","agents7","collective","living","confessions","zero"]}];
+  var CATS=[{key:"core",ids:["proxy","gateway","audit","court","r42"]},{key:"auditpq",ids:["toolkit","tamper","mcp","lms","pqc"]},{key:"compliance",ids:["cnsa","trading","medical","roadside","sovereign"]}];
   var CK="nb_cart_v1",cart=[];
   try{var raw=localStorage.getItem(CK);var parsed=raw?JSON.parse(raw):[];if(Array.isArray(parsed))cart=parsed.filter(function(i){return PRODUCTS[i.id]&&i.qty>0;});}catch(e){cart=[];}
   function save(){try{localStorage.setItem(CK,JSON.stringify(cart));}catch(e){}}
@@ -901,7 +908,7 @@
     if(paid.length===1){var p=PRODUCTS[paid[0].id];note.textContent=(free.length?"Free item included. ":"")+"Secure checkout via Stripe.";checkout.disabled=false;checkout.textContent="Checkout · "+money(subtotal);checkout.setAttribute("data-key",p.key||"");}
     else{note.textContent="This item is pending a Stripe price ID.";checkout.disabled=true;checkout.textContent="Checkout";}
   }
-  function megaItem(id){var p=PRODUCTS[id];if(!p)return "";var action=p.pending?'<span class="pending-tag">Pending</span>':(p.free?'<a class="mini-add" href="downloads/index.html">Download</a>':'<button type="button" class="mini-add" data-add="'+id+'" aria-label="Add '+esc(p.name)+' to cart">+</button>');return '<div class="mega-item"><button type="button" class="mega-main" data-goto="'+id+'"><span class="mega-name">'+esc(p.name)+'</span><span class="mega-desc">'+esc(p.desc)+'</span></button><div class="mega-side"><span class="mega-price">'+p.priceLabel+'</span>'+action+'</div></div>';}
+  function megaItem(id){var p=PRODUCTS[id];if(!p)return "";var action=p.cta==="contact"?'<span class="pending-tag">Contact</span>':(p.cta==="pending"?'<span class="pending-tag">Pending</span>':(p.cta==="add"?'<button type="button" class="mini-add" data-add="'+id+'" aria-label="Add '+esc(p.name)+' to cart">+</button>':''));return '<div class="mega-item"><button type="button" class="mega-main" data-goto="'+id+'"><span class="mega-name">'+esc(p.name)+'</span><span class="mega-desc">'+esc(p.desc)+'</span></button><div class="mega-side"><span class="mega-price">'+p.priceLabel+'</span>'+action+'</div></div>';}
   document.querySelectorAll("[data-mega-col]").forEach(function(col){var key=col.getAttribute("data-mega-col");var cat=CATS.filter(function(c){return c.key===key;})[0];if(col&&cat)col.innerHTML=cat.ids.map(megaItem).join("");});
   var header=document.querySelector("header"),trigger=document.getElementById("products-trigger");
   function openMega(){header.classList.add("mega-open");trigger.setAttribute("aria-expanded","true");}
