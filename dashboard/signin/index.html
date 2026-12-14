@@ -86,16 +86,7 @@
       <form id="auth-form" autocomplete="on">
         <a id="console-dest" href="../workspace/index.html" hidden></a>
         <label for="email">Email</label>
-        <input id="email" name="email" type="email" placeholder="you@yourcompany.com" autocomplete="email" required>
-        <div id="pw-block">
-          <label for="password">Password</label>
-          <div class="pw-wrap">
-            <input id="password" name="password" type="password" placeholder="••••••••••" autocomplete="current-password" required>
-            <button type="button" id="pw-toggle" class="pw-toggle" aria-label="Show password" aria-pressed="false">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>
-            </button>
-          </div>
-        </div>
+        <input id="email" name="email" type="email" placeholder="you@yourcompany.com" autocomplete="email" required></div>
 
         <div class="checks" id="signup-checks" hidden>
           <label><input type="checkbox" id="ck-terms"> I accept the <a href="../../pages/terms/index.html">Terms</a></label>
@@ -170,27 +161,17 @@ window.__gate = (function(){
   form.addEventListener("submit", function(e){
     e.preventDefault();
     if (busy) return;
-    var em = el("email").value.trim(), pw = el("password").value;
+    var em = el("email").value.trim();
     hide(err); hide(okMsg);
     busy = true;
     if (mode === "signin") {
-      fetch("/api/auth/login", {method:"POST", headers:{"Content-Type":"application/json"},
-        body: JSON.stringify({email: em, password: pw})})
+      fetch("/api/auth/resend", {method:"POST", headers:{"Content-Type":"application/json"},
+        body: JSON.stringify({email: em})})
       .then(function(r){
-        return json(r).then(function(j){
-          if (r.ok) {
-            var tok = j.token || j.session_token || j.access_token || j.session || (j.data && (j.data.token || j.data.session_token));
-            toDashboard(tok); return null;
-          }
-          if (r.status === 401) return {msg: "Invalid email or password. No account yet? Create one below."};
-          var d = (j.detail && (typeof j.detail === "string" ? j.detail : (j.detail.message || j.detail.msg))) || "";
-          if (/verif/i.test(d)) { startVerify(em, true); return null; }  /* registered but unverified */
-          if (/registered/i.test(d)) return {msg: d};
-          return {msg: "Sign-in unavailable (" + r.status + ")."};
-        });
+        if (!r.ok) { setErr("That email isn't ready to sign in. Create an account below or try again."); return null; }
+        startVerify(em, false); return null;
       })
-      .then(function(res){ if (res && res.msg) setErr(res.msg); })
-      .catch(function(){ toDashboard(null); /* backend unreachable — demo fallback */ })
+      .catch(function(){ setErr("Sign-in unavailable — backend unreachable. Check your connection and try again."); })
       .then(function(){ busy = false; });
     } else {
       if (!el("ck-terms").checked || !el("ck-license").checked) { setErr("Please accept both agreements to create an account."); busy = false; return; }
@@ -234,18 +215,12 @@ window.__gate = (function(){
     .then(function(r){
       return json(r).then(function(j){
         if (r.ok) {
-          /* verified — sign in with the credentials just used */
-          return fetch("/api/auth/login", {method:"POST", headers:{"Content-Type":"application/json"},
-            body: JSON.stringify({email: el("v-email").textContent, password: el("password").value})})
-            .then(function(r2){ return json(r2).then(function(j2){
-              if (r2.ok) {
-                var tok = j2.token || j2.session_token || j2.access_token || j2.session || (j2.data && (j2.data.token || j2.data.session_token));
-                toDashboard(tok);
-              } else {
-                setErrV("Email verified — now sign in with your email and password.");
-                step2.hidden = true; step1.hidden = false;
-              }
-            }); });
+          /* verified — use the session returned by verify */
+          var tok = j.token || j.session_token || j.access_token || j.session || (j.data && (j.data.token || j.data.session_token));
+          if (tok) { toDashboard(tok); return null; }
+          setErrV("Email verified — check your email for a sign-in link.");
+          step2.hidden = true; step1.hidden = false;
+          return null;
         }
         var d = (j.detail && (typeof j.detail === "string" ? j.detail : (j.detail.message || j.detail.msg))) || "";
         setErrV(d || "That code didn't verify — check the latest email and try again.");
@@ -274,7 +249,7 @@ window.__gate = (function(){
       : "Each email is one account, verified by a code we send it. Returning member? Your dashboard opens with your agents, rulesets and preferences.";
     el("submit-btn").textContent = signup ? "Create account & verify email" : "Sign in";
     el("signup-checks").hidden = !signup;
-    el("password").setAttribute("autocomplete", signup ? "new-password" : "current-password");
+    
     el("mode-link").textContent = signup ? "Have an account? Sign in instead →" : "No account with that email? Create one — we'll verify it →";
     hide(err); hide(okMsg);
   });

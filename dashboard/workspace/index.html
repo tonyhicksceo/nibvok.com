@@ -205,7 +205,7 @@
   .cal-modal{position:fixed;inset:0;z-index:200;display:grid;place-items:center;padding:18px}
   .cal-modal[hidden]{display:none}
   .cal-modal-backdrop{position:absolute;inset:0;background:rgba(25,22,17,.5)}
-  .cal-modal-card{position:relative;background:var(--paper);border:1px solid var(--line);border-radius:6px;width:min(920px,100%);max-height:92dvh;overflow:auto;padding:18px;box-shadow:0 24px 64px -24px rgba(25,22,17,.55)}
+  .cal-modal-card{position:relative;background:var(--paper);border:1px solid var(--line);border-radius:6px;width:min(920px,100%);min-width:420px;min-height:360px;max-height:92dvh;resize:both;overflow:auto;padding:18px;box-shadow:0 24px 64px -24px rgba(25,22,17,.55)}
   .cal-modal-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:14px}
   .cal-modal-body{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:20px;align-items:start}
   .cal-modal-cal{background:var(--card);border:1px solid var(--line);border-radius:4px;padding:14px}
