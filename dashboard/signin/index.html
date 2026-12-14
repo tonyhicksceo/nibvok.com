@@ -149,20 +149,12 @@ window.__gate = (function(){
   var step1 = el("step1"), step2 = el("step2"), form = el("auth-form"),
       err = el("login-err"), okMsg = el("login-ok");
   var pwBlock = el("pw-block"), pwEl = el("password"), pwToggle = el("pw-toggle");
-  var FOUNDER_EMAIL = "tonyhicksceo@gmail.com";
-  function syncEmailMode(){
-    var founder = el("email").value.trim().toLowerCase() === FOUNDER_EMAIL;
-    if (pwBlock) pwBlock.style.display = founder ? "none" : "";
-    if (pwEl) pwEl.required = !founder;
-  }
   if (pwToggle) pwToggle.addEventListener("click", function(){
     var show = pwEl.type === "password";
     pwEl.type = show ? "text" : "password";
     pwToggle.setAttribute("aria-label", show ? "Hide password" : "Show password");
     pwToggle.setAttribute("aria-pressed", show ? "true" : "false");
   });
-  el("email").addEventListener("input", syncEmailMode);
-  syncEmailMode();
 
   function show(node){ node.style.display = "block"; }
   function hide(node){ node.style.display = "none"; }
@@ -171,7 +163,7 @@ window.__gate = (function(){
 
   function toDashboard(tok){
     if (tok) { try { localStorage.setItem("nibvok_session", tok); } catch(e){} }
-    location.href = el("console-dest").href;
+    location.href = (mode === "signup") ? "console-v4.html" : el("console-dest").href;
   }
 
   /* step 1 submit: login or signup */
@@ -285,7 +277,6 @@ window.__gate = (function(){
     el("password").setAttribute("autocomplete", signup ? "new-password" : "current-password");
     el("mode-link").textContent = signup ? "Have an account? Sign in instead →" : "No account with that email? Create one — we'll verify it →";
     hide(err); hide(okMsg);
-    syncEmailMode();
   });
 })();
 </script>
