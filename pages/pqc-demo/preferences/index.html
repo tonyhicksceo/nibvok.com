@@ -330,7 +330,7 @@
     e.target.value = "";
   });
   document.getElementById("pf-pull").addEventListener("click", function(){
-    api("/api/npi-demo/fleet").then(function(j){
+    api("/api/pqc-demo/fleet").then(function(j){
       var list = (j.sensors || []).map(roadMarker);
       if (!list.length) throw new Error("empty fleet");
       dbSave({ markers: list, savedAt: Date.now() });
@@ -365,7 +365,7 @@
   (function initMarkers(){
     var db = dbLoad();
     if (db && db.markers && db.markers.length) { applyMarkers(db.markers); return; }
-    api("/api/npi-demo/fleet").then(function(j){ applyMarkers((j.sensors || []).map(roadMarker)); })
+    api("/api/pqc-demo/fleet").then(function(j){ applyMarkers((j.sensors || []).map(roadMarker)); })
       .catch(function(){ document.getElementById("pf-list").innerHTML='<p class="note">Fleet unavailable (backend offline) — global preferences still save.</p>'; });
   })();
 

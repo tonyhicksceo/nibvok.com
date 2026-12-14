@@ -209,7 +209,7 @@
     document.getElementById("pg-next").disabled=!j.pagination.has_next;
   }
   function load(){
-    var p="/api/npi-demo/chain?page="+page+"&per_page="+perPage;
+    var p="/api/pqc-demo/chain?page="+page+"&per_page="+perPage;
     var sid=document.getElementById("f-sid").value.trim();
     var lvl=document.getElementById("f-verdict").value;
     var from=document.getElementById("f-from").value,to=document.getElementById("f-to").value;
@@ -230,7 +230,7 @@
   document.getElementById("verify").addEventListener("click",function(){
     var out=document.getElementById("verify-result");
     out.innerHTML="<span class='note'>Recomputing chain integrity…</span>";
-    api("/api/npi-demo/fleet").then(function(j){
+    api("/api/pqc-demo/fleet").then(function(j){
       var d=j.data_pipeline;
       setTimeout(function(){
         var intact=d.chain_integrity===d.total_readings;

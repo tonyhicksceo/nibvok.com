@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""PQC demo console generator — 6 dark-theme pages (npi-demo-*.html).
+"""PQC demo console generator — 6 dark-theme pages (pqc-demo-*.html).
 Static prototype per the design spec: no backend; sensor data, hashes and
 chain entries generated client-side at load; correct-length hex values."""
 import random, os
@@ -156,14 +156,14 @@ def sidebar(active):
     items = [("fleet", "🛣️ Fleet Overview"), ("sensor", "📡 Sensor Detail"),
              ("chain", "📜 Audit Chain"), ("crypto", "⚙️ Cryptographic Profile"),
              ("prefs", "🎛️ Marker Preferences"), ("compliance", "📋 Compliance Report")]
-    page = {"fleet": "npi-demo-fleet.html", "sensor": "npi-demo-sensor.html",
-            "chain": "npi-demo-chain.html", "crypto": "npi-demo-crypto.html",
-            "prefs": "npi-demo-prefs.html", "compliance": "npi-demo-compliance.html"}
+    page = {"fleet": "pqc-demo-fleet.html", "sensor": "pqc-demo-sensor.html",
+            "chain": "pqc-demo-chain.html", "crypto": "pqc-demo-crypto.html",
+            "prefs": "pqc-demo-prefs.html", "compliance": "pqc-demo-compliance.html"}
     links = [(page[k], label, "on" if k == active else "")
              for k, label in items]
     rows = "\n".join(f'      <a class="{on}" href="{href}">{label}</a>' for href, label, on in links)
     return f'''  <aside class="side">
-    <a class="wordmark" href="npi-demo-gate.html">NIB<span>VOK</span></a>
+    <a class="wordmark" href="pqc-demo-gate.html">NIB<span>VOK</span></a>
     <nav class="nav">
 {rows}
     </nav>
@@ -280,7 +280,7 @@ GATE = shell(
   }
   function tryEnter(){
     var v=document.getElementById("demo-code").value.trim();
-    if(code&&v===code){location.href="npi-demo-fleet.html";}
+    if(code&&v===code){location.href="pqc-demo-fleet.html";}
     else{document.getElementById("code-err").style.display="block";}
   }
   document.getElementById("enter-demo").addEventListener("click",tryEnter);
@@ -302,7 +302,7 @@ FLEET = shell(
       </div>''',
     '''<div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:18px">
         <div class="card">
-          <h2>I-95 Corridor · live sensor map <a href="npi-demo-prefs.html" style="float:right;font-size:11px;color:var(--accent-ink);text-decoration:none;font-family:var(--sans)">⚙ marker preferences →</a></h2>
+          <h2>I-95 Corridor · live sensor map <a href="pqc-demo-prefs.html" style="float:right;font-size:11px;color:var(--accent-ink);text-decoration:none;font-family:var(--sans)">⚙ marker preferences →</a></h2>
           <div style="position:relative">
           <div class="photo-stack" style="position:relative;overflow:hidden">
             <img src="i95-aerial.jpg" alt="Aerial view of the I-95 corridor" style="width:100%;display:block;border-radius:4px">
@@ -336,7 +336,7 @@ FLEET = shell(
           </div>
           <p id="pop-explain" style="font-size:12px;color:#3C382E;margin-bottom:14px"></p>
           <div style="display:flex;gap:8px;align-items:center">
-            <a class="btn" id="pop-more" style="font-size:11.5px;padding:9px 14px" href="npi-demo-sensor.html">See more info →</a>
+            <a class="btn" id="pop-more" style="font-size:11.5px;padding:9px 14px" href="pqc-demo-sensor.html">See more info →</a>
             <button class="btn btn-ghost" id="pop-x" style="font-size:11.5px;padding:9px 14px">Close</button>
           </div>
         </div>
@@ -359,7 +359,7 @@ FLEET = shell(
         <details class="trace"><summary>🔽 Gateway trace</summary>
           <div class="body" id="attest-trace">Select a reading to view its gateway trace.</div>
         </details>
-        <a class="btn btn-ghost" style="display:block;text-align:center;margin-top:12px" href="npi-demo-chain.html">Verify on Ledger</a>
+        <a class="btn btn-ghost" style="display:block;text-align:center;margin-top:12px" href="pqc-demo-chain.html">Verify on Ledger</a>
       </div>''',
     js=r"""
   function api(p){return fetch(p).then(function(r){if(!r.ok)throw new Error("http "+r.status);return r.json();});}
@@ -367,7 +367,7 @@ FLEET = shell(
   var SENSORS={},STATUS_C={active:"var(--allow)",warning:"var(--confirm)",critical:"var(--block)",offline:"var(--muted)"},
       STATUS_P={active:"p-allow",warning:"p-confirm",critical:"p-deny",offline:"p-blue"};
   var feed=document.getElementById("feed"),attest=document.getElementById("attest"),trace=document.getElementById("attest-trace");
-  api("/api/npi-demo/fleet").then(function(j){
+  api("/api/pqc-demo/fleet").then(function(j){
     var f=j.fleet,c=j.cryptographic_integrity,d=j.data_pipeline;
     document.getElementById("fleet-title").textContent="Governed Sensor Fleet · "+f.total_sensors+" sensors · governed";
     document.getElementById("fleet-pills").innerHTML=
@@ -381,7 +381,7 @@ FLEET = shell(
   }).catch(function(){
     document.getElementById("fleet-title").textContent="NIBVOK PQC Demo — backend offline";
   });
-  api("/api/npi-demo/chain?per_page=10").then(function(j){
+  api("/api/pqc-demo/chain?per_page=10").then(function(j){
     feed.innerHTML=j.items.map(function(r){
       return "<div class='feed-row' data-id='"+r.id+"' data-sid='"+esc(r.sensor_id)+"'>"+
         "<span class='t'>"+r.timestamp.slice(0,19).replace("T"," ")+"</span>"+
@@ -395,7 +395,7 @@ FLEET = shell(
   feed.addEventListener("click",function(e){
     var row=e.target.closest(".feed-row");if(!row)return;
     var sid=row.dataset.sid;
-    api("/api/npi-demo/chain?sensor_id="+encodeURIComponent(sid)+"&per_page=1").then(function(j){
+    api("/api/pqc-demo/chain?sensor_id="+encodeURIComponent(sid)+"&per_page=1").then(function(j){
       var r=j.items[0];
       attest.innerHTML=
         "<div class='mono-field'><b>Hash (SHA-256)</b><span style='flex:1'>"+esc(r.hash_chain_curr)+"</span><button class='copy'>COPY</button></div>"+
@@ -545,7 +545,7 @@ PREFS = shell(
         </div>
         <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">
           <button class="btn" id="pf-save">Save preferences</button>
-          <a class="btn btn-ghost" href="npi-demo-fleet.html" style="min-height:46px">Back to the fleet map →</a>
+          <a class="btn btn-ghost" href="pqc-demo-fleet.html" style="min-height:46px">Back to the fleet map →</a>
           <span class="note" id="pf-saved" style="display:none">Saved — the fleet map now follows your preferences.</span>
         </div>
       </div>''',
@@ -654,7 +654,7 @@ PREFS = shell(
     e.target.value = "";
   });
   document.getElementById("pf-pull").addEventListener("click", function(){
-    api("/api/npi-demo/fleet").then(function(j){
+    api("/api/pqc-demo/fleet").then(function(j){
       var list = (j.sensors || []).map(roadMarker);
       if (!list.length) throw new Error("empty fleet");
       dbSave({ markers: list, savedAt: Date.now() });
@@ -689,7 +689,7 @@ PREFS = shell(
   (function initMarkers(){
     var db = dbLoad();
     if (db && db.markers && db.markers.length) { applyMarkers(db.markers); return; }
-    api("/api/npi-demo/fleet").then(function(j){ applyMarkers((j.sensors || []).map(roadMarker)); })
+    api("/api/pqc-demo/fleet").then(function(j){ applyMarkers((j.sensors || []).map(roadMarker)); })
       .catch(function(){ document.getElementById("pf-list").innerHTML='<p class="note">Fleet unavailable (backend offline) — global preferences still save.</p>'; });
   })();
 
@@ -761,7 +761,7 @@ PREFS = shell(
 SENSOR = shell(
     "Sensor Detail — NIBVOK PQC Demo", "sensor",
     '''<h1 id="s-title">Sensor · connecting…</h1>
-      <div class="sub"><a href="npi-demo-fleet.html" style="color:var(--accent-ink)">← Back to fleet</a></div>
+      <div class="sub"><a href="pqc-demo-fleet.html" style="color:var(--accent-ink)">← Back to fleet</a></div>
       <div class="stat-pills" id="s-pills"></div>''',
     '''<div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:18px">
         <div class="card">
@@ -780,7 +780,7 @@ SENSOR = shell(
       <div class="card" style="width:400px;flex:none;align-self:start;position:sticky;top:0">
         <h2>Cryptographic identity</h2>
         <div id="s-crypto"><p class="note">connecting…</p></div>
-        <a class="btn btn-ghost" style="display:block;text-align:center;margin-top:12px" href="npi-demo-chain.html">Verify on chain</a>
+        <a class="btn btn-ghost" style="display:block;text-align:center;margin-top:12px" href="pqc-demo-chain.html">Verify on chain</a>
       </div>''',
     js=r"""
   function api(p){return fetch(p).then(function(r){if(!r.ok)throw new Error("http "+r.status);return r.json();});}
@@ -788,7 +788,7 @@ SENSOR = shell(
   function field(label,val){return "<div class='mono-field'><b>"+label+"</b><span style='flex:1'>"+val+"</span><button class='copy'>COPY</button></div>";}
   var q=null;try{q=new URLSearchParams(location.search).get("id")||new URLSearchParams(location.search).get("sensor");}catch(e){}
   if(!q)q="sensor-007";
-  api("/api/npi-demo/sensor/"+encodeURIComponent(q)).then(function(j){
+  api("/api/pqc-demo/sensor/"+encodeURIComponent(q)).then(function(j){
     var s=j.sensor,st=j.stats,lr=j.latest_reading||{};
     document.title=s.name+" — NIBVOK PQC Demo";
     document.getElementById("s-title").textContent=s.name+" · "+esc(s.location);
@@ -877,7 +877,7 @@ CHAIN = shell(
     document.getElementById("pg-next").disabled=!j.pagination.has_next;
   }
   function load(){
-    var p="/api/npi-demo/chain?page="+page+"&per_page="+perPage;
+    var p="/api/pqc-demo/chain?page="+page+"&per_page="+perPage;
     var sid=document.getElementById("f-sid").value.trim();
     var lvl=document.getElementById("f-verdict").value;
     var from=document.getElementById("f-from").value,to=document.getElementById("f-to").value;
@@ -898,7 +898,7 @@ CHAIN = shell(
   document.getElementById("verify").addEventListener("click",function(){
     var out=document.getElementById("verify-result");
     out.innerHTML="<span class='note'>Recomputing chain integrity…</span>";
-    api("/api/npi-demo/fleet").then(function(j){
+    api("/api/pqc-demo/fleet").then(function(j){
       var d=j.data_pipeline;
       setTimeout(function(){
         var intact=d.chain_integrity===d.total_readings;
@@ -1074,13 +1074,13 @@ COMPLIANCE = shell(
 )
 
 PAGES = {
-    "npi-demo-gate.html": GATE,
-    "npi-demo-fleet.html": FLEET,
-    "npi-demo-sensor.html": SENSOR.replace("{PREV}", hex(64) + "…").replace("{CUR}", hex(64) + "…").replace("{SIG}", hex(96)),
-    "npi-demo-chain.html": CHAIN,
-    "npi-demo-crypto.html": CRYPTO,
-    "npi-demo-compliance.html": COMPLIANCE,
-    "npi-demo-prefs.html": PREFS,
+    "pqc-demo-gate.html": GATE,
+    "pqc-demo-fleet.html": FLEET,
+    "pqc-demo-sensor.html": SENSOR.replace("{PREV}", hex(64) + "…").replace("{CUR}", hex(64) + "…").replace("{SIG}", hex(96)),
+    "pqc-demo-chain.html": CHAIN,
+    "pqc-demo-crypto.html": CRYPTO,
+    "pqc-demo-compliance.html": COMPLIANCE,
+    "pqc-demo-prefs.html": PREFS,
 }
 
 if __name__ == "__main__":

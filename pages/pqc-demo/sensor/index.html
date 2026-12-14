@@ -193,7 +193,7 @@
   function field(label,val){return "<div class='mono-field'><b>"+label+"</b><span style='flex:1'>"+val+"</span><button class='copy'>COPY</button></div>";}
   var q=null;try{q=new URLSearchParams(location.search).get("id")||new URLSearchParams(location.search).get("sensor");}catch(e){}
   if(!q)q="sensor-007";
-  api("/api/npi-demo/sensor/"+encodeURIComponent(q)).then(function(j){
+  api("/api/pqc-demo/sensor/"+encodeURIComponent(q)).then(function(j){
     var s=j.sensor,st=j.stats,lr=j.latest_reading||{};
     document.title=s.name+" — NIBVOK PQC Demo";
     document.getElementById("s-title").textContent=s.name+" · "+esc(s.location);

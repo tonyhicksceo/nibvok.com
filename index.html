@@ -50,6 +50,8 @@
   /* when the mega menu opens, the header's own border becomes the accent rule — no doubled line */
   header:has(.nav-item:hover){border-bottom:2px solid var(--accent)}
   .nav{display:flex;align-items:center;gap:20px;height:68px;white-space:nowrap}
+  .nav-demo{background:none;border:0;padding:0 0;font-family:var(--sans,Arial,Helvetica,sans-serif);font-size:13px;color:var(--ink);min-height:44px;display:inline-flex;align-items:center;text-decoration:none}
+  .nav-demo:hover{color:var(--accent-ink);text-decoration:underline}
   .brand{font-size:20px;font-weight:700;letter-spacing:.06em;text-decoration:none}
   .brand span{color:var(--accent)}
   .nav-links{display:flex;gap:34px;margin-left:16px}
@@ -374,7 +376,7 @@
     </button>
     <button class="nav-toggle" aria-label="Menu" aria-expanded="false">☰ Menu</button>
     <a class="nav-signin" href="dashboard/signin/index.html">Sign In</a>
-    <a class="btn btn-ghost" style="margin-left:14px;padding:11px 16px;font-size:13px" href="pages/pqc-demo/index.html">Enterprise demo</a>
+    <a class="nav-demo" href="contact/index.html">Enterprise demo</a>
   </div>
   <div class="mega-large" id="products-mega" role="region" aria-label="NIBVOK products">
     <div class="mega-large-inner wrap">
@@ -831,6 +833,8 @@
       </ul></div>
       <div><h4>Resources</h4><ul>
         <li><a href="/faq/">Resources</a></li>
+        <li><a href="/faq/#books">Books</a></li>
+        <li><a href="/faq/#articles">Articles</a></li>
         <li><a href="/pages/doctrine/">NIBVOK for MCP users</a></li>
         <li><a href="pages/security/index.html">Security</a></li>
         <li><a href="contact/index.html">Contact</a></li>

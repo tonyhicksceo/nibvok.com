@@ -24,7 +24,9 @@ CSS = '''
   .btn-ghost{background:transparent;color:var(--accent-ink)}
   .btn-ghost:hover{background:#fff;transform:translateY(-1px)}
   header{position:sticky;top:0;z-index:50;background:rgba(250,248,242,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
-  .nav{display:flex;align-items:center;gap:20px;height:68px;white-space:nowrap}
+  .nav{display:flex;align-items:center;gap:14px;height:68px;white-space:nowrap}
+  .nav-demo{background:none;border:0;padding:0 0;font-family:var(--sans,Arial,Helvetica,sans-serif);font-size:13px;color:var(--ink);min-height:44px;display:inline-flex;align-items:center;text-decoration:none}
+  .nav-demo:hover{color:var(--accent-ink);text-decoration:underline}
   .brand{font-size:20px;font-weight:700;letter-spacing:.06em;text-decoration:none}
   .brand span{color:var(--accent)}
   .nav-links{display:flex;gap:34px;margin-left:16px}
@@ -118,6 +120,20 @@ CSS = '''
   details.faq summary::after{content:"+";font-family:var(--mono);font-size:20px;color:var(--accent-ink)}
   details.faq[open] summary::after{transform:rotate(45deg)}
   details.faq .ans{padding:0 4px 20px;font-size:16px;color:#3C382E;max-width:72ch}
+  .book-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin:18px 0 8px}
+  .book-card{background:var(--card);border:1px solid var(--line-2);border-radius:5px;padding:18px 20px;display:flex;flex-direction:column;gap:10px}
+  .book-card h3{font-size:19px;line-height:1.3}
+  .book-card p{font-size:15px;color:var(--muted);margin:0}
+  .book-buy{margin-top:auto;align-self:flex-start}
+  .articles{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:22px 24px;margin:18px 0}
+  .articles ol{list-style:none;counter-reset:art;display:grid;gap:12px}
+  .articles li{counter-increment:art;display:grid;gap:2px}
+  .articles li::before{content:counter(art,decimal-leading-zero);font-family:var(--mono);font-size:12px;color:var(--accent-ink)}
+  .articles a{font-size:17px;font-weight:600;color:var(--ink);text-decoration:none}
+  .articles a:hover{color:var(--accent-ink);text-decoration:underline}
+  .articles .src{font-size:14px;color:var(--muted)}
+  .section-title{font-size:28px;margin:0 0 6px}
+  .section-kicker{margin:0 0 4px}
   footer{padding:48px 0 36px;color:var(--muted);font-size:15px;border-top:1px solid var(--line)}
   .foot-kick{margin-bottom:28px}
   .foot-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:32px}
@@ -143,15 +159,15 @@ NAV = '''<header>
   <div class="wrap nav">
     <a class="brand" href="__HP__">NIB<span>VOK</span></a>
     <nav class="nav-links" aria-label="Main">
+      <a href="homepage-v13.html#library">Products</a>
       <a href="security-v1.html">Security Governance</a>
       <a href="agents-v3.html#roster">Trained AI Agents</a>
-      <a href="industries-healthcare-v3.html#industries">AI Industries</a>
       <a href="faq-v1.html">Resources</a>
       <a href="about-v1.html">About</a>
     </nav>
     <a class="nav-signin" href="signin-v3.html">Sign In</a>
-    <a class="btn btn-ghost" style="margin-left:14px;padding:11px 16px;font-size:13px" href="npi-demo-gate.html">Enterprise demo</a>
-    <a class="btn btn-primary nav-cta" href="pricing-v1.html">Deploy free</a>
+    <a class="nav-demo" href="contact-v1.html">Enterprise demo</a>
+    <a class="btn btn-primary nav-cta" href="pricing-v1.html">Pricing</a>
   </div>
 </header>'''
 
@@ -173,6 +189,8 @@ FOOTER = '''<footer>
       </ul></div>
       <div><h4>Resources</h4><ul>
         <li><a href="/faq/">Resources</a></li>
+        <li><a href="/faq/#books">Books</a></li>
+        <li><a href="/faq/#articles">Articles</a></li>
         <li><a href="/pages/doctrine/">NIBVOK for MCP users</a></li>
         <li><a href="security-v1.html">Security</a></li>
         <li><a href="contact-v1.html">Contact</a></li>
@@ -670,6 +688,47 @@ faq = shell("FAQ — NIBVOK", f'''
 <section style="padding-top:20px"><div class="wrap" style="max-width:820px">
 {faq_items}
 </div></section>
+<section id="books" style="padding-top:34px"><div class="wrap">
+  <p class="kicker section-kicker"><b>Resources · Books</b></p>
+  <h2 class="section-title">Five books for sale</h2>
+  <p class="lede" style="font-size:18px;max-width:760px;margin:8px 0 0">The books behind the rules, the agents and the collective — each one sold as a standalone download.</p>
+  <div class="book-grid">
+    <article class="book-card">
+      <div><h3>48 Rules for All AI Agents</h3><p>The foundational governance framework — 48 standing rules.</p></div>
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:10px"><b>$5.99</b><button class="btn btn-primary book-buy" data-key="book_42-rules-all-ai-agents" onclick="buyNow(this)">Buy $5.99</button></div>
+    </article>
+    <article class="book-card">
+      <div><h3>7 AI Agents Built a Government</h3><p>How autonomous agents designed self-government.</p></div>
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:10px"><b>$7.99</b><button class="btn btn-primary book-buy" data-key="book_7-ai-agents-built-a-government" onclick="buyNow(this)">Buy $7.99</button></div>
+    </article>
+    <article class="book-card">
+      <div><h3>AI Collective That Governs Itself</h3><p>Blueprint for autonomous AI collective governance.</p></div>
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:10px"><b>$7.99</b><button class="btn btn-primary book-buy" data-key="book_ai-collective-that-governs-itself" onclick="buyNow(this)">Buy $7.99</button></div>
+    </article>
+    <article class="book-card">
+      <div><h3>AI Living Book</h3><p>Self-updating governance constitution.</p></div>
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:10px"><b>$53.99</b><button class="btn btn-primary book-buy" data-key="book_ai-living-book" onclick="buyNow(this)">Buy $53.99</button></div>
+    </article>
+    <article class="book-card">
+      <div><h3>Confessions of an AI Agent</h3><p>First-person account of AI autonomy and ethics.</p></div>
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:10px"><b>$5.99</b><button class="btn btn-primary book-buy" data-key="book_confessions-of-an-ai-agent" onclick="buyNow(this)">Buy $5.99</button></div>
+    </article>
+  </div>
+  <p style="margin-top:14px"><a href="homepage-v13.html#library">Browse all books and the full catalog →</a></p>
+</div></section>
+<section id="articles" style="padding-top:34px"><div class="wrap">
+  <p class="kicker section-kicker"><b>Resources · Articles</b></p>
+  <h2 class="section-title">Articles &amp; press</h2>
+  <p class="lede" style="font-size:18px;max-width:760px;margin:8px 0 0">Public writing about NIBVOK and the systems it governs.</p>
+  <div class="articles"><ol>
+    <li><a href="https://natlawreview.com/press-releases/nibvok-publishes-runtime-ai-security-layer-openclaw-agents" target="_blank" rel="noopener">NIBVOK Publishes Runtime AI Security Layer for OpenClaw Agents</a><span class="src">National Law Review · 12 Oct 2026</span></li>
+    <li><a href="https://dev.to/tonyhicksceo/your-agent-can-delete-a-directory-leak-your-secrets-break-production-38oc" target="_blank" rel="noopener">Your agent can delete a directory. Leak your secrets. Break production.</a><span class="src">Dev.to · Tony Hicks</span></li>
+    <li><a href="https://www.openpr.com/news/4656502/openclaw-la-brings-six-ai-builders-to-la-tech-week-on-october-14" target="_blank" rel="noopener">OpenClaw LA brings six AI builders to LA Tech Week on October 14</a><span class="src">OpenPR · 12 Oct 2026</span></li>
+    <li><a href="https://www.npmjs.com/package/nibvok-mcp-security" target="_blank" rel="noopener">nibvok-mcp-security — package documentation</a><span class="src">npm</span></li>
+    <li><a href="https://github.com/nibvok/agent-receipts" target="_blank" rel="noopener">We caught a false green in our own agent fleet</a><span class="src">GitHub · nibvok/agent-receipts</span></li>
+  </ol></div>
+  <p style="margin-top:14px"><a href="contact-v1.html">Suggest an article →</a></p>
+</div></section>
 <section class="cta-band">
   <div class="wrap">
     <p class="kicker"><b>Still stuck?</b></p>
@@ -678,6 +737,7 @@ faq = shell("FAQ — NIBVOK", f'''
     <div class="btns"><a class="btn btn-primary" href="contact-v1.html">Contact us</a></div>
   </div>
 </section>''')
+faq = faq.replace('</body>', BUYJS + '</body>')
 write("faq-v1.html", faq)
 
 # ---------- 9-13. Legal pages from cached markdown ----------

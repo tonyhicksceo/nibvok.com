@@ -240,7 +240,7 @@
   var SENSORS={},STATUS_C={active:"var(--allow)",warning:"var(--confirm)",critical:"var(--block)",offline:"var(--muted)"},
       STATUS_P={active:"p-allow",warning:"p-confirm",critical:"p-deny",offline:"p-blue"};
   var feed=document.getElementById("feed"),attest=document.getElementById("attest"),trace=document.getElementById("attest-trace");
-  api("/api/npi-demo/fleet").then(function(j){
+  api("/api/pqc-demo/fleet").then(function(j){
     var f=j.fleet,c=j.cryptographic_integrity,d=j.data_pipeline;
     document.getElementById("fleet-title").textContent="Governed Sensor Fleet · "+f.total_sensors+" sensors · governed";
     document.getElementById("fleet-pills").innerHTML=
@@ -254,7 +254,7 @@
   }).catch(function(){
     document.getElementById("fleet-title").textContent="NIBVOK PQC Demo — backend offline";
   });
-  api("/api/npi-demo/chain?per_page=10").then(function(j){
+  api("/api/pqc-demo/chain?per_page=10").then(function(j){
     feed.innerHTML=j.items.map(function(r){
       return "<div class='feed-row' data-id='"+r.id+"' data-sid='"+esc(r.sensor_id)+"'>"+
         "<span class='t'>"+r.timestamp.slice(0,19).replace("T"," ")+"</span>"+
@@ -268,7 +268,7 @@
   feed.addEventListener("click",function(e){
     var row=e.target.closest(".feed-row");if(!row)return;
     var sid=row.dataset.sid;
-    api("/api/npi-demo/chain?sensor_id="+encodeURIComponent(sid)+"&per_page=1").then(function(j){
+    api("/api/pqc-demo/chain?sensor_id="+encodeURIComponent(sid)+"&per_page=1").then(function(j){
       var r=j.items[0];
       attest.innerHTML=
         "<div class='mono-field'><b>Hash (SHA-256)</b><span style='flex:1'>"+esc(r.hash_chain_curr)+"</span><button class='copy'>COPY</button></div>"+
