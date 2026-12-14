@@ -184,6 +184,7 @@
   .catalog .price.free{color:var(--allow)}
   .catalog .act{text-align:right;white-space:nowrap}
   .catalog .act a{font-family:var(--mono);font-size:13.5px;letterspacing:.03em;color:var(--accent-ink);text-decoration:none}
+  .catalog .cart-free{font-family:var(--mono);font-size:13.5px;color:var(--muted);letter-spacing:.03em}
   .catalog .act a:hover{text-decoration:underline}
   .catalog .act button{font-family:var(--mono);font-size:13.5px;letter-spacing:.03em;color:var(--accent-ink);background:none;border:none;padding:0;cursor:pointer}
   .catalog .act button:hover{text-decoration:underline}
@@ -552,29 +553,31 @@
       <!-- TRUST GAP -->
   <section class="tg" id="trust-gap" aria-labelledby="tg-phrase">
     <style>
-      .tg{--tg-cream:#EDE9DC;--tg-muted:#A79F8C;--tg-dim:#B9B1A0;--tg-line:rgba(237,233,220,.16);--tg-accent:#8FA3E8;--tg-allow:#5FD39A;background:#141210;color:var(--tg-cream);padding:clamp(64px,9vw,112px) 0;border-top:1px solid rgba(237,233,220,.10)}
-      .tg .wrap{max-width:1080px;margin:0 auto;padding:0 clamp(20px,5vw,64px)}
+            .tg{--tg-paper:var(--paper);--tg-ink:var(--ink);--tg-muted:var(--muted);--tg-dim:#3C382E;--tg-line:var(--line);--tg-accent:var(--accent);--tg-allow:var(--allow);background:var(--tg-paper);color:var(--tg-ink);padding:clamp(72px,10vw,128px) 0;border-top:1px solid var(--line)}
+      .tg .wrap{max-width:1180px;margin:0 auto;padding:0 clamp(20px,5vw,64px)}
       .tg-top{display:flex;justify-content:space-between;align-items:baseline;gap:18px;flex-wrap:wrap}
       .tg-kicker{font-family:var(--mono);font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--tg-accent);margin:0}
       .tg-meta{font-family:var(--mono);font-size:12px;color:var(--tg-muted);margin:0}
-      .tg-phrase{font-size:clamp(34px,4.7vw,62px);line-height:1.2;letter-spacing:-.015em;font-weight:600;margin:26px 0 0;max-width:1120px;color:#fff}
-      .tg-struck{text-decoration:line-through;text-decoration-color:var(--tg-accent);text-decoration-thickness:2px;color:#B9B1A0}
-      .tg-body{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(240px,.85fr);gap:40px;align-items:end;margin-top:34px}
-      .tg-copy{font-size:18px;line-height:1.65;color:#C9C2B2;max-width:56ch;margin:0}
+      .tg-lead{margin:24px 0 0;max-width:1120px;font-size:clamp(24px,3.1vw,42px);line-height:1.22;font-weight:600;letter-spacing:-.01em;color:var(--tg-ink)}
+      .tg-lead em{font-style:normal;color:var(--tg-accent)}
+      .tg-phrase{font-size:clamp(38px,5.2vw,72px);line-height:1.08;letter-spacing:-.025em;font-weight:600;margin:22px 0 0;max-width:1120px;color:var(--tg-ink)}
+      .tg-struck{text-decoration:line-through;text-decoration-color:var(--tg-accent);text-decoration-thickness:2px;color:var(--tg-muted)}
+      .tg-body{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(240px,.85fr);gap:40px;align-items:end;margin-top:40px}
+      .tg-copy{font-size:20px;line-height:1.65;color:var(--tg-dim);max-width:60ch;margin:0}
       .tg-sign{border-top:1px solid var(--tg-line);padding-top:18px;display:flex;flex-direction:column;gap:12px}
       .tg-sign-line{display:block;width:56px;height:2px;background:var(--tg-accent)}
       .tg-sign span:last-child{font-family:var(--mono);font-size:13px;line-height:1.5;color:var(--tg-accent)}
-      .tg-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:52px}
-      .tg-card{border:1px solid var(--tg-line);background:rgba(255,255,255,.025);border-radius:6px;padding:22px 22px 24px;transition:border-color .18s ease,background .18s ease}
-      .tg-card:hover{border-color:rgba(143,163,232,.5);background:rgba(143,163,232,.06)}
-      .tg-num{font-family:var(--mono);font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--tg-accent);margin:0}
-      .tg-card h3{font-size:22px;line-height:1.25;margin:14px 0 10px;color:#fff;font-weight:600}
-      .tg-card p:not(.tg-num):not(.tg-check){font-size:15px;line-height:1.6;color:var(--tg-dim);margin:0}
-      .tg-check{font-family:var(--mono);font-size:12px;color:var(--tg-allow);margin:16px 0 0;padding-top:14px;border-top:1px solid var(--tg-line)}
-      .tg-foot{display:flex;justify-content:space-between;align-items:baseline;gap:18px;flex-wrap:wrap;margin-top:40px;padding-top:24px;border-top:1px solid var(--tg-line)}
-      .tg-link{font-family:var(--mono);font-size:14px;color:var(--tg-accent);text-decoration:none}
+      .tg-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:64px}
+      .tg-card{border:1px solid var(--tg-line);background:var(--card);border-radius:6px;padding:26px 28px 28px;transition:border-color .18s ease,background .18s ease}
+      .tg-card:hover{border-color:var(--tg-accent);background:rgba(0,0,0,.03)}
+      .tg-num{font-family:var(--mono);font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--tg-accent);margin:0}
+      .tg-card h3{font-size:26px;line-height:1.25;margin:14px 0 10px;color:var(--tg-ink);font-weight:600}
+      .tg-card p:not(.tg-num):not(.tg-check){font-size:17px;line-height:1.6;color:var(--tg-dim);margin:0}
+      .tg-check{font-family:var(--mono);font-size:13px;color:var(--tg-allow);margin:16px 0 0;padding-top:14px;border-top:1px solid var(--tg-line)}
+      .tg-foot{display:flex;justify-content:space-between;align-items:baseline;gap:18px;flex-wrap:wrap;margin-top:48px;padding-top:24px;border-top:1px solid var(--tg-line)}
+      .tg-link{font-family:var(--mono);font-size:15px;color:var(--tg-accent);text-decoration:none}
       .tg-link:hover{text-decoration:underline}
-      .tg-note{font-size:16px;font-style:italic;color:var(--tg-muted);margin:0}
+      .tg-note{font-size:17px;font-style:italic;color:var(--tg-muted);margin:0}
       @media (max-width:900px){.tg-body{grid-template-columns:1fr;gap:24px}.tg-grid{grid-template-columns:1fr}}
     </style>
     <div class="wrap">
@@ -582,6 +585,7 @@
         <p class="tg-kicker">The trust gap</p>
         <p class="tg-meta">Vendor assurance vs. client verification</p>
       </div>
+      <p class="tg-lead">ChatGPT and its buddies sell you the brain. <em>NIBVOK</em> governs what the brain is allowed to do.</p>
       <h2 class="tg-phrase" id="tg-phrase">
         A governance layer that asks a client to <span class="tg-struck">trust the vendor</span> is not a governance layer.
       </h2>
@@ -651,22 +655,25 @@
       </div>
       <table class="catalog">
         <thead>
-          <tr><th style="width:34px">#</th><th>Product</th><th>Type</th><th style="text-align:right">Price</th><th style="text-align:right"></th></tr>
+          <tr><th style="width:34px">#</th><th>Product</th><th>Category</th><th style="text-align:right">Price</th><th style="text-align:right"></th></tr>
         </thead>
         <tbody>
-          <tr id="row-proxy"><td class="num">01</td><td><span class="pname">AI Security Proxy</span><span class="pdesc">Runtime gateway for AI agents — sandbox, classify, and block.</span></td><td class="ptype">SaaS + Extension</td><td class="price">Free / $29/mo</td><td class="act"><button type="button" class="cart-add" data-add="proxy">Add to cart</button></td></tr>
-          <tr id="row-gateway"><td class="num">02</td><td><span class="pname">NIBVOK Gateway</span><span class="pdesc">Open-source CLI gateway for AI tool access control.</span></td><td class="ptype">Open Source</td><td class="price">Free (MIT-0)</td><td class="act"><a href="downloads/index.html">Download →</a></td></tr>
-          <tr id="row-audit"><td class="num">03</td><td><span class="pname">Audit Trail</span><span class="pdesc">Per-agent action-level logging and compliance trail.</span></td><td class="ptype">Software</td><td class="price">$49</td><td class="act"><button type="button" disabled title="Pending Stripe price ID">Pending</button></td></tr>
-          <tr id="row-court"><td class="num">04</td><td><span class="pname">Court System</span><span class="pdesc">Rule enforcement with arbitration and appeals.</span></td><td class="ptype">Software</td><td class="price">$49</td><td class="act"><button type="button" disabled title="Pending Stripe price ID">Pending</button></td></tr>
-          <tr id="row-rules"><td class="num">05</td><td><span class="pname">48 Rules for All AI Agents</span><span class="pdesc">The foundational governance framework — 48 standing rules.</span></td><td class="ptype">Book</td><td class="price">$5.99</td><td class="act"><button type="button" class="cart-add" data-add="rules">Add to cart</button></td></tr>
-          <tr id="row-agents7"><td class="num">06</td><td><span class="pname">7 AI Agents Built a Government</span><span class="pdesc">How autonomous agents designed self-government.</span></td><td class="ptype">Book</td><td class="price">$7.99</td><td class="act"><button type="button" class="cart-add" data-add="agents7">Add to cart</button></td></tr>
-          <tr id="row-collective"><td class="num">07</td><td><span class="pname">AI Collective That Governs Itself</span><span class="pdesc">Blueprint for autonomous AI collective governance.</span></td><td class="ptype">Book</td><td class="price">$7.99</td><td class="act"><button type="button" class="cart-add" data-add="collective">Add to cart</button></td></tr>
-          <tr id="row-living"><td class="num">08</td><td><span class="pname">AI Living Book</span><span class="pdesc">Self-updating governance constitution.</span></td><td class="ptype">Book + Updates</td><td class="price">$53.99</td><td class="act"><button type="button" class="cart-add" data-add="living">Add to cart</button></td></tr>
-          <tr id="row-confessions"><td class="num">09</td><td><span class="pname">Confessions of an AI Agent</span><span class="pdesc">First-person account of AI autonomy and ethics.</span></td><td class="ptype">Book</td><td class="price">$5.99</td><td class="act"><button type="button" class="cart-add" data-add="confessions">Add to cart</button></td></tr>
-          <tr id="row-r42"><td class="num">10</td><td><span class="pname">R42 Sentence Framework</span><span class="pdesc">Sentencing guidelines for AI rule violations.</span></td><td class="ptype">Software</td><td class="price">$29</td><td class="act"><button type="button" disabled title="Pending Stripe price ID">Pending</button></td></tr>
-          <tr id="row-zero"><td class="num">11</td><td><span class="pname">Zero to Getting Paid</span><span class="pdesc">Agent economy playbook for AI agents.</span></td><td class="ptype">Book</td><td class="price">$5.99</td><td class="act"><button type="button" disabled title="Pending Stripe price ID">Pending</button></td></tr>
-          <tr id="row-toolkit"><td class="num">12</td><td><span class="pname">NIBVOK Audit Toolkit</span><span class="pdesc">Single-file Python audit engine — 943 lines, 1 dep.</span></td><td class="ptype">Software</td><td class="price">$29</td><td class="act"><button type="button" disabled title="Pending Stripe price ID">Pending</button></td></tr>
-        </tbody>
+<tr id="row-proxy"><td class="num">01</td><td><span class="pname">AI Security Proxy</span><span class="pdesc">Runtime gateway that intercepts and classifies every AI agent tool call in real time.</span></td><td class="ptype">Core software</td><td class="price">$29/mo</td><td class="act"><button type="button" class="cart-add" data-add="proxy">Add to cart</button></td></tr>
+<tr id="row-gateway"><td class="num">02</td><td><span class="pname">NIBVOK Gateway</span><span class="pdesc">Open-source CLI gateway for AI tool access control with per-tool policies.</span></td><td class="ptype">Core software</td><td class="price">Free (MIT-0)</td><td class="act"><span class="cart-free">Free</span></td></tr>
+<tr id="row-audit"><td class="num">03</td><td><span class="pname">Audit Trail</span><span class="pdesc">Immutable per-agent action logging with SIEM export and session replay.</span></td><td class="ptype">Core software</td><td class="price">$49</td><td class="act"><button type="button" disabled>Pending</button></td></tr>
+<tr id="row-court"><td class="num">04</td><td><span class="pname">Court System</span><span class="pdesc">Automated rule enforcement with proportionate consequences and human-in-the-loop appeals.</span></td><td class="ptype">Core software</td><td class="price">$49</td><td class="act"><button type="button" disabled>Pending</button></td></tr>
+<tr id="row-r42"><td class="num">05</td><td><span class="pname">R42 Sentence Framework</span><span class="pdesc">Structured sentencing guidelines that map AI violations to proportionate responses.</span></td><td class="ptype">Core software</td><td class="price">$29</td><td class="act"><button type="button" disabled>Pending</button></td></tr>
+<tr id="row-toolkit"><td class="num">06</td><td><span class="pname">NIBVOK Audit Toolkit</span><span class="pdesc">Single-file Python audit engine (943 lines, one dependency, MIT-0).</span></td><td class="ptype">Audit &amp; post-quantum</td><td class="price">$29</td><td class="act"><button type="button" disabled>Pending</button></td></tr>
+<tr id="row-tamper"><td class="num">07</td><td><span class="pname">Tamper-Evident Audit Chain</span><span class="pdesc">ML-DSA-65 signed audit chain with FIPS 140-3 provider and crash-safe state.</span></td><td class="ptype">Audit &amp; post-quantum</td><td class="price">$99 / $999/mo</td><td class="act"><a href="contact/index.html">Contact</a></td></tr>
+<tr id="row-mcp"><td class="num">08</td><td><span class="pname">MCP Security Extension</span><span class="pdesc">Standalone security layer for the Model Context Protocol (v1.0.0 on npm, 1,684-line classifier).</span></td><td class="ptype">Audit &amp; post-quantum</td><td class="price">Free / $299/mo</td><td class="act"><span class="cart-free">Free</span></td></tr>
+<tr id="row-lms"><td class="num">09</td><td><span class="pname">Crash-Safe LMS Module</span><span class="pdesc">Crash-safe learning-management module with event-log continuation and idempotent replays.</span></td><td class="ptype">Audit &amp; post-quantum</td><td class="price">Contact for details</td><td class="act"><a href="contact/index.html">Contact</a></td></tr>
+<tr id="row-pqc"><td class="num">10</td><td><span class="pname">PQC Governance Stack</span><span class="pdesc">Cryptographic governance stack with post-quantum key rotation and audit persistence.</span></td><td class="ptype">Audit &amp; post-quantum</td><td class="price">$299/mo / $999+ Enterprise</td><td class="act"><a href="contact/index.html">Contact</a></td></tr>
+<tr id="row-cnsa"><td class="num">11</td><td><span class="pname">CNSA 2.0 Compliance Suite</span><span class="pdesc">CNSA 2.0 compliance suite with policy mapping, evidence export and review workflows.</span></td><td class="ptype">Compliance &amp; data</td><td class="price">Contact for details</td><td class="act"><a href="contact/index.html">Contact</a></td></tr>
+<tr id="row-trading"><td class="num">12</td><td><span class="pname">AI Trading Audit Trail</span><span class="pdesc">Trading audit trail with decision, execution and reconciliation record review.</span></td><td class="ptype">Compliance &amp; data</td><td class="price">Contact for details</td><td class="act"><a href="contact/index.html">Contact</a></td></tr>
+<tr id="row-medical"><td class="num">13</td><td><span class="pname">Medical Device SDK</span><span class="pdesc">Medical-device SDK with safety evidence export and validation record review.</span></td><td class="ptype">Compliance &amp; data</td><td class="price">Contact for details</td><td class="act"><a href="contact/index.html">Contact</a></td></tr>
+<tr id="row-roadside"><td class="num">14</td><td><span class="pname">Roadside Marker System</span><span class="pdesc">Roadside marker system with evidence capture, review and disposition records.</span></td><td class="ptype">Compliance &amp; data</td><td class="price">Contact for details</td><td class="act"><a href="contact/index.html">Contact</a></td></tr>
+<tr id="row-sovereign"><td class="num">15</td><td><span class="pname">Sovereign Data Lock</span><span class="pdesc">Sovereign data lock with key custody, access review and retention controls.</span></td><td class="ptype">Compliance &amp; data</td><td class="price">Contact for details</td><td class="act"><a href="contact/index.html">Contact</a></td></tr>
+</tbody>
       </table>
     </div>
   </section>
@@ -869,14 +876,14 @@
     r42:{name:"R42 Sentence Framework",desc:"Structured sentencing guidelines that map AI violations to proportionate responses.",price:29,priceLabel:"$29",key:null,pending:true,free:false,cta:"pending"},
     toolkit:{name:"NIBVOK Audit Toolkit",desc:"Single-file Python audit engine (943 lines, one dependency, MIT-0).",price:29,priceLabel:"$29",key:null,pending:true,free:false,cta:"pending"},
     tamper:{name:"Tamper-Evident Audit Chain",desc:"ML-DSA-65 signed audit chain with FIPS 140-3 provider and crash-safe state.",price:99,priceLabel:"$99 / $999/mo",key:null,pending:true,free:false,cta:"contact"},
-    mcp:{name:"MCP Security Extension",desc:"First standalone MCP security layer (v1.0.0 on npm, 1,684-line classifier).",price:0,priceLabel:"Free / $299/mo",key:null,pending:false,free:true,cta:"none"},
-    lms:{name:"Crash-Safe LMS Module",desc:"Patented RFC 8554 hash-based signing engine for embedded OEM systems.",price:0,priceLabel:"Contact for details",key:null,pending:false,free:false,cta:"contact"},
-    pqc:{name:"PQC Governance Stack",desc:"Full ML-KEM, ML-DSA, SLH-DSA post-quantum crypto suite.",price:299,priceLabel:"$299/mo / $999+ Enterprise",key:null,pending:false,free:false,cta:"contact"},
-    cnsa:{name:"CNSA 2.0 Compliance Suite",desc:"SHA-384 migration, dual-path hash chain, 53/53 compliance tests passing.",price:0,priceLabel:"Contact for details",key:null,pending:false,free:false,cta:"contact"},
-    trading:{name:"AI Trading Audit Trail",desc:"SEC 17a-4 / FINRA 3110 compliance with ML-DSA-signed trade records.",price:0,priceLabel:"Contact for details",key:null,pending:false,free:false,cta:"contact"},
-    medical:{name:"Medical Device SDK",desc:"PQC signing SDK for 15-20 year medical device lifecycles and FDA submissions.",price:0,priceLabel:"Contact for details",key:null,pending:false,free:false,cta:"contact"},
-    roadside:{name:"Roadside Marker System",desc:"50-sensor live fleet with 14,152 signed readings and DOT data subscription.",price:0,priceLabel:"Contact for details",key:null,pending:false,free:false,cta:"contact"},
-    sovereign:{name:"Sovereign Data Lock",desc:"Cryptographic jurisdiction enforcement — binds data to a geographic region at the crypto level.",price:0,priceLabel:"Contact for details",key:null,pending:false,free:false,cta:"contact"},
+    mcp:{name:"MCP Security Extension",desc:"Standalone security layer for the Model Context Protocol (v1.0.0 on npm, 1,684-line classifier).",price:0,priceLabel:"Free / $299/mo",key:null,pending:false,free:true,cta:"none"},
+    lms:{name:"Crash-Safe LMS Module",desc:"Crash-safe learning-management module with event-log continuation and idempotent replays.",price:0,priceLabel:"Contact for details",key:null,pending:false,free:false,cta:"contact"},
+    pqc:{name:"PQC Governance Stack",desc:"Cryptographic governance stack with post-quantum key rotation and audit persistence.",price:299,priceLabel:"$299/mo / $999+ Enterprise",key:null,pending:false,free:false,cta:"contact"},
+    cnsa:{name:"CNSA 2.0 Compliance Suite",desc:"CNSA 2.0 compliance suite with policy mapping, evidence export and review workflows.",price:0,priceLabel:"Contact for details",key:null,pending:false,free:false,cta:"contact"},
+    trading:{name:"AI Trading Audit Trail",desc:"Trading audit trail with decision, execution and reconciliation record review.",price:0,priceLabel:"Contact for details",key:null,pending:false,free:false,cta:"contact"},
+    medical:{name:"Medical Device SDK",desc:"Medical-device SDK with safety evidence export and validation record review.",price:0,priceLabel:"Contact for details",key:null,pending:false,free:false,cta:"contact"},
+    roadside:{name:"Roadside Marker System",desc:"Roadside marker system with evidence capture, review and disposition records.",price:0,priceLabel:"Contact for details",key:null,pending:false,free:false,cta:"contact"},
+    sovereign:{name:"Sovereign Data Lock",desc:"Sovereign data lock with key custody, access review and retention controls.",price:0,priceLabel:"Contact for details",key:null,pending:false,free:false,cta:"contact"},
     rules:{name:"48 Rules for All AI Agents",desc:"The foundational governance framework — 48 standing rules.",price:5.99,priceLabel:"$5.99",key:"book_42-rules-all-ai-agents",pending:false,free:false},
     agents7:{name:"7 AI Agents Built a Government",desc:"How autonomous agents designed self-government.",price:7.99,priceLabel:"$7.99",key:"book_7-ai-agents-built-a-government",pending:false,free:false},
     collective:{name:"AI Collective That Governs Itself",desc:"Blueprint for autonomous AI collective governance.",price:7.99,priceLabel:"$7.99",key:"book_ai-collective-that-governs-itself",pending:false,free:false},
