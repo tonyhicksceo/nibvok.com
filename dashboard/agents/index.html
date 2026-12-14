@@ -57,6 +57,7 @@ h1{font-size:40px;letter-spacing:-.01em}
 .banner b{font-weight:700}
 
 .agents-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:20px;align-items:stretch}
+  .agent-card:nth-child(n+4){display:none}
 .agent-card{background:var(--card);border:1px solid var(--line);border-radius:3px;padding:18px;display:flex;flex-direction:column;gap:14px;min-width:0}
 .ac-top{display:flex;gap:12px;align-items:flex-start}
 .ac-emoji{width:44px;height:44px;border-radius:3px;background:var(--paper-2);display:grid;place-items:center;font-size:22px;flex:none;line-height:1;font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji","Noto Emoji",sans-serif}
@@ -232,6 +233,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
       <span class="sep"></span>
       <a href="../billing/index.html" class="keep-secondary">Billing</a>
       <a href="../../agents/index.html" class="keep-secondary">Connected Agents</a>
+      <a href="../plugins/index.html">Plugins</a>
       <span class="sep"></span>
       <a href="../signin/index.html" id="signout">Sign out</a>
     </nav>
