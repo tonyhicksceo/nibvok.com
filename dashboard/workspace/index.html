@@ -189,6 +189,18 @@
   .cal-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:8px;font-family:var(--mono);font-size:9px;color:var(--muted)}
   .cal-today{border:1px solid var(--line);background:var(--paper);border-radius:3px;padding:3px 7px;font-family:var(--mono);font-size:9px;color:var(--ink);cursor:pointer}
   .cal-today:hover{border-color:var(--accent);color:var(--accent-ink)}
+  .cal-legend{display:flex;gap:8px;align-items:center;justify-content:center;margin-top:6px;font-family:var(--mono);font-size:8.5px;color:var(--muted)}
+  .cal-legend span{display:inline-flex;align-items:center;gap:3px;white-space:nowrap}
+  .lg{width:7px;height:7px;border-radius:2px;display:inline-block;flex-shrink:0}
+  .lg-red{background:#E3B8AD;border:1px solid #D2A096}
+  .lg-yellow{background:#E6CE8C;border:1px solid #D2B86E}
+  .lg-purple{background:#C8B0DC;border:1px solid #B49ACB}
+  .cal-day.u-red{background:#F0D3CB;border-color:#DFB4AB;color:#7A2A20}
+  .cal-day.u-yellow{background:#F4E4B4;border-color:#DFC47C;color:#6B4A00}
+  .cal-day.u-purple{background:#E2D6EF;border-color:#C3A9DB;color:#4A2A6B}
+  .cal-day.u-red:hover,.cal-day.u-yellow:hover,.cal-day.u-purple:hover{filter:brightness(.975)}
+  .cal-day.u-red.selected,.cal-day.u-yellow.selected,.cal-day.u-purple.selected{box-shadow:inset 0 0 0 2px var(--ink)}
+
 
   .cal-modal{position:fixed;inset:0;z-index:200;display:grid;place-items:center;padding:18px}
   .cal-modal[hidden]{display:none}
@@ -332,6 +344,11 @@
           </div>
         </div>
         <div class="cal-grid" id="cal-grid" role="grid" aria-label="Calendar"></div>
+        <div class="cal-legend" aria-label="Urgency legend">
+          <span><i class="lg lg-red"></i>≤3d</span>
+          <span><i class="lg lg-yellow"></i>≤7d</span>
+          <span><i class="lg lg-purple"></i>≤14d</span>
+        </div>
         <div class="cal-foot">
           <span id="cal-hint">Click a day to open it</span>
           <button type="button" class="cal-today" id="cal-today">Today</button>
@@ -355,6 +372,11 @@
           <div class="cal-modal-body">
             <div class="cal-modal-cal">
               <div class="cal-grid" id="cal-modal-grid" role="grid" aria-label="Calendar days"></div>
+        <div class="cal-legend" aria-label="Urgency legend">
+          <span><i class="lg lg-red"></i>≤3d</span>
+          <span><i class="lg lg-yellow"></i>≤7d</span>
+          <span><i class="lg lg-purple"></i>≤14d</span>
+        </div>
             </div>
             <div class="cal-day-panel">
               <div class="cal-day-top">
@@ -656,8 +678,17 @@
     for(var i=0;i<42;i++){
       var inMonth=d.getMonth()===view.getMonth();
       var ds=iso(d);
+      var items=listFor(ds).some(function(x){return x.type==="item";});
       var has=listFor(ds).length>0;
-      var cls="cal-day"+(inMonth?"":" out")+(ds===iso(selected)?" selected":"")+(ds===iso(today())?" today":"")+(has?" has":"");
+      var diff=0;
+      if(items){
+        var tt=today();
+        var a=new Date(d.getFullYear(),d.getMonth(),d.getDate());
+        var b=new Date(tt.getFullYear(),tt.getMonth(),tt.getDate());
+        diff=Math.round((a-b)/86400000);
+      }
+      var urgent=items?(diff<=3?" u-red":(diff<=7?" u-yellow":(diff<=14?" u-purple":""))):"";
+      var cls="cal-day"+(inMonth?"":" out")+(ds===iso(selected)?" selected":"")+(ds===iso(today())?" today":"")+(has&&!urgent?" has":"")+urgent;
       var label=d.toLocaleDateString(undefined,{weekday:"long",month:"long",day:"numeric",year:"numeric"});
       html+='<button type="button" class="'+cls+'" data-date="'+ds+'" aria-label="'+esc(label)+'">'+d.getDate()+'</button>';
       d=new Date(d.getFullYear(),d.getMonth(),d.getDate()+1);
