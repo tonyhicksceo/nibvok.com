@@ -114,6 +114,40 @@ table.catalog td.r,table.catalog th.r{text-align:right}
  table.catalog{font-size:12.5px}
  table.catalog th:nth-child(2),table.catalog td:nth-child(2){display:none}
 }
+
+  /* ---------- Redesigned plugin catalog ---------- */
+  .stats{margin-top:18px}
+  .search-hero{margin-top:18px;padding:18px 20px 16px}
+  .search-row{display:flex;align-items:center;gap:10px;border:1px solid var(--line-2);border-radius:6px;background:#fff;padding:10px 14px;transition:border-color .15s,box-shadow .15s}
+  .search-row:focus-within{border-color:var(--accent);box-shadow:0 0 0 3px rgba(31,73,214,.12)}
+  .search-icon{font-size:18px;color:var(--muted);flex:none}
+  #search{flex:1;min-width:0;border:0;outline:0;background:transparent;font-size:18px;font-family:var(--sans);color:var(--ink);padding:7px 0}
+  #search::placeholder{color:#8A8272}
+  #search::-webkit-search-cancel-button{cursor:pointer}
+  .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+  .chip{border:1px solid var(--line-2);background:#fff;color:var(--muted);font-size:12px;font-weight:600;padding:6px 11px;border-radius:999px;cursor:pointer}
+  .chip:hover{border-color:var(--ink);color:var(--ink);text-decoration:none}
+  .chip[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
+  #results-note{margin-top:12px;font-size:13px;color:var(--muted)}
+  .sections{margin-top:16px;display:grid;gap:16px}
+  .cat-section{border:1px solid var(--line);border-radius:7px;background:var(--card);overflow:hidden}
+  .cat-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:12px 16px;background:var(--paper-2);border-bottom:1px solid var(--line)}
+  .cat-head h2{font-size:18px;margin:0}
+  .cat-head .count{font-size:11.5px;color:var(--muted);font-family:var(--mono)}
+  .plugin-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;padding:11px}
+  .plugin-card{border:1px solid var(--line);border-radius:5px;padding:9px 10px;background:#fffdfd;min-width:0;display:flex;flex-direction:column;gap:5px}
+  .plugin-card .pname{font-size:13.5px;font-weight:700;line-height:1.2;color:var(--ink)}
+  .plugin-card .pdesc{font-size:11px;line-height:1.4;color:var(--muted);margin:0;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .plugin-card .pmeta{display:flex;justify-content:space-between;align-items:center;gap:6px;margin-top:auto;padding-top:6px;border-top:1px solid var(--line)}
+  .plugin-card .status{font-size:10px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);white-space:nowrap}
+  .plugin-card .status.ok{color:#14512c}
+  .plugin-card .status.bad{color:#7c231b}
+  .plugin-card .connect{font-size:11.5px;padding:5px 9px;border-radius:3px}
+  .empty{border:1px dashed var(--line-2);border-radius:6px;padding:28px 20px;text-align:center;color:var(--muted);background:var(--card)}
+  .empty h3{font-size:19px;margin:0 0 6px;color:var(--ink)}
+  @media(max-width:1100px){.plugin-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+  @media(max-width:800px){.plugin-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  @media(max-width:520px){.plugin-grid{grid-template-columns:1fr}.search-row{padding:9px 11px}#search{font-size:16px}}
 </style>
 </head>
 <body>
@@ -141,28 +175,20 @@ table.catalog td.r,table.catalog th.r{text-align:right}
   </div>
   <div id="banner-host"></div>
 
-  <section class="card">
-    <p class="sec-kick">Catalog</p>
-    <h2 class="sec-title">All plugins</h2>
-    <div class="sec-body" data-skel data-stats>
-      <div class="skel skel-row"></div><div class="skel skel-row"></div><div class="skel skel-row"></div>
+  <div class="stats" data-stats></div>
+
+  <section class="card search-hero">
+    <div class="search-row">
+      <span class="search-icon" aria-hidden="true">🔍</span>
+      <input type="search" id="search" placeholder="Search 98 plugins — name, category, or use case" aria-label="Search plugins">
+      <button type="button" class="btn-ghost btn-sm" id="clear">Clear</button>
     </div>
+    <div class="chips" id="chips"></div>
+    <div id="results-note"></div>
   </section>
 
-  <section class="card">
-    <p class="sec-kick">Browse</p>
-    <h2 class="sec-title">Find a plugin</h2>
-    <div class="sec-body">
-      <div class="toolbar">
-        <input type="search" id="search" placeholder="Search plugins, e.g. Stripe, Postgres, Slack" aria-label="Search plugins">
-        <button type="button" class="btn-ghost" id="clear">Clear</button>
-      </div>
-      <div class="chips" id="chips"></div>
-      <div id="results-note" style="margin-top:14px;font-size:13.5px;color:var(--muted)"></div>
-      <div style="margin-top:12px" id="catalog-host"></div>
-      <div id="empty-host"></div>
-    </div>
-  </section>
+  <div class="sections" id="sections-host"></div>
+  <div id="empty-host"></div>
 
   <section class="card">
     <p class="sec-kick">Scope</p>
@@ -370,34 +396,45 @@ table.catalog td.r,table.catalog th.r{text-align:right}
     });
   }
 
-  function renderCatalog(){
-    var host=$("#catalog-host");if(!host)return;
+  function pluginCard(p){
+    var st=statusOf(p);
+    var cls=st==="Connected"?"ok":(st==="Error"?"bad":"warn");
+    var label=(st==="Connected")?"Manage":"Connect";
+    return '<article class="plugin-card"><div class="pname">'+esc(p[0])+'</div><p class="pdesc">'+esc(p[2])+'</p><div class="pmeta"><span class="status '+cls+'">'+esc(st)+'</span><button type="button" class="btn-ghost btn-sm connect" data-connect="'+esc(p[0])+'">'+label+'</button></div></article>';
+  }
+
+  function renderSections(){
+    var host=$("#sections-host");if(!host)return;
     var list=visible();
-    $("#results-note").textContent=list.length+" plugin"+(list.length===1?"":"s")+(filter!=="All"?" in "+filter:"")+(query?" matching \u201c"+query+"\u201d":"")+".";
+    var q=query.trim();
+    var note=$("#results-note");
+    if(q || filter!=="All"){
+      note.textContent=list.length+" plugin"+(list.length===1?"":"s")+(filter!=="All"?" in "+filter:"")+(q?" matching \u201c"+q+"\u201d":"")+".";
+    } else {
+      note.textContent="";
+    }
     if(!list.length){
       host.innerHTML="";
       $("#empty-host").innerHTML='<div class="empty"><h3>No plugins match</h3><p>Try a different search or category.</p><button type="button" class="btn-ghost btn-sm" id="empty-clear">Clear filters</button></div>';
-      var c=$("#empty-clear");if(c)c.addEventListener("click",function(){query="";filter="All";$("#search").value="";renderChips();renderCatalog();});
+      var c=$("#empty-clear");if(c)c.addEventListener("click",function(){query="";filter="All";$("#search").value="";renderChips();renderSections();});
       return;
     }
     $("#empty-host").innerHTML="";
-    var rows=[];
-    list.forEach(function(p){
-      var st=statusOf(p);
-      var cls=st==="Connected"?"ok":(st==="Error"?"bad":"warn");
-      var label=(st==="Connected")?"Manage":"Connect";
-      var acts='<button type="button" class="btn-sm btn-ghost" data-connect="'+esc(p[0])+'">'+label+'</button> ';
-      acts+='<button type="button" class="btn-sm '+(st==="Connected"?"btn-danger":"btn-ghost")+'" data-toggle="'+esc(p[0])+'">'+(st==="Connected"?"Disconnect":"Connect")+'</button>';
-      rows.push("<tr><td><b>"+esc(p[0])+"</b><div class=\"desc\">"+esc(p[2])+"</div></td><td>"+esc(p[1])+"</td><td><span class=\"tag "+cls+"\">"+esc(st)+"</span></td><td class=\"r\">"+acts+"</td></tr>");
+    var order=categories().slice(1);
+    var html="";
+    order.forEach(function(cat){
+      var items=list.filter(function(p){return p[1]===cat;});
+      if(!items.length && (q || filter!=="All")) return;
+      html+='<section class="cat-section"><div class="cat-head"><h2>'+esc(cat)+'</h2><span class="count">'+items.length+' plugin'+(items.length===1?"":"s")+'</span></div><div class="plugin-grid">'+items.map(pluginCard).join("")+'</div></section>';
     });
-    host.innerHTML='<table class="catalog"><thead><tr><th>Plugin</th><th>Category</th><th>Status</th><th class="r">Actions</th></tr></thead><tbody>'+rows.join("")+"</tbody></table>";
+    host.innerHTML=html;
   }
 
   function render(){
     $("#status-pill").className="pill"+(state.demo?" demo":"");
     $("#status-pill").innerHTML='<span class="dot"></span>'+(state.demo?"DEMO DATA":"CATALOG");
     $("#status-note").textContent=CATALOG.length+" plugins · "+Object.keys({}).length;
-    renderStats();renderChips();renderCatalog();
+    renderStats();renderChips();renderSections();
   }
 
   function load(){
@@ -468,11 +505,11 @@ table.catalog td.r,table.catalog th.r{text-align:right}
     }
   });
 
-  $("#search").addEventListener("input",function(e){query=e.target.value;renderCatalog();});
-  $("#clear").addEventListener("click",function(){query="";filter="All";$("#search").value="";renderChips();renderCatalog();});
+  $("#search").addEventListener("input",function(e){query=e.target.value;renderSections();});
+  $("#clear").addEventListener("click",function(){query="";filter="All";$("#search").value="";renderChips();renderSections();});
   $("#chips").addEventListener("click",function(e){
     var c=e.target.closest("[data-cat]");if(!c)return;
-    filter=c.getAttribute("data-cat");renderChips();renderCatalog();
+    filter=c.getAttribute("data-cat");renderChips();renderSections();
   });
   $("#refresh").addEventListener("click",load);
   $("#connect-any").addEventListener("click",function(){openModal("Custom plugin");});
