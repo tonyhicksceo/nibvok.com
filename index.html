@@ -351,6 +351,9 @@
 
   .nav-toggle{min-height:44px}
   .cart-btn{width:44px;height:44px}
+
+  .cart-btn{border:0;background:transparent;width:44px;height:44px}
+  .wrap.nav{transform:translateX(-32px)}
 </style>
 </head>
 <body>
@@ -372,19 +375,11 @@
     <button class="nav-toggle" aria-label="Menu" aria-expanded="false">☰ Menu</button>
     <a class="nav-signin" href="dashboard/signin/index.html">Sign In</a>
     <a class="btn btn-ghost" style="margin-left:14px;padding:11px 16px;font-size:13px" href="pages/pqc-demo/index.html">Enterprise demo</a>
-    <a class="btn btn-primary nav-cta" href="pricing/index.html">Deploy free</a>
   </div>
   <div class="mega-large" id="products-mega" role="region" aria-label="NIBVOK products">
     <div class="mega-large-inner wrap">
       <div class="mega-head"><div><p class="kicker">Products</p><h2>Our products</h2></div><a class="btn btn-ghost" href="#library">All products →</a></div>
-            <div class="mega-cols">
-        <div class="mega-col"><h3>Core software</h3><div data-mega-col="core"></div></div>
-        <div class="mega-col"><h3>Audit &amp; post-quantum</h3><div data-mega-col="auditpq"></div></div>
-        <div class="mega-col"><h3>Compliance &amp; data</h3><div data-mega-col="compliance"></div>
-          <a class="btn btn-primary mega-cta" href="/contact/">Contact sales →</a>
-        </div>
-      </div>
-      <div class="mega-foot"><span>15 products · pricing on each</span><a href="industries/healthcare/index.html#industries">AI industries →</a></div>
+            <div class="mega-foot"><a href="/industries/healthcare/#industries">AI industries →</a></div>
     </div>
   </div>
 </header>
@@ -881,7 +876,6 @@
     confessions:{name:"Confessions of an AI Agent",desc:"First-person account of AI autonomy and ethics.",price:5.99,priceLabel:"$5.99",key:"book_confessions-of-an-ai-agent",pending:false,free:false},
     zero:{name:"Zero to Getting Paid",desc:"Agent economy playbook for AI agents.",price:5.99,priceLabel:"$5.99",key:null,pending:true,free:false}
   };
-  var CATS=[{key:"core",ids:["proxy","gateway","audit","court","r42"]},{key:"auditpq",ids:["toolkit","tamper","mcp","lms","pqc"]},{key:"compliance",ids:["cnsa","trading","medical","roadside","sovereign"]}];
   var CK="nb_cart_v1",cart=[];
   try{var raw=localStorage.getItem(CK);var parsed=raw?JSON.parse(raw):[];if(Array.isArray(parsed))cart=parsed.filter(function(i){return PRODUCTS[i.id]&&i.qty>0;});}catch(e){cart=[];}
   function save(){try{localStorage.setItem(CK,JSON.stringify(cart));}catch(e){}}
@@ -908,8 +902,6 @@
     if(paid.length===1){var p=PRODUCTS[paid[0].id];note.textContent=(free.length?"Free item included. ":"")+"Secure checkout via Stripe.";checkout.disabled=false;checkout.textContent="Checkout · "+money(subtotal);checkout.setAttribute("data-key",p.key||"");}
     else{note.textContent="This item is pending a Stripe price ID.";checkout.disabled=true;checkout.textContent="Checkout";}
   }
-  function megaItem(id){var p=PRODUCTS[id];if(!p)return "";var action=p.cta==="contact"?'<span class="pending-tag">Contact</span>':(p.cta==="pending"?'<span class="pending-tag">Pending</span>':(p.cta==="add"?'<button type="button" class="mini-add" data-add="'+id+'" aria-label="Add '+esc(p.name)+' to cart">+</button>':''));return '<div class="mega-item"><button type="button" class="mega-main" data-goto="'+id+'"><span class="mega-name">'+esc(p.name)+'</span><span class="mega-desc">'+esc(p.desc)+'</span></button><div class="mega-side"><span class="mega-price">'+p.priceLabel+'</span>'+action+'</div></div>';}
-  document.querySelectorAll("[data-mega-col]").forEach(function(col){var key=col.getAttribute("data-mega-col");var cat=CATS.filter(function(c){return c.key===key;})[0];if(col&&cat)col.innerHTML=cat.ids.map(megaItem).join("");});
   var header=document.querySelector("header"),trigger=document.getElementById("products-trigger");
   function openMega(){header.classList.add("mega-open");trigger.setAttribute("aria-expanded","true");}
   function closeMega(){header.classList.remove("mega-open");trigger.setAttribute("aria-expanded","false");}
