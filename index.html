@@ -923,7 +923,7 @@ var CK="nb_cart_v1",cart=[];
     var rem=e.target.closest("[data-remove]");
     if(rem){e.preventDefault();remove(rem.getAttribute("data-remove"));return;}
     var go=e.target.closest("[data-goto]");
-    if(go){e.preventDefault();var row=document.getElementById("row-"+go.getAttribute("data-goto"));if(row){row.scrollIntoView({behavior:"smooth",block:"center"});row.classList.add("flash");setTimeout(function(){row.classList.remove("flash");},1600);}closeMega();}
+    if(go){e.preventDefault();var id=go.getAttribute("data-goto");var pages={proxy:"/pages/ai-security-proxy/",gateway:"/pages/nibvok-gateway/",audit:"/pages/audit-trail/",court:"/pages/court-system/",r42:"/pages/r42-sentence-framework/",toolkit:"/pages/audit-toolkit/",tamper:"/pages/tamper-evident-audit-chain/",mcp:"/pages/mcp-security-extension/",lms:"/pages/crash-safe-lms-module/",pqc:"/pages/pqc-governance-stack/",cnsa:"/pages/cnsa-2-0-compliance-suite/",trading:"/pages/ai-trading-audit-trail/",medical:"/pages/medical-device-sdk/",roadside:"/pages/roadside-marker-system/",sovereign:"/pages/sovereign-data-lock/"};if(pages[id]){location.href=pages[id];}else{var row=document.getElementById("row-"+id);if(row){row.scrollIntoView({behavior:"smooth",block:"center"});row.classList.add("flash");setTimeout(function(){row.classList.remove("flash");},1600);}}closeMega();}
   });
   var drawer=document.getElementById("cart-drawer"),overlay=document.getElementById("cart-overlay"),openBtn=document.getElementById("cart-open"),closeBtn=document.getElementById("cart-close");
   function openCart(){render();drawer.classList.add("open");drawer.removeAttribute("aria-hidden");drawer.inert=false;overlay.classList.add("open");document.body.classList.add("cart-open");closeBtn.focus();}

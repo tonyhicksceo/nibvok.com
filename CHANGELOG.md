@@ -1,3 +1,8 @@
+## 2026-12-14 — 15 product landing pages
+- Added `/pages/<slug>/` for all 15 products, generated from the product brief.
+- Pages carry price, status, description, audience, features, tiers and CTA only; no comparative or competitive claims.
+- Products mega now routes to the 15 landing pages.
+
 ## 2026-12-12 — Console account/unlock flow
 
 - `/console/` now calls `GET /api/billing/subscription` on load (Bearer `nb_token` if present).
