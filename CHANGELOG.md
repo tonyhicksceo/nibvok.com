@@ -1,3 +1,13 @@
+## 2026-12-12 — Console account/unlock flow
+
+- `/console/` now calls `GET /api/billing/subscription` on load (Bearer `nb_token` if present).
+- 200 + `status:"active"` (demo or real) → dashboard mode: sidebar account card (plan, amount, status, Manage billing/Usage), welcome swapped to the active plan, sidebar tag `Dashboard · <plan> · active`.
+- 200 + inactive/no subscription → public shell: welcome stays, Go live CTA + sidebar card (`Go live — $299/mo`) calling `POST /api/create-checkout` with `price_key` then redirecting to Stripe.
+- 401/network → demo dashboard fallback with a visible "Demo data" banner (live endpoint currently returns 401 missing_credentials).
+- `?public=1` forces the public shell for QA.
+
+---
+
 # NIBVOK Redesign — Version Log
 
 ## 2026-12-12 — Billing page + 5-step Add Agent flow
