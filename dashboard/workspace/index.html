@@ -239,6 +239,19 @@
     .cal-modal-card{padding:14px}
   }
 
+
+  /* ===== Email in/out panel ===== */
+  .mail-panel{display:flex;flex-direction:column;gap:12px}
+  .mail-col{border:1px solid var(--line);border-radius:4px;background:var(--card);overflow:hidden}
+  .mail-col-head{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 10px;background:var(--paper-2);border-bottom:1px solid var(--line);font-family:var(--mono);font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+  .mail-col-head b{color:var(--ink);font-size:10px}
+  .mail-list{display:flex;flex-direction:column}
+  .mail-item{padding:8px 10px;border-bottom:1px solid var(--line);font-size:12px;line-height:1.35}
+  .mail-item:last-child{border-bottom:none}
+  .mail-item .mh{display:flex;justify-content:space-between;gap:8px;color:var(--muted);font-family:var(--mono);font-size:10px;margin-bottom:2px}
+  .mail-item .mh b{color:var(--ink);font-family:var(--serif);font-size:12.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .mail-item .mb{color:var(--muted);font-size:11.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .mail-empty{padding:10px;font-size:11.5px;color:var(--muted)}
 </style>
 </head>
 <body>
@@ -402,6 +415,28 @@
             </div>
           </div>
         </div>
+      </div>
+
+      <div class="card" style="padding:0;border:none;background:none;margin-top:16px">
+        <p class="kicker" style="margin-bottom:8px">Email</p>
+        <div class="mail-panel">
+          <div class="mail-col">
+            <div class="mail-col-head"><span>Email in</span><b>3</b></div>
+            <div class="mail-list">
+              <div class="mail-item"><div class="mh"><b>Acme Legal</b><span>2m</span></div><div class="mb">Close-the-month evidence request</div></div>
+              <div class="mail-item"><div class="mh"><b>Tally Books</b><span>1h</span></div><div class="mb">Invoice received — awaiting review</div></div>
+              <div class="mail-item"><div class="mh"><b>Finance</b><span>3h</span></div><div class="mb">SOX packet for Thursday</div></div>
+            </div>
+          </div>
+          <div class="mail-col">
+            <div class="mail-col-head"><span>Emails out</span><b>2</b></div>
+            <div class="mail-list">
+              <div class="mail-item"><div class="mh"><b>You → Acme Legal</b><span>12m</span></div><div class="mb">Re: Close-the-month evidence request</div></div>
+              <div class="mail-item"><div class="mh"><b>You → Finance</b><span>1d</span></div><div class="mb">SOX packet sent</div></div>
+            </div>
+          </div>
+        </div>
+        <p class="note" style="font-size:10.5px;margin:8px 0 0">Demo emails — connect a mailbox for live in/out.</p>
       </div>
 
       <p class="kicker" style="color:var(--line-2)">Pro Dashboard</p>
