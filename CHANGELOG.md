@@ -1,3 +1,6 @@
+## 2026-12-16 — Hero spacing tightened
+- Larger positioning lines kept; top padding/thesis/action margins reduced so the CTAs stay in the fold.
+
 ## 2026-12-16 — Slightly larger hero positioning lines
 - Brain and trust-vendor lines increased one step; kept the hero compact.
 
