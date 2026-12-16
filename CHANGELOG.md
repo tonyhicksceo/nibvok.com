@@ -1,3 +1,6 @@
+## 2026-12-16 — Brain lines at headline size, blue VOK
+- Both brain rows now match the H1 scale; VOK in the second row is blue.
+
 ## 2026-12-16 — Brain row full width
 - Brain line moved above the hero columns so each sentence sits on its own full-width row at 42px.
 
