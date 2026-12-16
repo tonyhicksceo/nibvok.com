@@ -1,3 +1,6 @@
+## 2026-12-16 — Hero diagram moved under headline
+- Moved the crash-window/reserve-sign-commit visual to full width directly under the H1, above the copy and quote form.
+
 ## 2026-12-16 — Hero blue particles removed; quote CTA
 - Removed the hero particle field entirely; the hero returns to the paper background.
 - Hero now has one blue CTA, “Request a quote,” linking to the inline quote form.
