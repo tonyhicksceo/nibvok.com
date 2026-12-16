@@ -1,3 +1,6 @@
+## 2026-12-16 — Unified body paragraphs
+- Trust line, opening paragraph and moat thesis now share one 22px / normal-weight style.
+
 ## 2026-12-16 — Brain lines at headline size, blue VOK
 - Both brain rows now match the H1 scale; VOK in the second row is blue.
 
