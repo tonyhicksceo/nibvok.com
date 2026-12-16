@@ -1,3 +1,10 @@
+## 2026-12-16 — Remove Governance nav link sitewide
+- Removed “Governance” from the nav bars on homepage, quote, security, governance, security-governance and OEM pages; content and footer links unchanged.
+
+## 2026-12-16 — Quote page + Get a quote CTA
+- Hero blue CTA is now “Get a quote” → `/pages/quote/`; the inline quote form was removed.
+- New `/pages/quote/` page collects email/company/contact/device/platform/volume/signing/deployment/timeline/details and posts to `/api/public/quote-request`.
+
 ## 2026-12-16 — Homepage restored to reference layout
 - Hero returns to the two-column composition: copy left, crash-window diagram right; blue star field restored; two CTAs retained.
 
