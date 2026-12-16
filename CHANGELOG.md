@@ -1,3 +1,6 @@
+## 2026-12-16 — Whitepaper email gate
+- Homepage “See the governance layer” now goes to /whitepaper-gate/; email unlocks a whitepaper-only PDF viewer.
+
 ## 2026-12-16 — Unified body paragraphs
 - Trust line, opening paragraph and moat thesis now share one 22px / normal-weight style.
 
