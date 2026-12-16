@@ -277,19 +277,19 @@
   .oem-link-row{margin-top:20px}
   .oem-link{font-family:var(--sans);font-size:14px;font-weight:600;color:var(--accent-ink);text-decoration:none;border-bottom:1px solid rgba(31,73,214,.35);padding-bottom:2px}
   .oem-link:hover{border-bottom-color:var(--accent-ink)}
-  /* Hero star field — beige only */
+  /* Hero star field — faded blue */
   .hero{position:relative;overflow:hidden}
   .hero-stars{position:absolute;inset:0;z-index:0;overflow:hidden;pointer-events:none}
-  .hero-stars i{position:absolute;border-radius:50%;opacity:.65;box-shadow:0 0 6px rgba(80,115,220,.35);animation-name:star-drift;animation-timing-function:linear;animation-iteration-count:infinite;will-change:transform,opacity}
+  .hero-stars i{position:absolute;border-radius:50%;opacity:.8;box-shadow:0 0 8px rgba(70,110,220,.55);animation-name:star-drift;animation-timing-function:linear;animation-iteration-count:infinite;will-change:transform,opacity}
   .hero-stars i.spark{clip-path:polygon(50% 0,60% 40%,100% 50%,60% 60%,50% 100%,40% 60%,0 50%,40% 40%);border-radius:0}
   .hero-top,.hero-grid{position:relative;z-index:1}
   @keyframes star-drift{
-    0%{transform:translate3d(0,0,0);opacity:.22}
-    35%{opacity:.9}
-    100%{transform:translate3d(var(--dx,0),var(--dy,0),0);opacity:.22}
+    0%{transform:translate3d(0,0,0);opacity:.35}
+    35%{opacity:1}
+    100%{transform:translate3d(var(--dx,0),var(--dy,0),0);opacity:.35}
   }
   @media (prefers-reduced-motion: reduce){
-    .hero-stars i{animation:none;opacity:.4}
+    .hero-stars i{animation:none;opacity:.55}
   }
   /* Cart */
   .cart-btn{position:relative;width:40px;height:40px;border:1px solid var(--line-2);background:var(--card);color:var(--ink);border-radius:3px;display:grid;place-items:center;cursor:pointer;padding:0}
@@ -392,7 +392,7 @@
       </div>
       <div class="hero-grid">
         <div class="hero-copy">
-          <p class="opening">What happens when power is lost between reserve and commit.</p>
+          <p class="opening">What happens when power is lost between reserve and commit?</p>
         <div class="thesis">
           <p>Crash-safe signing (patent-pending technology) is the moat. Governance is the revenue today and the evidence layer tomorrow.</p>
         </div>
@@ -654,12 +654,12 @@
 (function(){
   var stage=document.querySelector(".hero-stars");
   if(!stage)return;
-  var colors=["#B9C8E8","#A9BCEA","#93ABDF","#C6D2EF"];
-  var count=window.innerWidth<700?38:65;
+  var colors=["#7E9BE8","#6E8ED9","#8FA8E8","#5B78C9"];
+  var count=window.innerWidth<700?45:90;
   for(var i=0;i<count;i++){
     var s=document.createElement("i");
     var spark=Math.random()<0.12;
-    var size=spark?6+Math.random()*4:1.2+Math.random()*2.2;
+    var size=spark?8+Math.random()*5:1.8+Math.random()*2.8;
     s.className=spark?"spark":"";
     s.style.left=(Math.random()*100).toFixed(3)+"%";
     s.style.top=(Math.random()*100).toFixed(3)+"%";
