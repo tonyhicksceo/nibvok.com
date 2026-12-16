@@ -1,3 +1,6 @@
+## 2026-12-16 — Trust-vendor line + compact hero
+- Added “A governance layer that asks a client to trust the vendor is not a governance layer.”; shrank the brain/trust lines and opening so the CTAs stay in the hero fold.
+
 ## 2026-12-16 — Brain positioning line
 - Hero adds “ChatGPT and its buddies sell you the brain. NIBVOK governs what the brain is allowed to do.”; audit updated.
 
