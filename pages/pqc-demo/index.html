@@ -148,14 +148,14 @@
     <div style="font-size:26px;font-weight:700;color:var(--ink);letter-spacing:.1em;margin-bottom:26px">NIB<span style="color:var(--accent)">VOK</span></div>
     <div class="card" style="text-align:left;padding:28px 30px">
       <h2 style="font-size:15px;text-transform:none;letter-spacing:0;color:var(--ink);margin-bottom:10px">NIBVOK PQC Governance Demo</h2>
-      <p class="note" style="margin-bottom:18px;font-size:12.5px">A live demonstration of post-quantum signing for infrastructure sensor data. Enter your email — we send a 6-digit access code.</p>
+      <p class="note" style="margin-bottom:18px;font-size:12.5px">A live demonstration of post-quantum signing for infrastructure sensor data. Enter your email — we'll verify it with our gatekeeper. Your access code appears here after approval.</p>
       <div id="step1">
         <input id="demo-email" type="email" placeholder="you@company.com" style="width:100%;font-family:var(--sans);font-size:13px;padding:11px 12px;border:1px solid var(--line-2);border-radius:3px;background:var(--paper-2);color:var(--ink);margin-bottom:10px" required>
-        <button class="btn" id="send-code" style="width:100%">Send access code</button>
+        <button class="btn" id="send-code" style="width:100%">Request access</button>
       </div>
       <div id="step2" hidden>
         <p style="font-size:13px">Access requested for <b id="email-echo" style="color:var(--accent-ink)"></b>.</p>
-        <p class="note" style="font-size:12px;margin:8px 0 12px" id="pending-note">Your request is with us for approval — this page checks automatically and your code will appear here the moment it's approved.</p>
+        <p class="note" style="font-size:12px;margin:8px 0 12px" id="pending-note">Your request is with our gatekeeper for approval — this page checks automatically. No email is sent; your code will appear here once approved.</p>
         <p id="approved-note" style="display:none;font-size:13px;margin-bottom:10px">Approved. Your access code is: <b id="code-echo" style="color:var(--accent-ink);font-size:16px;letter-spacing:.15em"></b></p>
         <p id="fallback-note" style="display:none" class="note">Demo environment — approval channel not connected yet, so your code is shown here: <b id="fallback-code" style="color:var(--ink)"></b></p>
         <input id="demo-code" inputmode="numeric" maxlength="6" placeholder="6-digit code" style="width:100%;font-family:var(--sans);font-size:14px;letter-spacing:.3em;padding:11px 12px;border:1px solid var(--line-2);border-radius:3px;background:var(--paper-2);color:var(--ink);margin-bottom:10px;text-align:center" required>
