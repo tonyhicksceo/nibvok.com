@@ -1,3 +1,6 @@
+## 2026-12-16 — Standalone OEM page
+- Added `/pages/oem/` with the full Advantage/Impact table and link from the homepage OEM section.
+
 ## 2026-12-16 — OEM value line and section
 - Homepage hero now carries a one-line OEM audience note.
 - Added a three-card OEM section below the hero: leaf reuse, PQC firmware timing, per-device licensing. Full table stays out of the hero.
