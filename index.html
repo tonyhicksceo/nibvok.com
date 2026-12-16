@@ -270,13 +270,13 @@
   /* Hero star field — beige only */
   .hero{position:relative;overflow:hidden}
   .hero-stars{position:absolute;inset:0;z-index:0;overflow:hidden;pointer-events:none}
-  .hero-stars i{position:absolute;border-radius:50%;opacity:.45;animation-name:star-drift;animation-timing-function:linear;animation-iteration-count:infinite;will-change:transform,opacity}
+  .hero-stars i{position:absolute;border-radius:50%;opacity:.65;box-shadow:0 0 6px rgba(200,180,150,.28);animation-name:star-drift;animation-timing-function:linear;animation-iteration-count:infinite;will-change:transform,opacity}
   .hero-stars i.spark{clip-path:polygon(50% 0,60% 40%,100% 50%,60% 60%,50% 100%,40% 60%,0 50%,40% 40%);border-radius:0}
   .hero-top,.hero-grid{position:relative;z-index:1}
   @keyframes star-drift{
-    0%{transform:translate3d(0,0,0);opacity:.12}
-    35%{opacity:.65}
-    100%{transform:translate3d(var(--dx,0),var(--dy,0),0);opacity:.12}
+    0%{transform:translate3d(0,0,0);opacity:.22}
+    35%{opacity:.9}
+    100%{transform:translate3d(var(--dx,0),var(--dy,0),0);opacity:.22}
   }
   @media (prefers-reduced-motion: reduce){
     .hero-stars i{animation:none;opacity:.4}
@@ -590,12 +590,12 @@
 (function(){
   var stage=document.querySelector(".hero-stars");
   if(!stage)return;
-  var colors=["#F2EEE4","#E9DFD0","#D8C7AE","#FBF8F2"];
+  var colors=["#E7DCC9","#D8C7AE","#C9B79C","#EFE6D8"];
   var count=window.innerWidth<700?38:65;
   for(var i=0;i<count;i++){
     var s=document.createElement("i");
     var spark=Math.random()<0.12;
-    var size=spark?4+Math.random()*3:0.8+Math.random()*1.8;
+    var size=spark?6+Math.random()*4:1.2+Math.random()*2.2;
     s.className=spark?"spark":"";
     s.style.left=(Math.random()*100).toFixed(3)+"%";
     s.style.top=(Math.random()*100).toFixed(3)+"%";
