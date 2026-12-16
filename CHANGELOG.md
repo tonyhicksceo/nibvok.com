@@ -1,3 +1,6 @@
+## 2026-12-16 — Brain line at headline size
+- Brain positioning line increased to a 30–42px headline scale; trust line and hero spacing retained.
+
 ## 2026-12-16 — Hero CTA edge
 - Reduced hero top padding/action margin slightly so both buttons sit inside the fold.
 
