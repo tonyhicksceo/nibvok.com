@@ -212,7 +212,7 @@
     fetch("/api/demo/request",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({email:em})})
       .then(function(r){if(!r.ok)throw new Error("http "+r.status);return r.json();})
       .then(function(j){
-        document.getElementById("pending-note").textContent="James — our gatekeeper agent — is verifying your request. Your code appears here the moment he approves it. This page checks automatically.";
+        document.getElementById("pending-note").textContent="James — our gatekeeper agent — is verifying your request. No email is sent; your code appears here once he approves. This page checks automatically.";
         pollTimer=setInterval(checkStatus,5000);
       })
       .catch(function(){fallbackCode();});
