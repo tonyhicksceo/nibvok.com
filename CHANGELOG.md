@@ -1,3 +1,8 @@
+## 2026-12-16 — Hero verbiage and blue particles
+- Homepage hero now leads with the LMS/XMSS power-loss failure and the NIBVOK leaf-retirement mechanism, with the proposed crash-safe copy.
+- Hero particles are 120 desktop / 60 mobile, larger, higher-opacity faded blue; moat line keeps the patent-pending parenthetical.
+- Status line adds the 872-test crash-injection harness and deployment-in-progress wording.
+
 ## 2026-12-16 — Moat line wording
 - Hero moat line now reads: “Crash-safe signing (patent-pending technology) is the moat…”
 
