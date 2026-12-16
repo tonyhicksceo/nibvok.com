@@ -1,3 +1,6 @@
+## 2026-12-16 — Slightly larger hero positioning lines
+- Brain and trust-vendor lines increased one step; kept the hero compact.
+
 ## 2026-12-16 — Sitewide header normalization
 - Build normalizes every public header to the NIB/VOK mark, the five-item nav, “Sign In →” and a text-only “Enterprise demo”; cart/mega stay where pages have them.
 
