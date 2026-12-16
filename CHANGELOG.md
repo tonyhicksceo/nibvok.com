@@ -1,3 +1,6 @@
+## 2026-12-16 — Trust line removed from hero
+- Removed the vendor-trust sentence from the hero; opening and moat thesis remain.
+
 ## 2026-12-16 — Brain lines removed
 - Removed the two brain positioning lines from the homepage; hero returns to H1 + trust line.
 
