@@ -1,3 +1,8 @@
+## 2026-12-16 — Crash-safe homepage
+- `/` is the crash-safe homepage; `/pages/security-governance/` is the security-governance landing page; `/pages/security/` remains the separate AI Security page.
+- Homepage nav keeps old links, Security Governance → `/pages/security-governance/`, Governance → `/pages/governance/`, and Enterprise demo → `/pages/pqc-demo/`.
+- Audit updated for the crash-safe homepage.
+
 ## 2026-12-16 — Security governance homepage restored
 - `/` restored to the governance homepage (hero, Trust Gap, proof/catalog). `/pages/security/` remains the separate AI Security landing page.
 - Homepage nav keeps old links, adds Governance → `/pages/governance/`, and points Enterprise demo at the email gate `/pages/pqc-demo/`.

@@ -227,6 +227,28 @@
     .governance h2{font-size:clamp(30px,8vw,44px)}
     .market-card{padding:22px 20px}
   }
+  /* Products mega menu */
+  .nav-trigger{background:none;border:0;padding:0;font-family:var(--sans);font-size:14px;color:#575146;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+  .nav-trigger:hover{color:var(--ink)}
+  .nav-trigger .chev{font-size:9px;line-height:1;transition:transform .15s ease}
+  header.mega-open .nav-trigger .chev{transform:rotate(180deg)}
+  .mega-large{display:none;position:absolute;left:0;right:0;top:100%;background:#FAF8F2;border-top:1px solid var(--line);box-shadow:0 24px 60px rgba(25,22,17,.16);z-index:60}
+  header.mega-open .mega-large{display:block}
+  .mega-large-inner{padding:26px 0 30px}
+  .mega-head{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;margin-bottom:20px}
+  .mega-head h2{font-size:30px;line-height:1.1;margin:4px 0 0}
+  .mega-cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:42px}
+  .mega-col h3{font-family:var(--sans);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin:0 0 10px}
+  .mega-item{display:block;padding:10px 0;border-top:1px solid var(--line);text-decoration:none;color:var(--ink)}
+  .mega-item:first-of-type{border-top:0}
+  .mega-item b{display:block;font-size:15px;line-height:1.25}
+  .mega-item span{display:block;font-size:12.5px;line-height:1.35;color:var(--muted);margin-top:3px}
+  .mega-item:hover b{color:var(--accent-ink)}
+  @media (max-width:900px){
+    .mega-cols{grid-template-columns:1fr;gap:24px}
+    .mega-large-inner{max-height:70vh;overflow:auto;padding:20px 0 28px}
+    .mega-head h2{font-size:24px}
+  }
 </style>
 </head>
 <body>
@@ -234,7 +256,7 @@
   <div class="wrap nav">
     <a class="brand" href="#top">NIBVOK<span>®</span></a>
     <nav class="nav-links" aria-label="Main">
-      <a href="pages/certification/index.html">Products</a>
+      <button type="button" class="nav-trigger" id="products-trigger" aria-expanded="false" aria-controls="products-mega" aria-haspopup="true">Products <span class="chev" aria-hidden="true">▾</span></button>
       <a href="pages/security-governance/index.html">Security Governance</a>
       <a href="agents/index.html#roster">Trained AI Agents</a>
       <a href="faq/index.html">Resources</a>
@@ -247,6 +269,37 @@
     </div>
   </div>
 </header>
+
+<div class="mega-large" id="products-mega" role="region" aria-label="NIBVOK products">
+  <div class="mega-large-inner wrap">
+    <div class="mega-head"><div><p class="kicker">Products</p><h2>Our products</h2></div><a class="btn btn-ghost" href="pages/certification/index.html">All products →</a></div>
+    <div class="mega-cols">
+      <div class="mega-col">
+        <h3>Core software</h3>
+        <a class="mega-item" href="/pages/ai-security-proxy/"><b>AI Security Proxy</b><span>$29/mo · runtime gateway</span></a>
+        <a class="mega-item" href="/pages/nibvok-gateway/"><b>NIBVOK Gateway</b><span>Free (MIT-0) · open source</span></a>
+        <a class="mega-item" href="/pages/audit-trail/"><b>Audit Trail</b><span>$49 · immutable action logging</span></a>
+        <a class="mega-item" href="/pages/court-system/"><b>Court System</b><span>$49 · rule enforcement</span></a>
+        <a class="mega-item" href="/pages/r42-sentence-framework/"><b>R42 Sentence Framework</b><span>$29 · structured responses</span></a>
+      </div>
+      <div class="mega-col">
+        <h3>Audit &amp; post-quantum</h3>
+        <a class="mega-item" href="/pages/audit-toolkit/"><b>NIBVOK Audit Toolkit</b><span>$29 · single-file audit engine</span></a>
+        <a class="mega-item" href="/pages/tamper-evident-audit-chain/"><b>Tamper-Evident Audit Chain</b><span>$99 / $999/mo · ML-DSA-65</span></a>
+        <a class="mega-item" href="/pages/mcp-security-extension/"><b>MCP Security Extension</b><span>Free / $299/mo · MCP layer</span></a>
+        <a class="mega-item" href="/pages/pqc-governance-stack/"><b>PQC Governance Stack</b><span>$299–$999+ Enterprise · post-quantum</span></a>
+      </div>
+      <div class="mega-col">
+        <h3>Compliance &amp; data</h3>
+        <a class="mega-item" href="contact/index.html"><b>CNSA 2.0 Compliance Suite</b><span>Contact for details</span></a>
+        <a class="mega-item" href="contact/index.html"><b>AI Trading Audit Trail</b><span>Contact for details</span></a>
+        <a class="mega-item" href="contact/index.html"><b>Medical Device SDK</b><span>Contact for details</span></a>
+        <a class="mega-item" href="contact/index.html"><b>Roadside Marker System</b><span>Contact for details</span></a>
+        <a class="mega-item" href="contact/index.html"><b>Sovereign Data Lock</b><span>Contact for details</span></a>
+      </div>
+    </div>
+  </div>
+</div>
 
 <main id="top">
   <section class="hero">
@@ -459,5 +512,18 @@
   </div>
   <div class="wrap foot-fine">NIBVOK — crash-safe signing for the physical world.</div>
 </footer>
+<script>
+(function(){
+  var header=document.querySelector("header");
+  var trigger=document.getElementById("products-trigger");
+  var mega=document.getElementById("products-mega");
+  if(!header||!trigger||!mega)return;
+  function openMega(){header.classList.add("mega-open");trigger.setAttribute("aria-expanded","true");}
+  function closeMega(){header.classList.remove("mega-open");trigger.setAttribute("aria-expanded","false");}
+  trigger.addEventListener("click",function(e){e.stopPropagation();header.classList.contains("mega-open")?closeMega():openMega();});
+  document.addEventListener("click",function(e){if(!header.contains(e.target))closeMega();});
+  document.addEventListener("keydown",function(e){if(e.key==="Escape")closeMega();});
+})();
+</script>
 </body>
 </html>
