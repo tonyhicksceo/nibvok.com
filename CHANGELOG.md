@@ -1,3 +1,6 @@
+## 2026-12-16 — Security-governance brain headline reduced
+- H1 brain lines scaled from 44–82px to 32–56px.
+
 ## 2026-12-16 — Trust line removed from hero
 - Removed the vendor-trust sentence from the hero; opening and moat thesis remain.
 
