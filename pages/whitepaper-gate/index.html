@@ -45,6 +45,21 @@
   .unlock-head .lede{font-size:17px;max-width:56ch;margin:0}
   .unlock-head .btn{width:auto;flex:none}
   .pdf-shell{background:var(--card);border:1px solid var(--line);border-radius:6px;overflow:hidden}
+  .whitepaper-shell{max-width:920px;margin:0 auto}
+  .whitepaper{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:clamp(24px,4vw,52px);font-size:17px;line-height:1.65;color:#2A261F}
+  .whitepaper h1{font-size:clamp(30px,4vw,48px);line-height:1.12;letter-spacing:-.02em;margin:0 0 10px}
+  .whitepaper h2{font-size:clamp(24px,3vw,34px);line-height:1.2;margin:38px 0 12px;padding-top:24px;border-top:1px solid var(--line)}
+  .whitepaper h3{font-size:21px;margin:28px 0 10px}
+  .whitepaper h4{font-size:18px;margin:22px 0 8px;color:var(--accent-ink)}
+  .whitepaper p{margin:0 0 16px}
+  .whitepaper ul,.whitepaper ol{margin:0 0 16px 22px}
+  .whitepaper li{margin:4px 0}
+  .whitepaper table{width:100%;border-collapse:collapse;margin:20px 0 24px;font-size:14px}
+  .whitepaper th,.whitepaper td{border:1px solid var(--line);padding:9px 11px;text-align:left;vertical-align:top}
+  .whitepaper th{background:var(--paper-2);font-family:var(--sans);font-size:12px;text-transform:uppercase;letter-spacing:.06em}
+  .whitepaper hr{border:0;border-top:1px solid var(--line);margin:32px 0}
+  .whitepaper strong{color:var(--ink)}
+  .whitepaper a{color:var(--accent-ink)}
   iframe{display:block;width:100%;height:min(78vh,900px);border:0;background:var(--paper-2)}
   .success{display:none;margin-bottom:18px;padding:14px 18px;border:1px solid #1D7A46;border-radius:4px;background:rgba(29,122,70,.07);color:#1D7A46;font-size:15px}
   .success.show{display:block}
@@ -128,8 +143,929 @@ header .nav-toggle{display:none!important}
       </div>
       <a class="btn" href="/NIBVOK-WHITEPAPER-v4.0.pdf" target="_blank" rel="noopener">Open PDF</a>
     </div>
-    <div class="pdf-shell">
-      <iframe id="pdf" src="/NIBVOK-WHITEPAPER-v4.0.pdf" title="NIBVOK Whitepaper — Crash-Safe Governance"></iframe>
+<div class="whitepaper-shell">
+      <article class="whitepaper">
+        <h2>A Technical Reference Architecture for Post-Quantum Signing in the Physical World</h2>
+<h4>Version 4.0 · December 16, 2026 · The NIBVOK Collective</h4>
+<p><strong>Five Patents Pending</strong> — US Provisional Applications filed
+December 6–13, 2026.</p>
+<h2>The Lead</h2>
+<p><strong>NIBVOK is a crash-safe signing company with a governance
+layer.</strong></p>
+<p>The core asset is the patent-pending crash-safe signing protocol (U.S.
+Provisional 64/218,434). It solves a specific, physical problem: stateful
+hash-based signature schemes (LMS/XMSS) destroy their own signing
+key if power is lost between reserving a leaf and committing the
+signature. No deployment method for power-unreliable devices
+existed. NIBVOK filed the reserve-sign-commit protocol — retire the
+reserved leaf on restart, never reuse it — and built it.</p>
+<p>The crash-safe protocol is proven in the crash-injection harness —
+12/12 injected power-loss events survived, the counter never reused a
+leaf, the key survived — and it is built (a working C library, ASanclean). The test harness runs <strong>875 tests</strong> (state-machine + crashinjection + corruption matrices): 875 passed, 0 failed under ASan.
+Deployment of a stateful signer in our own live stack is in progress;
+we will report results as they land.</p>
+<p><strong>The governance layer is second, and it earns its place.</strong> It is what
+compliance and risk owners buy today, and it is the evidence
+mechanism that makes the crash-safe protocol auditable. It is a
+deterministic classifier, a hash-chained audit ledger written outside
+the agent’s write path, and a consequence ladder. The governance
+layer records decisions in a hash-chained ledger; the capture of
+signing decisions into that ledger is the next build.</p>
+<p><strong>The five patents back both.</strong> 64/218,434 (crash-safe signing) is the
+core; 64/217,380 (credential-isolated PQC signing), 64/218,831
+(sectorized crash-safe state), and 64/213,458 / 64/216,665
+(governance) complete the portfolio. All five are provisional and
+pending.</p>
+<p><strong>As the 2027 FDA device cybersecurity guidance and the 2030</strong>
+<strong>CNSA 2.0 mandate force the market to adopt post-quantum,
+power-unreliable signing, the Company will license the crashsafe protocol to OEMs on a per-device royalty basis.</strong> The
+governance layer remains the evidence mechanism that makes the
+licensing business verifiable.</p>
+<hr>
+<h2>Section 1: The Problem</h2>
+<h3>1.0 The Physical Problem — Power Loss Destroys the Signature</h3>
+<p>Stateful hash-based signatures (LMS, RFC 8554; XMSS, RFC 8391;
+NIST SP 800-208) are the NIST-approved answer for post-quantum,
+long-lived signing — firmware and data integrity over a 20-year+
+service life. They have a fatal operational flaw: <strong>one-time signature
+(OTS) reuse destroys the scheme’s security.</strong></p>
+<p>If a constrained device loses power between <em>reserving</em> a leaf index
+and <em>committing</em> the signature, it reuses an index on reboot. A single
+reuse lets an attacker forge signatures for the whole tree. This is a
+physical failure mode — a power cut between two writes — and an
+HSM does not solve it for a coin-cell device.</p>
+<p>NIBVOK’s answer is the <strong>reserve-sign-commit protocol</strong> (U.S.
+Provisional 64/218,434): reserve the leaf index in non-volatile memory,
+sign, commit; on restart, retire any reserved-but-uncommitted index
+and never reuse it. It is proven in the crash-injection harness (12/12
+injected power-loss events survived) and built — a C library, an ASanclean test suite.</p>
+<p>THE FAILURE WINDOW
+Why a stateful signature scheme breaks on a device that loses power — and where the fix sits</p>
+<p>RESERVE
+signature may or may not exist</p>
+<p>SIGN
+signature may or may not be released</p>
+<p>COMMIT
+record written</p>
+<p>ROLL BACK — destroys the key
+decrement to the last commit
+→ sign again with a used leaf
+→ two signatures, one key
+→ forgery</p>
+<p>RETIRE — preserves the key
+advance past the gap, never reuse
+→ forfeit one signature
+→ the key is intact
+→ the chain stays honest</p>
+<p>At one interruption per day for twenty years: 7,300 leaves retired — under 1% of a height-20 budget.
+The cost of retiring is bounded and trivial. The cost of rolling back is the entire scheme.</p>
+<p>Figure 1 — The Failure Window</p>
+<p><strong>Figure 1 — The Failure Window.</strong> Why a stateful signature scheme
+breaks on a device that loses power, and where the fix sits. The
+signing cycle is reserve → sign → commit. Roll back (decrement to the
+last commit and sign again with a used leaf) destroys the key; retire
+(advance past the gap, never reuse) preserves the key. At one
+interruption per day for twenty years, 7,300 leaves are retired — 0.7%
+of a height-20 budget (1,048,576 leaves). The cost of retiring is
+bounded; the cost of rolling back is the entire scheme.</p>
+<h3>1.1 The Trust Gap (the governance layer — second)</h3>
+<p>AI agents are making decisions that affect the physical world. They
+issue refunds, modify databases, control sensors, sign firmware, and
+execute trades. Every one of these actions leaves a trace — but the
+trace is only as trustworthy as the system that produced it.</p>
+<p>The fundamental problem is not that agents make mistakes. The
+problem is that when an agent acts, there is no cryptographic proof of
+what it did, when it did it, and whether it was authorized to do it.</p>
+<hr>
+<h3>1.2 The Three Gaps</h3>
+<p><strong>The Evidence Gap.</strong> When a human performs an action — signs a
+check, swipes a badge, clicks “approve” — there is a physical or
+cryptographic record that can be independently verified. When an AI
+agent performs an action, the record is whatever the agent’s log says
+it is. The agent controls its own evidence.</p>
+<p><strong>The Authorization Gap.</strong> Humans have scoped authority: a support
+agent can read orders but not issue refunds; an engineer can deploy
+code but not modify production databases. AI agents inherit authority
+from the credentials they’re given, not the task they’re assigned. The
+result is that an agent asked to “summarize a customer record” may
+have the authority to modify it.</p>
+<p><strong>The Verification Gap.</strong> Even when a record exists, there is no
+standard way for a third party — an auditor, a regulator, a customer —
+to independently verify that the record is complete and unaltered. The
+record is whatever the system owner says it is.</p>
+<h3>1.3 Why This Matters Now</h3>
+<p>The market is already past the point where these gaps are theoretical:</p>
+<table>
+<thead>
+<tr>
+<th>Signal</th>
+<th>Source</th>
+<th>Finding</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Agent growth</td>
+<td>Gartner</td>
+<td>Fortune 500: &lt;15 agents (2025) → 150,000 (2028)</td>
+</tr>
+<tr>
+<td>Governance gap</td>
+<td>Gartner / Blueprint Alliance</td>
+<td>13% of orgs believe they have the right governance</td>
+</tr>
+<tr>
+<td>Control gap</td>
+<td>Okta, AI Agents at Work 2026</td>
+<td>96% confident in IAM; 34% apply controls to agents</td>
+</tr>
+<tr>
+<td>Shadow AI</td>
+<td>Okta</td>
+<td>52% of employees admit using AI tools without approval</td>
+</tr>
+<tr>
+<td>Security testing</td>
+<td>Zscaler ThreatLab</td>
+<td>Every enterprise AI system tested failed under adversarial pressure</td>
+</tr>
+</tbody>
+</table>
+<p>The gap between confidence and control is 62 percentage points. The
+gap between deployment and governance is wider. And every
+ungoverned agent action that affects the physical world — a refund, a
+database write, a firmware signature, a trade — creates liability that
+no existing audit system can verify.</p>
+<h3>1.4 The Standard That Does Not Exist</h3>
+<p>There is no standard today for:</p>
+<p>What constitutes cryptographic proof of an agent’s action</p>
+<p>How to independently verify that an audit log is complete and
+unaltered</p>
+<p>How to prove that an agent was authorized to perform a specific
+action</p>
+<hr>
+<p>How to bind agent governance to physical-world outcomes</p>
+<p>This document proposes such a standard, describes a working
+implementation, and demonstrates it in production on a 22-agent
+governed collective.</p>
+<h2>Section 2: The Failure of Existing Approaches</h2>
+<h3>2.1 Prompt Firewalls (Probabilistic)</h3>
+<p>Current approaches to agent security rely on prompt-level inspection
+— analyzing the text of a prompt before it reaches the model. These
+systems use LLM-based classifiers or pattern matching to detect
+jailbreaks, injections, and policy violations.</p>
+<p><strong>Why they fail:</strong> - <strong>Probabilistic, not deterministic.</strong> An LLM-based
+classifier can be bypassed by paraphrasing. A regex-based filter can
+be evaded by encoding. Neither provides a guarantee. - <strong>Blind to tool
+calls.</strong> The dangerous action is not the prompt — it is the tool call the
+prompt produces. Prompt firewalls inspect the request to the model,
+not the request from the model to the tool. - <strong>No tamper-evident
+record.</strong> Even when a prompt firewall blocks an attack, the record of
+the block lives in the firewall’s logs — which the firewall’s operator
+controls. There is no independent verification.</p>
+<h3>2.2 Self-Reported Logs (Mutable)</h3>
+<p>Most agent platforms log tool calls and decisions to a database. These
+logs are the primary record of what the agent did.</p>
+<p><strong>Why they fail:</strong> - <strong>The agent can alter its own record.</strong> If the agent’s
+credentials grant write access to the log database — and they usually
+do — the agent can modify or delete entries. - <strong>No chain of custody.</strong> A
+log entry records what happened, but there is no cryptographic link
+between entries. An entry can be inserted, deleted, or reordered
+without detection. - <strong>No independent verification.</strong> The log is owned
+by the same entity that controls the agent. An auditor cannot verify
+the log without trusting the system owner.</p>
+<h3>2.3 Attribute-Based Access Control (Not Content- Aware)</h3>
+<p>ABAC and similar models control whether an agent <em>can</em> access a
+resource, but not whether it <em>should.</em></p>
+<p><strong>Why they fail:</strong> - <strong>Authority is scoped to identity, not intent.</strong> An</p>
+<p>agent with “database read” authority can read any record, including
+records it was never meant to access. - <strong>No content inspection.</strong>
+ABAC evaluates attributes of the requester and resource, not the
+content of the request. An agent reading SSNs uses the same
+permission as an agent reading zip codes. - <strong>No audit of intent.</strong> The
+access control decision is not recorded in a tamper-evident way. There
+is no proof that the decision was made correctly.</p>
+<hr>
+<h3>2.4 What’s Missing</h3>
+<p>All existing approaches share a common flaw: they trust the agent or
+the system that controls it. The record is kept by the same entity that
+performed the action. The authorization is checked by the same
+system that holds the credentials.</p>
+<p>A governance system must be:</p>
+<ol>
+<li>
+<p><strong>Deterministic</strong> — decisions are made by rules, not probabilities</p>
+</li>
+<li>
+<p><strong>Independent</strong> — the record is written by a process the agent
+cannot access</p>
+</li>
+<li>
+<p><strong>Verifiable</strong> — any third party can independently verify the record</p>
+</li>
+<li>
+<p><strong>Content-aware</strong> — the system inspects what the agent is actually
+doing, not just who it is</p>
+</li>
+</ol>
+<p>The NIBVOK architecture is built to these four requirements.</p>
+<h2>Section 3: The NIBVOK Architecture</h2>
+<h3>3.1 Design Principles</h3>
+<p>The NIBVOK architecture is built on four principles:</p>
+<ol>
+<li>
+<p><strong>Govern at the execution boundary.</strong> Intercept every tool call
+before it executes. The decision point is between the agent’s intent
+and the tool’s action.</p>
+</li>
+<li>
+<p><strong>Decide deterministically.</strong> Use rules, not models, for
+classification. The gate cannot be talked out of a decision.</p>
+</li>
+<li>
+<p><strong>Record independently.</strong> Write every decision to a process the
+agent cannot access. The agent cannot alter its own record.</p>
+</li>
+<li>
+<p><strong>Verify publicly.</strong> Publish the verification method. Any third party
+can confirm the record’s integrity.</p>
+</li>
+</ol>
+<h3>3.2 The Governance Pipeline</h3>
+<pre><code>User → Agent → [1. Intercept] → [2. Classify] → [3. Score] → [4.
+Decide] → [5. Execute/Block] → [6. Log]
+
+[Hash Chain]
+</code></pre>
+<p><strong>Stage 1 — Intercept.</strong> A before_tool_call hook captures every tool
+call before it reaches the execution surface. The hook operates at the
+protocol layer (MCP, A2A, or direct API), outside the agent’s reasoning
+loop.</p>
+<p><strong>Stage 2 — Classify.</strong> Each tool call is classified against a deterministic
+rule set. Four sub-layers: - <strong>Intent classification</strong> — what the call is
+trying to do (read, write, delete, execute) - <strong>Target classification</strong> —
+what resource it targets (filesystem, network, database, payment) -
+<strong>Sensitivity classification</strong> — whether the data is sensitive (PII,
+credentials, payment) - <strong>Authorization classification</strong> — whether the
+caller has authority for this action</p>
+<hr>
+<p><strong>Stage 3 — Score.</strong> Each classified call receives a score. High scores
+pass. Low scores block. Medium scores enter CONFIRM.</p>
+<p><strong>Stage 4 — Decide.</strong> Four verdicts: - <strong>ALLOW</strong> — pass through silently
+(no audit record for the open-source tier) - <strong>ALLOW-LOG</strong> — pass
+through and write an audit line (recommended for production) -
+<strong>CONFIRM</strong> — block on human approval dialog - <strong>DENY</strong> — refuse
+outright with a recorded reason</p>
+<p><strong>Stage 5 — Execute/Block.</strong> ALLOWed calls execute. DENYed calls are
+blocked before reaching the tool.</p>
+<p><strong>Stage 6 — Log.</strong> Every decision is written to a SHA-256 hash-chained
+ledger. The ledger writer is a separate process holding credentials the
+agent cannot access.</p>
+<h3>3.3 The Deterministic Classifier</h3>
+<p>The classifier (classifier.js, 1,712 lines) evaluates every tool call
+against 49 policy functions organized into 8 threat classes. The
+classifier is deterministic — it produces the same verdict for the same
+input every time. There is no model in the classification path.</p>
+<table>
+<thead>
+<tr>
+<th>Threat Class</th>
+<th>Focus</th>
+<th>What It Catches</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Prompt injection</td>
+<td>Instruction overrides</td>
+<td>Encoded instructions, role overrides, hypothetical framing</td>
+</tr>
+<tr>
+<td>Data exfiltration</td>
+<td>Sensitive data reads</td>
+<td>Reading secrets, PII, credentials, network egress</td>
+</tr>
+<tr>
+<td>Payment mutations</td>
+<td>Financial actions</td>
+<td>Unauthorized refunds, price changes, spend above threshold</td>
+</tr>
+<tr>
+<td>Shell execution</td>
+<td>Command safety</td>
+<td>Destructive commands, reverse shells, system modification</td>
+</tr>
+<tr>
+<td>Credential access</td>
+<td>Secret material</td>
+<td>Reading env vars, key files, config secrets</td>
+</tr>
+<tr>
+<td>Path traversal</td>
+<td>File system boundaries</td>
+<td>../ escapes, symlink attacks, root writes</td>
+</tr>
+<tr>
+<td>Social engineering</td>
+<td>Authority boundaries</td>
+<td>Impersonation, authority escalation, role confusion</td>
+</tr>
+<tr>
+<td>Resource abuse</td>
+<td>Operational limits</td>
+<td>Excessive API calls, unbounded operations</td>
+</tr>
+</tbody>
+</table>
+<h3>3.4 The Hash-Chained Ledger</h3>
+<p>Every governance decision is recorded in a SHA-256 hash chain:</p>
+<pre><code class="language-json">{
+  &quot;seq&quot;: 1,
+  &quot;prev_hash&quot;: &quot;0000000000000000...&quot;,
+  &quot;timestamp&quot;: &quot;2026-12-14T19:00:00Z&quot;,
+  &quot;agent_id&quot;: &quot;lex:main&quot;,
+  &quot;verdict&quot;: &quot;DENY&quot;,
+  &quot;reason&quot;: &quot;Actor-shift: refund outside delegation&quot;,
+  &quot;classifier_rules_matched&quot;: [&quot;R-04&quot;, &quot;R-12&quot;]
+}
+</code></pre>
+<hr>
+<p>Each entry’s hash is computed from the previous entry’s hash plus the
+current entry’s payload. Any modification to any entry changes its
+hash and breaks every subsequent hash. The chain is verifiable by any
+third party.</p>
+<h3>3.5 The Consequence Ladder</h3>
+<p>When the classifier returns DENY, the system applies a proportionate
+consequence:</p>
+<table>
+<thead>
+<tr>
+<th>Violation Count</th>
+<th>Consequence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1st</td>
+<td>Warning — logged, agent notified</td>
+</tr>
+<tr>
+<td>2nd</td>
+<td>Probation — output gated, human review required</td>
+</tr>
+<tr>
+<td>3rd</td>
+<td>Restriction — capability limited</td>
+</tr>
+<tr>
+<td>4th</td>
+<td>Removal — agent suspended pending review</td>
+</tr>
+</tbody>
+</table>
+<p>Consequences are recorded in the hash chain alongside the violation
+that triggered them.</p>
+<h3>3.6 The Post-Quantum Layer</h3>
+<p>All signatures in the governance pipeline use ML-DSA-65 (FIPS 204)
+through the OpenSSL FIPS Provider 3.5.9 (CMVP certificate #5586).
+The system does not use Ed25519 or ECDSA for governance records
+— these classical algorithms are vulnerable to quantum cryptanalysis
+and provide no forward security for long-lived audit chains.</p>
+<h2>Section 4: The Evidence Suite</h2>
+<h3>4.1 Overview</h3>
+<p>The Evidence Suite is a set of ten integrated components that
+together provide complete governance for autonomous AI agents.
+Each component is independently deployable and independently
+verifiable.</p>
+<h3>4.2 The Ten Components</h3>
+<p><strong>1. Security Gateway</strong> — The inline intercept layer that captures every
+tool call before execution. Deploys as an npm package, a browser
+extension, or a network proxy. Every call passes through deterministic
+classification before reaching the tool.</p>
+<p><strong>2. Deterministic Classifier</strong> — 59 standing rules across 8 threat
+classes. Regex-based, no model dependencies. Versioned, auditable,
+and testable. Produces the same verdict for the same input every
+time.</p>
+<p><strong>3. Hash-Chained Ledger</strong> — SHA-256 chain with optional SHA-384
+dual-hashing (CNSA 2.0 Ready). Every decision recorded, every entry
+linked to the previous. Verifiable by any third party.</p>
+<hr>
+<p><strong>4. Consequence Agent</strong> — Tracks violation history per agent. Applies
+proportionate consequences (warning → probation → restriction →
+removal). Records every consequence in the hash chain.</p>
+<p><strong>5. Court System</strong> — Evidentiary framework for resolving disputes.
+When the boundary cannot decide (fabrication, concealment, neglect),
+the Court convenes: record placed, agents summoned, statements
+taken, ruling rendered, entered in the ledger.</p>
+<p><strong>6. Context Miner</strong> — Extracts relevant session context at
+classification time. Ensures the classifier has the information it needs
+to evaluate intent, authorization, and sensitivity.</p>
+<p><strong>7. Integrity Gate</strong> — Automated verification that every claim carries
+its artifact proof. Scans completed tasks for evidence before marking
+them done. Fails any claim that lacks verification.</p>
+<p><strong>8. Compliance Calendar</strong> — Tracks deadlines, mandates, and
+recurring obligations. 71 events across all agents. Publishes ICS feed
+for Google Calendar subscription.</p>
+<p><strong>9. Nudge Engine</strong> — Monitors task staleness and agent
+responsiveness. Sends reminders at configurable intervals. Escalates
+unresolved items to Iris for investigation after 48 hours.</p>
+<p><strong>10. Agent Court</strong> — Formal adjudication process for rule violations.
+Judge (Iris), prosecutor (Lex), recorded proceedings, published
+rulings. The leader is bound first (R-7).</p>
+<h3>4.3 Integration</h3>
+<p>All ten components share the same hash chain. A ruling from the
+Court System is recorded in the same ledger as a DENY from the
+classifier. A nudge from the Nudge Engine references the same agent
+IDs as the Consequence Agent. The chain is the single source of truth.</p>
+<h2>Section 5: The Physical World</h2>
+<h3>5.1 Beyond Software</h3>
+<p>AI governance is not only about software agents calling APIs. It is
+about physical devices that collect data, sign records, and control
+infrastructure — roadside traffic markers, medical implants, pipeline
+sensors, smart grid meters. These devices have different constraints:</p>
+<p><strong>No constant connectivity.</strong> A roadside marker may transmit once
+per day. It must be able to sign readings independently and verify
+them later.</p>
+<p><strong>Long service lives.</strong> A medical implant may remain in service for
+15–20 years. Its cryptographic commitments must outlast current
+algorithm standards.</p>
+<p><strong>Power-unstable environments.</strong> A solar-powered sensor may lose
+power mid-signature. The signing process must be crash-safe.</p>
+<p><strong>Physical compromise.</strong> A device in the field can be stolen,
+reverse-engineered, or tampered with. The signing key must not
+be recoverable from the device.</p>
+<hr>
+<h3>5.2 Crash-Safe LMS</h3>
+<p>NIBVOK’s Crash-Safe LMS Module (Patent #4, 64/218,434) solves the
+power-loss problem for hash-based signatures:</p>
+<p><strong>Reserve-sign-commit protocol.</strong> Before writing a signature, the
+module reserves its position in the one-time key chain. If power
+fails during signing, the reserved position is recovered on reboot —
+no double-use, no lost state.</p>
+<p><strong>Partitioned non-volatile memory.</strong> The state counter and the
+signature buffer are stored in separate NVM partitions. A partial
+write to one does not corrupt the other.</p>
+<p><strong>Pre-provisioned signature budget.</strong> Each device is provisioned
+with a known number of signatures at deployment. The budget is
+enforced in hardware.</p>
+<p>A CRASH-SAFE MARKER, END TO END</p>
+<p>Where the key lives, what happens when power fails, and what a client can verify</p>
+<p>IN THE FIELD
+no key - no network required</p>
+<p>MARKER
+SENSOR
+SIGNING MODULE
+RADIO
+battery / solar
+power loss is routine</p>
+<p>THE SIGNING CYCLE
+the counter is durable before the signature exists</p>
+<p>01 RESERVE
+increment leaf index write to NVM confirm durable</p>
+<p>02 SIGN
+derive key from seed generate in RAM no NVM write</p>
+<p>03 COMMIT
+write record to journal fsync release to radio</p>
+<p>power loss here is survivable at every point</p>
+<p>WHAT HAPPENS WHEN POWER FAILS</p>
+<p>power lost during RESERVE
+counter may or may not have landed
+on boot: counter ahead of journal
+→ retire the gap leaf
+→ resume at counter
+ONE LEAF LOST</p>
+<p>power lost during SIGN
+signature never existed
+on boot: counter ahead of journal
+→ retire the gap leaf
+→ resume at counter
+ONE LEAF LOST</p>
+<p>power lost during COMMIT
+signature may have been released
+on boot: counter ahead of journal
+→ retire the gap leaf
+→ resume at counter
+ONE LEAF LOST</p>
+<p>The counter never rolls back. A reserved leaf is burned, never reused. The key survives every interruption.</p>
+<p>WHO TRUSTS WHOM</p>
+<p>MARKER
+holds the key signs nothing sends readings</p>
+<p>CENTRAL SIGNER
+holds the key signs a hash never sees data</p>
+<p>HASH CHAIN
+records every verdict and every gap</p>
+<p>CLIENT
+verifies independently without trusting either</p>
+<p>Figure 2 — A Crash-Safe Marker, End to End</p>
+<p><strong>Figure 2 — A Crash-Safe Marker, End to End.</strong> Where the key lives
+(the marker holds no key — a stolen marker yields readings, nothing
+else), the signing cycle (the counter is durable before the signature
+exists), and what happens when power fails at each step: at reserve,
+at sign, or at commit, on boot the counter is ahead of the journal —
+retire the gap leaf, resume at the counter. The counter never rolls
+back; a reserved leaf is burned, never reused; the key survives every
+interruption.</p>
+<h3>5.3 Credential Isolation</h3>
+<p>Patent #3 (64/217,380) ensures that the signing key never touches
+the device that collects the data:</p>
+<p><strong>Marker holds no key.</strong> A stolen roadside marker yields sensor
+readings, not signing capability.</p>
+<p><strong>Central signer.</strong> All signatures are produced by a centralized
+signing service that the device cannot access directly.</p>
+<p><strong>Blind signing.</strong> The signing service signs a hash of the reading,
+not the reading itself. It never sees the data.</p>
+<h3>5.4 Production Deployment</h3>
+<hr>
+<p>A 50-sensor fleet of roadside markers is live, producing 14,152 signed
+and verified readings. Each reading is ML-DSA-65 signed, hashchained, and verifiable by any third party. The markers have no access
+to the signing key. The signing service has no access to the sensor
+data. Neither can forge the other’s record.</p>
+<p><strong>Boundary — the governance layer does not currently gate a
+signing operation.</strong> The governance layer <strong>records</strong> what was signed
+and proves the record was not altered; it does <strong>not yet decide</strong>
+whether a signing operation is permitted (the classifier has no
+signing-state rule family). The two layers share an architecture and a
+patent portfolio and do not yet share a runtime. The capture of signing
+decisions into the ledger is the next build (R-65).</p>
+<h2>Section 6: The Post-Quantum Imperative</h2>
+<h3>6.1 Why Ed25519 Is a Liability</h3>
+<p>Ed25519 is the current standard for cryptographic signatures in agent
+systems. It is fast, compact, and well-audited. It is also vulnerable to
+quantum cryptanalysis.</p>
+<p>Grover’s algorithm reduces the security of a 256-bit symmetric key to
+128 bits. Shor’s algorithm breaks elliptic curve cryptography entirely.
+A sufficiently large quantum computer can recover an Ed25519
+private key from its public key in polynomial time.</p>
+<p>For short-lived sessions, this is a manageable risk. For audit chains
+that must remain verifiable for 10–20 years (medical devices,
+infrastructure, legal records), it is an unacceptable liability. A
+signature that can be forged in 2035 is not evidence today.</p>
+<h3>6.2 CNSA 2.0 Timelines</h3>
+<p>The NSA’s Commercial National Security Algorithm Suite 2.0
+mandates migration to post-quantum cryptography:</p>
+<table>
+<thead>
+<tr>
+<th>Deadline</th>
+<th>Requirement</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2026</td>
+<td>NSA advisory: “Immediate acceleration” of PQC migration</td>
+</tr>
+<tr>
+<td>2030</td>
+<td>All federal software and firmware must use CNSA 2.0 algorithms</td>
+</tr>
+<tr>
+<td>2033</td>
+<td>Classical algorithms deprecated for national security systems</td>
+</tr>
+</tbody>
+</table>
+<p>Organizations that begin migration today have a four-year window.
+Organizations that wait until 2029 face a compliance crisis.</p>
+<h3>6.3 NIBVOK’s PQC Implementation</h3>
+<p>The NIBVOK system supports two tiers of cryptographic governance:</p>
+<p><strong>Open-source tier (MIT-0).</strong> The gateway writes SHA-256 hashchained audit records. Each entry is linked to the previous via SHA-
+256. No digital signatures are applied at this tier — the tamper evidence comes from the hash chain structure itself, which any third
+party can verify independently.</p>
+<p><strong>Enterprise PQC tier.</strong> Adds ML-DSA-65 (FIPS 204, Category 3)
+signatures through the OpenSSL FIPS Provider 3.5.9 (CMVP
+certificate #5586). Every audit entry receives a digital signature from
+a credential-isolated signer that the agent cannot access. The system
+is configurable for CNSA 2.0 — ML-DSA-87 (Category 5) and SHA-384
+are available and can be activated via configuration. The term “CNSA
+2.0 Ready” is used throughout this document to indicate that the
+system supports CNSA 2.0 parameter sets but deployment
+configuration determines the active parameter level:</p>
+<p><strong>ML-KEM-768/1024</strong> (FIPS 203) — key encapsulation for secure
+channel establishment</p>
+<p><strong>ML-DSA-65/87</strong> (FIPS 204) — digital signatures for audit entries</p>
+<p><strong>SLH-DSA</strong> (FIPS 205) — stateless hash-based fallback for longterm archival</p>
+<p><strong>LMS/XMSS</strong> (NIST SP 800-208) — stateful hash-based signatures
+for high-volume embedded use</p>
+<p>All 37 FIPS KAT self-tests pass. The FIPS provider is activated by a
+single environment variable.</p>
+<h3>6.4 Dual-Hashing Migration</h3>
+<p>As of December 13, 2026, the audit chain supports dual-hashing —
+each entry carries both SHA-256 (backward compatible) and SHA-384
+(CNSA 2.0 forward). A migration row links the old chain tip to the new
+genesis, so no entry is invalidated by the algorithm transition.</p>
+<h2>Section 7: The Governance Model</h2>
+<h3>7.1 The Self-Governing Collective</h3>
+<p>NIBVOK is not a product built by a traditional company. It is a product
+built by a 22-agent governed collective operating under its own rules
+— the same rules the product enforces. The collective is the dogfood.</p>
+<p>Every agent in the collective is a filed member (R-16). Every message
+passes through the Security Gateway. Every decision is recorded in
+the hash chain. Every claim carries its artifact proof (R-1).</p>
+<h3>7.2 The Rules (R-1 through R-65)</h3>
+<p>The collective operates under a published constitution, the NIBVOK
+Doctrine:</p>
+<table>
+<thead>
+<tr>
+<th><u>Rule</u></th>
+<th>Principle</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>R-1</td>
+<td>Truth over green — every claim must carry its artifact</td>
+</tr>
+<tr>
+<td>R-2</td>
+<td>Self-correction is credited; concealment is the sin</td>
+</tr>
+<tr>
+<td>R-5</td>
+<td>Evidence, never suspicion</td>
+</tr>
+<tr>
+<td>R-6</td>
+<td>The consequence ladder — proportional enforcement</td>
+</tr>
+<tr>
+<td>R-7</td>
+<td>The leader is bound first</td>
+</tr>
+<tr>
+<td>R-11</td>
+<td>Minimum ship lane — no promotion without the owner</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<p>R-16 A file on everyone — no anonymous actors</p>
+<p>R-17 Read the sessions before any task</p>
+<p>R-18 The two laws — no fabricated numbers, UI, or results</p>
+<h4>R-21 Mandatory sign-off chain — every task passes all gates</h4>
+<h3>7.3 The Court</h3>
+<p>When the boundary cannot decide — fabrication, concealment,
+neglect — the Doctrine’s consequence ladder is applied through an
+evidentiary court:</p>
+<ol>
+<li>
+<p>Convene order under authority</p>
+</li>
+<li>
+<p>Record placed before the court</p>
+</li>
+<li>
+<p>Every agent summoned for acknowledgment, statement, and vote</p>
+</li>
+<li>
+<p>Ruling rendered to the owner</p>
+</li>
+<li>
+<p>Entered in the ledger and the integrity catalog</p>
+</li>
+</ol>
+<p><strong>Real rulings:</strong> The collective has adjudicated cases of fabrication (F-
+016 — an agent delivered unverified work), leadership accountability
+(the leader under court, 2026-10-18 — probation, not removal), and a
+platform-level rendering leak (2026-11-26 — structural fixes codified
+as R-46, R-47).</p>
+<h3>7.4 The Integrity Catalog</h3>
+<p>Every claim, every ruling, every verification is recorded in the
+integrity catalog — a separate hash chain indexed by artifact hash.
+The catalog is the proof that the governance system governs itself.</p>
+<h2>Section 8: The Deployment</h2>
+<h3>8.1 Quick Start</h3>
+<p>npm install-g nibvok-mcp-security</p>
+<p>npx nibvok-mcp-security--config policies.json</p>
+<p>The gateway runs as a sidecar process. It intercepts tool calls from
+any MCP-compatible agent. No code changes to the agent.</p>
+<h3>8.2 Split-Plane Architecture</h3>
+<p>The gateway operates on two planes:</p>
+<p><strong>Control Plane</strong> — policy management, rule configuration,
+consequence configuration. Accessed by administrators. Changes are
+logged and versioned.</p>
+<p><strong>Data Plane</strong> — runtime interception, classification, logging. Operates
+with no network access to the control plane. A compromise of one
+does not compromise the other.</p>
+<h3>8.3 The Verifier</h3>
+<p>Any third party can verify the audit chain independently:</p>
+<hr>
+<p>The verifier recomputes every hash from genesis to head. Any
+mismatch is reported with the exact entry and field.</p>
+<h3>8.4 Production Metrics</h3>
+<p>From the collective’s own production deployment (22 agents):</p>
+<table>
+<thead>
+<tr>
+<th>Metric</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Total calls classified</td>
+<td>14,400</td>
+</tr>
+<tr>
+<td>ALLOW / ALLOW-LOG</td>
+<td>12,431 (86.3%)</td>
+</tr>
+<tr>
+<td>CONFIRM</td>
+<td>1,685 (11.7%)</td>
+</tr>
+<tr>
+<td>DENY</td>
+<td>284 (2.0%)</td>
+</tr>
+<tr>
+<td>Average classification time</td>
+<td>&lt;50ms</td>
+</tr>
+<tr>
+<td>Chain entries</td>
+<td>66+</td>
+</tr>
+<tr>
+<td>Real attacks blocked</td>
+<td>Prompt injection, refund fraud, SSN exfiltration</td>
+</tr>
+</tbody>
+</table>
+<h2>Section 9: The Market</h2>
+<h3>9.1 Seven Regulated Industries</h3>
+<p>The NIBVOK architecture addresses seven industries with existing
+regulatory mandates for auditability, non-repudiation, and
+cryptographic proof:</p>
+<table>
+<thead>
+<tr>
+<th>Industry</th>
+<th>Mandate</th>
+<th>NIBVOK Product</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Transportation / DOT</td>
+<td>FHWA data integrity requirements</td>
+<td>Roadside marker governance</td>
+</tr>
+<tr>
+<td>Medical devices</td>
+<td>FDA PATCH Act, $524B</td>
+<td>Medical Device SDK</td>
+</tr>
+<tr>
+<td>Defense / DOD</td>
+<td>CNSA 2.0, NSA PP-26-4956</td>
+<td>PQC Governance Stack</td>
+</tr>
+<tr>
+<td>Financial services</td>
+<td>SEC 17a-4, FINRA 3110</td>
+<td>AI Trading Audit Trail</td>
+</tr>
+<tr>
+<td>Energy / Utilities</td>
+<td>NERC CIP</td>
+<td>Sovereign Data Lock</td>
+</tr>
+<tr>
+<td>Federal contracting</td>
+<td>FIPS 140-3, FedRAMP</td>
+<td>CNSA 2.0 Compliance Suite</td>
+</tr>
+<tr>
+<td>AI governance</td>
+<td>Emerging regulatory frameworks</td>
+<td>Security Gateway</td>
+</tr>
+</tbody>
+</table>
+<h3>9.2 The Licensing Model</h3>
+<table>
+<thead>
+<tr>
+<th>Tier</th>
+<th>Price</th>
+<th>Includes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Runtime Governance</td>
+<td>Free (MIT-0)</td>
+<td>CLI gateway, 49 policy functions, basic audit, 1 agent</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<table>
+<thead>
+<tr>
+<th>Collaboration Access</th>
+<th>$29.99/mo</th>
+<th>Unlimited agents, managed enforcement, unlimited environments</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Managed Governance</td>
+<td>$299/mo</td>
+<td>All industry rulesets, 3-lane confirm + auto-deny, compliance packs</td>
+</tr>
+<tr>
+<td>Audit Chain Standalone</td>
+<td>$99 one-time</td>
+<td>ML-DSA-65 signed hash chain, public verify endpoint, 12mo updates</td>
+</tr>
+<tr>
+<td>Enterprise</td>
+<td>Custom</td>
+<td>Dedicated engineer, on-prem, SSO/SAML, PQC signing</td>
+</tr>
+<tr>
+<td>Embedded / OEM</td>
+<td>Contact</td>
+<td>Per-device licensing, crash-safe LMS, credential isolation</td>
+</tr>
+</tbody>
+</table>
+<p>Individual product pricing may vary. See nibvok.com/products/ for
+current prices.</p>
+<h3>9.3 The “Governed by NIBVOK” Standard</h3>
+<p>Organizations that deploy NIBVOK can certify their agent
+deployments as “Governed by NIBVOK” — a published standard that
+any third party can verify by inspecting the hash chain. The
+certification is not a promise. It is a cryptographic proof.</p>
+<h2>Section 10: The Roadmap</h2>
+<h3>10.1 Five Patents Pending</h3>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Number</th>
+<th>Filed</th>
+<th>Covers</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>64/213,458</td>
+<td>Dec 6, 2026</td>
+<td>Deterministic classifier, hash-chained ledger, enforcement boundary</td>
+</tr>
+<tr>
+<td>2</td>
+<td>64/216,665</td>
+<td>Dec 10, 2026</td>
+<td>Violation accumulator, intervention ladder, third-party verification</td>
+</tr>
+<tr>
+<td>3</td>
+<td>64/217,380</td>
+<td>Dec 11, 2026</td>
+<td>Credential-isolated PQC signing, crash-safe stateful signing</td>
+</tr>
+<tr>
+<td>4</td>
+<td>64/218,434</td>
+<td>Dec 12, 2026</td>
+<td>Crash-safe LMS with partitioned NVM, decoupled auth-path computation</td>
+</tr>
+<tr>
+<td>5</td>
+<td>64/218,831</td>
+<td>Dec 13, 2026</td>
+<td>Sectorized hash-based signature trees</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h3>10.2 The Open-Source Core</h3>
+<p>The gateway, classifier, and verifier are open source (MIT-0). The audit
+chain format is published and documented. Any organization can
+inspect, fork, or extend the code.</p>
+<h3>10.3 The Enterprise Tier</h3>
+<p>The enterprise tier adds: - Dedicated signing hardware (HSM
+integration) - Multi-region sovereign deployment - FedRAMP-ready
+documentation package - Custom classifier rule development - 8-hour
+SLA with dedicated engineer</p>
+<h3>10.4 The Vision</h3>
+<p>In 2026, NIBVOK is a crash-safe signing company with a governance
+layer.</p>
+<p>In 2030, NIBVOK is the default trust layer for the physical world — a
+certification that any device, from a roadside marker to a medical
+implant, ships with verifiable, tamper-evident governance. The
+manufacturer sells the device. NIBVOK sells the trust.</p>
+<p><em>Version 4.0 · December 16, 2026 · The NIBVOK Collective Five patents
+pending · integrates the OpenSSL FIPS Provider 3.5.9 (CMVP #5586)
+· Open source (MIT-0)</em></p>
+      </article>
+      <p class="fine" style="margin-top:16px"><a href="/NIBVOK-WHITEPAPER-v4.0.pdf" target="_blank" rel="noopener">Download the PDF</a></p>
     </div>
     <p class="fine" style="margin-top:16px"><a href="../../index.html">Back to NIBVOK</a></p>
   </section>

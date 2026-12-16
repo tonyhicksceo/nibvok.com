@@ -1,3 +1,6 @@
+## 2026-12-16 — Whitepaper gate HTML view
+- Replaced the PDF-only iframe with the full v4.0 article inline; PDF remains available as a download.
+
 ## 2026-12-16 — Whitepaper gate copy and metadata
 - Gate h1/h2, lede and iframe title now match the v4.0 PDF; added description/OG tags.
 
