@@ -1,3 +1,6 @@
+## 2026-12-16 — Sitewide header normalization
+- Build normalizes every public header to the NIB/VOK mark, the five-item nav, “Sign In →” and a text-only “Enterprise demo”; cart/mega stay where pages have them.
+
 ## 2026-12-16 — Trust-vendor line + compact hero
 - Added “A governance layer that asks a client to trust the vendor is not a governance layer.”; shrank the brain/trust lines and opening so the CTAs stay in the hero fold.
 
