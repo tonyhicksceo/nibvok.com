@@ -1,3 +1,7 @@
+## 2026-12-16 — Products mega menu
+- Homepage Products is now a button; click opens a 14-item mega menu (Core software, Audit & post-quantum, Compliance & data) with All products link.
+- Mega closes on outside click / Escape; audit check added for the 14 items.
+
 ## 2026-12-16 — Crash-safe homepage
 - `/` is the crash-safe homepage; `/pages/security-governance/` is the security-governance landing page; `/pages/security/` remains the separate AI Security page.
 - Homepage nav keeps old links, Security Governance → `/pages/security-governance/`, Governance → `/pages/governance/`, and Enterprise demo → `/pages/pqc-demo/`.
