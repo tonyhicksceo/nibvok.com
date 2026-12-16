@@ -1,3 +1,6 @@
+## 2026-12-16 — Hero CTA edge
+- Reduced hero top padding/action margin slightly so both buttons sit inside the fold.
+
 ## 2026-12-16 — Hero spacing tightened
 - Larger positioning lines kept; top padding/thesis/action margins reduced so the CTAs stay in the fold.
 
