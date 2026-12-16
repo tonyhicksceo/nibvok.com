@@ -1,3 +1,7 @@
+## 2026-12-16 — OEM value line and section
+- Homepage hero now carries a one-line OEM audience note.
+- Added a three-card OEM section below the hero: leaf reuse, PQC firmware timing, per-device licensing. Full table stays out of the hero.
+
 ## 2026-12-16 — Products mega menu
 - Homepage Products is now a button; click opens a 14-item mega menu (Core software, Audit & post-quantum, Compliance & data) with All products link.
 - Mega closes on outside click / Escape; audit check added for the 14 items.

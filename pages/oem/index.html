@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Why OEMs &amp; Device Manufacturers Choose NIBVOK</title>
+<style>
+  :root{
+    --paper:#FAF8F2; --paper-2:#F2EEE4; --card:#FFFDF8;
+    --ink:#191611; --muted:#6F695B; --line:#E2DCCC; --line-2:#C9C0AA;
+    --accent:#1F49D6; --accent-ink:#17328F;
+    --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,"Times New Roman",serif;
+    --sans:"Helvetica Neue",Helvetica,"Segoe UI",Arial,system-ui,sans-serif;
+    --max:1120px; --pad:clamp(20px,5vw,64px);
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{background:var(--paper);color:var(--ink);font-family:var(--serif);font-size:18px;line-height:1.65;-webkit-font-smoothing:antialiased}
+  ::selection{background:var(--accent);color:#fff}
+  a{color:inherit}
+  .wrap{max-width:var(--max);margin:0 auto;padding:0 var(--pad)}
+  .kicker{font-family:var(--sans);font-size:12px;line-height:1.4;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+  .eyebrow{font-family:var(--sans);font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin-bottom:18px}
+  h1,h2,h3{font-weight:600;line-height:1.08;text-wrap:balance}
+  p{text-wrap:pretty}
+  .btn{display:inline-flex;align-items:center;justify-content:center;font-family:var(--sans);font-size:14px;letter-spacing:.02em;padding:15px 24px;border-radius:3px;border:1px solid var(--accent);text-decoration:none;cursor:pointer;min-height:48px}
+  .btn-primary{background:var(--accent);color:#fff}
+  .btn-ghost{background:transparent;color:var(--accent-ink)}
+  header{position:sticky;top:0;z-index:50;background:rgba(250,248,242,.96);border-bottom:1px solid var(--line)}
+  .nav{display:flex;align-items:center;gap:22px;height:74px;white-space:nowrap}
+  .brand{font-size:21px;font-weight:700;letter-spacing:.07em;text-decoration:none;flex:none}
+  .brand span{color:var(--accent)}
+  .nav-links{display:flex;gap:24px;margin-left:12px}
+  .nav-links a{font-family:var(--sans);font-size:14px;text-decoration:none;color:#575146}
+  .nav-links a:hover{color:var(--ink);text-decoration:underline;text-underline-offset:4px}
+  .nav-actions{margin-left:auto;display:flex;align-items:center;gap:18px}
+  .nav-signin,.nav-demo{font-family:var(--sans);font-size:13px;text-decoration:none;color:var(--ink);min-height:44px;display:inline-flex;align-items:center}
+  .nav-demo{color:var(--muted)}
+  main{padding:clamp(48px,7vw,88px) 0 clamp(64px,8vw,110px)}
+  .hero{max-width:900px;margin-bottom:clamp(36px,5vw,64px)}
+  .hero h1{font-size:clamp(38px,5.4vw,72px);letter-spacing:-.025em;margin:0 0 22px}
+  .lede{font-size:clamp(20px,2.2vw,27px);line-height:1.45;max-width:68ch;color:#3A352C}
+  .table-wrap{overflow-x:auto;border:1px solid var(--line);background:var(--card);border-radius:6px}
+  table{width:100%;min-width:760px;border-collapse:collapse}
+  th,td{padding:24px 26px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+  th:last-child,td:last-child{border-bottom:0}
+  thead th{font-family:var(--sans);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);background:var(--paper-2)}
+  tbody th{width:30%;font-size:22px;line-height:1.25}
+  td{font-size:16px;line-height:1.6;color:#3A352C}
+  tbody tr:last-child th,tbody tr:last-child td{border-bottom:0}
+  .table-foot{padding:20px 26px;border-top:1px solid var(--line);font-family:var(--sans);font-size:12.5px;line-height:1.7;color:var(--muted)}
+  .actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px}
+  .fine{font-size:14px;line-height:1.7;color:var(--muted);max-width:72ch;margin-top:24px}
+  footer{background:var(--ink);color:#EDE9DC;padding:42px 0 32px}
+  footer p{font-size:15px;line-height:1.6;color:#B9B1A0;max-width:58ch;margin-top:10px}
+  .foot-meta{text-align:right;font-family:var(--sans);font-size:12px;line-height:1.8;color:#9A927C}
+  .foot-grid{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:28px;align-items:start}
+  .foot-fine{margin-top:30px;padding-top:20px;border-top:1px solid rgba(237,233,220,.16);font-family:var(--sans);font-size:11px;line-height:1.7;color:#8F8777}
+  @media(max-width:900px){
+    .nav-links{display:none}
+    .nav-actions{margin-left:auto}
+    .foot-grid{grid-template-columns:1fr}
+    .foot-meta{text-align:left}
+  }
+  @media(max-width:640px){
+    body{font-size:17px}
+    .nav{height:64px}
+    .brand{font-size:19px}
+    .nav-signin,.nav-demo{font-size:12px}
+    .hero h1{font-size:clamp(36px,10vw,54px)}
+    .lede{font-size:20px}
+    th,td{padding:18px}
+    tbody th{font-size:20px}
+    td{font-size:15px}
+    .table-wrap{margin:0 -var(--pad)}
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="/">NIBVOK<span>®</span></a>
+    <nav class="nav-links" aria-label="Main">
+      <a href="/pages/certification/">Products</a>
+      <a href="/pages/security-governance/">Security Governance</a>
+      <a href="/agents/">Trained AI Agents</a>
+      <a href="/faq/">Resources</a>
+      <a href="/about/">About</a>
+      <a href="/pages/governance/">Governance</a>
+    </nav>
+    <div class="nav-actions">
+      <a class="nav-signin" href="/dashboard/signin/">Sign in</a>
+      <a class="nav-demo" href="/pages/pqc-demo/">Enterprise demo</a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <section class="hero">
+      <p class="eyebrow">For OEMs &amp; device manufacturers</p>
+      <h1>Why OEMs &amp; device manufacturers choose NIBVOK</h1>
+      <p class="lede">The case for NIBVOK’s reserve–sign–commit protocol for physical devices that need stateful, hash-based signing.</p>
+    </section>
+
+    <div class="table-wrap">
+      <table>
+        <caption class="kicker" style="padding:20px 26px;text-align:left;background:var(--paper-2)">Why OEMs &amp; device manufacturers choose NIBVOK</caption>
+        <thead>
+          <tr><th scope="col">Advantage</th><th scope="col">Impact for your engineering and product teams</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">Eliminate the leaf-reuse failure</th>
+            <td>Stateful hash-based signatures (LMS/XMSS) reuse a one-time leaf if power fails mid-signature — a root-of-trust compromise from a battery swap, brownout, or hard reset. The reserve–sign–commit protocol retires the reserved leaf on restart; the counter never rolls back.</td>
+          </tr>
+          <tr>
+            <th scope="row">Ship PQC firmware on schedule</th>
+            <td>Aligned with the 2030 CNSA 2.0 mandate and 2027 FDA cybersecurity guidance — without building a fragile NVM state machine in-house. The protocol addresses a requirement stated in NIST SP 800-208 and RFC 10033 for which those documents teach no concrete deployment mechanism.</td>
+          </tr>
+          <tr>
+            <th scope="row">Predictable unit economics</th>
+            <td>Simple per-device OEM licensing — one integration, no recurring cloud overhead.</td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="table-foot">Deployment of a stateful signer is in progress. Crash-injection harness results: 12/12 injected power-loss events survived; no leaf reuse in the harness. Patent-pending.</div>
+    </div>
+
+    <div class="actions">
+      <a class="btn btn-primary" href="/">Back to homepage</a>
+      <a class="btn btn-ghost" href="/contact/">Talk to an OEM engineer</a>
+    </div>
+
+    <p class="fine">NIBVOK is a crash-safe signing company with a governance layer. The governance layer records the signing action; it does not decide the signing operation. Deployment of a stateful signer is in progress.</p>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap foot-grid">
+    <div>
+      <div class="brand" style="color:#EDE9DC;font-size:22px">NIBVOK<span>®</span></div>
+      <p>Crash-safe signing for the physical world. A governance layer for the record.</p>
+    </div>
+    <div class="foot-meta">
+      <p>Patent-pending · prototype · deployment in progress.</p>
+      <p>NIBVOK — crash-safe signing company with a governance layer.</p>
+    </div>
+  </div>
+  <div class="wrap foot-fine">NIBVOK — crash-safe signing for the physical world.</div>
+</footer>
+</body>
+</html>
