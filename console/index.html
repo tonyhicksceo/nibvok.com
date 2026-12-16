@@ -325,6 +325,17 @@
   .chat{min-height:0}
   .stream{min-height:0}
   .composer{position:relative;flex:0 0 auto}
+
+  @media(max-width:1200px){
+    .app{grid-template-columns:220px minmax(0,1fr)}
+    .panel{display:none}
+  }
+  @media(max-width:760px){
+    .app{grid-template-columns:1fr}
+    .side{display:none}
+    .chat{padding:0}
+    .agents-bar,.chat-head,.composer{padding-left:16px;padding-right:16px}
+  }
 </style>
 </head>
 <body>
