@@ -204,6 +204,7 @@
     .hero-grid,.problem-grid,.gov-grid{grid-template-columns:1fr}
     .hero-visual{order:2}
     .proof-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .oem-grid{grid-template-columns:1fr}
     .market-grid{grid-template-columns:1fr}
     .nav-links{display:none}
     .nav-actions{margin-left:auto}
@@ -249,6 +250,16 @@
     .mega-large-inner{max-height:70vh;overflow:auto;padding:20px 0 28px}
     .mega-head h2{font-size:24px}
   }
+  /* OEM value */
+  .oem-line{font-family:var(--sans);font-size:13.5px;line-height:1.5;color:var(--muted);max-width:58ch;margin:-6px 0 20px}
+  .oem-line span{display:inline-block;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent-ink);border:1px solid rgba(31,73,214,.24);background:rgba(31,73,214,.06);padding:3px 6px;margin-right:8px}
+  .oem-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+  .oem-card{background:var(--card);border:1px solid var(--line);border-radius:4px;padding:24px 22px;min-width:0}
+  .oem-card h3{font-size:22px;line-height:1.2;margin:0 0 12px}
+  .oem-card p{font-size:15px;line-height:1.6;color:var(--muted);margin:0 0 12px}
+  .oem-card p:last-child{margin-bottom:0}
+  .oem-card b{color:var(--ink);font-weight:600}
+  .oem-note{margin-top:22px;font-family:var(--sans);font-size:12.5px;line-height:1.7;color:var(--muted)}
 </style>
 </head>
 <body>
@@ -305,6 +316,7 @@
         <p class="eyebrow">Crash-safe signing · physical-world infrastructure</p>
         <h1>Crash-safe signing for the physical world.</h1>
         <p class="opening">NIBVOK is a crash-safe signing company with a governance layer.</p>
+        <p class="oem-line"><span>OEM use</span> Built for OEMs deploying LMS/XMSS signing to physical devices.</p>
         <div class="thesis">
           <p>Crash-safe signing is the moat. Governance is the revenue today and the evidence layer tomorrow.</p>
         </div>
@@ -352,6 +364,32 @@
           <div class="proof-mini">12/12 injected power-loss events survived · no leaf reuse in the harness</div>
         </div>
       </aside>
+    </div>
+  </section>
+
+  <section id="oem" class="section">
+    <div class="wrap">
+      <p class="eyebrow">For OEMs &amp; device manufacturers</p>
+      <h2>Why OEMs &amp; device manufacturers choose NIBVOK</h2>
+      <p class="lede">Three reasons teams evaluating LMS/XMSS signing for physical devices look to NIBVOK.</p>
+      <div class="oem-grid">
+        <article class="oem-card">
+          <h3>Close the leaf-reuse failure</h3>
+          <p><b>Impact:</b> Stateful hash-based signatures (LMS/XMSS) can reuse a one-time leaf if power fails mid-signature — a root-of-trust compromise from a battery swap, brownout, or hard reset.</p>
+          <p><b>How:</b> The reserve–sign–commit protocol retires the reserved leaf on restart; the counter does not roll back.</p>
+        </article>
+        <article class="oem-card">
+          <h3>Ship PQC firmware on schedule</h3>
+          <p><b>Impact:</b> Aligned with the 2030 CNSA 2.0 timeline and 2027 FDA device-cybersecurity guidance, without building and validating your own NVM state machine in-house.</p>
+          <p><b>How:</b> NIST SP 800-208 and RFC 10033 define the primitives; they do not prescribe a full deployment mechanism.</p>
+        </article>
+        <article class="oem-card">
+          <h3>Predictable unit economics</h3>
+          <p><b>Impact:</b> Simple per-device OEM licensing — one integration, no recurring cloud overhead.</p>
+          <p><b>How:</b> A commercial model being evaluated for OEM deployments.</p>
+        </article>
+      </div>
+      <p class="oem-note">2027 FDA device-cybersecurity guidance · 2030 CNSA 2.0 · per-device OEM licensing.</p>
     </div>
   </section>
 
