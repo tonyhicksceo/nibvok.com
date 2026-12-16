@@ -1,3 +1,6 @@
+## 2026-12-16 — Hero layout matched to reference image
+- Restored the two CTAs, “Read the proof” and “See the governance layer”; tightened the gap under the H1; blue stars remain removed.
+
 ## 2026-12-16 — Hero diagram moved under headline
 - Moved the crash-window/reserve-sign-commit visual to full width directly under the H1, above the copy and quote form.
 
