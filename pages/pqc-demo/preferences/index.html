@@ -138,7 +138,42 @@
     table{font-size:14px;display:block;overflow-x:auto}
   }
 </style>
-</head>
+<style>
+header{background:#FCFBF8!important;border-bottom:1px solid #E5E0D5!important}
+header .wrap.nav{height:74px!important;gap:22px!important}
+header .brand{font-size:21px!important;letter-spacing:.07em!important}
+header .brand span{color:#1F49D6!important}
+header .nav-links{gap:30px!important;margin-left:12px!important}
+header .nav-links a,header .nav-links .trigger{font-family:"Helvetica Neue",Helvetica,"Segoe UI",Arial,system-ui,sans-serif!important;font-size:14px!important;letter-spacing:.01em!important;color:#575146!important}
+header .nav-links a:hover{color:#191611!important;text-decoration:underline!important}
+header .nav-actions{gap:22px!important}
+header .nav-signin,header .nav-demo{font-family:"Helvetica Neue",Helvetica,"Segoe UI",Arial,system-ui,sans-serif!important;font-size:13.5px!important;color:#191611!important}
+header .nav-demo{color:#575146!important;text-decoration:none!important}
+header .nav-demo:hover{color:#575146!important;text-decoration:none!important}
+header .nav-signin::after{content:none!important}
+header .nav-cta,header .btn{display:none!important}
+header .nav-toggle{display:none!important}
+.site-nav{display:flex;align-items:center;gap:22px;height:74px;white-space:nowrap}
+.site-brand{font-size:21px;font-weight:700;letter-spacing:.07em;text-decoration:none;flex:none}
+.site-brand-nib{color:#191611}
+.site-brand-vok{color:#1F49D6}
+.site-nav-links{display:flex;gap:30px;margin-left:12px}
+.site-nav-links a{font-family:"Helvetica Neue",Helvetica,"Segoe UI",Arial,system-ui,sans-serif;font-size:14px;letter-spacing:.01em;text-decoration:none;color:#575146}
+.site-nav-links a:hover{color:#191611;text-decoration:underline;text-underline-offset:4px}
+.site-nav-links .caret{font-size:10px;opacity:.7}
+.site-nav-actions{margin-left:auto;display:flex;align-items:center;gap:22px}
+.site-signin,.site-demo{font-family:"Helvetica Neue",Helvetica,"Segoe UI",Arial,system-ui,sans-serif;font-size:13.5px;color:#191611;min-height:44px;display:inline-flex;align-items:center;text-decoration:none}
+.site-demo{color:#575146}
+.site-signin:hover,.site-demo:hover{color:#1F49D6;text-decoration:none}
+.site-toggle{display:none;font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;font-size:13px;border:1px solid #D8D0BF;background:#FFFDF8;color:#191611;padding:9px 12px;border-radius:3px;cursor:pointer}
+.site-nav-links.open{display:flex;flex-wrap:wrap}
+@media (max-width:900px){
+  .site-nav{height:auto;flex-wrap:wrap;gap:12px;padding:12px 0}
+  .site-nav-links{order:3;flex-basis:100%;gap:16px;flex-wrap:wrap;margin-left:0}
+  .site-toggle{display:inline-flex;margin-left:auto}
+  .site-nav-actions{margin-left:0}
+}
+</style></head>
 <body>
 <div class="wrap">
   <aside class="side">
