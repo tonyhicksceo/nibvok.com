@@ -1,3 +1,6 @@
+## 2026-12-16 — Brain lines removed
+- Removed the two brain positioning lines from the homepage; hero returns to H1 + trust line.
+
 ## 2026-12-16 — Whitepaper email gate
 - Homepage “See the governance layer” now goes to /whitepaper-gate/; email unlocks a whitepaper-only PDF viewer.
 
