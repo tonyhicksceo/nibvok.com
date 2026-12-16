@@ -1,3 +1,6 @@
+## 2026-12-16 — Gated investor access page
+- Added /investors/ request form (no PPM download); homepage footer link.
+
 ## 2026-12-16 — Whitepaper gate HTML view
 - Replaced the PDF-only iframe with the full v4.0 article inline; PDF remains available as a download.
 
