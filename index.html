@@ -54,7 +54,7 @@
   .nav-links a{font-family:var(--sans);font-size:14px;letter-spacing:.01em;text-decoration:none;color:#575146}
   .nav-links a:hover{color:var(--ink);text-decoration:underline;text-underline-offset:4px}
   .nav-actions{margin-left:auto;display:flex;align-items:center;gap:22px}
-  .nav-signin,.nav-demo{font-family:var(--sans);font-size:13.5px;color:var(--ink);min-height:44px;display:inline-flex;align-items:center}
+  .nav-signin,.nav-demo{font-family:var(--sans);font-size:13.5px;color:var(--ink);min-height:44px;display:inline-flex;align-items:center;text-decoration:none}
   .nav-demo{color:var(--muted)}
 
   /* Buttons */
@@ -233,15 +233,17 @@
 <header>
   <div class="wrap nav">
     <a class="brand" href="#top">NIBVOK<span>®</span></a>
-    <nav class="nav-links" aria-label="Page sections">
-      <a href="#problem">Crash-safe signing</a>
-      <a href="#proof">Proof</a>
+    <nav class="nav-links" aria-label="Main">
+      <a href="pages/certification/index.html">Products</a>
+      <a href="pages/security/index.html">Security Governance</a>
+      <a href="agents/index.html#roster">Trained AI Agents</a>
+      <a href="faq/index.html">Resources</a>
+      <a href="about/index.html">About</a>
       <a href="pages/governance/index.html">Governance</a>
-      <a href="#market">Market</a>
     </nav>
     <div class="nav-actions">
-      <span class="nav-signin">Sign in</span>
-      <span class="nav-demo">Enterprise demo</span>
+      <a class="nav-signin" href="dashboard/signin/index.html">Sign in</a>
+      <a class="nav-demo" href="contact/index.html">Enterprise demo</a>
     </div>
   </div>
 </header>
