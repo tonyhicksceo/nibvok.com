@@ -252,6 +252,36 @@
   .mail-item .mh b{color:var(--ink);font-family:var(--serif);font-size:12.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
   .mail-item .mb{color:var(--muted);font-size:11.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
   .mail-empty{padding:10px;font-size:11.5px;color:var(--muted)}
+
+  /* ===== Dashboard polish ===== */
+  .welcome-state{max-width:760px;margin:auto auto 0;text-align:center;padding:40px 20px}
+  .welcome-state .kicker{margin-bottom:10px}
+  .welcome-state h2{font-size:clamp(26px,3vw,38px);line-height:1.15;margin:0 0 10px;color:var(--ink)}
+  .welcome-state p:last-child{max-width:560px;margin:0 auto;color:var(--muted);font-size:14.5px;line-height:1.6}
+  .composer-label{font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:0 0 8px}
+  .input-row{align-items:center}
+  .input-row textarea{align-self:center}
+  .input-row .send,.input-row .c-tool,.model-sel{height:46px}
+  .model-sel{height:46px}
+  .composer{position:relative;z-index:30;border-top:1px solid var(--line);padding:14px 28px 18px;background:var(--paper)}
+  .panel-body{padding:20px 20px 36px}
+  .side-link.active{background:var(--ink);color:var(--paper)}
+  .session-pill{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+  .mail-item .mh b{font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+  .cal-legend{font-size:10px}
+  .lg{width:9px;height:9px}
+  .cal-foot{font-size:10px}
+  .cal-today{font-size:10px}
+  @media(max-width:1200px){
+    .app{grid-template-columns:220px minmax(0,1fr)}
+    .panel{display:none}
+  }
+  @media(max-width:760px){
+    .app{grid-template-columns:1fr}
+    .side{display:none}
+    .chat{padding:0}
+    .agents-bar,.chat-head,.composer{padding-left:16px;padding-right:16px}
+  }
 </style>
 </head>
 <body>
@@ -286,7 +316,7 @@
     </nav>
     <div class="user">
       <div class="avatar">TH</div>
-      <div><b>you@company.com</b><span>governed boundary · active · <a href="../signin/index.html" style="color:var(--accent-ink)">Sign out</a></span></div>
+      <div><b>you@company.com</b><span>governed boundary · active <a href="../signin/index.html" style="color:var(--accent-ink)">Sign out</a></span></div>
     </div>
   </aside>
 
@@ -312,7 +342,15 @@
     <div class="stream">
       <div class="session-pill">TODAY · GOVERNED SESSION · LEDGER LIVE</div>
 
-      <div class="composer">
+      <div class="welcome-state">
+        <p class="kicker">Good afternoon · you@company.com</p>
+        <h2>What should Tally work on?</h2>
+        <p>Delegate in plain language. Tally routes the request, applies the ruleset, and logs every allow, confirm, or deny.</p>
+      </div>
+    </div>
+
+    <div class="composer">
+      <p class="composer-label">Suggested actions</p>
       <div class="chips">
         <button class="chip">Close the month</button>
         <button class="chip">Run the Monday briefing</button>
