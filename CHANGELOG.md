@@ -1,3 +1,6 @@
+## 2026-12-16 — Moat line wording
+- Hero moat line now reads: “Crash-safe signing (patent-pending technology) is the moat…”
+
 ## 2026-12-16 — OEM FDA/patent note
 - Homepage OEM block now cites FD&C §524B (active), the U.S. Provisional 64/218,434, and updated the card wording.
 
