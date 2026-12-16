@@ -1,3 +1,6 @@
+## 2026-12-16 — Brain positioning line
+- Hero adds “ChatGPT and its buddies sell you the brain. NIBVOK governs what the brain is allowed to do.”; audit updated.
+
 ## 2026-12-16 — Merge power-loss copy
 - Problem section now carries the full merged explanation; the hero opening remains the short summary.
 
