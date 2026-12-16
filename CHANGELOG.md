@@ -1,3 +1,6 @@
+## 2026-12-16 — Brain sentence row
+- Second sentence now starts on its own row at the same 42px headline size.
+
 ## 2026-12-16 — Brain line at headline size
 - Brain positioning line increased to a 30–42px headline scale; trust line and hero spacing retained.
 
