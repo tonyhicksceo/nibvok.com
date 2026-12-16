@@ -267,6 +267,20 @@
   .oem-link-row{margin-top:20px}
   .oem-link{font-family:var(--sans);font-size:14px;font-weight:600;color:var(--accent-ink);text-decoration:none;border-bottom:1px solid rgba(31,73,214,.35);padding-bottom:2px}
   .oem-link:hover{border-bottom-color:var(--accent-ink)}
+  /* Hero star field — beige only */
+  .hero{position:relative;overflow:hidden}
+  .hero-stars{position:absolute;inset:0;z-index:0;overflow:hidden;pointer-events:none}
+  .hero-stars i{position:absolute;border-radius:50%;opacity:.45;animation-name:star-drift;animation-timing-function:linear;animation-iteration-count:infinite;will-change:transform,opacity}
+  .hero-stars i.spark{clip-path:polygon(50% 0,60% 40%,100% 50%,60% 60%,50% 100%,40% 60%,0 50%,40% 40%);border-radius:0}
+  .hero-top,.hero-grid{position:relative;z-index:1}
+  @keyframes star-drift{
+    0%{transform:translate3d(0,0,0);opacity:.12}
+    35%{opacity:.65}
+    100%{transform:translate3d(var(--dx,0),var(--dy,0),0);opacity:.12}
+  }
+  @media (prefers-reduced-motion: reduce){
+    .hero-stars i{animation:none;opacity:.4}
+  }
 </style>
 </head>
 <body>
@@ -318,6 +332,7 @@
 </div>
 </header><main id="top">
   <section class="hero">
+    <div class="hero-stars" aria-hidden="true"></div>
     <div class="wrap">
       <div class="hero-top">
         <p class="eyebrow">Crash-safe signing · physical-world infrastructure</p>
@@ -569,6 +584,30 @@
   trigger.addEventListener("click",function(e){e.stopPropagation();header.classList.contains("mega-open")?closeMega():openMega();});
   document.addEventListener("click",function(e){if(!header.contains(e.target))closeMega();});
   document.addEventListener("keydown",function(e){if(e.key==="Escape")closeMega();});
+})();
+</script>
+<script>
+(function(){
+  var stage=document.querySelector(".hero-stars");
+  if(!stage)return;
+  var colors=["#F2EEE4","#E9DFD0","#D8C7AE","#FBF8F2"];
+  var count=window.innerWidth<700?38:65;
+  for(var i=0;i<count;i++){
+    var s=document.createElement("i");
+    var spark=Math.random()<0.12;
+    var size=spark?4+Math.random()*3:0.8+Math.random()*1.8;
+    s.className=spark?"spark":"";
+    s.style.left=(Math.random()*100).toFixed(3)+"%";
+    s.style.top=(Math.random()*100).toFixed(3)+"%";
+    s.style.width=size.toFixed(2)+"px";
+    s.style.height=size.toFixed(2)+"px";
+    s.style.background=colors[Math.floor(Math.random()*colors.length)];
+    s.style.setProperty("--dx",(Math.random()*90-45).toFixed(1)+"px");
+    s.style.setProperty("--dy",(Math.random()*70-35).toFixed(1)+"px");
+    s.style.animationDuration=(70+Math.random()*90).toFixed(0)+"s";
+    s.style.animationDelay=(-Math.random()*120).toFixed(0)+"s";
+    stage.appendChild(s);
+  }
 })();
 </script>
 </body>
