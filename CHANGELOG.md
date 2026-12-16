@@ -1,3 +1,8 @@
+## 2026-12-16 — Security governance homepage restored
+- `/` restored to the governance homepage (hero, Trust Gap, proof/catalog). `/pages/security/` remains the separate AI Security landing page.
+- Homepage nav keeps old links, adds Governance → `/pages/governance/`, and points Enterprise demo at the email gate `/pages/pqc-demo/`.
+- Audit updated for the restored homepage.
+
 ## 2026-12-16 — Homepage / governance landing
 - Homepage is now the crash-safe signing landing page (`homepage-v13.html` → `index.html`): H1 “Crash-safe signing for the physical world.”, opening “NIBVOK is a crash-safe signing company with a governance layer.”, the LMS/XMSS crash window, 12/12 harness proof, working C library / ASan-clean tests, and deployment-in-progress status.
 - New `/pages/governance/` landing (`governance-v1.html`): the governance layer as second, records-not-decisions boundary, what compliance/risk owners get, and the evidence mechanism. Homepage nav carries a Governance link to it.
