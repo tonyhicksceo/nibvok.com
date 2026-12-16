@@ -1,3 +1,6 @@
+## 2026-12-16 — Brain row full width
+- Brain line moved above the hero columns so each sentence sits on its own full-width row at 42px.
+
 ## 2026-12-16 — Brain sentence row
 - Second sentence now starts on its own row at the same 42px headline size.
 
