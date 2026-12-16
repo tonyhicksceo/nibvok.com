@@ -4,23 +4,6 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>NIBVOK — Crash-safe signing for the physical world</title>
-<meta name="description" content="Stateful post-quantum signatures (LMS/XMSS) break when a device loses power mid-signature — it reuses a signing leaf and the whole key tree can be forged.…" />
-<link rel="canonical" href="https://nibvok.com/" />
-<meta property="og:type" content="website" />
-<meta property="og:site_name" content="NIBVOK" />
-<meta property="og:title" content="NIBVOK — Crash-safe signing for the physical world" />
-<meta property="og:description" content="Stateful post-quantum signatures (LMS/XMSS) break when a device loses power mid-signature — it reuses a signing leaf and the whole key tree can be forged.…" />
-<meta property="og:url" content="https://nibvok.com/" />
-<meta property="og:image" content="https://nibvok.com/assets/brand/og-card.png" />
-<meta property="og:image:width" content="1200" />
-<meta property="og:image:height" content="630" />
-<meta property="og:image:alt" content="NIBVOK" />
-<meta name="twitter:card" content="summary_large_image" />
-<meta name="twitter:title" content="NIBVOK — Crash-safe signing for the physical world" />
-<meta name="twitter:description" content="Stateful post-quantum signatures (LMS/XMSS) break when a device loses power mid-signature — it reuses a signing leaf and the whole key tree can be forged.…" />
-<meta name="twitter:image" content="https://nibvok.com/assets/brand/og-card.png" />
-<meta name="robots" content="index,follow" />
-
 <style>
   :root{
     --paper:#FAF8F2; --paper-2:#F2EEE4; --card:#FFFDF8;
@@ -430,67 +413,11 @@
           <p>Crash-safe signing (patent-pending technology) is the moat. Governance is the revenue today and the evidence layer tomorrow.</p>
         </div>
         <div class="hero-actions">
-          <a class="btn btn-primary" href="#proof">Read the proof</a>
+          <a class="btn btn-primary" href="pages/quote/index.html">Get a quote</a>
           <a class="btn btn-ghost" href="#governance">See the governance layer</a>
         </div>
         <p class="hero-status">Patent-pending · prototype · 872-test crash-injection harness · deployment in progress.</p>
-<div class="quote-box" id="quote">
-          <form id="quoteForm" class="quote-form" novalidate>
-            <p class="qk">Get a quote</p>
-            <p class="qn">Tell us the device and the volume — we'll write the quote.</p>
-            <div class="qrow">
-              <label class="qfield"><span>Work email</span><input type="email" name="email" required autocomplete="email" placeholder="you@company.com"></label>
-              <label class="qfield"><span>Company</span><input type="text" name="company" autocomplete="organization" placeholder="Company name"></label>
-            </div>
-            <div class="qrow">
-              <label class="qfield"><span>Your name</span><input type="text" name="contact_name" autocomplete="name"></label>
-              <label class="qfield"><span>Role</span><input type="text" name="role" placeholder="e.g. embedded security architect"></label>
-            </div>
-            <div class="qrow">
-              <label class="qfield"><span>Device class</span>
-                <select name="device_class">
-                  <option value="">Select…</option>
-                  <option>Medical device</option>
-                  <option>Automotive</option>
-                  <option>Aerospace / defense</option>
-                  <option>Oil &amp; gas</option>
-                  <option>Grid / utility</option>
-                  <option>DOT / infrastructure</option>
-                  <option>Other</option>
-                </select>
-              </label>
-              <label class="qfield"><span>MCU / platform</span><input type="text" name="mcu_or_platform" placeholder="e.g. STM32H5, nRF9160"></label>
-            </div>
-            <div class="qrow">
-              <label class="qfield"><span>Units per year</span><input type="text" name="units_per_year" placeholder="e.g. 50,000"></label>
-              <label class="qfield"><span>Signing scheme</span>
-                <select name="signing_scheme">
-                  <option value="">Select…</option>
-                  <option>LMS</option>
-                  <option>XMSS</option>
-                  <option>SLH-DSA</option>
-                  <option>Unsure</option>
-                </select>
-              </label>
-            </div>
-            <div class="qrow">
-              <label class="qfield"><span>Deployment</span>
-                <select name="deployment">
-                  <option value="">Select…</option>
-                  <option>On-device signing</option>
-                  <option>Remote signer</option>
-                  <option>Unsure</option>
-                </select>
-              </label>
-              <label class="qfield"><span>Timeline</span><input type="text" name="timeline" placeholder="e.g. 2027"></label>
-            </div>
-            <label class="qfield"><span>What are you signing?</span><textarea name="message" rows="2" placeholder="Firmware, sensor readings, …"></textarea></label>
-            <label class="qcheck"><input type="checkbox" name="consent" required> <span>I agree to be contacted about this quote.</span></label>
-            <input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;height:0;width:0">
-            <button type="submit" class="btn btn-primary">Request a quote</button>
-            <p class="qmsg" id="quoteMsg" role="status"></p>
-          </form>
-        </div>
+
         </div>
 <aside class="hero-visual" aria-label="Crash window diagram">
         <div class="diagram-top">
