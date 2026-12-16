@@ -1,3 +1,7 @@
+## 2026-12-16 — Hero blue particles removed; quote CTA
+- Removed the hero particle field entirely; the hero returns to the paper background.
+- Hero now has one blue CTA, “Request a quote,” linking to the inline quote form.
+
 ## 2026-12-16 — Hero verbiage and blue particles
 - Homepage hero now leads with the LMS/XMSS power-loss failure and the NIBVOK leaf-retirement mechanism, with the proposed crash-safe copy.
 - Hero particles are 120 desktop / 60 mobile, larger, higher-opacity faded blue; moat line keeps the patent-pending parenthetical.
