@@ -1,3 +1,6 @@
+## 2026-12-16 — Merge power-loss copy
+- Problem section now carries the full merged explanation; the hero opening remains the short summary.
+
 ## 2026-12-16 — Remove Governance nav link sitewide
 - Removed “Governance” from the nav bars on homepage, quote, security, governance, security-governance and OEM pages; content and footer links unchanged.
 

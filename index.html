@@ -493,7 +493,7 @@
       <div class="problem-grid">
         <div class="problem-copy">
           <p>LMS/XMSS destroy their own signing key if power is lost between reserving a leaf and committing — a reused leaf lets an attacker forge the whole tree.</p>
-          <p>NIBVOK filed patent-pending reserve-sign-commit and built it.</p>
+          <p>NIBVOK filed patent-pending reserve-sign-commit and built it. Stateful post-quantum signatures (LMS/XMSS) break when a device loses power mid-signature — it reuses a signing leaf and the whole key tree can be forged. NIBVOK's protocol (patent pending) retires that leaf instead.</p>
           <p class="fine">The reserve, sign, and commit steps are the controlled sequence. The crash-injection harness tests what happens when power is lost inside that window.</p>
         </div>
         <div class="hero-visual" aria-label="Crash window problem and NIBVOK sequence">
