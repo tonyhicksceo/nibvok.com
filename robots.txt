@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /pages/*.pdf
+
+Sitemap: https://nibvok.com/sitemap.xml
