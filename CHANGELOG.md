@@ -1,3 +1,6 @@
+## 2026-12-16 — OEM FDA/patent note
+- Homepage OEM block now cites FD&C §524B (active), the U.S. Provisional 64/218,434, and updated the card wording.
+
 ## 2026-12-16 — Standalone OEM page
 - Added `/pages/oem/` with the full Advantage/Impact table and link from the homepage OEM section.
 
