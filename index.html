@@ -280,7 +280,7 @@
   /* Hero star field — beige only */
   .hero{position:relative;overflow:hidden}
   .hero-stars{position:absolute;inset:0;z-index:0;overflow:hidden;pointer-events:none}
-  .hero-stars i{position:absolute;border-radius:50%;opacity:.65;box-shadow:0 0 6px rgba(200,180,150,.28);animation-name:star-drift;animation-timing-function:linear;animation-iteration-count:infinite;will-change:transform,opacity}
+  .hero-stars i{position:absolute;border-radius:50%;opacity:.65;box-shadow:0 0 6px rgba(80,115,220,.35);animation-name:star-drift;animation-timing-function:linear;animation-iteration-count:infinite;will-change:transform,opacity}
   .hero-stars i.spark{clip-path:polygon(50% 0,60% 40%,100% 50%,60% 60%,50% 100%,40% 60%,0 50%,40% 40%);border-radius:0}
   .hero-top,.hero-grid{position:relative;z-index:1}
   @keyframes star-drift{
@@ -654,7 +654,7 @@
 (function(){
   var stage=document.querySelector(".hero-stars");
   if(!stage)return;
-  var colors=["#E7DCC9","#D8C7AE","#C9B79C","#EFE6D8"];
+  var colors=["#B9C8E8","#A9BCEA","#93ABDF","#C6D2EF"];
   var count=window.innerWidth<700?38:65;
   for(var i=0;i<count;i++){
     var s=document.createElement("i");
