@@ -3,16 +3,16 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>NIBVOK — What the brain is allowed to do</title>
+<title>NIBVOK — Crash-safe signing for the physical world</title>
 <style>
   :root{
     --paper:#FAF8F2; --paper-2:#F2EEE4; --card:#FFFDF8;
     --ink:#191611; --muted:#6F695B; --line:#E2DCCC; --line-2:#C9C0AA;
     --accent:#1F49D6; --accent-ink:#17328F;
-    --allow:#1D7A46; --block:#C03325; --confirm:#9C6A00;
+    --allow:#1D7A46; --confirm:#9C6A00; --block:#C03325;
     --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,"Times New Roman",serif;
-    --mono:"Helvetica Neue",Helvetica,"Segoe UI",Arial,system-ui,sans-serif;
-    --max:1080px; --pad:clamp(20px,5vw,64px);
+    --sans:"Helvetica Neue",Helvetica,"Segoe UI",Arial,system-ui,sans-serif;
+    --max:1120px; --pad:clamp(20px,5vw,64px);
   }
   *{margin:0;padding:0;box-sizing:border-box}
   html{scroll-behavior:smooth}
@@ -23,937 +23,439 @@
   }
   ::selection{background:var(--accent);color:#fff}
   .wrap{max-width:var(--max);margin:0 auto;padding:0 var(--pad)}
-  .kicker{font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+  .sans{font-family:var(--sans)}
+  .kicker{font-family:var(--sans);font-size:12px;line-height:1.4;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
   .kicker b{color:var(--accent-ink);font-weight:600}
-  a{color:inherit}
-  h1,h2,h3{font-weight:600;line-height:1.12;text-wrap:pretty}
+  h1,h2,h3{font-weight:600;line-height:1.08;text-wrap:balance}
   p{text-wrap:pretty}
-  .measure{max-width:62ch}
+  a{color:inherit}
+  .eyebrow{font-family:var(--sans);font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin-bottom:18px}
+  .eyebrow.light{color:#B9B1A0}
+  .lede{font-size:21px;line-height:1.55;max-width:68ch}
+  .fine{font-size:14px;line-height:1.6;color:var(--muted)}
+  .fine.light{color:#B9B1A0}
+  .measure{max-width:66ch}
 
-  /* ---------- Buttons: one system ---------- */
+  /* Header */
+  .preview-bar{
+    background:var(--ink); color:#EDE9DC; font-family:var(--sans);
+    font-size:11px; letter-spacing:.12em; text-transform:uppercase;
+    padding:8px var(--pad); text-align:center;
+  }
+  header{
+    position:sticky; top:0; z-index:50;
+    background:rgba(250,248,242,.94); backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav{display:flex;align-items:center;gap:22px;height:74px;white-space:nowrap}
+  .brand{font-size:21px;font-weight:700;letter-spacing:.07em;text-decoration:none;flex:none}
+  .brand span{color:var(--accent)}
+  .nav-links{display:flex;gap:30px;margin-left:12px}
+  .nav-links a{font-family:var(--sans);font-size:14px;letter-spacing:.01em;text-decoration:none;color:#575146}
+  .nav-links a:hover{color:var(--ink);text-decoration:underline;text-underline-offset:4px}
+  .nav-actions{margin-left:auto;display:flex;align-items:center;gap:22px}
+  .nav-signin,.nav-demo{font-family:var(--sans);font-size:13.5px;color:var(--ink);min-height:44px;display:inline-flex;align-items:center}
+  .nav-demo{color:var(--muted)}
+
+  /* Buttons */
   .btn{
-    display:inline-block;font-family:var(--mono);font-size:14px;letter-spacing:.03em;
-    padding:14px 24px;border-radius:3px;border:1px solid var(--accent);
-    text-decoration:none;cursor:pointer;transition:transform .12s ease,box-shadow .12s ease,background .12s ease;
+    display:inline-flex;align-items:center;justify-content:center;
+    font-family:var(--sans);font-size:14px;letter-spacing:.02em;
+    padding:15px 24px;border-radius:3px;border:1px solid var(--accent);
+    text-decoration:none;cursor:pointer;min-height:48px;
+    transition:transform .12s ease,background .12s ease,box-shadow .12s ease;
   }
   .btn-primary{background:var(--accent);color:#fff;box-shadow:0 1px 0 rgba(23,50,143,.25)}
   .btn-primary:hover{background:var(--accent-ink);border-color:var(--accent-ink);transform:translateY(-1px)}
   .btn-ghost{background:transparent;color:var(--accent-ink)}
   .btn-ghost:hover{background:#fff;transform:translateY(-1px)}
-  .btn:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+  .btn:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 
-  /* ---------- Nav ---------- */
-  header{
-    position:sticky;top:0;z-index:50;background:rgba(250,248,242,.92);
-    backdrop-filter:blur(8px);border-bottom:1px solid var(--line);
+  /* Hero */
+  .hero{padding:clamp(48px,7vw,92px) 0 clamp(56px,7vw,96px)}
+  .hero-grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(32px,5vw,72px);align-items:center}
+  .hero h1{font-size:clamp(44px,6.2vw,84px);letter-spacing:-.025em;margin:0 0 22px}
+  .opening{font-size:clamp(21px,2.35vw,29px);line-height:1.42;max-width:24ch}
+  .thesis{
+    margin:28px 0 30px;padding:20px 0 20px 22px;
+    border-left:3px solid var(--accent);
+    font-size:clamp(20px,2.1vw,26px);line-height:1.35;max-width:38ch;
   }
-  /* when the mega menu opens, the header's own border becomes the accent rule — no doubled line */
-  header:has(.nav-item:hover){border-bottom:2px solid var(--accent)}
-  .nav{display:flex;align-items:center;gap:20px;height:68px;white-space:nowrap}
-  .nav-demo{background:none;border:0;padding:0 0;font-family:var(--sans,Arial,Helvetica,sans-serif);font-size:13px;color:var(--ink);min-height:44px;display:inline-flex;align-items:center;text-decoration:none}
-  .nav-demo:hover{color:var(--accent-ink);text-decoration:underline}
-  .brand{font-size:20px;font-weight:700;letter-spacing:.06em;text-decoration:none}
-  .brand span{color:var(--accent)}
-  .nav-links{display:flex;gap:34px;margin-left:16px}
-  .nav-links a{font-family:var(--mono);font-size:14px;letter-spacing:.02em;text-decoration:none;color:#575146}
-  .nav-links a:hover{color:var(--ink)}
-  .nav-item{position:relative}
-  .nav-item .trigger{display:inline-flex;align-items:center;gap:6px}
-  .nav-item .trigger .chev{transition:transform .15s ease;color:#575146}
-  .nav-item:hover .chev{transform:rotate(180deg)}
-  .mega{position:absolute;top:100%;left:0;display:none;grid-template-columns:1fr;width:300px;background:var(--card);border:1px solid var(--line);border-top:none;border-radius:0 0 4px 4px;box-shadow:0 24px 56px -18px rgba(25,22,17,.32);z-index:60;text-align:left}
-  .nav-item:hover .mega,.nav-item:focus-within .mega{display:grid}
-  .mega-col{padding:16px 18px 18px}
-  .mega h5{font-family:var(--mono);font-size:11px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--accent-ink);margin:0 0 4px;padding-bottom:10px;border-bottom:1px solid var(--line)}
-  .mega ul{list-style:none;display:grid;gap:2px;margin:12px 0 0}
-  .mega a.item{display:block;padding:9px 10px;margin:0 -10px;border-radius:3px;font-size:15px;font-weight:600;color:var(--ink);text-decoration:none;line-height:1.25}
-  .mega a.item:hover{background:var(--paper-2);color:var(--accent-ink)}
-  .mega .desc{display:block;font-size:12.5px;font-weight:400;color:var(--muted);margin-top:2px}
-  .mega .all{display:block;margin-top:14px;padding-top:12px;border-top:1px solid var(--line);font-family:var(--mono);font-size:12px;color:var(--accent-ink);white-space:nowrap;text-decoration:none}
-  .mega .all:hover{text-decoration:underline}
-  .mega a{color:var(--ink);text-decoration:none}
-  .nav-cta{margin-left:auto}
-  .nav-signin{font-family:var(--mono);font-size:14px;letter-spacing:.02em;color:#575146;text-decoration:none}
-  .nav-signin:hover{color:var(--ink)}
-  .nav-signin::after{content:" →"}
-
-  /* ---------- Hero ---------- */
-  .hero{padding:clamp(56px,9vh,96px) 0 40px;position:relative}
-  .hero-grid{display:grid;grid-template-columns:minmax(0,10fr) minmax(0,9fr);gap:clamp(32px,5vw,72px);align-items:start}
-  .hero h1{font-size:clamp(40px,5.6vw,68px);margin:18px 0 20px;letter-spacing:-.01em}
-  .hero h1 em{font-style:italic;color:var(--accent-ink)}
-  .hero .lede{font-size:clamp(19px,1.6vw,23px);color:#3C382E;max-width:34ch}
-  .hero h1.hero-copy{font-size:clamp(44px,5.2vw,82px);line-height:1.08;letter-spacing:-.02em;margin:18px 0 20px}
-  .hero h1.hero-copy em{font-style:italic;color:var(--accent-ink)}
-  .hero .lede{max-width:62ch}
-  .hero-ctas{display:flex;flex-wrap:wrap;gap:14px;margin-top:34px}
-  .hero-note{margin-top:26px;font-family:var(--mono);font-size:13px;color:var(--muted);border-left:2px solid var(--line-2);padding-left:14px}
-
-  /* ---------- Diagram ---------- */
-  .diagram{
+  .hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:22px}
+  .hero-status{font-family:var(--sans);font-size:12.5px;line-height:1.6;color:var(--muted);max-width:52ch}
+  .hero-visual{
     background:var(--card);border:1px solid var(--line);border-radius:6px;
-    padding:26px 26px 22px;box-shadow:0 1px 0 rgba(0,0,0,.03), 0 12px 32px -18px rgba(25,22,17,.18);
+    padding:clamp(18px,2.4vw,28px);box-shadow:0 30px 70px -50px rgba(25,22,17,.55);
   }
-  .diagram .d-title{font-family:var(--mono);font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent-ink);text-align:center}
-  .diagram .d-sub{font-family:var(--mono);font-size:11.5px;color:var(--muted);text-align:center;margin:4px 0 14px}
-  .d-legend{display:flex;flex-wrap:wrap;gap:16px;justify-content:center;margin-top:14px;font-family:var(--mono);font-size:11.5px;color:var(--muted)}
-  .d-legend i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px}
-  .d-legend .l-allow i{background:var(--allow)} .d-legend .l-block i{background:var(--block)} .d-legend .l-ledger i{background:var(--accent)}
-
-    .diagram-beige{padding:0;background:#FAF8F2;border:1px solid #DED5C2;overflow:hidden}
-  .diagram-beige svg{display:block;width:100%;height:auto}
-  .hero-grid{grid-template-columns:minmax(0,1fr)}
-  .diagram-wide{padding:10px clamp(16px,4vw,40px)}
-  .diagram-wide svg{width:min(1200px,100%);height:auto;display:block;margin:0 auto;border:1px solid #DED5C2;border-radius:6px;background:#FAF8F2}
-
-/* ---------- Proof bar ---------- */
-  .proof{border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-top:56px;background:var(--paper-2)}
-  .proof .wrap{display:grid;grid-template-columns:auto 1fr;gap:28px;align-items:center;padding-top:26px;padding-bottom:26px}
-  .proof h2{font-size:clamp(20px,2.2vw,26px);margin:6px 0 10px}
-  .proof p{color:var(--muted);max-width:50ch;font-size:16.5px}
-  .stats{display:grid;grid-template-columns:repeat(3,minmax(110px,1fr));gap:8px;text-align:right}
-  .stat{border-left:1px solid var(--line-2);padding-left:18px}
-  .stat b{display:block;font-size:clamp(26px,2.6vw,34px);font-weight:600;letter-spacing:-.01em}
-  .stat span{font-family:var(--mono);font-size:12px;color:var(--muted);letter-spacing:.06em;text-transform:uppercase}
-  .stat.allow b{color:var(--allow)} .stat.block b{color:var(--block)} .stat.accent b{color:var(--accent-ink)}
-  .proof-link{font-family:var(--mono);font-size:13.5px;color:var(--accent-ink);text-decoration:none;white-space:nowrap}
-  .proof-link:hover{text-decoration:underline}
-
-  /* ---------- Section scaffolding ---------- */
-  section{padding:clamp(56px,9vh,88px) 0}
-  .sec-head{max-width:64ch;margin-bottom:clamp(28px,4vh,44px)}
-  .sec-head h2{font-size:clamp(28px,3.6vw,42px);margin:14px 0 16px}
-  .sec-head p{color:#3C382E}
-
-  /* ---------- How it works: pipeline, not tiles ---------- */
-  .pipeline{display:grid;grid-template-columns:repeat(3,1fr);gap:0;counter-reset:step}
-  .step{position:relative;padding:26px 30px 26px 0;counter-increment:step}
-  .step + .step{border-left:1px solid var(--line);padding-left:30px}
-  .step::before{
-    content:counter(step,decimal-leading-zero);display:block;
-    font-family:var(--mono);font-size:12px;color:var(--accent);letter-spacing:.1em;margin-bottom:14px;
+  .diagram-top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px}
+  .tag{
+    display:inline-block;font-family:var(--sans);font-size:10.5px;font-weight:600;
+    letter-spacing:.12em;text-transform:uppercase;color:var(--accent-ink);
+    background:rgba(31,73,214,.08);border:1px solid rgba(31,73,214,.22);
+    padding:4px 8px;border-radius:2px;white-space:nowrap;
   }
-  .step h3{font-size:20px;margin-bottom:10px}
-  .step p{color:var(--muted);font-size:16px}
-  .verdicts{display:flex;gap:10px;margin-top:34px;padding-top:24px;border-top:1px solid var(--line);flex-wrap:wrap;align-items:center}
-  .verdicts .v-note{font-family:var(--mono);font-size:12.5px;color:var(--muted);margin-left:auto}
-  .verdict{
-    font-family:var(--mono);font-size:12.5px;letter-spacing:.08em;padding:6px 12px;border-radius:3px;
-    border:1px solid currentColor;
+  .tag.light{color:#EDE9DC;background:rgba(237,233,220,.12);border-color:rgba(237,233,220,.28)}
+  .muted{font-family:var(--sans);font-size:12px;color:var(--muted)}
+  .flow{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr) auto minmax(0,1fr);gap:8px;align-items:stretch}
+  .step{
+    border:1px solid var(--line-2);background:var(--paper);border-radius:4px;
+    padding:14px 12px;min-width:0;
   }
-  .v-allow{color:var(--allow)} .v-confirm{color:var(--confirm)} .v-deny{color:var(--block)}
-
-  /* ---------- Doctrine quote ---------- */
-  .doctrine{background:var(--ink);color:#EDE9DC;border-radius:6px;padding:clamp(36px,6vh,64px) clamp(28px,5vw,72px)}
-  .doctrine .kicker{color:#9A927C}
-  .doctrine blockquote{font-size:clamp(24px,3vw,36px);line-height:1.3;font-style:italic;font-weight:500;max-width:24ch;text-wrap:balance}
-  .doctrine .attr{font-family:var(--mono);font-size:13px;color:#9A927C;margin-top:22px}
-  .doctrine a{color:#AFC2FF;font-family:var(--mono);font-size:14px;text-decoration:none}
-  .doctrine a:hover{text-decoration:underline}
-
-  /* ---------- Pricing (Compare surface) ---------- */
-  .plans{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;align-items:stretch}
-  .plan{
-    background:var(--card);border:1px solid var(--line);border-radius:6px;padding:30px 28px;
-    display:flex;flex-direction:column;transition:transform .15s ease,box-shadow .15s ease;
+  .step-label{display:block;font-family:var(--sans);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
+  .step b{display:block;font-size:15px;line-height:1.25;margin-bottom:5px}
+  .step small{display:block;font-family:var(--sans);font-size:11px;line-height:1.45;color:var(--muted)}
+  .arrow{align-self:center;font-family:var(--sans);font-size:20px;color:var(--accent-ink);padding:0 2px}
+  .gap{
+    margin:18px 0 0;padding:16px 16px;border:1px solid rgba(192,51,37,.32);
+    background:rgba(192,51,37,.06);border-radius:4px;
   }
-  .plan:hover{transform:translateY(-3px);box-shadow:0 14px 30px -18px rgba(25,22,17,.25)}
-  .plan.featured{box-shadow:0 0 0 1.5px var(--accent),0 14px 34px -16px rgba(31,73,214,.28)}
-  .plan .tier{font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
-  .plan.featured .tier{color:var(--accent-ink)}
-  .plan .price{font-size:40px;font-weight:600;margin:10px 0 4px;letter-spacing:-.01em}
-  .plan .price small{font-size:15px;color:var(--muted);font-weight:400}
-  .plan .for{color:var(--muted);font-size:15.5px;margin-bottom:22px}
-  .plan ul{list-style:none;margin:0 0 28px;display:grid;gap:11px}
-  .plan li{font-size:16px;padding-left:24px;position:relative;color:#2E2A21}
-  .plan li::before{content:"";position:absolute;left:2px;top:9px;width:9px;height:5px;border-left:1.5px solid var(--allow);border-bottom:1.5px solid var(--allow);transform:rotate(-45deg)}
-  .plan .btn{margin-top:auto;text-align:center}
-
-  /* ---------- Library band (books quarantined here) ---------- */
-  .library{background:var(--paper-2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-  .catalog{width:100%;border-collapse:collapse;font-size:16px}
-  .catalog th{font-family:var(--mono);font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);text-align:left;padding:10px 14px;border-bottom:1px solid var(--line-2)}
-  .catalog td{padding:13px 14px;border-bottom:1px solid var(--line);vertical-align:baseline}
-  .catalog tr:last-child td{border-bottom:none}
-  .catalog tbody tr:hover td{background:#F6F2E8}
-  .catalog .num{font-family:var(--mono);font-size:13px;color:var(--muted)}
-  .catalog .pname{font-weight:600}
-  .catalog .pdesc{display:block;font-size:13.5px;color:var(--muted);margin-top:2px}
-  .catalog .ptype{font-family:var(--mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);white-space:nowrap}
-  .catalog .price{font-family:var(--mono);font-size:15px;text-align:right;white-space:nowrap}
-  .catalog .price.free{color:var(--allow)}
-  .catalog .act{text-align:right;white-space:nowrap}
-  .catalog .act a{font-family:var(--mono);font-size:13.5px;letterspacing:.03em;color:var(--accent-ink);text-decoration:none}
-  .catalog .cart-free{font-family:var(--mono);font-size:13.5px;color:var(--muted);letter-spacing:.03em}
-  .catalog .act a:hover{text-decoration:underline}
-  .catalog .act button{font-family:var(--mono);font-size:13.5px;letter-spacing:.03em;color:var(--accent-ink);background:none;border:none;padding:0;cursor:pointer}
-  .catalog .act button:hover{text-decoration:underline}
-  .catalog .act button:disabled{color:var(--muted);cursor:default}
-  .catalog .act button:disabled:hover{text-decoration:none}
-  .library-cta{margin-top:26px}
-
-  /* ---------- Footer ---------- */
-  footer{padding:48px 0 36px;color:var(--muted);font-size:15px;border-top:1px solid var(--line)}
-  .foot-kick{margin-bottom:28px}
-  .foot-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:32px}
-  .foot-brand .brand{font-size:22px;font-weight:700;letter-spacing:.06em;text-decoration:none;display:inline-block}
-  .foot-brand .brand span{color:var(--accent)}
-  .foot-cert{display:inline-block;margin-top:14px;font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;color:var(--gold);border:1px solid var(--gold);border-radius:3px;padding:5px 10px}
-  footer h4{font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink);margin-bottom:12px}
-  footer ul{list-style:none;display:grid;gap:9px}
-  footer ul a{color:var(--muted);text-decoration:none;border-bottom:1px solid transparent;transition:color .12s ease,border-color .12s ease}
-  footer ul a:hover{color:var(--accent-ink);border-color:var(--accent-ink)}
-  .brandline{font-size:15px;color:var(--ink);margin-top:10px;max-width:30ch}
-  .copyright{margin-top:44px;padding-top:22px;border-top:1px solid var(--line);font-family:var(--mono);font-size:12.5px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
-
-  /* ---------- Motion ---------- */
-  @media (prefers-reduced-motion: reduce){
-    *{transition:none!important;animation:none!important}
-    html{scroll-behavior:auto}
+  .warn{display:block;font-family:var(--sans);font-size:13px;font-weight:600;color:var(--block);margin-bottom:6px}
+  .consequence{display:block;font-size:15px;line-height:1.45}
+  .nibvok{
+    margin-top:18px;background:var(--ink);color:#EDE9DC;border-radius:4px;
+    padding:20px 20px 18px;
+  }
+  .nibvok-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+  .nibvok-head b{font-size:18px;font-weight:600}
+  .nibvok p{font-size:14px;line-height:1.55;color:#CFC7B7}
+  .proof-mini{
+    margin-top:14px;padding-top:14px;border-top:1px solid rgba(237,233,220,.18);
+    font-family:var(--sans);font-size:12px;line-height:1.55;color:#EDE9DC;
   }
 
-  /* ---------- Responsive ---------- */
-  .nav-toggle{display:none;font-family:var(--mono);font-size:13px;letter-spacing:.04em;border:1px solid var(--line-2);background:var(--card);color:var(--ink);padding:9px 13px;border-radius:3px;cursor:pointer}
-  .nav-toggle:hover{background:var(--paper-2)}
-  @media (max-width:900px){
-    .hero-grid{grid-template-columns:1fr}
-    .proof .wrap{grid-template-columns:1fr}
-    .stats{text-align:left;display:flex;gap:22px}
-    .stat{padding-left:14px}
-    .pipeline{grid-template-columns:1fr}
-    .step + .step{border-left:0;border-top:1px solid var(--line);padding-left:0;padding-top:26px;margin-top:8px}
-    .plans{grid-template-columns:1fr}
-    .library-grid{grid-template-columns:1fr}
-    .books{grid-template-columns:1fr}
-    .foot{grid-template-columns:1fr 1fr}
-    /* mobile nav: hamburger + slide-down menu */
-    .nav-toggle{display:inline-flex;margin-left:auto;align-items:center;gap:6px}
-    .nav-signin{margin-left:0}
-    .nav-links{
-      display:none;position:absolute;top:100%;left:0;right:0;
-      background:var(--paper);border-bottom:1px solid var(--line);box-shadow:0 18px 36px -18px rgba(25,22,17,.3);
-      flex-direction:column;gap:2px;padding:14px var(--pad) 18px;margin:0;
-    }
-    .nav-links.open{display:flex}
-    .nav-links a{font-size:14px;padding:10px 8px;margin:0 -8px;border-radius:3px}
-    .nav-links a:hover{background:var(--paper-2)}
-    .nav-item{width:100%}
-    .nav-item .trigger{width:100%;justify-content:space-between}
-    .nav-item .mega{
-      position:static;width:100%;box-shadow:none;border:none;border-top:1px solid var(--line);
-      border-radius:0;grid-template-columns:1fr 1fr;display:grid;padding:6px 0;
-    }
-    .mega-col{padding:10px 12px 12px}
-    .mega-col + .mega-col{border-left:1px solid var(--line)}
-    .mega h5{margin:0 0 6px}
-    .mega a{font-size:13px;padding:7px 8px;margin:0 -8px}
+  /* Sections */
+  .section{padding:clamp(64px,8vw,110px) 0;border-top:1px solid var(--line)}
+  .section h2{font-size:clamp(32px,4.4vw,58px);letter-spacing:-.02em;margin:0 0 22px}
+  .section .lede{margin:0 0 34px}
+  .problem-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(28px,5vw,64px);align-items:start}
+  .problem-copy p{font-size:19px;line-height:1.6;margin-bottom:18px}
+  .problem-copy p:last-child{margin-bottom:0}
+  .problem-copy .fine{max-width:58ch}
+
+  /* Proof */
+  .proof{background:var(--paper-2)}
+  .protected{
+    margin:0 0 34px;padding:22px 24px;border:1px solid var(--line-2);
+    background:var(--card);border-left:4px solid var(--accent);
+    font-size:clamp(20px,2.4vw,30px);line-height:1.32;max-width:58ch;
   }
-  @media (max-width:900px) and (min-width:761px){ .nav-links.open{max-height:70vh;overflow-y:auto} }
-  @media (max-width:760px){
-    /* header: allow wrapping on small phones */
-    .nav{flex-wrap:wrap;height:auto;padding-top:10px;padding-bottom:10px;row-gap:8px}
-    /* mega menu: single column on phones */
-    .nav-item .mega{grid-template-columns:1fr}
-    .mega-col + .mega-col{border-left:none;border-top:1px solid var(--line)}
-    /* catalog: drop # and Type columns, keep Product / Price / action */
-    .catalog th:nth-child(1),.catalog td:nth-child(1),
-    .catalog th:nth-child(3),.catalog td:nth-child(3){display:none}
-    .catalog td{padding:12px 10px}
-    .catalog .pdesc{font-size:12px}
-    .catalog .price,.catalog .act{white-space:normal}
+  .proof-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:26px}
+  .proof-card{
+    background:var(--card);border:1px solid var(--line);border-radius:4px;
+    padding:20px 18px;min-width:0;
   }
-
-  /* ---------- Products mega-menu ---------- */
-  .nav-links .trigger{display:inline-flex;align-items:center;gap:6px;font-family:var(--mono);font-size:14px;letter-spacing:.02em;color:#575146;background:none;border:0;padding:0;cursor:pointer}
-  .nav-links .trigger:hover{color:var(--ink)}
-  .nav-links .trigger .chev{transition:transform .15s ease}
-  header.mega-open .nav-links .trigger{color:var(--ink)}
-  header.mega-open .nav-links .trigger .chev{transform:rotate(180deg)}
-  .mega-large{display:none;position:absolute;left:0;right:0;top:100%;z-index:60;background:var(--card);border-top:1px solid var(--line);border-bottom:1px solid var(--line);box-shadow:0 28px 60px -24px rgba(25,22,17,.35);max-height:min(78vh,760px);overflow:auto}
-  header.mega-open .mega-large{display:block}
-  .mega-large-inner{padding:26px 0 20px}
-  .mega-head{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;margin-bottom:16px}
-  .mega-head h2{font-size:clamp(24px,3vw,34px);margin:6px 0 0}
-  .mega-cols{display:grid;grid-template-columns:1.1fr 1.1fr 1fr;gap:32px}
-  .mega-col h3{font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--accent-ink);margin:0 0 8px;padding-bottom:8px;border-bottom:1px solid var(--line)}
-  .mega-item{display:grid;grid-template-columns:1fr auto;align-items:center;gap:10px;padding:9px 8px;margin:0 -8px;border-radius:3px}
-  .mega-item:hover{background:var(--paper-2)}
-  .mega-main{text-align:left;background:none;border:0;padding:0;cursor:pointer;min-width:0}
-  .mega-name{display:block;font-size:15px;font-weight:600;color:var(--ink);line-height:1.2}
-  .mega-desc{display:block;font-size:12.5px;color:var(--muted);line-height:1.3;margin-top:2px}
-  .mega-side{display:flex;flex-direction:column;align-items:flex-end;gap:4px}
-  .mega-price{font-family:var(--mono);font-size:12.5px;color:var(--ink);white-space:nowrap}
-  .mini-add{width:26px;height:26px;border:1px solid var(--line-2);background:var(--card);color:var(--accent-ink);border-radius:3px;cursor:pointer;font-size:15px;line-height:1;display:grid;place-items:center;text-decoration:none}
-  .mini-add:hover{background:var(--accent);border-color:var(--accent);color:#fff}
-  .pending-tag{font-family:var(--mono);font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--confirm);border:1px solid var(--confirm);border-radius:3px;padding:2px 5px;white-space:nowrap}
-  .mega-bundle{display:grid;grid-template-columns:1fr auto auto;align-items:center;gap:10px;padding:12px 8px;margin-top:12px;border:1px solid var(--line);border-radius:3px;background:var(--paper-2)}
-  .mega-bundle .mega-name,.mega-bundle .mega-desc{grid-column:1/-1}
-  .mega-bundle .mega-price{grid-column:3;grid-row:1}
-  .mega-bundle .pending-tag{grid-column:3;grid-row:2}
-  .mega-cta{margin-top:14px;width:100%}
-  .mega-foot{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:20px;padding-top:14px;border-top:1px solid var(--line);font-size:13px;color:var(--muted)}
-  .mega-foot a{color:var(--accent-ink);text-decoration:none}
-  .catalog tr.flash td{background:#E8EDFB}
-  /* ---------- Cart ---------- */
-  .cart-btn{position:relative;width:40px;height:40px;border:1px solid var(--line-2);background:var(--card);color:var(--ink);border-radius:3px;display:grid;place-items:center;cursor:pointer;padding:0}
-  .cart-btn:hover{border-color:var(--accent);color:var(--accent-ink)}
-  .cart-count{position:absolute;top:-6px;right:-6px;min-width:20px;height:20px;padding:0 5px;border-radius:10px;background:var(--accent);color:#fff;font-family:var(--mono);font-size:11px;line-height:20px;text-align:center}
-  .cart-overlay{position:fixed;inset:0;background:rgba(25,22,17,.45);z-index:190;opacity:0;visibility:hidden;}
-  .cart-overlay.open{opacity:1;visibility:visible}
-  .cart-drawer{position:fixed;top:0;right:0;bottom:0;width:min(440px,100%);background:var(--card);border-left:1px solid var(--line);z-index:200;display:flex;flex-direction:column;transform:translateX(100%);box-shadow:-24px 0 60px -30px rgba(25,22,17,.4);visibility:hidden}
-  .cart-drawer.open{transform:translateX(0);visibility:visible}
-  .cart-head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;padding:18px 20px;border-bottom:1px solid var(--line)}
-  .cart-head h2{font-size:24px;margin:4px 0 0}
-  .cart-close{width:40px;height:40px;border:1px solid var(--line-2);background:var(--card);color:var(--ink);border-radius:3px;font-size:22px;line-height:1;cursor:pointer}
-  .cart-close:hover{border-color:var(--accent);color:var(--accent-ink)}
-  .cart-body{flex:1;overflow:auto;padding:8px 20px}
-  .cart-item{display:grid;grid-template-columns:1fr auto auto;gap:12px;align-items:start;padding:14px 0;border-bottom:1px solid var(--line)}
-  .cart-item-main b{display:block;font-size:15px;color:var(--ink)}
-  .cart-item-main span{display:block;font-size:13px;color:var(--muted);margin-top:2px}
-  .cart-qty{display:flex;align-items:center;gap:6px}
-  .cart-qty button{width:32px;height:32px;border:1px solid var(--line-2);background:var(--card);color:var(--ink);border-radius:3px;cursor:pointer;font-size:16px;line-height:1}
-  .cart-qty span{min-width:20px;text-align:center;font-family:var(--mono);font-size:14px}
-  .cart-right{display:flex;flex-direction:column;align-items:flex-end;gap:6px}
-  .cart-right b{font-family:var(--mono);font-size:14px;white-space:nowrap}
-  .cart-remove{border:0;background:none;color:var(--muted);cursor:pointer;font-size:18px;line-height:1;padding:0 2px}
-  .cart-remove:hover{color:var(--block)}
-  .cart-empty{padding:32px 0;text-align:center;color:var(--muted);font-size:15px}
-  .cart-empty a{color:var(--accent-ink)}
-  .cart-foot{padding:16px 20px 20px;border-top:1px solid var(--line);background:var(--paper)}
-  .cart-subtotal{display:flex;justify-content:space-between;align-items:baseline;font-size:16px;margin-bottom:8px}
-  .cart-subtotal b{font-family:var(--mono);font-size:20px}
-  .cart-note{font-size:13px;color:var(--muted);margin:0 0 12px;min-height:34px}
-  .cart-checkout{width:100%;margin-bottom:8px}
-  .cart-continue{width:100%}
-  body.cart-open{overflow:hidden}
-  @media (max-width:900px){
-    .mega-cols{grid-template-columns:1fr 1fr;gap:22px}
-    .mega-item{grid-template-columns:1fr auto}
-    .mega-side{flex-direction:row;align-items:center}
-    .cart-drawer{width:min(420px,100%)}
+  .proof-card .big{
+    font-family:var(--sans);font-size:34px;line-height:1;font-weight:600;
+    letter-spacing:-.02em;color:var(--accent-ink);margin-bottom:16px;
   }
-  @media (max-width:760px){
-    .mega-large{position:static;max-height:70vh;border-left:0;border-right:0;border-radius:0}
-    .mega-cols{grid-template-columns:1fr}
-    .mega-item{grid-template-columns:1fr auto;gap:8px;padding:11px 6px}
-    .mega-side{flex-direction:column;align-items:flex-end}
-    .mini-add{width:44px;height:44px}
-    .mega-head h2{font-size:24px}
-    .cart-drawer{width:100%}
-    .cart-qty button{width:44px;height:44px}
-    .cart-close{width:44px;height:44px}
-    .catalog .act button{min-height:44px}
+  .proof-card b{display:block;font-size:16px;line-height:1.3;margin-bottom:8px}
+  .proof-card p{font-size:14px;line-height:1.55;color:var(--muted)}
+  .proof-foot{
+    display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 18px;
+    background:var(--card);border:1px solid var(--line);border-radius:4px;
+    padding:20px 22px;
   }
+  .proof-foot>span{grid-row:span 2;font-family:var(--sans);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);align-self:start;margin-top:4px}
+  .proof-foot strong{font-size:20px;font-weight:600}
+  .proof-foot p{font-size:14.5px;line-height:1.55;color:var(--muted);max-width:60ch}
 
+  /* Governance */
+  .governance{background:var(--ink);color:#EDE9DC;border-top:1px solid rgba(237,233,220,.16)}
+  .governance .section{padding:clamp(64px,8vw,110px) 0}
+  .gov-grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(32px,6vw,80px);align-items:center}
+  .governance h2{color:#EDE9DC;font-size:clamp(32px,4.2vw,56px);margin:0 0 22px}
+  .governance .lede{color:#D9D1C1;font-size:20px;line-height:1.6;max-width:62ch}
+  .governance .fine{color:#B9B1A0;max-width:58ch}
+  .quote{
+    margin:26px 0 0;padding:18px 0 18px 22px;border-left:3px solid #8FA3E8;
+    font-size:clamp(19px,2vw,25px);line-height:1.4;color:#EDE9DC;max-width:60ch;
+  }
+  .layer-stack{display:grid;gap:0;border:1px solid rgba(237,233,220,.22);background:rgba(237,233,220,.04);border-radius:6px;overflow:hidden}
+  .layer{padding:22px 22px 20px;background:rgba(25,22,17,.25)}
+  .layer-k{display:block;font-family:var(--sans);font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:#9A927C;margin-bottom:10px}
+  .layer b{display:block;font-size:23px;line-height:1.2;margin-bottom:8px}
+  .layer small{display:block;font-size:14px;line-height:1.55;color:#B9B1A0}
+  .layer.gov-layer{background:rgba(31,73,214,.18);border-top:1px solid rgba(237,233,220,.18)}
+  .layer-arrow{text-align:center;color:#8FA3E8;font-family:var(--sans);font-size:20px;padding:8px 0;background:rgba(25,22,17,.18)}
+  .layer-note{padding:16px 22px 20px;font-size:14px;line-height:1.55;color:#B9B1A0;border-top:1px solid rgba(237,233,220,.16)}
 
-  html,body{overflow-x:hidden}
-  .nav-links .trigger{min-height:44px}
+  /* Market */
+  .market-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+  .market-card{
+    background:var(--card);border:1px solid var(--line);border-radius:4px;
+    padding:24px 22px;min-width:0;
+  }
+  .year{display:inline-block;font-family:var(--sans);font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--accent-ink);margin-bottom:24px}
+  .market-card h3{font-size:24px;line-height:1.2;margin-bottom:12px}
+  .market-card p{font-size:15.5px;line-height:1.6;color:var(--muted)}
+  .market-fine{margin-top:26px;font-family:var(--sans);font-size:12.5px;line-height:1.7;color:var(--muted)}
 
-  .catalog .act button,.catalog .act a{display:inline-flex;align-items:center;min-height:36px}
-  @media (max-width:760px){.catalog .act button,.catalog .act a{min-height:44px}}
+  /* Footer */
+  .site-foot{background:var(--ink);color:#EDE9DC;padding:48px 0 36px}
+  .foot-grid{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:28px;align-items:start}
+  .site-foot .brand{color:#EDE9DC;font-size:22px}
+  .site-foot .brand span{color:#8FA3E8}
+  .site-foot p{font-size:15px;line-height:1.6;color:#B9B1A0;max-width:48ch;margin-top:12px}
+  .foot-meta{text-align:right;font-family:var(--sans);font-size:12px;line-height:1.8;color:#9A927C}
+  .foot-fine{margin-top:34px;padding-top:22px;border-top:1px solid rgba(237,233,220,.16);font-family:var(--sans);font-size:11px;line-height:1.7;color:#8F8777}
 
-  .nav-toggle{min-height:44px}
-  .cart-btn{width:44px;height:44px}
-
-  .cart-btn{border:0;background:transparent;width:44px;height:44px}
-  .wrap.nav{transform:translateX(-32px)}
+  /* Responsive */
+  @media(max-width:980px){
+    .hero-grid,.problem-grid,.gov-grid{grid-template-columns:1fr}
+    .hero-visual{order:2}
+    .proof-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .market-grid{grid-template-columns:1fr}
+    .nav-links{display:none}
+    .nav-actions{margin-left:auto}
+  }
+  @media(max-width:640px){
+    body{font-size:17px}
+    .nav{height:64px;gap:14px}
+    .brand{font-size:19px}
+    .nav-signin,.nav-demo{font-size:12.5px}
+    .hero h1{font-size:clamp(40px,11vw,62px)}
+    .opening{font-size:21px;max-width:100%}
+    .thesis{font-size:21px;max-width:100%}
+    .flow{grid-template-columns:1fr;gap:8px}
+    .arrow{transform:rotate(90deg);justify-self:center}
+    .proof-grid{grid-template-columns:1fr}
+    .proof-foot{grid-template-columns:1fr;gap:8px}
+    .proof-foot>span{grid-row:auto}
+    .foot-grid{grid-template-columns:1fr}
+    .foot-meta{text-align:left}
+    .section h2{font-size:clamp(30px,8vw,44px)}
+    .governance h2{font-size:clamp(30px,8vw,44px)}
+    .market-card{padding:22px 20px}
+  }
 </style>
 </head>
 <body>
-
 <header>
   <div class="wrap nav">
-    <a class="brand" href="/">NIB<span>VOK</span></a>
-        <nav class="nav-links" aria-label="Main">
-      <div class="nav-item"><button type="button" class="trigger" id="products-trigger" aria-expanded="false" aria-controls="products-mega">Products <span class="chev" aria-hidden="true">▾</span></button></div>
-      <a href="pages/security/index.html">Security Governance</a>
-      <a href="agents/index.html#roster">Trained AI Agents</a>
-      <a href="faq/index.html">Resources</a>
-      <a href="about/index.html">About</a>
+    <a class="brand" href="#top">NIBVOK<span>®</span></a>
+    <nav class="nav-links" aria-label="Page sections">
+      <a href="#problem">Crash-safe signing</a>
+      <a href="#proof">Proof</a>
+      <a href="pages/governance/index.html">Governance</a>
+      <a href="#market">Market</a>
     </nav>
-    <button type="button" class="cart-btn" id="cart-open" aria-label="Open cart" aria-haspopup="dialog" aria-controls="cart-drawer">
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 5h2l2.4 10.2a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.6L20.5 8H6"/><circle cx="10" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/></svg>
-      <span class="cart-count" id="cart-count" hidden>0</span>
-    </button>
-    <button class="nav-toggle" aria-label="Menu" aria-expanded="false">☰ Menu</button>
-    <a class="nav-signin" href="dashboard/signin/index.html">Sign In</a>
-    <a class="nav-demo" href="contact/index.html">Enterprise demo</a>
-  </div>
-  <div class="mega-large" id="products-mega" role="region" aria-label="NIBVOK products">
-    <div class="mega-large-inner wrap">
-      <div class="mega-head"><div><p class="kicker">Products</p><h2>Our products</h2></div><a class="btn btn-ghost" href="#library">All products →</a></div>
-            <div class="mega-cols">
-        <div class="mega-col"><h3>Core software</h3><div data-mega-col="core"></div></div>
-        <div class="mega-col"><h3>Audit &amp; post-quantum</h3><div data-mega-col="auditpq"></div></div>
-        <div class="mega-col"><h3>Compliance &amp; data</h3><div data-mega-col="compliance"></div>
-        </div>
-</div>
+    <div class="nav-actions">
+      <span class="nav-signin">Sign in</span>
+      <span class="nav-demo">Enterprise demo</span>
+    </div>
   </div>
 </header>
 
-<main>
-  <!-- HERO -->
-  <div class="hero">
+<main id="top">
+  <section class="hero">
     <div class="wrap hero-grid">
-      <div>
-        <p class="kicker"><b>NIBVOK</b> · Open AI agent governance</p>
-        <h1 class="hero-copy">ChatGPT and its buddies sell you the brain.<br><em>NIBVOK</em> governs what the brain is allowed to do.</h1>
-        <p class="lede">NIBVOK provides one of the most AI security governance software platforms on the market — <a href="/pages/doctrine/">read and find out why →</a></p>
-        <div class="hero-ctas">
-          <a class="btn btn-primary" href="pricing/index.html">Deploy the gateway →</a>
-          <a class="btn btn-ghost" href="/pages/doctrine/">NIBVOK for MCP users</a>
+      <div class="hero-copy">
+        <p class="eyebrow">Crash-safe signing · physical-world infrastructure</p>
+        <h1>Crash-safe signing for the physical world.</h1>
+        <p class="opening">NIBVOK is a crash-safe signing company with a governance layer.</p>
+        <div class="thesis">
+          <p>Crash-safe signing is the moat. Governance is the revenue today and the evidence layer tomorrow.</p>
         </div>
-        <p class="hero-note">Free &amp; open source · deterministic verdicts · every decision sealed to a hash-chained ledger</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#proof">Read the proof</a>
+          <a class="btn btn-ghost" href="#governance">See the governance layer</a>
+        </div>
+        <p class="hero-status">Patent-pending · prototype · deployment of a stateful signer is in progress.</p>
       </div>
 
-      
+      <aside class="hero-visual" aria-label="Crash window diagram">
+        <div class="diagram-top">
+          <span class="tag">LMS / XMSS</span>
+          <span class="muted">reserve → sign → commit</span>
+        </div>
+        <div class="flow">
+          <div class="step">
+            <span class="step-label">Reserve</span>
+            <b>Leaf reserved</b>
+            <small>counter advanced</small>
+          </div>
+          <div class="arrow" aria-hidden="true">→</div>
+          <div class="step">
+            <span class="step-label">Sign</span>
+            <b>Key in use</b>
+            <small>power-loss window</small>
+          </div>
+          <div class="arrow" aria-hidden="true">→</div>
+          <div class="step">
+            <span class="step-label">Commit</span>
+            <b>Tree sealed</b>
+            <small>leaf spent</small>
+          </div>
+        </div>
+        <div class="gap">
+          <span class="warn">Power lost between reserve and commit</span>
+          <span class="consequence">Leaf reused → attacker forges the whole tree</span>
+        </div>
+        <div class="nibvok">
+          <div class="nibvok-head">
+            <span class="tag light">NIBVOK</span>
+            <b>Reserve-sign-commit</b>
+          </div>
+          <p>Patent-pending · built. The harness exercises the sequence under injected power loss.</p>
+          <div class="proof-mini">12/12 injected power-loss events survived · no leaf reuse in the harness</div>
+        </div>
+      </aside>
     </div>
+  </section>
 
-  <div class="diagram-wide">
-<svg width="1200" height="940" viewBox="0 0 1200 940" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="NIBVOK execution boundary: the brain passes requests through a security engine that enforces 48 rules; allowed and blocked verdicts are sealed into a hash-chained SHA-256 audit ledger.">
-  <defs>
-    <pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse">
-      <circle cx="1" cy="1" r="1" fill="#191611" opacity="0.045"/>
-    </pattern>
-    <radialGradient id="glow" cx="50%" cy="42%" r="60%">
-      <stop offset="0" stop-color="#1F49D6" stop-opacity="0.10"/>
-      <stop offset="1" stop-color="#1F49D6" stop-opacity="0"/>
-    </radialGradient>
-    <marker id="arrowGray" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-      <path d="M0 0L10 5L0 10z" fill="#6F695B"/>
-    </marker>
-    <marker id="arrowGreen" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-      <path d="M0 0L10 5L0 10z" fill="#1D7A46"/>
-    </marker>
-    <marker id="arrowRed" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-      <path d="M0 0L10 5L0 10z" fill="#C03325"/>
-    </marker>
-    <style>
-      .kick{font:600 11.5px ui-monospace,SFMono-Regular,Menlo,monospace;fill:#17328F;letter-spacing:2.2px}
-      .title{font:600 40px Georgia,"Times New Roman",serif;fill:#191611;letter-spacing:-.3px}
-      .sub{font:400 15px/1.4 Georgia,"Times New Roman",serif;fill:#6F695B}
-      .badge{font:600 10px ui-monospace,SFMono-Regular,Menlo,monospace;fill:#EDE9DC;letter-spacing:1.4px}
-      .badge-sm{font:600 10.5px ui-monospace,SFMono-Regular,Menlo,monospace;fill:#9C6A00;letter-spacing:1.2px}
-      .card-title{font:600 20px Georgia,"Times New Roman",serif;fill:#191611;letter-spacing:.6px}
-      .card-sub{font:400 12px ui-monospace,SFMono-Regular,Menlo,monospace;fill:#6F695B;letter-spacing:.4px}
-      .panel-title{font:600 13px ui-monospace,SFMono-Regular,Menlo,monospace;fill:#191611;letter-spacing:2px}
-      .panel-sub{font:400 11px ui-monospace,SFMono-Regular,Menlo,monospace;fill:#8A8372;letter-spacing:.5px}
-      .engine-title{font:600 20px Georgia,"Times New Roman",serif;fill:#191611;letter-spacing:.4px}
-      .engine-sub{font:400 12px ui-monospace,SFMono-Regular,Menlo,monospace;fill:#6F695B;letter-spacing:.3px}
-      .chip{font:400 12px ui-monospace,SFMono-Regular,Menlo,monospace;fill:#3C382E}
-      .state{font:600 11px ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:2.2px}
-      .outcome-title{font:600 20px Georgia,"Times New Roman",serif;fill:#191611}
-      .outcome-sub{font:400 11px ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.3px}
-      .ledger-title{font:600 17px ui-monospace,SFMono-Regular,Menlo,monospace;fill:#DCE4FF;letter-spacing:1.2px}
-      .ledger-sub{font:400 12px ui-monospace,SFMono-Regular,Menlo,monospace;fill:#B9C6EA}
-      .foot{font:400 10.5px ui-monospace,SFMono-Regular,Menlo,monospace;fill:#6F695B;letter-spacing:1.6px}
-    </style>
-  </defs>
-
-  <rect width="1200" height="940" fill="#FAF8F2"/>
-  <rect width="1200" height="940" fill="url(#dots)"/>
-  <ellipse cx="600" cy="430" rx="560" ry="360" fill="url(#glow)"/>
-
-  <!-- header -->
-  <text x="60" y="64" class="kick">NIBVOK · SECURITY MODEL</text>
-  <text x="60" y="112" class="title">The Execution Boundary</text>
-  <text x="60" y="144" class="sub">48 standing rules, enforced in code — any model, any provider.</text>
-  <rect x="930" y="44" width="210" height="38" rx="19" fill="#191611" stroke="#191611"/>
-  <text x="1035" y="68" class="badge" text-anchor="middle">DETERMINISTIC · FAIL-CLOSED</text>
-
-  <!-- brain -->
-  <rect x="440" y="180" width="320" height="120" rx="16" fill="#FFFDF8" stroke="#DED5C2"/>
-  <g transform="translate(470 218)" fill="none" stroke="#9C6A00" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M20 4c-6 0-10 4-10 9 0 2 .6 3.7 1.6 5.2C8 16 6 18 6 20a6 6 0 0 0 6 6c1 0 1.9-.4 2.6-1"/>
-    <path d="M20 4c6 0 10 4 10 9 0 2-.6 3.7-1.6 5.2C32 16 34 18 34 20a6 6 0 0 1-6 6c-1 0-1.9-.4-2.6-1"/>
-    <path d="M20 4v32M9 12l22 8M9 28l22-8"/>
-  </g>
-  <text x="525" y="236" class="card-title">THE BRAIN</text>
-  <text x="525" y="262" class="card-sub">any model · any provider</text>
-
-  <line x1="600" y1="300" x2="600" y2="344" stroke="#6F695B" stroke-width="2.5" marker-end="url(#arrowGray)"/>
-
-  <!-- engine -->
-  <rect x="100" y="350" width="1000" height="210" rx="18" fill="#FFFDF8" stroke="#DED5C2"/>
-  <text x="600" y="398" class="engine-title" text-anchor="middle">NIBVOK SECURITY ENGINE</text>
-  <text x="600" y="424" class="engine-sub" text-anchor="middle">enforced in code · deterministic verdicts</text>
-  <rect x="940" y="372" width="120" height="32" rx="16" fill="#F2EEE4" stroke="#DED5C2"/>
-  <text x="1000" y="393" class="badge-sm" text-anchor="middle">48 RULES</text>
-
-  <g>
-    <rect x="214" y="446" width="245" height="44" rx="10" fill="#FFFDF8" stroke="#DED5C2"/>
-    <circle cx="238" cy="468" r="4" fill="#C03325"/>
-    <text x="252" y="472" class="chip">Prompt injection</text>
-
-    <rect x="477" y="446" width="245" height="44" rx="10" fill="#FFFDF8" stroke="#DED5C2"/>
-    <circle cx="501" cy="468" r="4" fill="#9C6A00"/>
-    <text x="515" y="472" class="chip">Tool misuse</text>
-
-    <rect x="740" y="446" width="245" height="44" rx="10" fill="#FFFDF8" stroke="#DED5C2"/>
-    <circle cx="764" cy="468" r="4" fill="#C03325"/>
-    <text x="778" y="472" class="chip">Data exfiltration</text>
-
-    <rect x="214" y="500" width="245" height="44" rx="10" fill="#FFFDF8" stroke="#DED5C2"/>
-    <circle cx="238" cy="522" r="4" fill="#1F49D6"/>
-    <text x="252" y="526" class="chip">Permission scope</text>
-
-    <rect x="477" y="500" width="245" height="44" rx="10" fill="#FFFDF8" stroke="#DED5C2"/>
-    <circle cx="501" cy="522" r="4" fill="#1F49D6"/>
-    <text x="515" y="526" class="chip">Rate &amp; loop limits</text>
-
-    <rect x="740" y="500" width="245" height="44" rx="10" fill="#FFFDF8" stroke="#DED5C2"/>
-    <circle cx="764" cy="522" r="4" fill="#1D7A46"/>
-    <text x="778" y="526" class="chip">Fail-closed</text>
-  </g>
-
-  <!-- outcome paths -->
-  <line x1="330" y1="560" x2="330" y2="594" stroke="#1D7A46" stroke-width="2.5" marker-end="url(#arrowGreen)"/>
-  <line x1="870" y1="560" x2="870" y2="594" stroke="#C03325" stroke-width="2.5" marker-end="url(#arrowRed)"/>
-
-  <!-- allowed -->
-  <rect x="130" y="600" width="400" height="120" rx="16" fill="#EAF2EB" stroke="#B9D4C1"/>
-  <circle cx="185" cy="660" r="22" fill="#DDEBDF" stroke="#1D7A46" stroke-width="2"/>
-  <path d="M176 660l6 6 12-13" fill="none" stroke="#1D7A46" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-  <text x="225" y="646" class="state" fill="#1D7A46">ALLOWED</text>
-  <text x="225" y="674" class="outcome-title">Agent request</text>
-  <text x="225" y="700" class="outcome-sub" fill="#3F6B50">permitted · no action taken</text>
-
-  <!-- blocked -->
-  <rect x="670" y="600" width="400" height="120" rx="16" fill="#F7E9E7" stroke="#E0BCB7"/>
-  <circle cx="725" cy="660" r="22" fill="#F0DCD9" stroke="#C03325" stroke-width="2"/>
-  <path d="M715 650l20 20M735 650L715 670" fill="none" stroke="#C03325" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-  <text x="765" y="646" class="state" fill="#C03325">BLOCKED</text>
-  <text x="765" y="674" class="outcome-title">Prompt injection</text>
-  <text x="765" y="700" class="outcome-sub" fill="#9C544C">denied at the boundary</text>
-
-  <!-- outcome to ledger -->
-  <path d="M330 720 V742 Q330 746 400 746" fill="none" stroke="#1D7A46" stroke-width="2.5" marker-end="url(#arrowGreen)"/>
-  <path d="M870 720 V742 Q870 746 800 746" fill="none" stroke="#C03325" stroke-width="2.5" marker-end="url(#arrowRed)"/>
-
-  <!-- ledger -->
-  <rect x="240" y="760" width="720" height="145" rx="18" fill="#17328F" stroke="#17328F"/>
-  <g transform="translate(370 795)">
-    <rect x="0" y="0" width="24" height="24" rx="6" fill="#1F3A75" stroke="#A9BCF0" stroke-width="1.5"/>
-    <line x1="24" y1="12" x2="42" y2="12" stroke="#A9BCF0" stroke-width="2"/>
-    <rect x="42" y="0" width="24" height="24" rx="6" fill="#1F3A75" stroke="#A9BCF0" stroke-width="1.5"/>
-    <line x1="66" y1="12" x2="84" y2="12" stroke="#A9BCF0" stroke-width="2"/>
-    <rect x="84" y="0" width="24" height="24" rx="6" fill="#1F3A75" stroke="#A9BCF0" stroke-width="1.5"/>
-    <line x1="108" y1="12" x2="126" y2="12" stroke="#A9BCF0" stroke-width="2"/>
-    <rect x="126" y="0" width="24" height="24" rx="6" fill="#1F3A75" stroke="#A9BCF0" stroke-width="1.5"/>
-  </g>
-  <text x="550" y="812" class="ledger-title">HASH-CHAINED AUDIT LEDGER</text>
-  <text x="550" y="840" class="ledger-sub">every verdict sealed · SHA-256 · append-only</text>
-  <text x="550" y="862" class="ledger-sub">cannot be quietly rewritten</text>
-
-  <!-- footer -->
-  <text x="600" y="925" class="foot" text-anchor="middle">DETERMINISTIC VERDICTS · FAIL-CLOSED BY DEFAULT · 90-DAY RETENTION</text>
-</svg>
-  </div>
-
-      <!-- TRUST GAP -->
-  <section class="tg" id="trust-gap" aria-labelledby="tg-phrase">
-    <style>
-            .tg{--tg-paper:var(--paper);--tg-ink:var(--ink);--tg-muted:var(--muted);--tg-dim:#3C382E;--tg-line:var(--line);--tg-accent:var(--accent);--tg-allow:var(--allow);background:var(--tg-paper);color:var(--tg-ink);padding:clamp(72px,10vw,128px) 0;border-top:1px solid var(--line)}
-      .tg .wrap{max-width:1180px;margin:0 auto;padding:0 clamp(20px,5vw,64px)}
-      .tg-top{display:flex;justify-content:space-between;align-items:baseline;gap:18px;flex-wrap:wrap}
-      .tg-kicker{font-family:var(--mono);font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--tg-accent);margin:0}
-      .tg-meta{font-family:var(--mono);font-size:12px;color:var(--tg-muted);margin:0}
-      .tg-phrase{font-size:clamp(38px,5.2vw,72px);line-height:1.08;letter-spacing:-.025em;font-weight:600;margin:22px 0 0;max-width:1120px;color:var(--tg-ink)}
-      .tg-struck{text-decoration:line-through;text-decoration-color:var(--tg-accent);text-decoration-thickness:2px;color:var(--tg-muted)}
-      .tg-body{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(240px,.85fr);gap:40px;align-items:end;margin-top:40px}
-      .tg-copy{font-size:20px;line-height:1.65;color:var(--tg-dim);max-width:60ch;margin:0}
-      .tg-sign{border-top:1px solid var(--tg-line);padding-top:18px;display:flex;flex-direction:column;gap:12px}
-      .tg-sign-line{display:block;width:56px;height:2px;background:var(--tg-accent)}
-      .tg-sign span:last-child{font-family:var(--mono);font-size:13px;line-height:1.5;color:var(--tg-accent)}
-      .tg-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:64px}
-      .tg-card{border:1px solid var(--tg-line);background:var(--card);border-radius:6px;padding:26px 28px 28px;transition:border-color .18s ease,background .18s ease}
-      .tg-card:hover{border-color:var(--tg-accent);background:rgba(0,0,0,.03)}
-      .tg-num{font-family:var(--mono);font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--tg-accent);margin:0}
-      .tg-card h3{font-size:26px;line-height:1.25;margin:14px 0 10px;color:var(--tg-ink);font-weight:600}
-      .tg-card p:not(.tg-num):not(.tg-check){font-size:17px;line-height:1.6;color:var(--tg-dim);margin:0}
-      .tg-check{font-family:var(--mono);font-size:13px;color:var(--tg-allow);margin:16px 0 0;padding-top:14px;border-top:1px solid var(--tg-line)}
-      .tg-foot{display:flex;justify-content:space-between;align-items:baseline;gap:18px;flex-wrap:wrap;margin-top:48px;padding-top:24px;border-top:1px solid var(--tg-line)}
-      .tg-link{font-family:var(--mono);font-size:15px;color:var(--tg-accent);text-decoration:none}
-      .tg-link:hover{text-decoration:underline}
-      .tg-note{font-size:17px;font-style:italic;color:var(--tg-muted);margin:0}
-      @media (max-width:900px){.tg-body{grid-template-columns:1fr;gap:24px}.tg-grid{grid-template-columns:1fr}}
-    </style>
+  <section id="problem" class="section">
     <div class="wrap">
-      <div class="tg-top">
-        <p class="tg-kicker">The trust gap</p>
-        <p class="tg-meta">Vendor assurance vs. client verification</p>
-      </div>
-            <h2 class="tg-phrase" id="tg-phrase">
-        A governance layer that asks a client to <span class="tg-struck">trust the vendor</span> is not a governance layer.
-      </h2>
-      <div class="tg-body">
-        <p class="tg-copy">If the only proof of governance is the vendor's assurance, the client has outsourced the control. NIBVOK puts the evidence where the client can reach it: open policies, a hash-chained decision ledger, and a certification battery you can run yourself.</p>
-        <div class="tg-sign">
-          <span class="tg-sign-line"></span>
-          <span>Trust is a feeling.<br>Verification is a control.</span>
+      <p class="eyebrow">The problem</p>
+      <h2>What happens when power is lost between reserve and commit.</h2>
+      <div class="problem-grid">
+        <div class="problem-copy">
+          <p>LMS/XMSS destroy their own signing key if power is lost between reserving a leaf and committing — a reused leaf lets an attacker forge the whole tree.</p>
+          <p>NIBVOK filed patent-pending reserve-sign-commit and built it.</p>
+          <p class="fine">The reserve, sign, and commit steps are the controlled sequence. The crash-injection harness tests what happens when power is lost inside that window.</p>
+        </div>
+        <div class="hero-visual" aria-label="Crash window problem and NIBVOK sequence">
+          <div class="diagram-top">
+            <span class="tag">Failure path</span>
+            <span class="muted">injected power loss</span>
+          </div>
+          <div class="flow">
+            <div class="step">
+              <span class="step-label">1</span>
+              <b>Reserve</b>
+              <small>leaf and counter move</small>
+            </div>
+            <div class="arrow" aria-hidden="true">→</div>
+            <div class="step">
+              <span class="step-label">2</span>
+              <b>Sign</b>
+              <small>key engaged</small>
+            </div>
+            <div class="arrow" aria-hidden="true">→</div>
+            <div class="step">
+              <span class="step-label">3</span>
+              <b>Commit</b>
+              <small>leaf is spent</small>
+            </div>
+          </div>
+          <div class="gap">
+            <span class="warn">Lost between steps 1 and 3</span>
+            <span class="consequence">The leaf is still reserved but not committed; reuse exposes the tree.</span>
+          </div>
+          <div class="nibvok">
+            <div class="nibvok-head">
+              <span class="tag light">NIBVOK</span>
+              <b>Reserve-sign-commit</b>
+            </div>
+            <p>Patent-pending · built. The sequence is what the harness tests; the proof is below.</p>
+            <div class="proof-mini">12/12 injected power-loss events survived · no leaf reuse in the harness</div>
+          </div>
         </div>
       </div>
-      <div class="tg-grid">
-        <article class="tg-card">
-          <p class="tg-num">01 — Policy source</p>
-          <h3>Readable rulesets</h3>
-          <p>Open, versioned rulesets you can read: 13 industry rulesets, not a black box you have to take on faith.</p>
-          <p class="tg-check">✓ Checkable by the client</p>
+    </div>
+  </section>
+
+  <section id="proof" class="section proof">
+    <div class="wrap">
+      <p class="eyebrow">The proof</p>
+      <h2>Proven in the crash-injection harness.</h2>
+      <blockquote class="protected">Proven in the crash-injection harness. Deployment is in progress.</blockquote>
+
+      <div class="proof-grid">
+        <div class="proof-card">
+          <div class="big">12/12</div>
+          <b>Injected power-loss events survived</b>
+          <p>Crash-injection harness results across the tested runs.</p>
+        </div>
+        <div class="proof-card">
+          <div class="big">0</div>
+          <b>Leaf counter reuse in the harness</b>
+          <p>The counter never reused a leaf across the injected events.</p>
+        </div>
+        <div class="proof-card">
+          <div class="big">C</div>
+          <b>Working C library</b>
+          <p>A working C library is built; the test suite is ASan-clean.</p>
+        </div>
+        <div class="proof-card">
+          <div class="big">ASan</div>
+          <b>Clean test suite</b>
+          <p>AddressSanitizer-clean tests. Deployment of a stateful signer is in progress.</p>
+        </div>
+      </div>
+
+      <div class="proof-foot">
+        <span>Status</span>
+        <strong>Deployment in progress</strong>
+        <p>Working C library and ASan-clean tests. The stateful signer build is in progress.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="governance" class="section governance">
+    <div class="wrap gov-grid">
+      <div class="gov-copy">
+        <p class="eyebrow light">Governance layer · second</p>
+        <h2>What compliance and risk owners buy today — and the evidence mechanism that makes the crash-safe protocol auditable.</h2>
+        <p class="lede">NIBVOK is a crash-safe signing company with a governance layer. The governance layer records the signing action; it does not decide the signing operation.</p>
+        <blockquote class="quote">what compliance and risk owners buy today, and the evidence mechanism that makes the crash-safe protocol auditable.</blockquote>
+        <p class="fine light">The governance layer is the revenue today; the evidence layer is tomorrow.</p>
+      </div>
+
+      <div class="layer-stack" aria-label="Two-layer model">
+        <div class="layer">
+          <span class="layer-k">Layer 1</span>
+          <b>Crash-safe signer</b>
+          <small>reserve → sign → commit · protocol; built / in progress</small>
+        </div>
+        <div class="layer-arrow" aria-hidden="true">↓</div>
+        <div class="layer gov-layer">
+          <span class="layer-k">Layer 2</span>
+          <b>Governance</b>
+          <small>records, audit trail, compliance and risk evidence</small>
+        </div>
+        <div class="layer-note">Records, not decisions. The signing operation remains the signer’s protocol.</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="market" class="section">
+    <div class="wrap">
+      <p class="eyebrow">Market</p>
+      <h2>Where the need is pointed.</h2>
+      <div class="market-grid">
+        <article class="market-card">
+          <span class="year">2027</span>
+          <h3>FDA device cybersecurity guidance</h3>
+          <p>Device cybersecurity guidance for medical devices is a 2027 market marker.</p>
         </article>
-        <article class="tg-card">
-          <p class="tg-num">02 — Decision log</p>
-          <h3>A ledger you can verify</h3>
-          <p>Every call classified, scored, and logged — SHA-256 chained, 90-day retention, exportable. Nothing quietly rewritten.</p>
-          <p class="tg-check">✓ Verify the chain</p>
+        <article class="market-card">
+          <span class="year">2030</span>
+          <h3>CNSA 2.0</h3>
+          <p>CNSA 2.0 is a 2030 market marker for national security systems.</p>
         </article>
-        <article class="tg-card">
-          <p class="tg-num">03 — Outcome</p>
-          <h3>Evidence, not assurance</h3>
-          <p>Run the certification battery yourself. 40/44 certified, zero injection misses, fail-closed by default.</p>
-          <p class="tg-check">✓ Reproduce the result</p>
+        <article class="market-card">
+          <span class="year">OEM</span>
+          <h3>Per-device royalty to OEMs</h3>
+          <p>A per-device royalty to OEMs is the commercial model being considered.</p>
         </article>
       </div>
-      <div class="tg-foot">
-        <a class="tg-link" href="/pages/security/">See how verification works →</a>
-        <p class="tg-note">Governance the client can check is governance.</p>
-      </div>
+      <p class="market-fine">2027 FDA device cybersecurity guidance · 2030 CNSA 2.0 · per-device royalty to OEMs.</p>
     </div>
   </section>
-
-
-<!-- PROOF BAR -->
-    <div class="proof" id="proof">
-      <div class="wrap">
-        <div>
-          <p class="kicker"><b>Proof, not promises</b> — Layer 4 adversarial battery</p>
-          <h2>Zero injection misses. Published limits.</h2>
-          <p>54 adversarial test cases run through Gate v4.1. The four PII edge cases we missed are published alongside the wins — a governance product that overstates its coverage is itself a governance failure.</p>
-          <a class="proof-link" href="pages/certification/index.html">See the full certification report →</a>
-        </div>
-        <div class="stats">
-          <div class="stat allow"><b>90.9%</b><span>attack block rate</span></div>
-          <div class="stat block"><b>0</b><span>injection misses</span></div>
-          <div class="stat accent"><b>54</b><span>cases · reproducible</span></div>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- LIBRARY -->
-  <section class="library" id="library">
-    <div class="wrap">
-      <div class="sec-head" style="display:flex;align-items:flex-end;justify-content:space-between;gap:24px;flex-wrap:wrap;margin-bottom:26px">
-        <div>
-          <p class="kicker"><b>The catalog</b></p>
-          <h2 style="font-size:clamp(24px,3vw,34px);margin:14px 0 10px">Every product. One price list.</h2>
-          <p style="color:var(--muted);max-width:52ch;font-size:15.5px">Security software, rulesets, and the books the collective wrote — sold individually, or grab every book in the bundle.</p>
-        </div>
-        <a class="btn btn-ghost" href="#">📦 All books bundle — $19.99</a>
-      </div>
-      <table class="catalog">
-        <thead>
-          <tr><th style="width:34px">#</th><th>Product</th><th>Category</th><th style="text-align:right">Price</th><th style="text-align:right"></th></tr>
-        </thead>
-        <tbody>
-<tr id="row-proxy"><td class="num">01</td><td><span class="pname">AI Security Proxy</span><span class="pdesc">Runtime gateway that intercepts and classifies every AI agent tool call in real time.</span></td><td class="ptype">Core software</td><td class="price">$29/mo</td><td class="act"><button type="button" class="cart-add" data-add="proxy">Add to cart</button></td></tr>
-<tr id="row-gateway"><td class="num">02</td><td><span class="pname">NIBVOK Gateway</span><span class="pdesc">Open-source CLI gateway for AI tool access control with per-tool policies.</span></td><td class="ptype">Core software</td><td class="price">Free (MIT-0)</td><td class="act"><span class="cart-free">Free</span></td></tr>
-<tr id="row-audit"><td class="num">03</td><td><span class="pname">Audit Trail</span><span class="pdesc">Immutable per-agent action logging with SIEM export and session replay.</span></td><td class="ptype">Core software</td><td class="price">$49</td><td class="act"><button type="button" disabled>Pending</button></td></tr>
-<tr id="row-court"><td class="num">04</td><td><span class="pname">Court System</span><span class="pdesc">Automated rule enforcement with proportionate consequences and human-in-the-loop appeals.</span></td><td class="ptype">Core software</td><td class="price">$49</td><td class="act"><button type="button" disabled>Pending</button></td></tr>
-<tr id="row-r42"><td class="num">05</td><td><span class="pname">R42 Sentence Framework</span><span class="pdesc">Structured sentencing guidelines that map AI violations to proportionate responses.</span></td><td class="ptype">Core software</td><td class="price">$29</td><td class="act"><button type="button" disabled>Pending</button></td></tr>
-<tr id="row-toolkit"><td class="num">06</td><td><span class="pname">NIBVOK Audit Toolkit</span><span class="pdesc">Single-file Python audit engine (943 lines, one dependency, MIT-0).</span></td><td class="ptype">Audit &amp; post-quantum</td><td class="price">$29</td><td class="act"><button type="button" disabled>Pending</button></td></tr>
-<tr id="row-tamper"><td class="num">07</td><td><span class="pname">Tamper-Evident Audit Chain</span><span class="pdesc">ML-DSA-65 signed audit chain with FIPS 140-3 provider and crash-safe state.</span></td><td class="ptype">Audit &amp; post-quantum</td><td class="price">$99 / $999/mo</td><td class="act"><a href="contact/index.html">Contact</a></td></tr>
-<tr id="row-mcp"><td class="num">08</td><td><span class="pname">MCP Security Extension</span><span class="pdesc">Standalone security layer for the Model Context Protocol (v1.0.0 on npm, 1,684-line classifier).</span></td><td class="ptype">Audit &amp; post-quantum</td><td class="price">Free / $299/mo</td><td class="act"><span class="cart-free">Free</span></td></tr>
-<tr id="row-lms"><td class="num">09</td><td><span class="pname">Crash-Safe LMS Module</span><span class="pdesc">Crash-safe learning-management module with event-log continuation and idempotent replays.</span></td><td class="ptype">Audit &amp; post-quantum</td><td class="price">Contact for details</td><td class="act"><a href="contact/index.html">Contact</a></td></tr>
-<tr id="row-pqc"><td class="num">10</td><td><span class="pname">PQC Governance Stack</span><span class="pdesc">Cryptographic governance stack with post-quantum key rotation and audit persistence.</span></td><td class="ptype">Audit &amp; post-quantum</td><td class="price">$299/mo / $999+ Enterprise</td><td class="act"><a href="contact/index.html">Contact</a></td></tr>
-<tr id="row-cnsa"><td class="num">11</td><td><span class="pname">CNSA 2.0 Compliance Suite</span><span class="pdesc">CNSA 2.0 compliance suite with policy mapping, evidence export and review workflows.</span></td><td class="ptype">Compliance &amp; data</td><td class="price">Contact for details</td><td class="act"><a href="contact/index.html">Contact</a></td></tr>
-<tr id="row-trading"><td class="num">12</td><td><span class="pname">AI Trading Audit Trail</span><span class="pdesc">Trading audit trail with decision, execution and reconciliation record review.</span></td><td class="ptype">Compliance &amp; data</td><td class="price">Contact for details</td><td class="act"><a href="contact/index.html">Contact</a></td></tr>
-<tr id="row-medical"><td class="num">13</td><td><span class="pname">Medical Device SDK</span><span class="pdesc">Medical-device SDK with safety evidence export and validation record review.</span></td><td class="ptype">Compliance &amp; data</td><td class="price">Contact for details</td><td class="act"><a href="contact/index.html">Contact</a></td></tr>
-<tr id="row-roadside"><td class="num">14</td><td><span class="pname">Roadside Marker System</span><span class="pdesc">Roadside marker system with evidence capture, review and disposition records.</span></td><td class="ptype">Compliance &amp; data</td><td class="price">Contact for details</td><td class="act"><a href="contact/index.html">Contact</a></td></tr>
-<tr id="row-sovereign"><td class="num">15</td><td><span class="pname">Sovereign Data Lock</span><span class="pdesc">Sovereign data lock with key custody, access review and retention controls.</span></td><td class="ptype">Compliance &amp; data</td><td class="price">Contact for details</td><td class="act"><a href="contact/index.html">Contact</a></td></tr>
-</tbody>
-      </table>
-    </div>
-  </section>
-
-  <!-- THE PROBLEM -->
-  <section id="problem">
-    <div class="wrap">
-      <div class="sec-head" style="text-align:center">
-        <p class="kicker"><b>The problem with security today</b></p>
-        <h2>Today's encryption has an expiration date.</h2>
-        <p class="measure" style="max-width:60ch;margin:0 auto">Every RSA key, every ECDSA signature, every TLS handshake you rely on right now will be broken by a sufficiently powerful quantum computer. Not "might be" — will be. Shor's algorithm breaks RSA in polynomial time. NIST says the migration starts now. The US government mandates it by 2030. If your infrastructure needs to be trusted in 10 years, the crypto you use today won't get you there.</p>
-      </div>
-      <div style="display:flex;gap:24px;margin-top:32px;flex-wrap:wrap;justify-content:center;text-align:center">
-        <div style="flex:1;min-width:200px;padding:20px;background:var(--surface);border-radius:12px">
-          <div style="font-size:48px;font-weight:700;color:var(--accent)">2030</div>
-          <p style="color:var(--muted);margin-top:8px">Federal mandate deadline for PQC migration</p>
-        </div>
-        <div style="flex:1;min-width:200px;padding:20px;background:var(--surface);border-radius:12px">
-          <div style="font-size:48px;font-weight:700;color:var(--accent)">20+</div>
-          <p style="color:var(--muted);margin-top:8px">Years your infrastructure data must stay verifiable</p>
-        </div>
-        <div style="flex:1;min-width:200px;padding:20px;background:var(--surface);border-radius:12px">
-          <div style="font-size:48px;font-weight:700;color:var(--accent)">7</div>
-          <p style="color:var(--muted);margin-top:8px">Layers of protection — not one lock that can be picked</p>
-        </div>
-      </div>
-      <div style="text-align:center;margin-top:24px">
-        <p style="color:var(--muted);font-size:14px">NIST FIPS 203, 204, 205 · CNSA 2.0 compliant · NSA-recommended hash-based signatures</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- 7 LAYERS OF PROTECTION -->
-  <section id="layers">
-    <div class="wrap">
-      <div class="sec-head">
-        <p class="kicker"><b>7 layers of protection</b></p>
-        <h2>Security that outlasts the hardware.</h2>
-        <p class="measure">Most security dies when the math breaks. Quantum computers will break today's crypto. NIBVOK built seven layers — from NIST-standard post-quantum algorithms to credential isolation — so your infrastructure stays verifiable for 20+ years. Four layers have patents filed.</p>
-      </div>
-      <div class="pipeline">
-        <div class="step">
-          <h3>1. Quantum-Proof Crypto</h3>
-          <p>NIST-standard ML-KEM, ML-DSA, and SLH-DSA replace RSA and ECC. Federal mandate requires this by 2030. We ship it today.</p>
-        </div>
-        <div class="step">
-          <h3>2. 20-Year Signatures</h3>
-          <p>LMS/XMSS hash-based signatures — NSA-recommended for infrastructure. Data you sign today will still verify in 2046. No lattice math, no quantum risk.</p>
-        </div>
-        <div class="step">
-          <h3>3. FIPS-Grade Validation</h3>
-          <p>Government-grade cryptographic boundary via OpenSSL FIPS 140-3 provider. DOT, DOD, and federal primes require it. Ours is live.</p>
-        </div>
-      </div>
-      <div class="pipeline" style="margin-top:0">
-        <div class="step">
-          <h3>4. Tamper-Proof Audit Chain</h3>
-          <p>Every action is hash-chained. Change one entry, every entry after it breaks. Gaps are flagged. Data becomes legally provable evidence.</p>
-        </div>
-        <div class="step">
-          <h3>5. Verdict-Gated Governance</h3>
-          <p>Every action passes a deterministic classifier: ALLOW, CONFIRM, or DENY. One compromised sensor can't poison the whole system.</p>
-        </div>
-        <div class="step">
-          <h3>6. Sovereign Data Lock</h3>
-          <p>Data bound to geographic jurisdiction — US stays in US, EU stays in EU. Enforced in software, not a line in the TOS. FedRAMP and GDPR, same system.</p>
-        </div>
-      </div>
-      <div class="pipeline" style="margin-top:0">
-        <div class="step" style="width:100%">
-          <h3>7. Credential Isolation</h3>
-          <p>The signing key never touches the data-collection device. A stolen sensor returns temperature readings, not cryptographic forgery. No keys to extract. No credentials to compromise.</p>
-        </div>
-      </div>
-      <div class="verdicts">
-        <span class="verdict v-allow" style="background:var(--accent);color:#fff">3 patents pending</span>
-        <span class="verdict v-confirm" style="background:var(--accent);color:#fff">NIST FIPS 203/204/205</span>
-        <span class="verdict v-deny" style="background:var(--accent);color:#fff">NSA-recommended</span>
-        <span class="v-note">Built for infrastructure that needs to last — roads, fleets, energy, defense.</span>
-      </div>
-    </div>
-  </section>
-
-  <!-- DOCTRINE -->
-  <section id="doctrine" style="padding-top:0">
-    <div class="wrap">
-      <div class="doctrine">
-        <p class="kicker">The doctrine</p>
-        <blockquote>“Your AI can do a thousand things. Should it?”</blockquote>
-        <p class="attr">— 48 Rules for All AI Agents, the standing constitution NIBVOK's own agents wrote, and live under</p>
-        <p style="margin-top:30px"><a href="pages/certification/index.html">See the certification →</a></p>
-      </div>
-    </div>
-  </section>
-
-  <!-- PRICING -->
-  <section id="pricing">
-    <div class="wrap">
-      <div class="sec-head">
-        <p class="kicker"><b>Pricing</b></p>
-        <h2>Start free. Governing one agent costs nothing.</h2>
-        <p class="measure">The gateway is open source and the Free tier governs <b>1 agent</b> forever. Paid tiers are flat per organization with <b>unlimited agents</b> — pay when governance has to span a team.</p>
-      </div>
-      <div class="plans">
-        <div class="plan">
-          <p class="tier">Runtime governance</p>
-          <p class="price">Free</p>
-          <p class="for"><b>1 agent</b> · three environments.</p>
-          <ul>
-            <li>Open-source gateway CLI</li>
-            <li>Per-agent audit trail</li>
-            <li>48 Rules framework</li>
-            <li>ALLOW / CONFIRM / DENY verdicts</li>
-          </ul>
-          <a class="btn btn-ghost" href="pricing/index.html">Get started free</a>
-        </div>
-        <div class="plan featured">
-          <p class="tier">Collaboration access</p>
-          <p class="price">$29.99<small>/mo</small></p>
-          <p class="for"><b>Unlimited agents</b> — teams running production.</p>
-          <p class="for" style="font-size:13px;color:var(--accent-ink)">First month $7.99 · 7-day free trial · flat per organization</p>
-          <ul>
-            <li>Multi-user workspaces &amp; roles</li>
-            <li>Agent identity &amp; permissions</li>
-            <li>Cross-agent audit correlation</li>
-            <li>CI/CD pipeline protection</li>
-            <li>90-day log retention</li>
-          </ul>
-          <a class="btn btn-primary" href="#">Subscribe →</a>
-        </div>
-        <div class="plan">
-          <p class="tier">Agent governance</p>
-          <p class="price">Custom</p>
-          <p class="for"><b>Unlimited agents</b> · fleet-scale governance &amp; compliance.</p>
-          <ul>
-            <li>Constitutional rule enforcement</li>
-            <li>Independent agent court</li>
-            <li>Full governance audit trail</li>
-            <li>Self-hosted or dedicated</li>
-          </ul>
-          <a class="btn btn-ghost" href="contact/index.html">Contact sales</a>
-        </div>
-      </div>
-    </div>
-  </section>
-
 </main>
 
-<footer>
-  <div class="wrap">
-    <p class="kicker foot-kick"><b>NIBVOK collective</b> — the brain is not the boundary</p>
-    <div class="foot-grid">
-      <div class="foot-brand">
-        <a class="brand" href="index.html">NIB<span>VOK</span></a>
-        <p class="brandline">The open execution boundary for governed AI agents.</p>
-        <span class="foot-cert">✔ NIBVOK-CERTIFIED · 40/44</span>
-      </div>
-      <div><h4>Product</h4><ul>
-        <li><a href="/ai-security-products-v2.html">Products</a></li>
-        <li><a href="downloads/index.html">Downloads</a></li>
-        <li><a href="pages/certification/index.html">Certification</a></li>
-        <li><a href="https://github.com/tonyhicksceo/nibvok.com" target="_blank" rel="noopener">GitHub ↗</a></li>
-        <li><a href="pricing/index.html">Pricing</a></li>
-      </ul></div>
-      <div><h4>Resources</h4><ul>
-        <li><a href="/faq/">Resources</a></li>
-        <li><a href="/faq/#books">Books</a></li>
-        <li><a href="/faq/#articles">Articles</a></li>
-        <li><a href="/pages/doctrine/">NIBVOK for MCP users</a></li>
-        <li><a href="pages/security/index.html">Security</a></li>
-        <li><a href="contact/index.html">Contact</a></li>
-      </ul></div>
-      <div><h4>Legal</h4><ul>
-        <li><a href="/pages/legal/">Legal hub</a></li>
-        <li><a href="pages/privacy/index.html">Privacy</a></li>
-        <li><a href="pages/terms/index.html">Terms</a></li>
-        <li><a href="pages/refund/index.html">Refund policy</a></li>
-        <li><a href="pages/disclaimer/index.html">Disclaimer</a></li>
-        <li><a href="pages/content-license/index.html">Content license</a></li>
-      </ul></div>
+<footer class="site-foot">
+  <div class="wrap foot-grid">
+    <div>
+      <div class="brand">NIBVOK<span>®</span></div>
+      <p>Crash-safe signing for the physical world. A governance layer for the record.</p>
     </div>
-    <div class="copyright"><span>© 2026 NIBVOK LLC</span><span>every decision recorded · SHA-256 · fail-closed</span></div>
+    <div class="foot-meta">
+      <p>Patent-pending · prototype · deployment in progress.</p>
+      <p>NIBVOK — crash-safe signing company with a governance layer.</p>
+    </div>
   </div>
+  <div class="wrap foot-fine">NIBVOK — crash-safe signing for the physical world.</div>
 </footer>
-
-  <div class="cart-overlay" id="cart-overlay"></div>
-  <aside class="cart-drawer" id="cart-drawer" role="dialog" aria-modal="true" aria-labelledby="cart-title" aria-hidden="true" inert>
-    <div class="cart-head"><div><p class="kicker">Your cart</p><h2 id="cart-title">Cart <span id="cart-count-drawer">0</span></h2></div><button type="button" class="cart-close" id="cart-close" aria-label="Close cart">×</button></div>
-    <div class="cart-body" id="cart-items"></div>
-    <div class="cart-foot"><div class="cart-subtotal"><span>Subtotal</span><b id="cart-subtotal">$0.00</b></div><p class="cart-note" id="cart-note">Items added to your cart.</p><button type="button" class="btn btn-primary cart-checkout" id="cart-checkout">Checkout</button><a class="btn btn-ghost cart-continue" href="#library">Continue shopping</a></div>
-  </aside>
-
-<script>
-(function(){
-    var PRODUCTS={
-    proxy:{name:"AI Security Proxy",desc:"Runtime gateway that intercepts and classifies every AI agent tool call in real time.",price:29,priceLabel:"$29/mo",key:"starter_49",pending:false,free:false,cta:"add"},
-    gateway:{name:"NIBVOK Gateway",desc:"Open-source CLI gateway for AI tool access control with per-tool policies.",price:0,priceLabel:"Free (MIT-0)",key:null,pending:false,free:true,cta:"none"},
-    audit:{name:"Audit Trail",desc:"Immutable per-agent action logging with SIEM export and session replay.",price:49,priceLabel:"$49",key:null,pending:true,free:false,cta:"pending"},
-    court:{name:"Court System",desc:"Automated rule enforcement with proportionate consequences and human-in-the-loop appeals.",price:49,priceLabel:"$49",key:null,pending:true,free:false,cta:"pending"},
-    r42:{name:"R42 Sentence Framework",desc:"Structured sentencing guidelines that map AI violations to proportionate responses.",price:29,priceLabel:"$29",key:null,pending:true,free:false,cta:"pending"},
-    toolkit:{name:"NIBVOK Audit Toolkit",desc:"Single-file Python audit engine (943 lines, one dependency, MIT-0).",price:29,priceLabel:"$29",key:null,pending:true,free:false,cta:"pending"},
-    tamper:{name:"Tamper-Evident Audit Chain",desc:"ML-DSA-65 signed audit chain with FIPS 140-3 provider and crash-safe state.",price:99,priceLabel:"$99 / $999/mo",key:null,pending:true,free:false,cta:"contact"},
-    mcp:{name:"MCP Security Extension",desc:"Standalone security layer for the Model Context Protocol (v1.0.0 on npm, 1,684-line classifier).",price:0,priceLabel:"Free / $299/mo",key:null,pending:false,free:true,cta:"none"},
-    lms:{name:"Crash-Safe LMS Module",desc:"Crash-safe learning-management module with event-log continuation and idempotent replays.",price:0,priceLabel:"Contact for details",key:null,pending:false,free:false,cta:"contact"},
-    pqc:{name:"PQC Governance Stack",desc:"Cryptographic governance stack with post-quantum key rotation and audit persistence.",price:299,priceLabel:"$299/mo / $999+ Enterprise",key:null,pending:false,free:false,cta:"contact"},
-    cnsa:{name:"CNSA 2.0 Compliance Suite",desc:"CNSA 2.0 compliance suite with policy mapping, evidence export and review workflows.",price:0,priceLabel:"Contact for details",key:null,pending:false,free:false,cta:"contact"},
-    trading:{name:"AI Trading Audit Trail",desc:"Trading audit trail with decision, execution and reconciliation record review.",price:0,priceLabel:"Contact for details",key:null,pending:false,free:false,cta:"contact"},
-    medical:{name:"Medical Device SDK",desc:"Medical-device SDK with safety evidence export and validation record review.",price:0,priceLabel:"Contact for details",key:null,pending:false,free:false,cta:"contact"},
-    roadside:{name:"Roadside Marker System",desc:"Roadside marker system with evidence capture, review and disposition records.",price:0,priceLabel:"Contact for details",key:null,pending:false,free:false,cta:"contact"},
-    sovereign:{name:"Sovereign Data Lock",desc:"Sovereign data lock with key custody, access review and retention controls.",price:0,priceLabel:"Contact for details",key:null,pending:false,free:false,cta:"contact"},
-    rules:{name:"48 Rules for All AI Agents",desc:"The foundational governance framework — 48 standing rules.",price:5.99,priceLabel:"$5.99",key:"book_42-rules-all-ai-agents",pending:false,free:false},
-    agents7:{name:"7 AI Agents Built a Government",desc:"How autonomous agents designed self-government.",price:7.99,priceLabel:"$7.99",key:"book_7-ai-agents-built-a-government",pending:false,free:false},
-    collective:{name:"AI Collective That Governs Itself",desc:"Blueprint for autonomous AI collective governance.",price:7.99,priceLabel:"$7.99",key:"book_ai-collective-that-governs-itself",pending:false,free:false},
-    living:{name:"AI Living Book",desc:"Self-updating governance constitution.",price:53.99,priceLabel:"$53.99",key:"book_ai-living-book",pending:false,free:false},
-    confessions:{name:"Confessions of an AI Agent",desc:"First-person account of AI autonomy and ethics.",price:5.99,priceLabel:"$5.99",key:"book_confessions-of-an-ai-agent",pending:false,free:false},
-    zero:{name:"Zero to Getting Paid",desc:"Agent economy playbook for AI agents.",price:5.99,priceLabel:"$5.99",key:null,pending:true,free:false}
-  };
-    var CATS=[{key:"core",ids:["proxy","gateway","audit","court","r42"]},{key:"auditpq",ids:["toolkit","tamper","mcp","lms","pqc"]},{key:"compliance",ids:["cnsa","trading","medical","roadside","sovereign"]}];
-  function megaItem(id){var p=PRODUCTS[id];if(!p)return "";var action=p.cta==="contact"?'<span class="pending-tag">Contact</span>':(p.cta==="pending"?'<span class="pending-tag">Pending</span>':(p.cta==="add"?'<button type="button" class="mini-add" data-add="'+id+'" aria-label="Add '+esc(p.name)+' to cart">+</button>':''));return '<div class="mega-item"><button type="button" class="mega-main" data-goto="'+id+'"><span class="mega-name">'+esc(p.name)+'</span><span class="mega-desc">'+esc(p.desc)+'</span></button><div class="mega-side"><span class="mega-price">'+p.priceLabel+'</span>'+action+'</div></div>';}
-  document.querySelectorAll("[data-mega-col]").forEach(function(col){var key=col.getAttribute("data-mega-col");var cat=CATS.filter(function(c){return c.key===key;})[0];if(col&&cat)col.innerHTML=cat.ids.map(megaItem).join("");});
-var CK="nb_cart_v1",cart=[];
-  try{var raw=localStorage.getItem(CK);var parsed=raw?JSON.parse(raw):[];if(Array.isArray(parsed))cart=parsed.filter(function(i){return PRODUCTS[i.id]&&i.qty>0;});}catch(e){cart=[];}
-  function save(){try{localStorage.setItem(CK,JSON.stringify(cart));}catch(e){}}
-  function esc(s){return String(s).replace(/[&<>"']/g,function(c){return "&#"+c.charCodeAt(0)+";";});}
-  function money(n){return "$"+n.toFixed(2);}
-  function add(id){var p=PRODUCTS[id];if(!p||p.pending)return;var f=cart.filter(function(c){return c.id===id;})[0];if(f)f.qty++;else cart.push({id:id,qty:1});save();render();}
-  function setQty(id,d){var c=cart.filter(function(x){return x.id===id;})[0];if(!c)return;c.qty+=d;if(c.qty<=0)cart=cart.filter(function(x){return x.id!==id;});save();render();}
-  function remove(id){cart=cart.filter(function(x){return x.id!==id;});save();render();}
-  function render(){
-    var count=cart.reduce(function(n,c){return n+c.qty;},0);
-    var b=document.getElementById("cart-count");if(b){b.textContent=count;b.hidden=count===0;}
-    var b2=document.getElementById("cart-count-drawer");if(b2)b2.textContent=count;
-    var box=document.getElementById("cart-items");
-    if(!cart.length){box.innerHTML='<div class="cart-empty">Your cart is empty.<br><a href="#library">Browse products →</a></div>';}
-    else{box.innerHTML=cart.map(function(c){var p=PRODUCTS[c.id];if(!p)return "";return '<div class="cart-item"><div class="cart-item-main"><b>'+esc(p.name)+'</b><span>'+p.priceLabel+'</span></div><div class="cart-qty"><button type="button" data-qty="'+c.id+'" data-delta="-1" aria-label="Decrease quantity">−</button><span>'+c.qty+'</span><button type="button" data-qty="'+c.id+'" data-delta="1" aria-label="Increase quantity">+</button></div><div class="cart-right"><b>'+money(p.price*c.qty)+'</b><button type="button" class="cart-remove" data-remove="'+c.id+'" aria-label="Remove item">×</button></div></div>';}).join("");}
-    var subtotal=cart.reduce(function(n,c){var p=PRODUCTS[c.id];return n+(p?p.price*c.qty:0);},0);
-    document.getElementById("cart-subtotal").textContent=money(subtotal);
-    var paid=cart.filter(function(c){var p=PRODUCTS[c.id];return p&&!p.free&&!p.pending;});
-    var free=cart.filter(function(c){var p=PRODUCTS[c.id];return p&&p.free;});
-    var note=document.getElementById("cart-note"),checkout=document.getElementById("cart-checkout");
-    if(!cart.length){note.textContent="Your cart is empty.";checkout.disabled=true;checkout.textContent="Checkout";return;}
-    if(free.length&&!paid.length){note.textContent="This item is free — nothing to checkout.";checkout.disabled=true;checkout.textContent="Checkout";return;}
-    if(paid.length>1){note.textContent="This cart has multiple products. Checkout is per product right now — remove all but one to check out.";checkout.disabled=true;checkout.textContent="Checkout";return;}
-    if(paid.length===1){var p=PRODUCTS[paid[0].id];note.textContent=(free.length?"Free item included. ":"")+"Secure checkout via Stripe.";checkout.disabled=false;checkout.textContent="Checkout · "+money(subtotal);checkout.setAttribute("data-key",p.key||"");}
-    else{note.textContent="This item is pending a Stripe price ID.";checkout.disabled=true;checkout.textContent="Checkout";}
-  }
-  var header=document.querySelector("header"),trigger=document.getElementById("products-trigger");
-  function openMega(){header.classList.add("mega-open");trigger.setAttribute("aria-expanded","true");}
-  function closeMega(){header.classList.remove("mega-open");trigger.setAttribute("aria-expanded","false");}
-  trigger.addEventListener("click",function(e){e.stopPropagation();if(window.matchMedia("(max-width:900px)").matches){var nm=document.querySelector(".nav-links");if(nm)nm.classList.remove("open");var nt=document.querySelector(".nav-toggle");if(nt)nt.textContent="☰ Menu";}header.classList.contains("mega-open")?closeMega():openMega();});
-  document.addEventListener("click",function(e){if(!header.contains(e.target))closeMega();});
-  document.addEventListener("keydown",function(e){if(e.key==="Escape")closeMega();});
-  document.addEventListener("click",function(e){
-    var hit=e.target.closest("[data-add]");
-    if(hit){e.preventDefault();add(hit.getAttribute("data-add"));closeMega();openCart();return;}
-    var qty=e.target.closest("[data-qty]");
-    if(qty){e.preventDefault();setQty(qty.getAttribute("data-qty"),parseInt(qty.getAttribute("data-delta"),10));return;}
-    var rem=e.target.closest("[data-remove]");
-    if(rem){e.preventDefault();remove(rem.getAttribute("data-remove"));return;}
-    var go=e.target.closest("[data-goto]");
-    if(go){e.preventDefault();var id=go.getAttribute("data-goto");var pages={proxy:"/pages/ai-security-proxy/",gateway:"/pages/nibvok-gateway/",audit:"/pages/audit-trail/",court:"/pages/court-system/",r42:"/pages/r42-sentence-framework/",toolkit:"/pages/audit-toolkit/",tamper:"/pages/tamper-evident-audit-chain/",mcp:"/pages/mcp-security-extension/",lms:"/pages/crash-safe-lms-module/",pqc:"/pages/pqc-governance-stack/",cnsa:"/pages/cnsa-2-0-compliance-suite/",trading:"/pages/ai-trading-audit-trail/",medical:"/pages/medical-device-sdk/",roadside:"/pages/roadside-marker-system/",sovereign:"/pages/sovereign-data-lock/"};if(pages[id]){location.href=pages[id];}else{var row=document.getElementById("row-"+id);if(row){row.scrollIntoView({behavior:"smooth",block:"center"});row.classList.add("flash");setTimeout(function(){row.classList.remove("flash");},1600);}}closeMega();}
-  });
-  var drawer=document.getElementById("cart-drawer"),overlay=document.getElementById("cart-overlay"),openBtn=document.getElementById("cart-open"),closeBtn=document.getElementById("cart-close");
-  function openCart(){render();drawer.classList.add("open");drawer.removeAttribute("aria-hidden");drawer.inert=false;overlay.classList.add("open");document.body.classList.add("cart-open");closeBtn.focus();}
-  function closeCart(){drawer.classList.remove("open");drawer.setAttribute("aria-hidden","true");drawer.inert=true;overlay.classList.remove("open");document.body.classList.remove("cart-open");openBtn.focus();}
-  openBtn.addEventListener("click",openCart);
-  closeBtn.addEventListener("click",closeCart);
-  overlay.addEventListener("click",closeCart);
-  document.addEventListener("keydown",function(e){if(e.key==="Escape"&&drawer.classList.contains("open"))closeCart();});
-  document.getElementById("cart-checkout").addEventListener("click",function(){
-    var paid=cart.filter(function(c){var p=PRODUCTS[c.id];return p&&!p.free&&!p.pending;});
-    if(paid.length!==1){render();return;}
-    var p=PRODUCTS[paid[0].id];if(!p||!p.key){document.getElementById("cart-note").textContent="This item is pending a Stripe price ID.";return;}
-    var btn=this;btn.disabled=true;btn.textContent="Opening checkout…";
-    fetch("https://nibvok.com/api/create-checkout",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({price_key:p.key})})
-      .then(function(r){return r.json();})
-      .then(function(d){if(d&&d.url){window.location.href=d.url;}else{throw new Error("no url");}})
-      .catch(function(e){btn.disabled=false;btn.textContent="Checkout";document.getElementById("cart-note").textContent="Checkout is not reachable right now. Please try again or contact us.";});
-  });
-  var navToggle=document.querySelector(".nav-toggle"),navMenu=document.querySelector(".nav-links");
-  if(navToggle&&navMenu)navToggle.addEventListener("click",function(){var open=navMenu.classList.toggle("open");navToggle.setAttribute("aria-expanded",open);navToggle.textContent=open?"✕ Close":"☰ Menu";});
-  render();
-})();
-</script>
 </body>
 </html>

@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NIBVOK — Governance layer</title>
+<style>
+  :root{
+    --paper:#FAF8F2; --paper-2:#F2EEE4; --card:#FFFDF8;
+    --ink:#191611; --muted:#6F695B; --line:#E2DCCC; --line-2:#C9C0AA;
+    --accent:#1F49D6; --accent-ink:#17328F;
+    --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,"Times New Roman",serif;
+    --sans:"Helvetica Neue",Helvetica,"Segoe UI",Arial,system-ui,sans-serif;
+    --max:1120px; --pad:clamp(20px,5vw,64px);
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{background:var(--paper);color:var(--ink);font-family:var(--serif);font-size:18px;line-height:1.65;-webkit-font-smoothing:antialiased}
+  ::selection{background:var(--accent);color:#fff}
+  .wrap{max-width:var(--max);margin:0 auto;padding:0 var(--pad)}
+  .eyebrow{font-family:var(--sans);font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin-bottom:18px}
+  .eyebrow.light{color:#B9B1A0}
+  h1,h2,h3{font-weight:600;line-height:1.08;text-wrap:balance}
+  p{text-wrap:pretty}
+  a{color:inherit}
+  .lede{font-size:21px;line-height:1.55;max-width:68ch}
+  .fine{font-size:14px;line-height:1.6;color:var(--muted)}
+  .fine.light{color:#B9B1A0}
+  .btn{display:inline-flex;align-items:center;justify-content:center;font-family:var(--sans);font-size:14px;letter-spacing:.02em;padding:15px 24px;border-radius:3px;border:1px solid var(--accent);text-decoration:none;cursor:pointer;min-height:48px;transition:transform .12s ease,background .12s ease}
+  .btn-primary{background:var(--accent);color:#fff;box-shadow:0 1px 0 rgba(23,50,143,.25)}
+  .btn-primary:hover{background:var(--accent-ink);border-color:var(--accent-ink);transform:translateY(-1px)}
+  .btn-ghost{background:transparent;color:var(--accent-ink)}
+  .btn-ghost:hover{background:#fff;transform:translateY(-1px)}
+  .btn:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+
+  header{position:sticky;top:0;z-index:50;background:rgba(250,248,242,.95);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  .nav{display:flex;align-items:center;gap:22px;height:74px;white-space:nowrap}
+  .brand{font-size:21px;font-weight:700;letter-spacing:.07em;text-decoration:none;flex:none}
+  .brand span{color:var(--accent)}
+  .nav-links{display:flex;gap:30px;margin-left:12px}
+  .nav-links a{font-family:var(--sans);font-size:14px;letter-spacing:.01em;text-decoration:none;color:#575146}
+  .nav-links a:hover,.nav-links a[aria-current="page"]{color:var(--ink);text-decoration:underline;text-underline-offset:4px}
+  .nav-actions{margin-left:auto;display:flex;align-items:center;gap:22px}
+  .nav-signin,.nav-demo{font-family:var(--sans);font-size:13.5px;color:var(--ink);min-height:44px;display:inline-flex;align-items:center}
+  .nav-demo{color:var(--muted)}
+
+  .hero{padding:clamp(48px,7vw,92px) 0 clamp(56px,7vw,96px)}
+  .hero-grid{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);gap:clamp(32px,5vw,72px);align-items:center}
+  .hero h1{font-size:clamp(38px,5.2vw,72px);letter-spacing:-.025em;margin:0 0 22px}
+  .opening{font-size:clamp(21px,2.3vw,28px);line-height:1.42;max-width:30ch}
+  .quote{margin:26px 0 30px;padding:20px 0 20px 22px;border-left:3px solid var(--accent);font-size:clamp(20px,2.1vw,27px);line-height:1.4;max-width:58ch}
+  .hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:22px}
+  .hero-status{font-family:var(--sans);font-size:12.5px;line-height:1.6;color:var(--muted);max-width:52ch}
+  .hero-visual{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:clamp(18px,2.4vw,28px);box-shadow:0 30px 70px -50px rgba(25,22,17,.55)}
+  .layer-stack{display:grid;border:1px solid var(--line-2);background:var(--paper);border-radius:6px;overflow:hidden}
+  .layer{padding:22px 22px 20px;background:var(--paper)}
+  .layer-k{display:block;font-family:var(--sans);font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin-bottom:10px}
+  .layer b{display:block;font-size:23px;line-height:1.2;margin-bottom:8px}
+  .layer small{display:block;font-size:14px;line-height:1.55;color:var(--muted)}
+  .layer.gov-layer{background:rgba(31,73,214,.10);border-top:1px solid var(--line-2)}
+  .layer-arrow{text-align:center;color:var(--accent-ink);font-family:var(--sans);font-size:20px;padding:8px 0;background:var(--paper-2)}
+  .layer-note{padding:16px 22px 20px;font-size:14px;line-height:1.55;color:var(--muted);border-top:1px solid var(--line-2)}
+
+  .section{padding:clamp(64px,8vw,110px) 0;border-top:1px solid var(--line)}
+  .section h2{font-size:clamp(32px,4.4vw,58px);letter-spacing:-.02em;margin:0 0 22px}
+  .section .lede{margin:0 0 34px}
+  .cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:4px;padding:24px 22px;min-width:0}
+  .card h3{font-size:23px;line-height:1.2;margin-bottom:12px}
+  .card p{font-size:15.5px;line-height:1.6;color:var(--muted)}
+  .boundary{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+  .boundary .card{padding:26px 24px}
+  .boundary .card h3{font-size:21px;margin-bottom:12px}
+  .boundary .card p{font-size:16px;line-height:1.65}
+  .boundary .card.do{background:rgba(29,122,70,.07);border-color:rgba(29,122,70,.25)}
+  .boundary .card.dont{background:rgba(192,51,37,.05);border-color:rgba(192,51,37,.22)}
+  .flow{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr) auto minmax(0,1fr);gap:10px;align-items:stretch;margin-top:8px}
+  .flow-step{border:1px solid var(--line-2);background:var(--paper);border-radius:4px;padding:18px 16px;min-width:0}
+  .flow-step b{display:block;font-size:17px;line-height:1.3;margin-bottom:8px}
+  .flow-step small{display:block;font-size:13.5px;line-height:1.55;color:var(--muted)}
+  .flow-arrow{align-self:center;font-family:var(--sans);font-size:20px;color:var(--accent-ink)}
+  .evidence-note{margin-top:24px;padding:20px 22px;border:1px solid var(--line-2);background:var(--card);border-left:4px solid var(--accent);font-size:19px;line-height:1.55;max-width:70ch}
+
+  .site-foot{background:var(--ink);color:#EDE9DC;padding:48px 0 36px}
+  .foot-grid{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:28px;align-items:start}
+  .site-foot .brand{color:#EDE9DC;font-size:22px}
+  .site-foot .brand span{color:#8FA3E8}
+  .site-foot p{font-size:15px;line-height:1.6;color:#B9B1A0;max-width:52ch;margin-top:12px}
+  .foot-meta{text-align:right;font-family:var(--sans);font-size:12px;line-height:1.8;color:#9A927C}
+  .foot-fine{margin-top:34px;padding-top:22px;border-top:1px solid rgba(237,233,220,.16);font-family:var(--sans);font-size:11px;line-height:1.7;color:#8F8777}
+
+  @media(max-width:980px){
+    .hero-grid,.boundary{grid-template-columns:1fr}
+    .cards{grid-template-columns:1fr}
+    .nav-links{display:none}
+    .nav-actions{margin-left:auto}
+  }
+  @media(max-width:640px){
+    body{font-size:17px}
+    .nav{height:64px;gap:14px}
+    .brand{font-size:19px}
+    .nav-signin,.nav-demo{font-size:12.5px}
+    .hero h1{font-size:clamp(34px,9vw,54px)}
+    .opening{font-size:21px;max-width:100%}
+    .quote{font-size:21px;max-width:100%}
+    .flow{grid-template-columns:1fr;gap:8px}
+    .flow-arrow{transform:rotate(90deg);justify-self:center}
+    .section h2{font-size:clamp(30px,8vw,44px)}
+    .foot-grid{grid-template-columns:1fr}
+    .foot-meta{text-align:left}
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="../../index.html">NIBVOK<span>®</span></a>
+    <nav class="nav-links" aria-label="Page sections">
+      <a href="../../index.html">Crash-safe signing</a>
+      <a href="../../index.html#proof">Proof</a>
+      <a href="index.html" aria-current="page">Governance</a>
+      <a href="../../index.html#market">Market</a>
+    </nav>
+    <div class="nav-actions">
+      <span class="nav-signin">Sign in</span>
+      <span class="nav-demo">Enterprise demo</span>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <p class="eyebrow">Governance layer · second</p>
+        <h1>What compliance and risk owners buy today — and the evidence mechanism that makes the crash-safe protocol auditable.</h1>
+        <p class="opening">NIBVOK is a crash-safe signing company with a governance layer.</p>
+        <blockquote class="quote">what compliance and risk owners buy today, and the evidence mechanism that makes the crash-safe protocol auditable.</blockquote>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="../../index.html">See the crash-safe protocol</a>
+          <a class="btn btn-ghost" href="#boundary">What it does / does not do</a>
+        </div>
+        <p class="hero-status">Patent-pending · prototype · deployment in progress.</p>
+      </div>
+
+      <aside class="hero-visual" aria-label="Two-layer governance model">
+        <div class="layer-stack">
+          <div class="layer">
+            <span class="layer-k">Layer 1</span>
+            <b>Crash-safe signer</b>
+            <small>reserve → sign → commit · protocol; built / in progress</small>
+          </div>
+          <div class="layer-arrow" aria-hidden="true">↓</div>
+          <div class="layer gov-layer">
+            <span class="layer-k">Layer 2</span>
+            <b>Governance</b>
+            <small>records, audit trail, compliance and risk evidence</small>
+          </div>
+          <div class="layer-note">Records, not decisions. The signing operation remains the signer’s protocol.</div>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <section id="what" class="section">
+    <div class="wrap">
+      <p class="eyebrow">What it covers</p>
+      <h2>What compliance and risk owners get from the governance layer.</h2>
+      <div class="cards">
+        <article class="card">
+          <h3>Compliance evidence</h3>
+          <p>Evidence for compliance review, tied to the signing action rather than a separate narrative.</p>
+        </article>
+        <article class="card">
+          <h3>Risk-owner visibility</h3>
+          <p>A clear record for risk owners to review what happened and what the protocol did.</p>
+        </article>
+        <article class="card">
+          <h3>Audit trail</h3>
+          <p>The mechanism that makes the crash-safe protocol auditable after the fact.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="boundary" class="section">
+    <div class="wrap">
+      <p class="eyebrow">Boundary</p>
+      <h2>Records, not decisions.</h2>
+      <div class="boundary">
+        <article class="card do">
+          <h3>The governance layer does</h3>
+          <p>Records the signing action; preserves the sequence; produces evidence for review.</p>
+        </article>
+        <article class="card dont">
+          <h3>It does not do</h3>
+          <p>It does not decide the signing operation. That remains the signer’s protocol.</p>
+        </article>
+      </div>
+      <p class="evidence-note">The governance layer records the signing action; it does not decide the signing operation.</p>
+    </div>
+  </section>
+
+  <section id="evidence" class="section">
+    <div class="wrap">
+      <p class="eyebrow">Evidence mechanism</p>
+      <h2>What makes the protocol auditable.</h2>
+      <div class="flow">
+        <div class="flow-step">
+          <b>Signing action</b>
+          <small>the action and its sequence enter the governance record.</small>
+        </div>
+        <div class="flow-arrow" aria-hidden="true">→</div>
+        <div class="flow-step">
+          <b>Governance record</b>
+          <small>a record of what happened, available for review.</small>
+        </div>
+        <div class="flow-arrow" aria-hidden="true">→</div>
+        <div class="flow-step">
+          <b>Compliance / risk review</b>
+          <small>evidence owners can inspect without deciding the signing operation.</small>
+        </div>
+      </div>
+      <p class="evidence-note">This is the governance layer: what compliance and risk owners buy today, and the evidence mechanism that makes the crash-safe protocol auditable.</p>
+    </div>
+  </section>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap foot-grid">
+    <div>
+      <div class="brand">NIBVOK<span>®</span></div>
+      <p>Crash-safe signing for the physical world. A governance layer for the record.</p>
+    </div>
+    <div class="foot-meta">
+      <p>Patent-pending · prototype · deployment in progress.</p>
+      <p>NIBVOK — crash-safe signing company with a governance layer.</p>
+    </div>
+  </div>
+  <div class="wrap foot-fine">NIBVOK governance landing page.</div>
+</footer>
+</body>
+</html>

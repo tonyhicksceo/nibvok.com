@@ -1,3 +1,8 @@
+## 2026-12-16 — Homepage / governance landing
+- Homepage is now the crash-safe signing landing page (`homepage-v13.html` → `index.html`): H1 “Crash-safe signing for the physical world.”, opening “NIBVOK is a crash-safe signing company with a governance layer.”, the LMS/XMSS crash window, 12/12 harness proof, working C library / ASan-clean tests, and deployment-in-progress status.
+- New `/pages/governance/` landing (`governance-v1.html`): the governance layer as second, records-not-decisions boundary, what compliance/risk owners get, and the evidence mechanism. Homepage nav carries a Governance link to it.
+- Protected language kept verbatim; no “patented,” FIPS, self-healing, investment/securities, dollar TAM, or “deployed/live” for the crash-safe signer.
+
 ## 2026-12-14 — 15 product landing pages
 - Added `/pages/<slug>/` for all 15 products, generated from the product brief.
 - Pages carry price, status, description, audience, features, tiers and CTA only; no comparative or competitive claims.
