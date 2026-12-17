@@ -1,3 +1,6 @@
+## 2026-12-16 — Legal footer live
+- Homepage footer now includes the six legal links, Privacy beside Investors, and the LLC copyright.
+
 ## 2026-12-16 — Homepage legal footer restored
 - Restored the Legal column, privacy link beside Investors, and © 2026 NIBVOK LLC.
 
