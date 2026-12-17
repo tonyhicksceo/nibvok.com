@@ -123,7 +123,33 @@
   .custom-hire h3{font-size:22px}
   .custom-hire p{color:#9A927C;font-size:15px;max-width:56ch;flex:1;min-width:260px}
   .custom-hire .btn-primary{border-color:#2B57E8}
-  /* hire scope */
+  /* plan comparison */
+  .plan-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(320px,.85fr);gap:20px;align-items:stretch}
+  .plan-card{border:1px solid var(--line);background:var(--card);border-radius:6px;padding:28px 30px;display:flex;flex-direction:column}
+  .plan-card.featured{border:1px solid var(--line-2);background:#FFFDF8}
+  .plan-card.managed{background:var(--ink);color:#EDE9DC;border:1px solid var(--ink)}
+  .plan-card.managed .kicker,.plan-card.managed .kicker b{color:#C9C0AA}
+  .plan-card.managed .plan-price{color:var(--gold)}
+  .plan-card.managed .plan-for{color:#B9B1A0}
+  .plan-card.managed .plan-includes{border-top-color:rgba(237,233,220,.22)}
+  .plan-card.managed .plan-includes li{color:#D8D1C2;border-bottom-color:rgba(237,233,220,.18)}
+  .plan-card.managed .plan-includes li::before{color:var(--gold)}
+  .plan-card.managed .plan-plus{color:#C9C0AA}
+  .plan-card.managed .btn-ghost{background:var(--gold);color:var(--ink);border-color:var(--gold)}
+  .plan-card.managed .btn-ghost:hover{background:#D6A94A;border-color:#D6A94A}
+  .plan-plus{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:0 0 10px}
+  .plan-card.managed .plan-plus{color:#9A927C}
+  .plan-card h3{font-size:30px;line-height:1.15;margin:8px 0 4px}
+  .plan-card .plan-price{font-family:var(--mono);font-size:34px;letter-spacing:-.02em;color:var(--accent-ink);margin:6px 0 10px}
+  .plan-card .plan-for{font-size:15px;line-height:1.55;color:#3C382E;margin:0 0 18px}
+  .plan-includes{list-style:none;display:grid;gap:0;margin:0 0 22px;padding:0;border-top:1px solid var(--line)}
+  .plan-includes li{display:flex;gap:10px;font-size:14.5px;line-height:1.45;color:#2E2A21;padding:10px 0;border-bottom:1px solid var(--line)}
+  .plan-includes li::before{content:"✓";flex:none;color:var(--allow);font-family:var(--mono);font-size:13px;line-height:1.5}
+  .plan-card .btn{margin-top:auto}
+  .plan-free{font-family:var(--mono);font-size:12.5px;color:var(--muted);margin:18px 0 0}
+  .plan-start{margin-top:24px;background:var(--paper-2);border:1px solid var(--line);border-radius:6px;padding:22px 26px;display:flex;gap:20px;align-items:center;flex-wrap:wrap}
+  .plan-start p{max-width:760px;margin:0;font-size:15px;line-height:1.55;color:#3C382E}
+  .plan-start .btn{margin-left:auto}
   .includes-grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(320px,.75fr);gap:clamp(24px,4vw,48px);align-items:start}
   .includes-list{list-style:none;display:grid;margin:0 0 22px;border-top:1px solid var(--line)}
   .includes-list li{display:flex;gap:12px;align-items:flex-start;padding:13px 0;border-bottom:1px solid var(--line);font-size:15.5px;color:#2E2A21}
@@ -222,6 +248,8 @@
     .agent .badge{font-size:9px;padding:3px 6px;white-space:normal}
     table.cmp{font-size:13px}
     .cmp th,.cmp td{padding:10px 8px}
+    .plan-grid{grid-template-columns:1fr}
+    .plan-start .btn{margin-left:0}
     .nav-links{display:none}
     .hero-grid,.twocol,.roster-grid,.steps,.feat-grid{grid-template-columns:1fr}
     .stats{grid-template-columns:repeat(2,1fr)}
@@ -486,42 +514,55 @@ header.site-mega-open .site-mega{display:block}
     </div>
   </section>
 
-  <section id="includes">
+  <section id="plans">
     <div class="wrap">
       <div class="sec-head">
-        <p class="kicker"><b>What every hire includes</b></p>
-        <h2>The boundary comes standard.</h2>
-        <p>Every hire is governed from the first task. You are not buying a chatbot and hoping for the best.</p>
+        <p class="kicker"><b>Plans</b></p>
+        <h2>Separate tiers. One standard.</h2>
+        <p>Collaboration is the whole floor at one flat price. Managed adds the extra rulesets and control lanes. Runtime stays free for one agent.</p>
       </div>
-      <div class="includes-grid">
-        <div>
-          <ul class="includes-list">
-            <li>Unlimited agents, flat per organization</li>
+      <div class="plan-grid">
+        <article class="plan-card featured">
+          <p class="kicker"><b>Entry tier</b></p>
+          <h3>Collaboration plan</h3>
+          <p class="plan-price">$29.99/mo</p>
+          <p class="plan-for">One flat price for the whole floor: first month $7.99, 7-day free trial. No per-seat charge — the 100th agent costs the same as the first.</p>
+          <ul class="plan-includes">
+            <li>Unlimited agents — flat per organization</li>
             <li>Managed inline enforcement</li>
             <li>Unlimited environments</li>
             <li>90-day log retention</li>
             <li>Cross-agent correlation</li>
             <li>Email support</li>
+            <li>SHA-256 audit chain on every action</li>
+            <li>ALLOW / CONFIRM / DENY verdict chain</li>
             <li>Certificate of Governed Work on every task</li>
-            <li>ALLOW / CONFIRM / DENY verdict chain on every tool call</li>
-            <li>The role's industry ruleset — 12 rulesets ship ready</li>
-            <li>Hash-chained audit trail, exportable as evidence</li>
+            <li>Violation ladder</li>
           </ul>
-          <p class="includes-note">Free Runtime governs 1 agent. Paid tiers are flat per organization with unlimited agents.</p>
-        </div>
+          <button class="btn btn-primary" type="button" data-key="collab_2999" onclick="buyNow(this)">Start Collaboration — $29.99/mo</button>
+        </article>
+        <article class="plan-card managed">
+          <p class="kicker"><b>Higher tier</b></p>
+          <h3>Managed Governance</h3>
+          <p class="plan-price">$299/mo</p>
+          <p class="plan-for">Adds all 13 industry rulesets, 3-lane confirm + AUTO-DENY, compliance evidence packs and priority support.</p>
+          <p class="plan-plus">Everything in Collaboration, plus:</p>
+          <ul class="plan-includes">
+            <li>All 13 industry rulesets</li>
+            <li>3-lane confirm + AUTO-DENY</li>
+            <li>Compliance evidence packs</li>
+            <li>Priority support</li>
+          </ul>
+          <a class="btn btn-ghost" href="/agents/request/">Talk to sales</a>
+        </article>
+      </div>
+      <p class="plan-free">Runtime (free) governs one agent across three environments.</p>
+      <div class="plan-start">
         <div>
-          <div class="tier-card">
-            <p class="kicker">Higher tier</p>
-            <h3>Managed Governance</h3>
-            <p class="tier-price">$299/mo</p>
-            <p><strong>13 rulesets</strong>, 3-lane confirm + AUTO-DENY, compliance evidence packs, priority support.</p>
-          </div>
-          <div class="howto">
-            <h3>How to start</h3>
-            <p>Pick a role → Hire → create your workspace.</p>
-            <a class="btn btn-primary" href="/pricing/">See pricing</a>
-          </div>
+          <p class="kicker"><b>How to start</b></p>
+          <p>Pick a role above → Hire → create your workspace → the agent runs behind the gateway and every action is logged and certified.</p>
         </div>
+        <a class="btn btn-primary" href="/pricing/">Compare plans →</a>
       </div>
     </div>
   </section>
