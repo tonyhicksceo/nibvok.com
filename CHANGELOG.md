@@ -1,3 +1,6 @@
+## 2026-12-17 — Public roster pricing
+- Added $29.99/mo Collaboration price badges to the five roster cards on /agents/.
+
 ## 2026-12-17 — Agent card pricing / Enterprise link
 - Agent cards show the current plan price by the agent name; added an Enterprise link to Billing.
 
