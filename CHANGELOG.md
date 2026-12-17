@@ -1,3 +1,6 @@
+## 2026-12-17 — Security governance agents route
+- Fixed the page nav to link /agents/index.html#roster; added /pages/security-governance/agents/ as a redirect.
+
 ## 2026-12-17 — Agents checkout button
 - Added a hero "Start Collaboration — $29.99/mo" button calling /api/create-checkout with collab_2999.
 
