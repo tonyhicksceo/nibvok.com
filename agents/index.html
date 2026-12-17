@@ -96,7 +96,8 @@
   .rb-note{margin-top:14px;font-size:13.5px;color:var(--muted);border-top:1px solid var(--line);padding-top:12px}
   /* roster */
   #roster{background:var(--paper-2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-  .roster-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:22px}
+  .roster-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+  .agent{min-width:0}
   .agent{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:26px 28px;position:relative}
   .agent .top{display:flex;align-items:center;gap:12px;margin-bottom:6px}
   .agent .emoji{font-size:30px}
@@ -114,6 +115,24 @@
   .custom-hire h3{font-size:22px}
   .custom-hire p{color:#9A927C;font-size:15px;max-width:56ch;flex:1;min-width:260px}
   .custom-hire .btn-primary{border-color:#2B57E8}
+  /* hire scope */
+  .includes-grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(320px,.75fr);gap:clamp(24px,4vw,48px);align-items:start}
+  .includes-list{list-style:none;display:grid;margin:0 0 22px;border-top:1px solid var(--line)}
+  .includes-list li{display:flex;gap:12px;align-items:flex-start;padding:13px 0;border-bottom:1px solid var(--line);font-size:15.5px;color:#2E2A21}
+  .includes-list li::before{content:"✓";flex:none;color:var(--allow);font-family:var(--mono);font-size:14px;line-height:1.6}
+  .includes-note{font-family:var(--mono);font-size:12.5px;color:var(--muted)}
+  .tier-card{background:var(--ink);color:#EDE9DC;border-radius:6px;padding:26px 28px;margin-bottom:18px}
+  .tier-card .kicker{color:#9A927C}
+  .tier-card h3{font-size:24px;margin:8px 0 4px}
+  .tier-card .tier-price{font-family:var(--mono);font-size:28px;color:var(--gold);margin:8px 0 12px}
+  .tier-card p{color:#B9B1A0;font-size:14.5px;line-height:1.6}
+  .tier-card strong{color:#EDE9DC}
+  .howto{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:22px 24px}
+  .howto h3{font-size:19px;margin:6px 0 8px}
+  .howto p{color:var(--muted);font-size:14.5px;margin-bottom:16px}
+  .howto .btn{font-family:var(--mono);font-size:13px;padding:11px 18px}
+  @media(max-width:900px){.includes-grid{grid-template-columns:1fr}}
+
   /* how it works */
   .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
   .step{background:var(--card);border:1px solid var(--line);border-radius:4px;padding:24px}
@@ -146,7 +165,7 @@
   .feat h4{font-family:var(--mono);font-size:13px;letter-spacing:.08em;color:#6FBF8E;margin-bottom:8px}
   .feat p{font-size:14.5px;color:#B3AB9B}
   /* math table */
-  table.cmp{width:100%;border-collapse:collapse;font-size:15.5px}
+  table.cmp{width:100%;border-collapse:collapse;font-size:15.5px;table-layout:fixed;word-wrap:break-word}
   .cmp th{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);text-align:left;padding:12px 14px;border-bottom:1px solid var(--line-2)}
   .cmp td{padding:13px 14px;border-bottom:1px solid var(--line);vertical-align:baseline}
   .cmp td:first-child{font-weight:600}
@@ -191,6 +210,10 @@
   .copyright{margin-top:40px;padding-top:20px;border-top:1px solid var(--line);font-family:var(--mono);font-size:12px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
   @media (prefers-reduced-motion: reduce){*{transition:none!important}}
   @media (max-width:900px){
+    .agent .top{flex-wrap:wrap}
+    .agent .badge{font-size:9px;padding:3px 6px;white-space:normal}
+    table.cmp{font-size:13px}
+    .cmp th,.cmp td{padding:10px 8px}
     .nav-links{display:none}
     .hero-grid,.twocol,.roster-grid,.steps,.feat-grid{grid-template-columns:1fr}
     .stats{grid-template-columns:repeat(2,1fr)}
@@ -450,6 +473,46 @@ header.site-mega-open .site-mega{display:block}
     </div>
   </section>
 
+  <section id="includes">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="kicker"><b>What every hire includes</b></p>
+        <h2>The boundary comes standard.</h2>
+        <p>Every hire is governed from the first task. You are not buying a chatbot and hoping for the best.</p>
+      </div>
+      <div class="includes-grid">
+        <div>
+          <ul class="includes-list">
+            <li>Unlimited agents, flat per organization</li>
+            <li>Managed inline enforcement</li>
+            <li>Unlimited environments</li>
+            <li>90-day log retention</li>
+            <li>Cross-agent correlation</li>
+            <li>Email support</li>
+            <li>Certificate of Governed Work on every task</li>
+            <li>ALLOW / CONFIRM / DENY verdict chain on every tool call</li>
+            <li>The role's industry ruleset — 12 rulesets ship ready</li>
+            <li>Hash-chained audit trail, exportable as evidence</li>
+          </ul>
+          <p class="includes-note">Free Runtime governs 1 agent. Paid tiers are flat per organization with unlimited agents.</p>
+        </div>
+        <div>
+          <div class="tier-card">
+            <p class="kicker">Higher tier</p>
+            <h3>Managed Governance</h3>
+            <p class="tier-price">$299/mo</p>
+            <p><strong>13 rulesets</strong>, 3-lane confirm + AUTO-DENY, compliance evidence packs, priority support.</p>
+          </div>
+          <div class="howto">
+            <h3>How to start</h3>
+            <p>Pick a role → Hire → create your workspace.</p>
+            <a class="btn btn-primary" href="/pricing/">See pricing</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <section>
     <div class="wrap">
       <div class="sec-head">
@@ -584,7 +647,7 @@ header.site-mega-open .site-mega{display:block}
       </details>
       <details class="faq">
         <summary>Which industries are supported today?</summary>
-        <p class="ans">Twelve rulesets ship ready: Healthcare (HIPAA), Finance, Legal, E-commerce, Education, Real Estate, HR, Logistics, Transportation, Airlines, Construction, plus Government and Private deployments. Every landing page carries the same governed pipeline — the rulesets change, the boundary does not.</p>
+        <p class="ans">Twelve rulesets ship ready: Healthcare (HIPAA), Finance, Legal, E-commerce, Education, Real Estate, HR, Logistics, Transportation, Airlines, Construction, and Government. Private deployments are available separately. Every landing page carries the same governed pipeline — the rulesets change, the boundary does not.</p>
       </details>
     </div>
   </section>
@@ -596,7 +659,7 @@ header.site-mega-open .site-mega{display:block}
       <p>Pick a role from the roster, plug in your industry ruleset, and hand over the first task. The certificate arrives with the work.</p>
       <div class="btns">
         <a class="btn btn-primary" href="/agents/request/">Hire your first agent</a>
-        <a class="btn btn-ghost" href="../industries/healthcare/index.html#industries">Browse the 13 industry rulesets</a>
+        <a class="btn btn-ghost" href="../industries/healthcare/index.html#industries">Browse the 12 industry rulesets</a>
       </div>
       <p class="cta-sub">self-hosted gateway is free · $299/mo · <a href="../pages/certification/index.html">certification</a></p>
     </div>

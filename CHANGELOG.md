@@ -1,3 +1,7 @@
+## 2026-12-17 — Hire scope / tier split
+- Added the what-every-hire-includes section to /agents/ with the standard 12 rulesets, the $299 Managed tier at 13 rulesets, the free Runtime 1-agent note, and a /pricing/ link.
+- Aligned the agents FAQ and CTA to 12 standard rulesets.
+
 ## 2026-12-17 — Catalog order
 - Moved the product catalog section before the trust gap on the security governance page.
 
