@@ -1,3 +1,6 @@
+## 2026-12-17 — Doctrine buy CTA
+- Added a Start Collaboration $29.99/mo checkout button to /pages/doctrine/.
+
 ## 2026-12-17 — Nav label
 - Renamed the nav item to "AI Security Governance" across site pages.
 

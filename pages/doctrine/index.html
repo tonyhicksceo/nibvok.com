@@ -335,6 +335,7 @@ nibvok-mcp-security --server &lt;your-server-command&gt; --server-name &lt;name&
       </div>
       <div style="display:flex;gap:14px;flex-wrap:wrap">
         <a class="btn btn-primary" href="../../pricing/index.html">See pricing</a>
+        <button type="button" class="btn btn-primary" data-key="collab_2999" onclick="buyNow(this)">Start Collaboration — $29.99/mo</button>
         <a class="btn btn-ghost" href="../../contact/index.html">Talk to us</a>
       </div>
     </div>
@@ -374,6 +375,28 @@ nibvok-mcp-security --server &lt;your-server-command&gt; --server-name &lt;name&
     <div class="copyright"><span>© 2026 NIBVOK LLC</span><span>every decision recorded · SHA-256 · fail-closed</span></div>
   </div>
 </footer>
+<script>
+async function buyNow(btn){
+  var k = btn.getAttribute("data-key");
+  var l = btn.textContent;
+  btn.textContent = "Opening checkout…";
+  btn.disabled = true;
+  try {
+    var r = await fetch("/api/create-checkout", {
+      method: "POST",
+      headers: {"Content-Type": "application/json"},
+      body: JSON.stringify({price_key: k})
+    });
+    var d = await r.json();
+    if (d && d.url) { window.location.href = d.url; return; }
+    throw new Error("no url");
+  } catch (e) {
+    btn.textContent = l;
+    btn.disabled = false;
+    alert("Checkout unavailable — try again shortly.");
+  }
+}
+</script>
 <script>
 (function(){
   function paintText(node){
