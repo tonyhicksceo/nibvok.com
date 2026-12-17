@@ -284,5 +284,37 @@ header .nav-toggle{display:none!important}
   });
 </script>
 <script></script>
-</body>
+<script>
+(function(){
+  function paintText(node){
+    if(!node || node.nodeType !== 3) return;
+    var parent=node.parentNode;
+    if(!parent || /^(SCRIPT|STYLE|NOSCRIPT|TEXTAREA|INPUT)$/.test(parent.tagName)) return;
+    var text=node.nodeValue;
+    if(text.indexOf("NIBVOK") === -1) return;
+    var frag=document.createDocumentFragment();
+    var last=0, idx;
+    while((idx=text.indexOf("NIBVOK", last)) !== -1){
+      if(idx > last) frag.appendChild(document.createTextNode(text.slice(last, idx)));
+      var sp=document.createElement("span");
+      sp.className="brand-vok";
+      sp.textContent="VOK";
+      frag.appendChild(sp);
+      last=idx+6;
+    }
+    frag.appendChild(document.createTextNode(text.slice(last)));
+    parent.replaceChild(frag, node);
+  }
+  function paint(root){
+    var walker=document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null);
+    var nodes=[], n;
+    while(n=walker.nextNode()) nodes.push(n);
+    nodes.forEach(paintText);
+  }
+  var style=document.createElement("style");
+  style.textContent=".brand-vok{color:#1F49D6}.site-foot .brand-vok{color:#8FA3E8}";
+  document.head.appendChild(style);
+  if(document.body) paint(document.body);
+})();
+</script></body>
 </html>
