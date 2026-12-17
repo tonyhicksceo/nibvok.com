@@ -885,9 +885,9 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
       original:null, keyVisible:false, lastTrigger:document.activeElement, create:true
     };
     el.slide.classList.add("create");
+    fillPanel();
     el.slideTitle.textContent = "Create agent";
     el.fSave.textContent = "Create agent";
-    fillPanel();
     el.slide.classList.add("open");
     el.scrim.classList.add("show");
     el.slide.setAttribute("aria-hidden","false");
