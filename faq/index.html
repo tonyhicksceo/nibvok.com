@@ -323,6 +323,10 @@ header .nav-toggle{display:none!important}
     var last=0, idx;
     while((idx=text.indexOf("NIBVOK", last)) !== -1){
       if(idx > last) frag.appendChild(document.createTextNode(text.slice(last, idx)));
+      var nib=document.createElement("span");
+      nib.className="brand-nib";
+      nib.textContent="NIB";
+      frag.appendChild(nib);
       var sp=document.createElement("span");
       sp.className="brand-vok";
       sp.textContent="VOK";
@@ -339,7 +343,7 @@ header .nav-toggle{display:none!important}
     nodes.forEach(paintText);
   }
   var style=document.createElement("style");
-  style.textContent=".brand-vok{color:#1F49D6 !important}.site-foot .brand-vok{color:#8FA3E8 !important}";
+  style.textContent=".brand-nib{color:#111 !important}.brand-vok{color:#1F49D6 !important}.site-foot .brand-nib{color:#EDE9DC !important}.site-foot .brand-vok{color:#8FA3E8 !important}";
   document.head.appendChild(style);
   if(document.body) paint(document.body);
 })();

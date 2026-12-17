@@ -1,3 +1,6 @@
+## 2026-12-17 — NIB black / VOK blue
+- Global splits now render NIB in a black span and VOK in blue; footer keeps light NIB/VOK for contrast.
+
 ## 2026-12-17 — Global VOK color
 - Every visible NIBVOK text node is split NIB / blue VOK after load; footer uses light blue.
 
