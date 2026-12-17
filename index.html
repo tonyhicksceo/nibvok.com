@@ -212,15 +212,23 @@
 
   /* Footer */
   .site-foot{background:var(--ink);color:#EDE9DC;padding:48px 0 36px}
-  .foot-grid{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:28px;align-items:start}
+  .foot-grid{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:28px;align-items:start}
   .site-foot .brand{color:#EDE9DC;font-size:22px}
   .site-foot .brand span{color:#8FA3E8}
   .site-foot p{font-size:15px;line-height:1.6;color:#B9B1A0;max-width:48ch;margin-top:12px}
   .foot-meta{text-align:right;font-family:var(--sans);font-size:12px;line-height:1.8;color:#9A927C}
+  .foot-legal{font-family:var(--sans);font-size:12px;line-height:1.8;color:#9A927C}
+  .foot-legal h4{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#EDE9DC;margin:0 0 8px}
+  .foot-legal ul{list-style:none;margin:0;padding:0}
+  .foot-legal li{margin:2px 0}
+  .foot-legal a{color:#B9B1A0;text-decoration:none}
+  .foot-legal a:hover{color:#fff;text-decoration:underline}
   .foot-fine{margin-top:34px;padding-top:22px;border-top:1px solid rgba(237,233,220,.16);font-family:var(--sans);font-size:11px;line-height:1.7;color:#8F8777}
 
   /* Responsive */
   @media(max-width:980px){
+    .foot-grid{grid-template-columns:1fr;gap:18px}
+    .foot-meta{text-align:left}
     .hero-grid,.problem-grid,.gov-grid{grid-template-columns:1fr}
     .hero-visual{order:2;max-width:100%;margin:0 0 28px}
     .proof-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -670,11 +678,22 @@ header .nav-toggle{display:none!important}
     </div>
     <div class="foot-meta">
       <p>Patent-pending · prototype · deployment in progress.</p>
-      <p><a href="pages/investors/index.html">Investors</a></p>
+      <p><a href="pages/privacy/index.html">Privacy</a> · <a href="pages/investors/index.html">Investors</a></p>
       <p>NIBVOK — crash-safe signing company with a governance layer.</p>
     </div>
+    <div class="foot-legal">
+      <h4>Legal</h4>
+      <ul>
+        <li><a href="pages/legal/index.html">Legal hub</a></li>
+        <li><a href="pages/privacy/index.html">Privacy</a></li>
+        <li><a href="pages/terms/index.html">Terms</a></li>
+        <li><a href="pages/refund/index.html">Refund policy</a></li>
+        <li><a href="pages/disclaimer/index.html">Disclaimer</a></li>
+        <li><a href="pages/content-license/index.html">Content license</a></li>
+      </ul>
+    </div>
   </div>
-  <div class="wrap foot-fine">NIBVOK — crash-safe signing for the physical world.</div>
+  <div class="wrap foot-fine">© 2026 NIBVOK LLC · NIBVOK — crash-safe signing for the physical world.</div>
 </footer>
 <div class="cart-overlay" id="cart-overlay"></div>
 <aside class="cart-drawer" id="cart-drawer" role="dialog" aria-modal="true" aria-labelledby="cart-title" aria-hidden="true" inert>

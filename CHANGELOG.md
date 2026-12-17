@@ -1,3 +1,6 @@
+## 2026-12-16 — Homepage legal footer restored
+- Restored the Legal column, privacy link beside Investors, and © 2026 NIBVOK LLC.
+
 ## 2026-12-16 — Forms no longer prefill email/password
 - Removed autocomplete/prefill and session-email restore on investor, quote, sign-in, and whitepaper-gate forms.
 
