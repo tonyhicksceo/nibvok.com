@@ -1,3 +1,6 @@
+## 2026-12-17 — Infrastructure eyebrow
+- Added “with governance” to the physical-world infrastructure eyebrow on homepage/landing.
+
 ## 2026-12-17 — NIB black / VOK blue
 - Global splits now render NIB in a black span and VOK in blue; footer keeps light NIB/VOK for contrast.
 
