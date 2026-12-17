@@ -388,7 +388,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
     nodes.forEach(paintText);
   }
   var style=document.createElement("style");
-  style.textContent=".brand-vok{color:#1F49D6}.site-foot .brand-vok{color:#8FA3E8}";
+  style.textContent=".brand-vok{color:#1F49D6 !important}.site-foot .brand-vok{color:#8FA3E8 !important}";
   document.head.appendChild(style);
   if(document.body) paint(document.body);
 })();

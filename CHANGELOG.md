@@ -1,3 +1,6 @@
+## 2026-12-17 — Global VOK color
+- Every visible NIBVOK text node is split NIB / blue VOK after load; footer uses light blue.
+
 ## 2026-12-17 — Moat copy
 - Homepage/landing moat line now: “Crash-safe signing ... is the moat. NIBVOK's governance layer is the evidence that makes it auditable.”
 
