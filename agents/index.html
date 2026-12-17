@@ -323,6 +323,7 @@ header.site-mega-open .site-mega{display:block}
         <p class="lede">Lex, Tally, Ryder, Crystal and James run the briefings, the books, the routes and your inbox — on schedule, unprompted. They are roles of one collective, measured in agents governed — thousands strong, each attested to a live rule book. The difference: every task ships with a NIBVOK certificate — every tool call classified, scored and logged. The brain is not the boundary.</p>
         <div class="hero-ctas">
           <a class="btn btn-primary" href="#roster">Meet the roster</a>
+          <button type="button" class="btn btn-primary" data-key="collab_2999" onclick="buyNow(this)">Start Collaboration — $29.99/mo</button>
           <a class="btn btn-ghost" href="#certificate">See the certificate</a>
         </div>
         <p class="hero-guard">every task · classified · scored · verdict · ledger — no exceptions &nbsp;|&nbsp; already hired? <a href="../dashboard/signin/index.html">sign in to the console →</a></p>
@@ -636,6 +637,28 @@ header.site-mega-open .site-mega{display:block}
     <div class="copyright"><span>© 2026 NIBVOK LLC</span><span>every decision recorded · SHA-256 · fail-closed</span></div>
   </div>
 </footer>
+<script>
+async function buyNow(btn){
+  var k = btn.getAttribute("data-key");
+  var l = btn.textContent;
+  btn.textContent = "Opening checkout…";
+  btn.disabled = true;
+  try {
+    var r = await fetch("/api/create-checkout", {
+      method: "POST",
+      headers: {"Content-Type": "application/json"},
+      body: JSON.stringify({price_key: k})
+    });
+    var d = await r.json();
+    if (d && d.url) { window.location.href = d.url; return; }
+    throw new Error("no url");
+  } catch (e) {
+    btn.textContent = l;
+    btn.disabled = false;
+    alert("Checkout unavailable — try again shortly.");
+  }
+}
+</script>
 <script>
 (function(){
   function paintText(node){
