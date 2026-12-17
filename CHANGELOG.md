@@ -1,6 +1,5 @@
-## 2026-12-17 — AI protocol copy
-- Added "AI" before "protocol" in the crash-safe signing explanation.
-
+## 2026-12-17 — Device wording
+- Changed "it reuses" to "The Device reuses" in the crash-safe signing explanation.
 ## 2026-12-17 — AI governance copy
 - Added "AI" before "governance layer" on the crash-safe landing and homepage.
 
