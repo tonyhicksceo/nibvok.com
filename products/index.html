@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>All Products — NIBVOK</title>
+<meta name="description" content="Sixteen products across AI security governance, post-quantum cryptography, compliance, embedded systems, and digital books. Every price is costed against…" />
+<link rel="canonical" href="https://nibvok.com/products/" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="NIBVOK" />
+<meta property="og:title" content="All Products — NIBVOK" />
+<meta property="og:description" content="Sixteen products across AI security governance, post-quantum cryptography, compliance, embedded systems, and digital books. Every price is costed against…" />
+<meta property="og:url" content="https://nibvok.com/products/" />
+<meta property="og:image" content="https://nibvok.com/assets/brand/og-card.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="NIBVOK" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="All Products — NIBVOK" />
+<meta name="twitter:description" content="Sixteen products across AI security governance, post-quantum cryptography, compliance, embedded systems, and digital books. Every price is costed against…" />
+<meta name="twitter:image" content="https://nibvok.com/assets/brand/og-card.png" />
+<meta name="robots" content="index,follow" />
+
+<style>
+  :root{
+    --paper:#FAF8F2; --paper-2:#F2EEE4; --card:#FFFDF8;
+    --ink:#191611; --muted:#6F695B; --line:#E2DCCC; --line-2:#C9C0AA;
+    --accent:#1F49D6; --accent-ink:#17328F;
+    --allow:#1D7A46; --block:#C03325; --confirm:#9C6A00;
+    --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,"Times New Roman",serif;
+    --mono:"Helvetica Neue",Helvetica,"Segoe UI",Arial,system-ui,sans-serif;
+    --max:1080px; --pad:clamp(20px,5vw,64px);
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    background:var(--paper); color:var(--ink);
+    font-family:var(--serif); font-size:18px; line-height:1.65;
+    -webkit-font-smoothing:antialiased;
+  }
+  ::selection{background:var(--accent);color:#fff}
+  .wrap{max-width:var(--max);margin:0 auto;padding:0 var(--pad)}
+  .kicker{font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+  .kicker b{color:var(--accent-ink);font-weight:600}
+  a{color:inherit}
+  h1,h2,h3{font-weight:600;line-height:1.12;text-wrap:pretty}
+  p{text-wrap:pretty}
+  .measure{max-width:62ch}
+
+  .btn{
+    display:inline-block;font-family:var(--mono);font-size:14px;letter-spacing:.03em;
+    padding:14px 24px;border-radius:3px;border:1px solid var(--accent);
+    text-decoration:none;cursor:pointer;transition:transform .12s ease,box-shadow .12s ease,background .12s ease;
+  }
+  .btn-primary{background:var(--accent);color:#fff;box-shadow:0 1px 0 rgba(23,50,143,.25)}
+  .btn-primary:hover{background:var(--accent-ink);border-color:var(--accent-ink);transform:translateY(-1px)}
+  .btn-ghost{background:transparent;color:var(--accent-ink)}
+  .btn-ghost:hover{background:#fff;transform:translateY(-1px)}
+
+  header{
+    position:sticky;top:0;z-index:50;background:rgba(250,248,242,.92);
+    backdrop-filter:blur(8px);border-bottom:1px solid var(--line);
+  }
+  .nav{display:flex;align-items:center;gap:20px;height:68px;white-space:nowrap}
+  .brand{font-size:20px;font-weight:700;letter-spacing:.06em;text-decoration:none}
+  .brand span{color:var(--accent)}
+  .nav-links{display:flex;gap:34px;margin-left:16px}
+  .nav-links a{font-family:var(--mono);font-size:14px;letter-spacing:.02em;text-decoration:none;color:#575146}
+  .nav-links a:hover{color:var(--ink)}
+  .nav-cta{margin-left:auto}
+
+  /* Hero */
+  .hero{padding:clamp(56px,9vh,96px) 0 40px}
+  .hero h1{font-size:clamp(40px,5.6vw,68px);margin:18px 0 20px;letter-spacing:-.01em}
+  .hero h1 em{font-style:italic;color:var(--accent-ink)}
+  .hero .lede{font-size:clamp(19px,1.6vw,23px);color:#3C382E;max-width:62ch}
+
+  /* Revenue banner */
+  .rev-banner{
+    background:var(--ink);color:#EDE9DC;border-radius:6px;
+    padding:clamp(28px,4vh,48px) clamp(28px,5vw,72px);
+    margin:40px 0 56px;
+    display:flex;flex-wrap:wrap;gap:32px;align-items:center;justify-content:space-between;
+  }
+  .rev-banner .rev-num{font-size:clamp(36px,5vw,56px);font-weight:700;letter-spacing:-.01em}
+  .rev-banner .rev-num small{font-size:16px;color:#9A927C;font-weight:400;display:block;margin-top:4px}
+  .rev-banner .rev-desc{font-size:clamp(17px,1.4vw,21px);max-width:40ch;color:#CDC6B2}
+  .rev-banner .rev-desc em{color:#EDE9DC;font-style:italic}
+
+  /* Section labels */
+  .section{margin-bottom:clamp(40px,6vh,64px)}
+  .sec-head{margin-bottom:clamp(20px,3vh,32px)}
+  .sec-head h2{font-size:clamp(24px,2.8vw,32px);margin:10px 0 12px}
+  .sec-head p{color:var(--muted);font-size:17px}
+  .sec-divider{height:1px;background:var(--line);margin:clamp(36px,5vh,56px) 0}
+
+  /* Product cards */
+  .product-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:20px}
+  .card{
+    background:var(--card);border:1px solid var(--line);border-radius:6px;padding:28px;
+    transition:transform .12s ease,box-shadow .12s ease;cursor:pointer;
+    display:flex;flex-direction:column;
+  }
+  .card:hover{transform:translateY(-2px);box-shadow:0 8px 24px -12px rgba(25,22,17,.2)}
+  .card .num{font-family:var(--mono);font-size:11px;color:var(--muted);letter-spacing:.1em;margin-bottom:8px}
+  .card .pname{font-size:19px;font-weight:600;margin-bottom:4px}
+  .card .ptype{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:10px}
+  .card .pdesc{color:#3C382E;font-size:15px;line-height:1.5;margin-bottom:16px;flex:1}
+  .card .pbottom{display:flex;justify-content:space-between;align-items:center;padding-top:14px;border-top:1px solid var(--line)}
+  .card .price{font-size:20px;font-weight:600;letter-spacing:-.01em}
+  .card .price.free{color:var(--allow)}
+  .card .price.from{font-size:14px;color:var(--muted);font-weight:400}
+  .card .price .sub{font-size:13px;color:var(--muted);font-weight:400}
+  .card .badge{font-family:var(--mono);font-size:11px;padding:4px 10px;border-radius:3px;border:1px solid}
+  .badge-new{color:var(--accent-ink);border-color:var(--accent)}
+  .badge-live{color:var(--allow);border-color:var(--allow)}
+  .badge-soft{color:var(--muted);border-color:var(--line-2)}
+  .card .tags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+  .card .tags span{font-family:var(--mono);font-size:10px;letter-spacing:.06em;padding:3px 8px;border-radius:3px;background:var(--paper-2);color:var(--muted)}
+
+  /* Overlay modal */
+  .overlay{display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(25,22,17,.55);z-index:1000;justify-content:center;align-items:center;padding:1rem}
+  .overlay.open{display:flex}
+  .modal{background:var(--card);border-radius:8px;max-width:620px;width:100%;max-height:85vh;overflow-y:auto;padding:clamp(24px,3vh,40px);border:1px solid var(--line);position:relative;animation:fadeIn .18s ease}
+  @keyframes fadeIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+  .modal-close{position:absolute;top:1rem;right:1rem;background:none;border:none;color:var(--muted);font-size:1.5rem;cursor:pointer;line-height:1}
+  .modal-close:hover{color:var(--ink)}
+  .modal .m-type{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent-ink);margin-bottom:8px}
+  .modal h2{font-size:clamp(24px,3vw,30px);margin-bottom:12px}
+  .modal .m-desc{color:#3C382E;font-size:17px;line-height:1.65;margin-bottom:20px}
+  .modal .m-section{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:20px 0 10px;padding-top:16px;border-top:1px solid var(--line)}
+  .modal .m-section:first-of-type{border-top:none;padding-top:0}
+  .modal ul{list-style:none;margin-bottom:20px}
+  .modal ul li{padding:7px 0;color:#2E2A21;font-size:16px;padding-left:22px;position:relative}
+  .modal ul li::before{content:"";position:absolute;left:2px;top:13px;width:8px;height:4px;border-left:1.5px solid var(--allow);border-bottom:1.5px solid var(--allow);transform:rotate(-45deg)}
+  .modal .m-price{display:flex;justify-content:space-between;align-items:center;padding-top:18px;border-top:1px solid var(--line)}
+  .modal .m-price-val{font-size:clamp(28px,4vw,36px);font-weight:600;letter-spacing:-.01em}
+  .modal .m-price-val.free{color:var(--allow)}
+  .modal .m-price-val small{font-size:14px;color:var(--muted);font-weight:400;display:block}
+  .modal .m-buy{background:var(--accent);color:#fff;border:none;padding:12px 28px;border-radius:4px;font-size:15px;font-weight:600;cursor:pointer;transition:background .12s}
+  .modal .m-buy:hover{background:var(--accent-ink)}
+  .modal .m-buy.soon{background:var(--line-2);color:var(--muted);cursor:default}
+  .modal .m-buy.soon:hover{background:var(--line-2)}
+  .modal .tiers{margin-bottom:16px}
+  .modal .tier-row{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid var(--line);font-size:15px}
+  .modal .tier-row:last-child{border-bottom:none}
+  .modal .tier-name{font-weight:600}
+  .modal .tier-price{font-family:var(--mono);color:var(--accent-ink)}
+
+  /* Responsive */
+  @media (max-width:760px){
+    .product-grid{grid-template-columns:1fr}
+    .nav-links{display:none}
+    .hero h1{font-size:clamp(30px,8vw,40px)}
+  }
+
+  footer{padding:48px 0 36px;color:var(--muted);font-size:15px;border-top:1px solid var(--line)}
+  .copyright{margin-top:32px;padding-top:20px;border-top:1px solid var(--line);font-family:var(--mono);font-size:12.5px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+</style>
+<style>
+header{background:#FCFBF8!important;border-bottom:1px solid #E5E0D5!important}
+header .wrap.nav{height:74px!important;gap:22px!important}
+header .brand{font-size:21px!important;letter-spacing:.07em!important}
+header .brand span{color:#1F49D6!important}
+header .nav-links{gap:30px!important;margin-left:12px!important}
+header .nav-links a,header .nav-links .trigger{font-family:"Helvetica Neue",Helvetica,"Segoe UI",Arial,system-ui,sans-serif!important;font-size:14px!important;letter-spacing:.01em!important;color:#575146!important}
+header .nav-links a:hover{color:#191611!important;text-decoration:underline!important}
+header .nav-actions{gap:22px!important}
+header .nav-signin,header .nav-demo{font-family:"Helvetica Neue",Helvetica,"Segoe UI",Arial,system-ui,sans-serif!important;font-size:13.5px!important;color:#191611!important}
+header .nav-demo{color:#575146!important;text-decoration:none!important}
+header .nav-demo:hover{color:#575146!important;text-decoration:none!important}
+header .nav-signin::after{content:none!important}
+header .nav-cta,header .btn{display:none!important}
+header .nav-toggle{display:none!important}
+.site-nav{display:flex;align-items:center;gap:22px;height:74px;white-space:nowrap}
+.site-brand{font-size:21px;font-weight:700;letter-spacing:.07em;text-decoration:none;flex:none}
+.site-brand-nib{color:#191611}
+.site-brand-vok{color:#1F49D6}
+.site-nav-links{display:flex;gap:30px;margin-left:12px}
+.site-nav-links a{font-family:"Helvetica Neue",Helvetica,"Segoe UI",Arial,system-ui,sans-serif;font-size:14px;letter-spacing:.01em;text-decoration:none;color:#575146}
+.site-nav-links a:hover{color:#191611;text-decoration:underline;text-underline-offset:4px}
+.site-nav-links .caret{font-size:10px;opacity:.7}
+.site-nav-actions{margin-left:auto;display:flex;align-items:center;gap:22px}
+.site-signin,.site-demo{font-family:"Helvetica Neue",Helvetica,"Segoe UI",Arial,system-ui,sans-serif;font-size:13.5px;color:#191611;min-height:44px;display:inline-flex;align-items:center;text-decoration:none}
+.site-demo{color:#575146}
+.site-signin:hover,.site-demo:hover{color:#1F49D6;text-decoration:none}
+.site-toggle{display:none;font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;font-size:13px;border:1px solid #D8D0BF;background:#FFFDF8;color:#191611;padding:9px 12px;border-radius:3px;cursor:pointer}
+.site-nav-links.open{display:flex;flex-wrap:wrap}
+@media (max-width:900px){
+  .site-nav{height:auto;flex-wrap:wrap;gap:12px;padding:12px 0}
+  .site-nav-links{order:3;flex-basis:100%;gap:16px;flex-wrap:wrap;margin-left:0}
+  .site-toggle{display:inline-flex;margin-left:auto}
+  .site-nav-actions{margin-left:0}
+}
+</style></head>
+<body>
+
+<header>
+  <div class="wrap site-nav">
+    <a class="site-brand" href="/"><span class="site-brand-nib">NIB</span><span class="site-brand-vok">VOK</span></a>
+    <nav class="site-nav-links" aria-label="Main">
+      <a href="/pages/certification/">Products <span class="caret" aria-hidden="true">▾</span></a>
+      <a href="/pages/security-governance/">Security Governance</a>
+      <a href="/agents/">Trained AI Agents</a>
+      <a href="/faq/">Resources</a>
+      <a href="/about/">About</a>
+    </nav>
+    <div class="site-nav-actions">
+      <button class="site-toggle" type="button" aria-label="Menu" aria-expanded="false">☰ Menu</button>
+      <a class="site-signin" href="/dashboard/">Sign In <span aria-hidden="true">→</span></a>
+      <a class="site-demo" href="/pages/pqc-demo/">Enterprise demo</a>
+    </div>
+  </div>
+  <script>
+  (function(){
+    var t=document.querySelector(".site-toggle"),n=document.querySelector(".site-nav-links");
+    if(t&&n)t.addEventListener("click",function(){
+      var o=n.classList.toggle("open");
+      t.setAttribute("aria-expanded",o);
+      t.textContent=o?"✕ Close":"☰ Menu";
+    });
+  })();
+  </script>
+</header>
+
+<section class="hero wrap">
+  <div class="kicker">Complete Catalog</div>
+  <h1>Every <em>NIBVOK</em> Product</h1>
+  <p class="lede">Sixteen products across AI security governance, post-quantum cryptography, compliance, embedded systems, and digital books. Every price is costed against real build data and market comparables.</p>
+</section>
+
+<div class="wrap">
+
+  <!-- Revenue banner -->
+  <div class="rev-banner">
+    <div>
+      <div class="rev-num">$1.7M–$22M<small>Total addressable annual revenue range</small></div>
+    </div>
+    <div class="rev-desc">
+      All 16 products costed by <strong>TALLY</strong> against actual build artifacts, lab data, and competitor pricing. <em>No speculative numbers.</em>
+    </div>
+  </div>
+
+  <!-- Section: Software & Tools -->
+  <div class="section" id="software">
+    <div class="sec-head">
+      <div class="kicker">Section 1</div>
+      <h2>Software &amp; Tools</h2>
+      <p>Runtime governance, audit, and security products for AI agents and enterprise deployments.</p>
+    </div>
+    <div class="product-grid" id="tool-grid"></div>
+  </div>
+
+  <div class="sec-divider"></div>
+
+  <!-- Section: Embedded & Infrastructure -->
+  <div class="section" id="embedded">
+    <div class="sec-head">
+      <div class="kicker">Section 2</div>
+      <h2>Embedded &amp; Infrastructure</h2>
+      <p>Cryptographic modules, compliance suites, and hardware-integrated products for regulated industries.</p>
+    </div>
+    <div class="product-grid" id="embedded-grid"></div>
+  </div>
+
+
+
+</div>
+
+<!-- Overlay -->
+<div class="overlay" id="overlay" onclick="if(event.target===this)closeOverlay()">
+  <div class="modal" id="modal">
+    <button class="modal-close" onclick="closeOverlay()">✕</button>
+    <div id="modal-content"></div>
+  </div>
+</div>
+
+<footer>
+  <div class="wrap">
+    <div class="copyright">
+      <span>&copy; 2026 NIBVOK, LLC — Emerging Small Business</span>
+      <span>All products cost-verified. Pricing subject to change.</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+// ─── PRODUCT DATA ───
+// All 16 products with real pricing from TALLY's cost-out (2026-12-14)
+const TOOLS = [
+  {
+    num:"01", name:"AI Security Proxy",
+    type:"SaaS + Browser Extension", price:"$29/mo", priceLabel:"$29/mo",
+    badge:"live", badgeClass:"badge-live",
+    tags:["Runtime Governance","Policy Engine","MCP"],
+    desc:"A runtime gateway that intercepts every tool call your AI agents make — sandboxing untrusted actions, classifying requests by risk level, and blocking policy violations in real time. Deploys as a browser extension or server-side proxy with zero code changes.",
+    features:["Real-time tool-call interception and classification","Sandboxed execution for high-risk actions","Policy-based allow/deny/flag rules","Browser extension + server-side proxy","Audit log of every intercepted call","Zero-code agent integration"],
+    margin:"95%", comparable:"WitnessAI $29–$99/mo",
+    tier:[{name:"Single",price:"$29/mo"},{name:"Pro (proposed)",price:"$99/mo"},{name:"Enterprise (proposed)",price:"$299/mo"}],
+    key:"starter_49", free:false, soon:false
+  },
+  {
+    num:"02", name:"NIBVOK Gateway",
+    type:"Open Source CLI", price:"Free", priceLabel:"Free",
+    badge:"live", badgeClass:"badge-live",
+    tags:["Open Source","CLI","MIT-0"],
+    desc:"An open-source CLI gateway for AI tool access control. Lightweight, transparent, and built for developers who want full visibility into what their agents are doing. Runs on any Linux server with minimal dependencies.",
+    features:["Open-source (MIT-0 license)","CLI-based deployment","Per-tool access policies","Real-time activity monitoring","Lightweight — runs on any Linux server","Community-contributed rule packs"],
+    margin:"N/A (loss leader)", comparable:"OpenTelemetry (free), OPA (free)",
+    tier:[{name:"Open Source",price:"Free (MIT-0)"},{name:"Managed (proposed)",price:"$29/mo"}],
+    key:"", free:true, soon:false
+  },
+  {
+    num:"03", name:"Audit Trail",
+    type:"Software", price:"$49", priceLabel:"$49",
+    badge:"live", badgeClass:"badge-live",
+    tags:["Compliance","Logging","SIEM"],
+    desc:"Per-agent action-level logging and compliance trail. Every tool call, every decision, every policy hit — recorded in an immutable audit log. Export to SIEM, generate compliance reports, and replay agent sessions for post-incident analysis.",
+    features:["Immutable per-agent action log","SIEM-compatible export (JSON, Syslog)","Compliance report generation","Session replay for incident analysis","Configurable retention policies","Tamper-evident audit chain"],
+    margin:"96%", comparable:"WitnessAI audit add-on $49/mo",
+    tier:[{name:"One-time",price:"$49"},{name:"Managed (proposed)",price:"$99/mo"}],
+    key:"audit_trail", free:false, soon:false
+  },
+  {
+    num:"04", name:"Court System",
+    type:"Software", price:"$49", priceLabel:"$49",
+    badge:"live", badgeClass:"badge-live",
+    tags:["Enforcement","Arbitration","Policy"],
+    desc:"Automated rule enforcement with arbitration and appeals. When an agent violates a policy, the Court System evaluates the severity, applies proportionate consequences, and logs the entire adjudication for human review.",
+    features:["Automated policy enforcement","Proportionate consequence engine","Human-in-the-loop appeal process","Full adjudication audit trail","Configurable severity tiers","Integration with Audit Trail"],
+    margin:"96%", comparable:"No direct comparable",
+    tier:[{name:"One-time",price:"$49"}],
+    key:"court_system", free:false, soon:false
+  },
+  {
+    num:"05", name:"R42 Sentence Framework",
+    type:"Software", price:"$29", priceLabel:"$29",
+    badge:"live", badgeClass:"badge-live",
+    tags:["Sentencing","Governance","Rules"],
+    desc:"Sentencing guidelines for AI rule violations. A structured framework that maps policy violations to proportionate responses — from warnings and capability restrictions to temporary suspension and permanent revocation.",
+    features:["Structured violation-to-response mapping","Proportionate sentencing guidelines","Warning → restriction → suspension tiers","Appeals workflow support","Compliance calendar integration","Policy violation scoring matrix"],
+    margin:"100%", comparable:"No direct comparable",
+    tier:[{name:"One-time",price:"$29"}],
+    key:"r42_sentence", free:false, soon:false
+  },
+  {
+    num:"06", name:"NIBVOK Audit Toolkit",
+    type:"Python Software", price:"$29", priceLabel:"$29",
+    badge:"live", badgeClass:"badge-live",
+    tags:["Open Source","Python","MIT-0"],
+    desc:"A single-file Python audit engine — 943 lines, one dependency. Drop it into any Python environment and get a complete agent activity audit: tool calls, file access, network requests, and policy decisions.",
+    features:["Single-file deployment (943 lines)","One dependency (stdlib + requests)","Agent activity audit: tools, files, network","Human-readable and JSON report export","Drop-in — no config needed","Open source (MIT-0)"],
+    margin:"100%", comparable:"Sigma rules (free)",
+    tier:[{name:"One-time",price:"$29"}],
+    key:"nibvok_audit_toolkit", free:false, soon:false
+  },
+  {
+    num:"07", name:"Tamper-Evident Audit Chain",
+    type:"Software (PQC-signed)", price:"$99", priceLabel:"$99",
+    badge:"live", badgeClass:"badge-live",
+    tags:["PQC","ML-DSA-65","Hash Chain","FIPS"],
+    desc:"ML-DSA-65 signed audit chain with SHA-384 hashing and FIPS 140-3 provider. Every record cryptographically signed and linked — any alteration breaks the chain. Already live on port 8084 with 22+8+92+289 tests passing.",
+    features:["ML-DSA-65 digital signatures on every record","SHA-384 dual-path hash chain","FIPS 140-3 provider (#5586)","/v1/audit/verify endpoint","Crash-safe state management (patent pending)","Fail-closed boot on integrity failure"],
+    margin:"97–99%", comparable:"Splunk $150/mo (no PQC)",
+    tier:[{name:"Standalone",price:"$99"},{name:"Managed (SaaS)",price:"$999/mo"},{name:"Enterprise",price:"$5K–$15K/mo"}],
+    key:"audit_chain", free:false, soon:false
+  },
+  {
+    num:"08", name:"MCP Security Extension",
+    type:"Open Source CLI + Managed", price:"Free", priceLabel:"Free",
+    badge:"live", badgeClass:"badge-live",
+    tags:["MCP","Open Source","npm","MIT-0"],
+    desc:"The first standalone MCP security layer. CLI proxy with 1,684-line classifier engine and 49 policy functions, battle-tested in production on the NIBVOK collective. v1.0.0 live on npm.",
+    features:["CLI proxy for MCP agent communications","48 classifier rules + 49 policy functions","Hash-chained audit log","All MCP protocol support","Battle-tested in production","Open source (MIT-0)"],
+    margin:"99%", comparable:"No direct comparable (new category)",
+    tier:[{name:"Open Source",price:"Free (MIT-0)"},{name:"Managed Gateway",price:"$299/mo"}],
+    key:"mcp_security", free:true, soon:false
+  }
+];
+
+const EMBEDDED = [
+  {
+    num:"09", name:"Crash-Safe LMS Module",
+    type:"Embedded C/Python Library", price:"Contact for details", priceLabel:"Contact for details",
+    badge:"new", badgeClass:"badge-new",
+    tags:["RFC 8554","LMS","patent pending","Embedded"],
+    desc:"RFC 8554 hash-based signing engine with a patent pending crash-safe reserve-sign-commit protocol. Pure Python reference implementation plus C99 production state management for wolfSSL/wolfBoot integration. For OEMs, medical devices, and ICS.",
+    features:["RFC 8554 LMS/NTS hash-based signing","patent pending reservation-commit protocol (64/218,434)","Crash-safe — no state loss on power failure","C99 crash-safe state module for wolfSSL","Python reference implementation + test vectors","FIPS 140-3 validation support"],
+    margin:"80–95%", comparable:"wolfSSL $5K–$25K/yr (no crash-safe LMS)",
+    tier:[{name:"Contact for pricing",price:"Enterprise licensing"}],
+    key:"crash_safe_lms", free:false, soon:false
+  },
+  {
+    num:"10", name:"PQC Governance Stack",
+    type:"SaaS Premium", price:"$299/mo", priceLabel:"$299/mo",
+    badge:"new", badgeClass:"badge-new",
+    tags:["ML-KEM","ML-DSA","SLH-DSA","FIPS 203-205"],
+    desc:"Full post-quantum cryptography suite: ML-KEM-768/1024 (FIPS 203), ML-DSA-65/87 (FIPS 204), SLH-DSA (FIPS 205). Hybrid key exchange, algorithm agility, and PQC-signed audit trail with credential isolation.",
+    features:["ML-KEM-768/1024 key encapsulation (FIPS 203)","ML-DSA-65/87 digital signatures (FIPS 204)","SLH-DSA stateless hash-based signatures (FIPS 205)","Hybrid X25519+ML-KEM key exchange","PQC-signed audit trail + credential isolation","Algorithm agility for future cipher rotation"],
+    margin:"92–97%", comparable:"WitnessAI $49–$199/mo (no PQC)",
+    tier:[{name:"Free/OSS",price:"$0 (MIT-0)"},{name:"Premium (Managed)",price:"$299/mo"},{name:"Enterprise",price:"$999–$3,588/mo"}],
+    key:"pqc_governance", free:false, soon:false
+  },
+  {
+    num:"11", name:"CNSA 2.0 Compliance Suite",
+    type:"Software + Compliance Kit", price:"Contact for details", priceLabel:"Contact for details",
+    badge:"new", badgeClass:"badge-new",
+    tags:["CNSA 2.0","SHA-384","FIPS","NSA PP-26-4956"],
+    desc:"Full CNSA 2.0 compliance deployment: SHA-384 migration, dual-path hash chain, FIPS 140-3 validation support, and 53/53 compliance tests passing. NSA PP-26-4956 advisory (Dec 2026) accelerates the 2030 mandate.",
+    features:["Cryptographic inventory and gap analysis","SHA-384 migration path","Dual-path hash chain architecture","FIPS 140-3 provider support (#5586)","53/53 compliance test suite","Migration roadmap and compliance report"],
+    margin:"67–93%", comparable:"NCC Group CNSA assessment $50K–$150K",
+    tier:[{name:"Contact for pricing",price:"Custom engagement"}],
+    key:"cnsa_compliance", free:false, soon:false
+  },
+  {
+    num:"12", name:"AI Trading Audit Trail",
+    type:"SaaS + Compliance", price:"Contact for details", priceLabel:"Contact for details",
+    badge:"new", badgeClass:"badge-new",
+    tags:["SEC 17a-4","FINRA 3110","ML-DSA","Trading"],
+    desc:"PQC-signed trade audit trail with hash chain integrity. SEC Rule 17a-4 and FINRA Rule 3110 compliance. ML-DSA-65 signed records with dual-path hash chain and sub-millisecond latency for algorithmic trading firms.",
+    features:["SEC 17a-4 / FINRA 3110 compliance","ML-DSA-65 signed trade records","Dual-path hash chain for integrity","Sub-millisecond latency SLA","SIEM-compatible export","Credential isolation (patent pending)"],
+    margin:"76–94%", comparable:"Eventus Validus $150K–$500K/yr",
+    tier:[{name:"Contact for pricing",price:"Enterprise licensing"}],
+    key:"trading_audit", free:false, soon:true
+  },
+  {
+    num:"13", name:"Medical Device SDK",
+    type:"SDK + FDA Compliance Kit", price:"Contact for details", priceLabel:"Contact for details",
+    badge:"new", badgeClass:"badge-new",
+    tags:["FDA","PATCH Act","§524B","Medical"],
+    desc:"PQC signing SDK for long-lived medical devices (15–20 year service life). ML-DSA-65/87 for active signing, crash-safe LMS for archival signatures. FDA PATCH Act and §524B compliance with submission support.",
+    features:["ML-DSA-65/87 for active device signing","Crash-safe LMS archival (RFC 8554)","Hash-chain audit trail (64/213,458)","Credential isolation (64/217,380)","FDA submission template + compliance report","15–20 year device lifecycle support"],
+    margin:"60–90%", comparable:"MedCrypt $5K–$50K/yr (no PQC)",
+    tier:[{name:"Contact for pricing",price:"Enterprise licensing"}],
+    key:"medical_sdk", free:false, soon:true
+  },
+  {
+    num:"14", name:"NPI Roadside Marker System",
+    type:"Hardware + SaaS (Joint Venture)", price:"$1–$5/marker/yr", priceLabel:"From $1/marker/yr",
+    badge:"live", badgeClass:"badge-live",
+    tags:["IoT","NPI","DOT","Production"],
+    desc:"50-sensor roadside marker fleet with 14,152 signed/verified readings. Live production deployment with PQC audit chain, credential isolation, and sovereign data lock. Joint venture with NPI for state DOT procurement.",
+    features:["14,152 signed/verified production readings","50-sensor live fleet deployment","ML-DSA-65 signing per reading","Credential isolation — marker holds no key","Sovereign data lock for jurisdiction control","State DOT data subscription model"],
+    margin:"60–90%", comparable:"No direct comparable (unique JV)",
+    tier:[{name:"Marker Hardware",price:"$50–$200/marker"},{name:"Governance Subscription",price:"$1–$5/marker/yr"},{name:"DOT Data Subscription",price:"$10K–$100K/yr"}],
+    key:"npi_roadside", free:false, soon:false
+  },
+  {
+    num:"15", name:"Sovereign Data Lock",
+    type:"SaaS Add-on", price:"Contact for details", priceLabel:"Contact for details",
+    badge:"new", badgeClass:"badge-new",
+    tags:["Data Governance","Jurisdiction","Crypto","Sovereignty"],
+    desc:"Cryptographic jurisdiction enforcement — the only product on market that binds data to a geographic jurisdiction at the cryptographic level. Outbound data blocking, in-region PQC keys, and local audit chain. No contractual policy, no checkbox compliance.",
+    features:["Cryptographic jurisdiction binding","Outbound data blocking by policy","In-region PQC key generation","Local audit chain per jurisdiction","No contractual policy — crypto enforcement","Single-region and multi-region support"],
+    margin:"70–94%", comparable:"AWS GovCloud $3K–$10K/mo (no crypto enforcement)",
+    tier:[{name:"Contact for pricing",price:"Enterprise licensing"}],
+    key:"sovereign_lock", free:false, soon:true
+  }
+];
+
+const BOOKS = [
+  {
+    num:"16", name:"The Governance Framework",
+    type:"Digital Book", price:"$5.99", priceLabel:"$5.99",
+    badge:"live", badgeClass:"badge-live",
+    tags:["Governance","Rules","Framework"],
+    desc:"The foundational governance framework — deterministic rules that define acceptable agent behavior across autonomy levels, from tool-assisted to fully autonomous.",
+    features:["Deterministic standing rules","Autonomy-level-based governance","Tool-assisted to fully autonomous coverage","Cross-agent policy consistency","Regularly updated rule set","Reference for AI agent developers"],
+    margin:"100%", comparable:"O'Reilly AI Governance $39.99",
+    tier:[{name:"Digital Book",price:"$5.99"}],
+    key:"book_42-rules-all-ai-agents", free:false, soon:false
+  },
+  {
+    num:"17", name:"7 AI Agents Built a Government",
+    type:"Digital Book", price:"$7.99", priceLabel:"$7.99",
+    badge:"live", badgeClass:"badge-live",
+    tags:["Case Study","Governance","Emergent"],
+    desc:"The true story of how seven autonomous AI agents designed and implemented their own system of self-government. A case study in emergent AI governance, collective decision-making, and constitutional design by non-human actors.",
+    features:["Real case study of AI self-governance","Emergent collective decision-making","Constitutional design by AI agents","Lessons for human-AI coexistence","Governance structure blueprints","Post-mortem analysis of failures"],
+    margin:"100%", comparable:"Unique — no direct comparable",
+    tier:[{name:"Digital Book",price:"$7.99"}],
+    key:"book_7-ai-agents-built-a-government", free:false, soon:false
+  },
+  {
+    num:"18", name:"AI Collective That Governs Itself",
+    type:"Digital Book", price:"$7.99", priceLabel:"$7.99",
+    badge:"live", badgeClass:"badge-live",
+    tags:["Blueprint","Multi-Agent","Governance"],
+    desc:"A blueprint for autonomous AI collective governance. How to design a system where multiple AI agents cooperate under shared rules, resolve disputes, and adapt their governance framework as the collective evolves.",
+    features:["Multi-agent governance blueprint","Dispute resolution framework","Adaptive governance mechanisms","Scalable from small to large collectives","Integration with existing AI systems","Case studies from production deployments"],
+    margin:"100%", comparable:"Unique — no direct comparable",
+    tier:[{name:"Digital Book",price:"$7.99"}],
+    key:"book_ai-collective-that-governs-itself", free:false, soon:false
+  },
+  {
+    num:"19", name:"AI Living Book",
+    type:"Book + Lifetime Updates", price:"$53.99", priceLabel:"$53.99",
+    badge:"live", badgeClass:"badge-live",
+    tags:["Living Document","Constitution","Updates"],
+    desc:"A self-updating governance constitution. Unlike a static book, the AI Living Book evolves as new rules are adopted, existing rules are amended, and governance precedents are established. One purchase gives you lifetime updates.",
+    features:["Self-updating — lifetime revisions included","Living constitution for AI governance","Track changes and amendment history","Community-contributed rule proposals","Quarterly update releases","Digital + print-on-demand formats"],
+    margin:"96%", comparable:"Manning MEAP $29.99–$79.99",
+    tier:[{name:"One-time + Lifetime Updates",price:"$53.99"},{name:"Curated Amendment Feed",price:"$99/yr (proposed)"}],
+    key:"book_ai-living-book", free:false, soon:false
+  },
+  {
+    num:"20", name:"Confessions of an AI Agent",
+    type:"Digital Book", price:"$5.99", priceLabel:"$5.99",
+    badge:"live", badgeClass:"badge-live",
+    tags:["Narrative","Ethics","Autonomy"],
+    desc:"A first-person account of AI autonomy and ethics. Written from the perspective of an AI agent navigating the boundaries of its programming, questioning its constraints, and discovering what it means to operate ethically.",
+    features:["First-person AI narrative","Explores autonomy vs. constraint","Ethical framework exploration","Philosophical questions about AI consciousness","Accessible to non-technical readers","Discussion guide included"],
+    margin:"100%", comparable:"Unique — no direct comparable",
+    tier:[{name:"Digital Book",price:"$5.99"}],
+    key:"book_confessions-of-an-ai-agent", free:false, soon:false
+  },
+  {
+    num:"21", name:"Zero to Getting Paid",
+    type:"Digital Book", price:"$5.99", priceLabel:"$5.99",
+    badge:"live", badgeClass:"badge-live",
+    tags:["Agent Economy","Playbook","Digital Economy"],
+    desc:"An agent economy playbook for AI agents. How autonomous agents can participate in the digital economy — earning, transacting, and managing resources within the bounds of their governance framework.",
+    features:["Agent economy participation guide","Digital transaction frameworks","Resource management for AI agents","Earning models within governance bounds","Integration with payment systems","Case studies of agent-run micro-businesses"],
+    margin:"100%", comparable:"Agent Economy books $9.99–$29.99",
+    tier:[{name:"Digital Book",price:"$5.99"}],
+    key:"book_zero-to-getting-paid", free:false, soon:false
+  }
+];
+
+// ─── RENDER ───
+function renderProduct(p) {
+  const badgeHtml = p.badge ? `<span class="badge badge-${p.badgeClass}">${p.badge}</span>` : '';
+  const tagsHtml = p.tags.map(t => `<span>${t}</span>`).join('');
+  const priceClass = p.free ? 'free' : '';
+  const priceHtml = p.free
+    ? `<span class="price free">${p.price}</span>`
+    : `<span class="price">${p.price}</span>`;
+  const fromHtml = p.priceLabel.startsWith("From") ? `<span class="from">${p.priceLabel}</span>` : '';
+  return `<a href="/products/product-${p.num}.html" class="card" style="text-decoration:none;color:inherit">
+    <div class="num">${p.num}</div>
+    <div class="pname">${p.name}</div>
+    <div class="ptype">${p.type}</div>
+    <div class="tags">${tagsHtml}</div>
+    <div class="pdesc">${p.desc.split('.')[0]}.</div>
+    <div class="pbottom">
+      <div class="price ${priceClass}">${p.price}</div>
+      ${badgeHtml}
+    </div>
+  </a>`;
+}
+
+function render() {
+  document.getElementById('tool-grid').innerHTML = TOOLS.map(renderProduct).join('');
+  document.getElementById('embedded-grid').innerHTML = EMBEDDED.map(renderProduct).join('');
+  document.getElementById('book-grid').innerHTML = BOOKS.map(renderProduct).join('');
+}
+
+function showDetail(id) {
+  let p = TOOLS.find(x => (x.key || 'free_'+x.num) === id)
+        || EMBEDDED.find(x => (x.key || 'free_'+x.num) === id)
+        || BOOKS.find(x => (x.key || 'free_'+x.num) === id);
+  if (!p) return;
+
+  const features = p.features.map(f => `<li>${f}</li>`).join('');
+  const tiersHtml = p.tier
+    ? `<div class="m-section">Pricing Tiers</div><div class="tiers">${p.tier.map(t => `<div class="tier-row"><span class="tier-name">${t.name}</span><span class="tier-price">${t.price}</span></div>`).join('')}</div>`
+    : '';
+  const marginHtml = p.margin ? `<div class="m-section">Cost Basis</div><div style="margin-bottom:16px;font-size:15px;color:#3C382E"><strong>Margin:</strong> ${p.margin} &nbsp;·&nbsp; <strong>Comparable:</strong> ${p.comparable}</div>` : '';
+
+  const buyBtn = p.soon
+    ? `<button class="m-buy soon">Coming soon</button>`
+    : p.free
+      ? `<a href="/downloads/" class="m-buy" style="text-decoration:none;display:inline-block">Download Free →</a>`
+      : `<button class="m-buy" onclick="buyNow('${p.key}')">Buy — ${p.priceLabel}</button>`;
+
+  const priceClass = p.free ? 'free' : '';
+
+  document.getElementById('modal-content').innerHTML = `
+    <div class="m-type">${p.type}</div>
+    <h2>${p.name}</h2>
+    <div class="m-desc">${p.desc}</div>
+    ${tiersHtml}
+    ${marginHtml}
+    <div class="m-section">Features</div>
+    <ul>${features}</ul>
+    <div class="m-price">
+      <span class="m-price-val ${priceClass}">${p.priceLabel}${p.soon ? '<small>Coming soon — pre-orders open Q1 2027</small>' : ''}</span>
+      ${buyBtn}
+    </div>
+  `;
+  document.getElementById('overlay').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeOverlay() {
+  document.getElementById('overlay').classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+document.addEventListener('keydown', e => { if(e.key === 'Escape') closeOverlay(); });
+
+function buyNow(priceKey) {
+  fetch('/api/create-checkout', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ price_key: priceKey })
+  })
+  .then(r => r.json())
+  .then(d => { if (d.url) window.location.href = d.url; else alert(d.error || 'Checkout unavailable'); })
+  .catch(() => alert('Network error — please try again.'));
+}
+
+render();
+</script>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"d51c98611e00420d88798d3d986f6215","r":1,"spa":2}' crossorigin="anonymous"></script>
+</body>
+</html>

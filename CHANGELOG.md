@@ -1,3 +1,6 @@
+## 2026-12-17 — Products page patent wording
+- /products/ data patched: patented → patent pending; added as a build route.
+
 ## 2026-12-17 — Compliance copy corrections
 - Rule counts 48/42 to 59 (R-65 phrasing), CNSA aligned components, 875-test hero/proof card, patent-pending wording in products data.
 
