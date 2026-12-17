@@ -1,3 +1,6 @@
+## 2026-12-17 — The Device wording
+- Changed "makes it auditable" to "makes The Device auditable" on the crash-safe landing and homepage.
+
 ## 2026-12-17 — Device wording
 - Changed "it reuses" to "The Device reuses" in the crash-safe signing explanation.
 ## 2026-12-17 — AI governance copy
