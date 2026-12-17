@@ -158,6 +158,7 @@ input::placeholder{color:#9A927C}
 .slide-actions .btn-primary{grid-column:1/-1}
 .slide-actions .btn-danger{grid-column:1/-1}
 .slide-actions .btn-ghost{min-width:0}
+.slide.create #f-key-fld,.slide.create #f-pause,.slide.create #f-deactivate,.slide.create #f-confirm{display:none !important}
 .confirm{margin-top:14px;border:1px solid #e3c0ba;background:#fbefeb;color:#7c231b;border-radius:3px;padding:14px}
 .confirm p{margin:0 0 10px;font-size:13.5px;line-height:1.4}
 .confirm .row{display:flex;gap:8px;flex-wrap:wrap}
@@ -255,6 +256,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
   <div class="agents-grid" id="grid" aria-busy="true"></div>
 
   <div class="page-actions">
+    <button type="button" class="btn-primary" id="create-agent">Create agent</button>
     <button type="button" class="btn-ghost" id="refresh">Refresh roster</button>
     <span class="hint">Configuration saves to localStorage <b>nb_agents</b> in this browser.</span>
   </div>
@@ -362,7 +364,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
     </select>
   </label>
 
-  <div class="fld">
+  <div class="fld" id="f-key-fld">
     <span>API key</span>
     <div class="keybox">
       <span class="key" id="f-key">••••••••</span>
@@ -812,7 +814,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
         '<p class="empty-note">The link uses <code>../console/index.html</code>, which maps to the console provisioning flow in the built site. In this flat preview it opens the console page. The inline button toasts the provisioning handoff.</p>' +
       '</div>';
     var btn = $("#empty-provision");
-    if(btn) btn.addEventListener("click", function(){ toast("Provision an agent from the console"); });
+    if(btn) btn.addEventListener("click", function(){ openCreateAgent(); });
   }
 
   /* ---------- cards ---------- */
@@ -872,12 +874,35 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
   function clearBanner(){ el.banner.innerHTML = ""; }
 
   /* ---------- panel ---------- */
+  function openCreateAgent(){
+    panel = {
+      id: uid("agent_new"),
+      agent: {
+        id: uid("agent_new"), name:"", emoji:"🤖", role:"Custom", industry_ruleset:"Private",
+        status:"active", allow:0, confirm:0, deny:0, lastSeen:new Date().toISOString(),
+        lanes:{email:true,sms:true,overlay:true}, denyTimeout:"10s", apiKey:"", keyCreated:new Date().toISOString()
+      },
+      original:null, keyVisible:false, lastTrigger:document.activeElement, create:true
+    };
+    el.slide.classList.add("create");
+    el.slideTitle.textContent = "Create agent";
+    el.fSave.textContent = "Create agent";
+    fillPanel();
+    el.slide.classList.add("open");
+    el.scrim.classList.add("show");
+    el.slide.setAttribute("aria-hidden","false");
+    document.body.style.overflow = "hidden";
+    setTimeout(function(){ el.fName.focus(); }, 60);
+  }
+
   function openPanel(id){
     var a = null;
     for (var i=0;i<state.agents.length;i++) if(state.agents[i].id === id){ a = state.agents[i]; break; }
     if(!a) return;
-    panel = { id:a.id, agent: clone(a), original: clone(a), keyVisible:false, lastTrigger: document.activeElement };
+    panel = { id:a.id, agent: clone(a), original: clone(a), keyVisible:false, lastTrigger: document.activeElement, create:false };
+    el.slide.classList.remove("create");
     el.slideTitle.textContent = a.name;
+    el.fSave.textContent = "Save";
     fillPanel();
     el.slide.classList.add("open");
     el.scrim.classList.add("show");
@@ -989,12 +1014,75 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
       return;
     }
     el.fError.hidden = true;
+    if(panel.create) return createAgent();
     panel.original = clone(panel.agent);
     var savedName = panel.agent.name;
     persistDraft();
     renderCards();
     closePanel();
     toast("Saved " + savedName);
+  }
+
+  function createAgent(){
+    readDraft();
+    var name = panel.agent.name;
+    if(!name){
+      el.fError.hidden = false;
+      el.fError.textContent = "Name is required.";
+      el.fName.focus();
+      return;
+    }
+    el.fError.hidden = true;
+    var agent = {
+      id: uid("agent_new"), name:name, emoji:panel.agent.emoji || "🤖",
+      role:panel.agent.role, industry_ruleset:panel.agent.industry_ruleset,
+      status:"active", allow:0, confirm:0, deny:0, lastSeen:new Date().toISOString(),
+      lanes:{
+        email: el.fEmail.checked === true,
+        sms: el.fSms.checked === true,
+        overlay: el.fOverlay.checked === true
+      },
+      denyTimeout: panel.agent.denyTimeout,
+      apiKey:"", keyCreated:new Date().toISOString()
+    };
+    function finishCreated(a, note){
+      state.agents.push(a);
+      writeStore(state.agents);
+      closePanel();
+      renderAll();
+      toast(note || ("Created " + a.name));
+    }
+    if(state.source !== "api"){
+      agent.apiKey = randomKey();
+      finishCreated(agent, "Created in this browser (backend unavailable)");
+      return;
+    }
+    el.fSave.disabled = true;
+    fetch("/api/agents/provision", {
+      method:"POST",
+      headers: Object.assign({Content-Type:"application/json"}, authHeaders()),
+      body: JSON.stringify({
+        name:name, role:panel.agent.role, industry_ruleset:panel.agent.industry_ruleset,
+        tier: state.planKey || "runtime"
+      })
+    }).then(function(r){
+      if(!r.ok) throw new Error("HTTP " + r.status);
+      return r.json();
+    }).then(function(j){
+      var a = normalize(j.agent || j, j.api_key);
+      a.apiKey = j.api_key || "";
+      a.keyCreated = new Date().toISOString();
+      finishCreated(a, "Created " + a.name);
+    }).catch(function(err){
+      el.fSave.disabled = false;
+      if(/402|tier_limit|409|duplicate/.test(String(err && err.message))){
+        el.fError.hidden = false;
+        el.fError.textContent = "Couldn't create that agent: " + (err.message || "check your plan or name.");
+        return;
+      }
+      agent.apiKey = randomKey();
+      finishCreated(agent, "Created in this browser (API unavailable)");
+    });
   }
 
   function resetPanel(){
@@ -1085,6 +1173,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
     renderKey();
   });
   el.fRotate.addEventListener("click", rotateKey);
+  $("#create-agent").addEventListener("click", openCreateAgent);
   el.fSave.addEventListener("click", savePanel);
   el.fReset.addEventListener("click", resetPanel);
   el.fPause.addEventListener("click", togglePause);

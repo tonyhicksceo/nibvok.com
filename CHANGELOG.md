@@ -1,3 +1,6 @@
+## 2026-12-17 — Create agent flow
+- Added a Create agent button/process on /dashboard/agents/; creates locally or via /api/agents/provision and refreshes the roster.
+
 ## 2026-12-17 — Hire AI employee nav
 - Added "Hire an AI employee" -> /agents/request/ to canonical/custom headers; agents-page buttons point there.
 
