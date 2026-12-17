@@ -124,13 +124,13 @@ header .nav-toggle{display:none!important}
       <h1>Tell us the device and the volume — we'll write the quote.</h1>
       <p class="sub">Share the basics and NIBVOK will review them and follow up with quote details.</p>
 
-      <form id="quoteForm" novalidate>
+      <form id="quoteForm" novalidate autocomplete="off">
         <div class="qrow">
-          <label class="qfield"><span>Work email</span><input type="email" name="email" required autocomplete="email" placeholder="you@company.com"></label>
-          <label class="qfield"><span>Company</span><input type="text" name="company" autocomplete="organization" placeholder="Company name"></label>
+          <label class="qfield"><span>Work email</span><input type="email" name="email" required autocomplete="off" placeholder="you@company.com"></label>
+          <label class="qfield"><span>Company</span><input type="text" name="company" autocomplete="off" placeholder="Company name"></label>
         </div>
         <div class="qrow">
-          <label class="qfield"><span>Your name</span><input type="text" name="contact_name" autocomplete="name"></label>
+          <label class="qfield"><span>Your name</span><input type="text" name="contact_name" autocomplete="off"></label>
           <label class="qfield"><span>Role</span><input type="text" name="role" placeholder="e.g. embedded security architect"></label>
         </div>
         <div class="qrow">
@@ -218,6 +218,9 @@ header .nav-toggle{display:none!important}
       .then(function(){if(btn){btn.disabled=false;btn.textContent="Request a quote";}});
   });
 })();
+</script>
+<script>
+window.addEventListener("load",function(){setTimeout(function(){document.querySelectorAll('input[type="email"],input[type="password"]').forEach(function(el){el.value="";});},0);});
 </script>
 </body>
 </html>

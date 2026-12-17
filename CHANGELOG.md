@@ -1,3 +1,6 @@
+## 2026-12-16 — Forms no longer prefill email/password
+- Removed autocomplete/prefill and session-email restore on investor, quote, sign-in, and whitepaper-gate forms.
+
 ## 2026-12-16 — Gated investor access page
 - Added /investors/ request form (no PPM download); homepage footer link.
 

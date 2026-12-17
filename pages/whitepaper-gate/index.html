@@ -122,10 +122,10 @@ header .nav-toggle{display:none!important}
     <h1>Crash-Safe Governance</h1>
     <p class="lede">Enter your email to unlock the whitepaper. It's the only thing you'll get access to: Crash-Safe Governance — a technical reference architecture for post-quantum signing in the physical world.</p>
     <div class="card">
-      <form id="gate-form" novalidate>
+      <form id="gate-form" novalidate autocomplete="off">
         <div class="field">
           <label for="email">Work email</label>
-          <input id="email" type="email" name="email" placeholder="you@company.com" autocomplete="email" required>
+          <input id="email" type="email" name="email" placeholder="you@company.com" autocomplete="off" required>
         </div>
         <button class="btn" id="submit" type="submit">Read the whitepaper</button>
         <p class="msg" id="msg" role="status" aria-live="polite"></p>
@@ -1085,18 +1085,6 @@ pending · integrates the OpenSSL FIPS Provider 3.5.9 (CMVP #5586)
       msg.className = 'msg' + (ok ? ' ok' : '');
     }
 
-    // Return to the same whitepaper view if the browser session has an email.
-    try {
-      var saved = sessionStorage.getItem('nibvok_whitepaper_email');
-      if (saved) {
-        email.value = saved;
-        gate.classList.add('hidden');
-        unlocked.classList.remove('hidden');
-        who.textContent = saved;
-        document.title = 'Whitepaper — NIBVOK';
-      }
-    } catch (e) {}
-
     form.addEventListener('submit', function(e){
       e.preventDefault();
       var value = email.value.trim();
@@ -1105,7 +1093,6 @@ pending · integrates the OpenSSL FIPS Provider 3.5.9 (CMVP #5586)
         email.focus();
         return;
       }
-      try { sessionStorage.setItem('nibvok_whitepaper_email', value); } catch (err) {}
       who.textContent = value;
       gate.classList.add('hidden');
       unlocked.classList.remove('hidden');
@@ -1114,6 +1101,9 @@ pending · integrates the OpenSSL FIPS Provider 3.5.9 (CMVP #5586)
       window.scrollTo({top:0, behavior:'smooth'});
     });
   })();
+</script>
+<script>
+window.addEventListener("load",function(){setTimeout(function(){document.querySelectorAll('input[type="email"],input[type="password"]').forEach(function(el){el.value="";});},0);});
 </script>
 </body>
 </html>

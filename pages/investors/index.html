@@ -133,13 +133,13 @@ header .nav-toggle{display:none!important}
         <p><strong>Not an offer.</strong> This page is for investor information only and is not an offer to sell or a solicitation of an offer to buy securities. Any offer will be made only by definitive written materials.</p>
       </div>
 
-      <form id="investorForm" novalidate>
+      <form id="investorForm" novalidate autocomplete="off">
         <div class="qrow">
-          <label class="qfield"><span>Name</span><input type="text" name="name" autocomplete="name" required></label>
-          <label class="qfield"><span>Work email</span><input type="email" name="email" autocomplete="email" required placeholder="you@company.com"></label>
+          <label class="qfield"><span>Name</span><input type="text" name="name" autocomplete="off" required></label>
+          <label class="qfield"><span>Work email</span><input type="email" name="email" autocomplete="off" required placeholder="you@company.com"></label>
         </div>
         <div class="qrow">
-          <label class="qfield"><span>Firm / fund</span><input type="text" name="firm" autocomplete="organization"></label>
+          <label class="qfield"><span>Firm / fund</span><input type="text" name="firm" autocomplete="off"></label>
           <label class="qfield"><span>Role</span><input type="text" name="role" placeholder="e.g. partner, analyst"></label>
         </div>
         <div class="qrow">
@@ -170,7 +170,7 @@ header .nav-toggle{display:none!important}
               <option>Not sure</option>
             </select>
           </label>
-          <label class="qfield"><span>Best phone</span><input type="tel" name="phone" autocomplete="tel"></label>
+          <label class="qfield"><span>Best phone</span><input type="tel" name="phone" autocomplete="off"></label>
         </div>
         <label class="qfield"><span>Anything else we should know?</span><textarea name="message" rows="3" placeholder="Firm context, decision timeline, etc."></textarea></label>
         <label class="qcheck"><input type="checkbox" name="consent" required> <span>I confirm the information above is accurate and I am requesting access to investor materials for review.</span></label>
@@ -235,6 +235,9 @@ header .nav-toggle{display:none!important}
       .then(function(){if(btn){btn.disabled=false;btn.textContent="Request investor access";}});
   });
 })();
+</script>
+<script>
+window.addEventListener("load",function(){setTimeout(function(){document.querySelectorAll('input[type="email"],input[type="password"]').forEach(function(el){el.value="";});},0);});
 </script>
 </body>
 </html>
