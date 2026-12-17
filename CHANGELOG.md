@@ -1,3 +1,6 @@
+## 2026-12-17 — Nav label
+- Renamed the nav item to "AI Security Governance" across site pages.
+
 ## 2026-12-17 — Security governance agents route
 - Fixed the page nav to link /agents/index.html#roster; added /pages/security-governance/agents/ as a redirect.
 
