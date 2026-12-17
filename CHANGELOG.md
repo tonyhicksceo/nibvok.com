@@ -1,3 +1,6 @@
+## 2026-12-17 — Catalog order
+- Moved the product catalog section before the trust gap on the security governance page.
+
 ## 2026-12-17 — The Device wording
 - Changed "makes it auditable" to "makes The Device auditable" on the crash-safe landing and homepage.
 
