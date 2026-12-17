@@ -1,3 +1,6 @@
+## 2026-12-17 — Cart removed from all pages
+- Homepage and security-governance cart drawer/UI/add-to-cart actions removed.
+
 ## 2026-12-16 — Legal footer live
 - Homepage footer now includes the six legal links, Privacy beside Investors, and the LLC copyright.
 

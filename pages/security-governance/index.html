@@ -283,8 +283,6 @@
   .mega-desc{display:block;font-size:12.5px;color:var(--muted);line-height:1.3;margin-top:2px}
   .mega-side{display:flex;flex-direction:column;align-items:flex-end;gap:4px}
   .mega-price{font-family:var(--mono);font-size:12.5px;color:var(--ink);white-space:nowrap}
-  .mini-add{width:26px;height:26px;border:1px solid var(--line-2);background:var(--card);color:var(--accent-ink);border-radius:3px;cursor:pointer;font-size:15px;line-height:1;display:grid;place-items:center;text-decoration:none}
-  .mini-add:hover{background:var(--accent);border-color:var(--accent);color:#fff}
   .pending-tag{font-family:var(--mono);font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--confirm);border:1px solid var(--confirm);border-radius:3px;padding:2px 5px;white-space:nowrap}
   .mega-bundle{display:grid;grid-template-columns:1fr auto auto;align-items:center;gap:10px;padding:12px 8px;margin-top:12px;border:1px solid var(--line);border-radius:3px;background:var(--paper-2)}
   .mega-bundle .mega-name,.mega-bundle .mega-desc{grid-column:1/-1}
@@ -294,54 +292,17 @@
   .mega-foot{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:20px;padding-top:14px;border-top:1px solid var(--line);font-size:13px;color:var(--muted)}
   .mega-foot a{color:var(--accent-ink);text-decoration:none}
   .catalog tr.flash td{background:#E8EDFB}
-  /* ---------- Cart ---------- */
-  .cart-btn{position:relative;width:40px;height:40px;border:1px solid var(--line-2);background:var(--card);color:var(--ink);border-radius:3px;display:grid;place-items:center;cursor:pointer;padding:0}
-  .cart-btn:hover{border-color:var(--accent);color:var(--accent-ink)}
-  .cart-count{position:absolute;top:-6px;right:-6px;min-width:20px;height:20px;padding:0 5px;border-radius:10px;background:var(--accent);color:#fff;font-family:var(--mono);font-size:11px;line-height:20px;text-align:center}
-  .cart-overlay{position:fixed;inset:0;background:rgba(25,22,17,.45);z-index:190;opacity:0;visibility:hidden;}
-  .cart-overlay.open{opacity:1;visibility:visible}
-  .cart-drawer{position:fixed;top:0;right:0;bottom:0;width:min(440px,100%);background:var(--card);border-left:1px solid var(--line);z-index:200;display:flex;flex-direction:column;transform:translateX(100%);box-shadow:-24px 0 60px -30px rgba(25,22,17,.4);visibility:hidden}
-  .cart-drawer.open{transform:translateX(0);visibility:visible}
-  .cart-head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;padding:18px 20px;border-bottom:1px solid var(--line)}
-  .cart-head h2{font-size:24px;margin:4px 0 0}
-  .cart-close{width:40px;height:40px;border:1px solid var(--line-2);background:var(--card);color:var(--ink);border-radius:3px;font-size:22px;line-height:1;cursor:pointer}
-  .cart-close:hover{border-color:var(--accent);color:var(--accent-ink)}
-  .cart-body{flex:1;overflow:auto;padding:8px 20px}
-  .cart-item{display:grid;grid-template-columns:1fr auto auto;gap:12px;align-items:start;padding:14px 0;border-bottom:1px solid var(--line)}
-  .cart-item-main b{display:block;font-size:15px;color:var(--ink)}
-  .cart-item-main span{display:block;font-size:13px;color:var(--muted);margin-top:2px}
-  .cart-qty{display:flex;align-items:center;gap:6px}
-  .cart-qty button{width:32px;height:32px;border:1px solid var(--line-2);background:var(--card);color:var(--ink);border-radius:3px;cursor:pointer;font-size:16px;line-height:1}
-  .cart-qty span{min-width:20px;text-align:center;font-family:var(--mono);font-size:14px}
-  .cart-right{display:flex;flex-direction:column;align-items:flex-end;gap:6px}
-  .cart-right b{font-family:var(--mono);font-size:14px;white-space:nowrap}
-  .cart-remove{border:0;background:none;color:var(--muted);cursor:pointer;font-size:18px;line-height:1;padding:0 2px}
-  .cart-remove:hover{color:var(--block)}
-  .cart-empty{padding:32px 0;text-align:center;color:var(--muted);font-size:15px}
-  .cart-empty a{color:var(--accent-ink)}
-  .cart-foot{padding:16px 20px 20px;border-top:1px solid var(--line);background:var(--paper)}
-  .cart-subtotal{display:flex;justify-content:space-between;align-items:baseline;font-size:16px;margin-bottom:8px}
-  .cart-subtotal b{font-family:var(--mono);font-size:20px}
-  .cart-note{font-size:13px;color:var(--muted);margin:0 0 12px;min-height:34px}
-  .cart-checkout{width:100%;margin-bottom:8px}
-  .cart-continue{width:100%}
-  body.cart-open{overflow:hidden}
   @media (max-width:900px){
     .mega-cols{grid-template-columns:1fr 1fr;gap:22px}
     .mega-item{grid-template-columns:1fr auto}
     .mega-side{flex-direction:row;align-items:center}
-    .cart-drawer{width:min(420px,100%)}
   }
   @media (max-width:760px){
     .mega-large{position:static;max-height:70vh;border-left:0;border-right:0;border-radius:0}
     .mega-cols{grid-template-columns:1fr}
     .mega-item{grid-template-columns:1fr auto;gap:8px;padding:11px 6px}
     .mega-side{flex-direction:column;align-items:flex-end}
-    .mini-add{width:44px;height:44px}
     .mega-head h2{font-size:24px}
-    .cart-drawer{width:100%}
-    .cart-qty button{width:44px;height:44px}
-    .cart-close{width:44px;height:44px}
     .catalog .act button{min-height:44px}
   }
 
@@ -353,9 +314,6 @@
   @media (max-width:760px){.catalog .act button,.catalog .act a{min-height:44px}}
 
   .nav-toggle{min-height:44px}
-  .cart-btn{width:44px;height:44px}
-
-  .cart-btn{border:0;background:transparent;width:44px;height:44px}
   .wrap.nav{transform:translateX(-32px)}
 </style>
 <style>
@@ -406,10 +364,7 @@ header .nav-toggle{display:none!important}
       <a href="faq/index.html">Resources</a>
       <a href="about/index.html">About</a>
     </nav>
-    <button type="button" class="cart-btn" id="cart-open" aria-label="Open cart" aria-haspopup="dialog" aria-controls="cart-drawer">
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 5h2l2.4 10.2a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.6L20.5 8H6"/><circle cx="10" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/></svg>
-      <span class="cart-count" id="cart-count" hidden>0</span>
-    </button>
+    
     <button class="nav-toggle" aria-label="Menu" aria-expanded="false">☰ Menu</button>
     <a class="nav-signin" href="dashboard/signin/index.html">Sign In <span aria-hidden="true">→</span></a>
     <a class="nav-demo" href="pages/pqc-demo/index.html">Enterprise demo</a>
@@ -690,7 +645,7 @@ header .nav-toggle{display:none!important}
           <tr><th style="width:34px">#</th><th>Product</th><th>Category</th><th style="text-align:right">Price</th><th style="text-align:right"></th></tr>
         </thead>
         <tbody>
-<tr id="row-proxy"><td class="num">01</td><td><span class="pname">AI Security Proxy</span><span class="pdesc">Runtime gateway that intercepts and classifies every AI agent tool call in real time.</span></td><td class="ptype">Core software</td><td class="price">$29/mo</td><td class="act"><button type="button" class="cart-add" data-add="proxy">Add to cart</button></td></tr>
+<tr id="row-proxy"><td class="num">01</td><td><span class="pname">AI Security Proxy</span><span class="pdesc">Runtime gateway that intercepts and classifies every AI agent tool call in real time.</span></td><td class="ptype">Core software</td><td class="price">$29/mo</td><td class="act"><span class="cart-free">Contact</span></td></tr>
 <tr id="row-gateway"><td class="num">02</td><td><span class="pname">NIBVOK Gateway</span><span class="pdesc">Open-source CLI gateway for AI tool access control with per-tool policies.</span></td><td class="ptype">Core software</td><td class="price">Free (MIT-0)</td><td class="act"><span class="cart-free">Free</span></td></tr>
 <tr id="row-audit"><td class="num">03</td><td><span class="pname">Audit Trail</span><span class="pdesc">Immutable per-agent action logging with SIEM export and session replay.</span></td><td class="ptype">Core software</td><td class="price">$49</td><td class="act"><button type="button" disabled>Pending</button></td></tr>
 <tr id="row-court"><td class="num">04</td><td><span class="pname">Court System</span><span class="pdesc">Automated rule enforcement with proportionate consequences and human-in-the-loop appeals.</span></td><td class="ptype">Core software</td><td class="price">$49</td><td class="act"><button type="button" disabled>Pending</button></td></tr>
@@ -891,12 +846,8 @@ header .nav-toggle{display:none!important}
   </div>
 </footer>
 
-  <div class="cart-overlay" id="cart-overlay"></div>
-  <aside class="cart-drawer" id="cart-drawer" role="dialog" aria-modal="true" aria-labelledby="cart-title" aria-hidden="true" inert>
-    <div class="cart-head"><div><p class="kicker">Your cart</p><h2 id="cart-title">Cart <span id="cart-count-drawer">0</span></h2></div><button type="button" class="cart-close" id="cart-close" aria-label="Close cart">×</button></div>
-    <div class="cart-body" id="cart-items"></div>
-    <div class="cart-foot"><div class="cart-subtotal"><span>Subtotal</span><b id="cart-subtotal">$0.00</b></div><p class="cart-note" id="cart-note">Items added to your cart.</p><button type="button" class="btn btn-primary cart-checkout" id="cart-checkout">Checkout</button><a class="btn btn-ghost cart-continue" href="#library">Continue shopping</a></div>
-  </aside>
+  
+  
 
 <script>
 (function(){
@@ -924,70 +875,21 @@ header .nav-toggle{display:none!important}
     zero:{name:"Zero to Getting Paid",desc:"Agent economy playbook for AI agents.",price:5.99,priceLabel:"$5.99",key:null,pending:true,free:false}
   };
     var CATS=[{key:"core",ids:["proxy","gateway","audit","court","r42"]},{key:"auditpq",ids:["toolkit","tamper","mcp","lms","pqc"]},{key:"compliance",ids:["cnsa","trading","medical","roadside","sovereign"]}];
-  function megaItem(id){var p=PRODUCTS[id];if(!p)return "";var action=p.cta==="contact"?'<span class="pending-tag">Contact</span>':(p.cta==="pending"?'<span class="pending-tag">Pending</span>':(p.cta==="add"?'<button type="button" class="mini-add" data-add="'+id+'" aria-label="Add '+esc(p.name)+' to cart">+</button>':''));return '<div class="mega-item"><button type="button" class="mega-main" data-goto="'+id+'"><span class="mega-name">'+esc(p.name)+'</span><span class="mega-desc">'+esc(p.desc)+'</span></button><div class="mega-side"><span class="mega-price">'+p.priceLabel+'</span>'+action+'</div></div>';}
+  function megaItem(id){var p=PRODUCTS[id];if(!p)return "";var action=p.cta==="contact"?'<span class="pending-tag">Contact</span>':(p.cta==="pending"?'<span class="pending-tag">Pending</span>':'');return '<div class="mega-item"><button type="button" class="mega-main" data-goto="'+id+'"><span class="mega-name">'+esc(p.name)+'</span><span class="mega-desc">'+esc(p.desc)+'</span></button><div class="mega-side"><span class="mega-price">'+p.priceLabel+'</span>'+action+'</div></div>';}
   document.querySelectorAll("[data-mega-col]").forEach(function(col){var key=col.getAttribute("data-mega-col");var cat=CATS.filter(function(c){return c.key===key;})[0];if(col&&cat)col.innerHTML=cat.ids.map(megaItem).join("");});
-var CK="nb_cart_v1",cart=[];
-  try{var raw=localStorage.getItem(CK);var parsed=raw?JSON.parse(raw):[];if(Array.isArray(parsed))cart=parsed.filter(function(i){return PRODUCTS[i.id]&&i.qty>0;});}catch(e){cart=[];}
-  function save(){try{localStorage.setItem(CK,JSON.stringify(cart));}catch(e){}}
-  function esc(s){return String(s).replace(/[&<>"']/g,function(c){return "&#"+c.charCodeAt(0)+";";});}
-  function money(n){return "$"+n.toFixed(2);}
-  function add(id){var p=PRODUCTS[id];if(!p||p.pending)return;var f=cart.filter(function(c){return c.id===id;})[0];if(f)f.qty++;else cart.push({id:id,qty:1});save();render();}
-  function setQty(id,d){var c=cart.filter(function(x){return x.id===id;})[0];if(!c)return;c.qty+=d;if(c.qty<=0)cart=cart.filter(function(x){return x.id!==id;});save();render();}
-  function remove(id){cart=cart.filter(function(x){return x.id!==id;});save();render();}
-  function render(){
-    var count=cart.reduce(function(n,c){return n+c.qty;},0);
-    var b=document.getElementById("cart-count");if(b){b.textContent=count;b.hidden=count===0;}
-    var b2=document.getElementById("cart-count-drawer");if(b2)b2.textContent=count;
-    var box=document.getElementById("cart-items");
-    if(!cart.length){box.innerHTML='<div class="cart-empty">Your cart is empty.<br><a href="#library">Browse products →</a></div>';}
-    else{box.innerHTML=cart.map(function(c){var p=PRODUCTS[c.id];if(!p)return "";return '<div class="cart-item"><div class="cart-item-main"><b>'+esc(p.name)+'</b><span>'+p.priceLabel+'</span></div><div class="cart-qty"><button type="button" data-qty="'+c.id+'" data-delta="-1" aria-label="Decrease quantity">−</button><span>'+c.qty+'</span><button type="button" data-qty="'+c.id+'" data-delta="1" aria-label="Increase quantity">+</button></div><div class="cart-right"><b>'+money(p.price*c.qty)+'</b><button type="button" class="cart-remove" data-remove="'+c.id+'" aria-label="Remove item">×</button></div></div>';}).join("");}
-    var subtotal=cart.reduce(function(n,c){var p=PRODUCTS[c.id];return n+(p?p.price*c.qty:0);},0);
-    document.getElementById("cart-subtotal").textContent=money(subtotal);
-    var paid=cart.filter(function(c){var p=PRODUCTS[c.id];return p&&!p.free&&!p.pending;});
-    var free=cart.filter(function(c){var p=PRODUCTS[c.id];return p&&p.free;});
-    var note=document.getElementById("cart-note"),checkout=document.getElementById("cart-checkout");
-    if(!cart.length){note.textContent="Your cart is empty.";checkout.disabled=true;checkout.textContent="Checkout";return;}
-    if(free.length&&!paid.length){note.textContent="This item is free — nothing to checkout.";checkout.disabled=true;checkout.textContent="Checkout";return;}
-    if(paid.length>1){note.textContent="This cart has multiple products. Checkout is per product right now — remove all but one to check out.";checkout.disabled=true;checkout.textContent="Checkout";return;}
-    if(paid.length===1){var p=PRODUCTS[paid[0].id];note.textContent=(free.length?"Free item included. ":"")+"Secure checkout via Stripe.";checkout.disabled=false;checkout.textContent="Checkout · "+money(subtotal);checkout.setAttribute("data-key",p.key||"");}
-    else{note.textContent="This item is pending a Stripe price ID.";checkout.disabled=true;checkout.textContent="Checkout";}
-  }
-  var header=document.querySelector("header"),trigger=document.getElementById("products-trigger");
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return "&#"+c.charCodeAt(0)+";";});}
+var header=document.querySelector("header"),trigger=document.getElementById("products-trigger");
   function openMega(){header.classList.add("mega-open");trigger.setAttribute("aria-expanded","true");}
   function closeMega(){header.classList.remove("mega-open");trigger.setAttribute("aria-expanded","false");}
   trigger.addEventListener("click",function(e){e.stopPropagation();if(window.matchMedia("(max-width:900px)").matches){var nm=document.querySelector(".nav-links");if(nm)nm.classList.remove("open");var nt=document.querySelector(".nav-toggle");if(nt)nt.textContent="☰ Menu";}header.classList.contains("mega-open")?closeMega():openMega();});
   document.addEventListener("click",function(e){if(!header.contains(e.target))closeMega();});
   document.addEventListener("keydown",function(e){if(e.key==="Escape")closeMega();});
   document.addEventListener("click",function(e){
-    var hit=e.target.closest("[data-add]");
-    if(hit){e.preventDefault();add(hit.getAttribute("data-add"));closeMega();openCart();return;}
-    var qty=e.target.closest("[data-qty]");
-    if(qty){e.preventDefault();setQty(qty.getAttribute("data-qty"),parseInt(qty.getAttribute("data-delta"),10));return;}
-    var rem=e.target.closest("[data-remove]");
-    if(rem){e.preventDefault();remove(rem.getAttribute("data-remove"));return;}
     var go=e.target.closest("[data-goto]");
     if(go){e.preventDefault();var id=go.getAttribute("data-goto");var pages={proxy:"/pages/ai-security-proxy/",gateway:"/pages/nibvok-gateway/",audit:"/pages/audit-trail/",court:"/pages/court-system/",r42:"/pages/r42-sentence-framework/",toolkit:"/pages/audit-toolkit/",tamper:"/pages/tamper-evident-audit-chain/",mcp:"/pages/mcp-security-extension/",lms:"/pages/crash-safe-lms-module/",pqc:"/pages/pqc-governance-stack/",cnsa:"/pages/cnsa-2-0-compliance-suite/",trading:"/pages/ai-trading-audit-trail/",medical:"/pages/medical-device-sdk/",roadside:"/pages/roadside-marker-system/",sovereign:"/pages/sovereign-data-lock/"};if(pages[id]){location.href=pages[id];}else{var row=document.getElementById("row-"+id);if(row){row.scrollIntoView({behavior:"smooth",block:"center"});row.classList.add("flash");setTimeout(function(){row.classList.remove("flash");},1600);}}closeMega();}
   });
-  var drawer=document.getElementById("cart-drawer"),overlay=document.getElementById("cart-overlay"),openBtn=document.getElementById("cart-open"),closeBtn=document.getElementById("cart-close");
-  function openCart(){render();drawer.classList.add("open");drawer.removeAttribute("aria-hidden");drawer.inert=false;overlay.classList.add("open");document.body.classList.add("cart-open");closeBtn.focus();}
-  function closeCart(){drawer.classList.remove("open");drawer.setAttribute("aria-hidden","true");drawer.inert=true;overlay.classList.remove("open");document.body.classList.remove("cart-open");openBtn.focus();}
-  openBtn.addEventListener("click",openCart);
-  closeBtn.addEventListener("click",closeCart);
-  overlay.addEventListener("click",closeCart);
-  document.addEventListener("keydown",function(e){if(e.key==="Escape"&&drawer.classList.contains("open"))closeCart();});
-  document.getElementById("cart-checkout").addEventListener("click",function(){
-    var paid=cart.filter(function(c){var p=PRODUCTS[c.id];return p&&!p.free&&!p.pending;});
-    if(paid.length!==1){render();return;}
-    var p=PRODUCTS[paid[0].id];if(!p||!p.key){document.getElementById("cart-note").textContent="This item is pending a Stripe price ID.";return;}
-    var btn=this;btn.disabled=true;btn.textContent="Opening checkout…";
-    fetch("https://nibvok.com/api/create-checkout",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({price_key:p.key})})
-      .then(function(r){return r.json();})
-      .then(function(d){if(d&&d.url){window.location.href=d.url;}else{throw new Error("no url");}})
-      .catch(function(e){btn.disabled=false;btn.textContent="Checkout";document.getElementById("cart-note").textContent="Checkout is not reachable right now. Please try again or contact us.";});
-  });
   var navToggle=document.querySelector(".nav-toggle"),navMenu=document.querySelector(".nav-links");
   if(navToggle&&navMenu)navToggle.addEventListener("click",function(){var open=navMenu.classList.toggle("open");navToggle.setAttribute("aria-expanded",open);navToggle.textContent=open?"✕ Close":"☰ Menu";});
-  render();
 })();
 </script>
 </body>
