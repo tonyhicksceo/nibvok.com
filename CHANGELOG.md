@@ -1,3 +1,6 @@
+## 2026-12-17 — Sign-in/sign-up parity
+- Signup now redirects to the same dashboard workspace as sign-in instead of the basic console shell.
+
 ## 2026-12-17 — Public roster pricing
 - Added $29.99/mo Collaboration price badges to the five roster cards on /agents/.
 

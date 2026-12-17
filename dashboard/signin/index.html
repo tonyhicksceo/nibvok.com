@@ -146,7 +146,7 @@ window.__gate = (function(){
 
   function toDashboard(tok){
     if (tok) { try { localStorage.setItem("nibvok_session", tok); } catch(e){} }
-    location.href = (mode === "signup") ? "console-v4.html" : el("console-dest").href;
+    location.href = el("console-dest").href;
   }
 
   /* step 1 submit: login or signup */
