@@ -1,3 +1,6 @@
+## 2026-12-17 — Hire AI employee nav
+- Added "Hire an AI employee" -> /agents/request/ to canonical/custom headers; agents-page buttons point there.
+
 ## 2026-12-17 — Shared Products submenu
 - Canonical header now has a Products button + mega panel; works on pages without the custom homepage mega.
 
