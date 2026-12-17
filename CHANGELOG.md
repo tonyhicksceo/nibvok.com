@@ -1,3 +1,6 @@
+## 2026-12-17 — Homepage footer reorganized
+- Brand/tagline/status + Investor access CTA; Company links; Legal six links; bottom copyright/rights. Removed duplicate taglines and Privacy duplicate.
+
 ## 2026-12-17 — Investor PPM flow
 - /investors/ form posts /api/investor/request with accredited boolean, category, and honeypot->website; pending/approved/declined/expired states; one-time /api/ppm/{token}; ppm-view placeholder; /investors/ root route.
 
