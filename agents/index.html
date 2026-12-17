@@ -111,6 +111,14 @@
   .agent .ruleset{font-family:var(--mono);font-size:12.5px}
   .agent .ruleset a{color:var(--accent-ink);text-decoration:none;border-bottom:1px solid var(--line-2)}
   .agent .ruleset a:hover{border-color:var(--accent-ink)}
+  .agent.featured{background:var(--ink);color:#EDE9DC;border-color:transparent}
+  .agent.featured .role,.agent.featured li{color:#B9B1A0}
+  .agent.featured .agent-price{color:var(--gold);border-color:rgba(237,233,220,.35)}
+  .agent.featured .badge{color:#EDE9DC;border-color:rgba(237,233,220,.4)}
+  .agent.featured .ruleset a{color:var(--gold);border-color:rgba(212,166,94,.45)}
+  .agent .card-cta{display:inline-flex;margin-top:14px;font-family:var(--mono);font-size:12px;letter-spacing:.04em;text-transform:uppercase;padding:10px 14px}
+  .agent.featured .card-cta{background:var(--gold);color:var(--ink);border-color:var(--gold)}
+  .agent .card-cta:hover{background:var(--accent-ink);color:#fff}
   .custom-hire{grid-column:1/-1;background:var(--ink);color:#EDE9DC;border-radius:6px;padding:28px 32px;display:flex;gap:24px;align-items:center;flex-wrap:wrap}
   .custom-hire h3{font-size:22px}
   .custom-hire p{color:#9A927C;font-size:15px;max-width:56ch;flex:1;min-width:260px}
@@ -407,7 +415,7 @@ header.site-mega-open .site-mega{display:block}
       </div>
       <!-- Roster pricing: Collaboration plan, $29.99/mo, unlimited agents -->
       <div class="roster-grid">
-        <div class="agent" id="lex">
+        <div class="agent featured" id="lex">
           <div class="top"><span class="emoji">⚖️</span><h3>Lex</h3><span class="agent-price" title="Collaboration plan · $29.99/mo · unlimited agents">$29.99/mo</span><span class="badge">NIBVOK-CERTIFIED</span></div>
           <p class="role">Legal &amp; Contracts Clerk</p>
           <ul>
@@ -417,6 +425,7 @@ header.site-mega-open .site-mega{display:block}
           </ul>
           <p class="tools">doc system · e-sign · dockets</p>
           <p class="ruleset"><a href="../industries/legal/index.html">ABA · State Bar rules</a></p>
+          <a class="btn btn-primary card-cta" href="/agents/request/">Hire Lex — $29.99/mo</a>
         </div>
         <div class="agent" id="tally">
           <div class="top"><span class="emoji">💰</span><h3>Tally</h3><span class="agent-price" title="Collaboration plan · $29.99/mo · unlimited agents">$29.99/mo</span><span class="badge">NIBVOK-CERTIFIED</span></div>
@@ -428,6 +437,7 @@ header.site-mega-open .site-mega{display:block}
           </ul>
           <p class="tools">ledger · payouts · bank feeds</p>
           <p class="ruleset"><a href="../industries/finance/index.html">SOX · GLBA · SEC</a></p>
+          <a class="btn btn-primary card-cta" href="/agents/request/">Hire Tally — $29.99/mo</a>
         </div>
         <div class="agent" id="ryder">
           <div class="top"><span class="emoji">🚚</span><h3>Ryder</h3><span class="agent-price" title="Collaboration plan · $29.99/mo · unlimited agents">$29.99/mo</span><span class="badge">NIBVOK-CERTIFIED</span></div>
@@ -439,6 +449,7 @@ header.site-mega-open .site-mega{display:block}
           </ul>
           <p class="tools">TMS · ELD feeds · portals</p>
           <p class="ruleset"><a href="../industries/logistics/index.html">DOT · FMCSA</a></p>
+          <a class="btn btn-primary card-cta" href="/agents/request/">Hire Ryder — $29.99/mo</a>
         </div>
         <div class="agent" id="crystal">
           <div class="top"><span class="emoji">📊</span><h3>Crystal</h3><span class="agent-price" title="Collaboration plan · $29.99/mo · unlimited agents">$29.99/mo</span><span class="badge">NIBVOK-CERTIFIED</span></div>
@@ -450,6 +461,7 @@ header.site-mega-open .site-mega{display:block}
           </ul>
           <p class="tools">warehouse · BI · spreadsheets</p>
           <p class="ruleset"><a href="../industries/private/index.html">least-privilege · read-only</a></p>
+          <a class="btn btn-primary card-cta" href="/agents/request/">Hire Crystal — $29.99/mo</a>
         </div>
         <div class="agent" id="james">
           <div class="top"><span class="emoji">📥</span><h3>James</h3><span class="agent-price" title="Collaboration plan · $29.99/mo · unlimited agents">$29.99/mo</span><span class="badge">NIBVOK-CERTIFIED</span></div>
@@ -461,6 +473,7 @@ header.site-mega-open .site-mega{display:block}
           </ul>
           <p class="tools">inbox · calendar · CRM</p>
           <p class="ruleset"><a href="../industries/hr/index.html">confidentiality · least-privilege</a></p>
+          <a class="btn btn-primary card-cta" href="/agents/request/">Hire James — $29.99/mo</a>
         </div>
         <div class="custom-hire">
           <div>
