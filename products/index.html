@@ -192,6 +192,21 @@ header .nav-toggle{display:none!important}
   .site-toggle{display:inline-flex;margin-left:auto}
   .site-nav-actions{margin-left:0}
 }
+header{position:relative}
+.site-products{background:none;border:0;padding:0;font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;font-size:14px;color:#575146;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.site-products:hover{color:#191611}
+.site-products .caret{font-size:10px;opacity:.7}
+.site-mega{display:none;position:absolute;left:0;right:0;top:100%;background:#fff;border-top:1px solid #E5E0D5;box-shadow:0 24px 60px rgba(25,22,17,.16);z-index:80}
+header.site-mega-open .site-mega{display:block}
+.site-mega-inner{padding:24px 0 28px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px}
+.site-mega-col h3{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#6F6A5E;margin:0 0 10px}
+.site-mega-col a{display:block;padding:6px 0;color:#3E3A31;text-decoration:none;font-size:14px}
+.site-mega-col a:hover{color:#1F49D6}
+.site-mega-all{grid-column:1/-1;margin-top:6px;font-weight:600;color:#1F49D6;text-decoration:none}
+@media(max-width:900px){
+  .site-mega{position:static;border:0;box-shadow:none}
+  .site-mega-inner{grid-template-columns:1fr;gap:18px;padding:16px 0 20px}
+}
 </style></head>
 <body>
 
@@ -199,7 +214,7 @@ header .nav-toggle{display:none!important}
   <div class="wrap site-nav">
     <a class="site-brand" href="/"><span class="site-brand-nib">NIB</span><span class="site-brand-vok">VOK</span></a>
     <nav class="site-nav-links" aria-label="Main">
-      <a href="/pages/certification/">Products <span class="caret" aria-hidden="true">▾</span></a>
+      <button type="button" class="site-products" id="products-trigger" aria-expanded="false" aria-controls="products-mega">Products <span class="caret" aria-hidden="true">▾</span></button>
       <a href="/pages/security-governance/">Security Governance</a>
       <a href="/agents/">Trained AI Agents</a>
       <a href="/faq/">Resources</a>
@@ -211,6 +226,34 @@ header .nav-toggle{display:none!important}
       <a class="site-demo" href="/pages/pqc-demo/">Enterprise demo</a>
     </div>
   </div>
+  <div class="site-mega" id="products-mega" role="region" aria-label="NIBVOK products">
+    <div class="site-mega-inner wrap">
+      <div class="site-mega-col">
+        <h3>Core software</h3>
+        <a href="/pages/ai-security-proxy/">AI Security Proxy</a>
+        <a href="/pages/nibvok-gateway/">NIBVOK Gateway</a>
+        <a href="/pages/audit-trail/">Audit Trail</a>
+        <a href="/pages/court-system/">Court System</a>
+        <a href="/pages/r42-sentence-framework/">R42 Sentence Framework</a>
+      </div>
+      <div class="site-mega-col">
+        <h3>Audit &amp; post-quantum</h3>
+        <a href="/pages/audit-toolkit/">NIBVOK Audit Toolkit</a>
+        <a href="/pages/tamper-evident-audit-chain/">Tamper-Evident Audit Chain</a>
+        <a href="/pages/mcp-security-extension/">MCP Security Extension</a>
+        <a href="/pages/pqc-governance-stack/">PQC Governance Stack</a>
+      </div>
+      <div class="site-mega-col">
+        <h3>Compliance &amp; data</h3>
+        <a href="/pages/cnsa-2-0-compliance-suite/">CNSA 2.0 Compliance Suite</a>
+        <a href="/pages/ai-trading-audit-trail/">AI Trading Audit Trail</a>
+        <a href="/pages/medical-device-sdk/">Medical Device SDK</a>
+        <a href="/pages/roadside-marker-system/">Roadside Marker System</a>
+        <a href="/pages/sovereign-data-lock/">Sovereign Data Lock</a>
+      </div>
+      <a class="site-mega-all" href="/pages/certification/">All products →</a>
+    </div>
+  </div>
   <script>
   (function(){
     var t=document.querySelector(".site-toggle"),n=document.querySelector(".site-nav-links");
@@ -219,6 +262,12 @@ header .nav-toggle{display:none!important}
       t.setAttribute("aria-expanded",o);
       t.textContent=o?"✕ Close":"☰ Menu";
     });
+    var pt=document.getElementById("products-trigger"),pm=document.getElementById("products-mega"),hdr=document.querySelector("header");
+    function openProducts(){if(!pt||!pm||!hdr)return;hdr.classList.add("site-mega-open");pt.setAttribute("aria-expanded","true");}
+    function closeProducts(){if(!pt||!pm||!hdr)return;hdr.classList.remove("site-mega-open");pt.setAttribute("aria-expanded","false");}
+    if(pt)pt.addEventListener("click",function(e){e.stopPropagation();hdr.classList.contains("site-mega-open")?closeProducts():openProducts();});
+    document.addEventListener("click",function(e){if(!hdr.contains(e.target))closeProducts();});
+    document.addEventListener("keydown",function(e){if(e.key==="Escape")closeProducts();});
   })();
   </script>
 </header>

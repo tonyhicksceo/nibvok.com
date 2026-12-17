@@ -351,6 +351,21 @@ header .nav-toggle{display:none!important}
   .site-toggle{display:inline-flex;margin-left:auto}
   .site-nav-actions{margin-left:0}
 }
+header{position:relative}
+.site-products{background:none;border:0;padding:0;font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;font-size:14px;color:#575146;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.site-products:hover{color:#191611}
+.site-products .caret{font-size:10px;opacity:.7}
+.site-mega{display:none;position:absolute;left:0;right:0;top:100%;background:#fff;border-top:1px solid #E5E0D5;box-shadow:0 24px 60px rgba(25,22,17,.16);z-index:80}
+header.site-mega-open .site-mega{display:block}
+.site-mega-inner{padding:24px 0 28px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px}
+.site-mega-col h3{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#6F6A5E;margin:0 0 10px}
+.site-mega-col a{display:block;padding:6px 0;color:#3E3A31;text-decoration:none;font-size:14px}
+.site-mega-col a:hover{color:#1F49D6}
+.site-mega-all{grid-column:1/-1;margin-top:6px;font-weight:600;color:#1F49D6;text-decoration:none}
+@media(max-width:900px){
+  .site-mega{position:static;border:0;box-shadow:none}
+  .site-mega-inner{grid-template-columns:1fr;gap:18px;padding:16px 0 20px}
+}
 </style></head>
 <body>
 

@@ -1,3 +1,6 @@
+## 2026-12-17 — Shared Products submenu
+- Canonical header now has a Products button + mega panel; works on pages without the custom homepage mega.
+
 ## 2026-12-17 — Infrastructure eyebrow
 - Added “with governance” to the physical-world infrastructure eyebrow on homepage/landing.
 
