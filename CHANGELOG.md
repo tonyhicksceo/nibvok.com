@@ -1,3 +1,6 @@
+## 2026-12-17 — Homepage whitepaper CTA
+- Hero CTA now reads “See the whitepaper” and still points to the gated whitepaper page.
+
 ## 2026-12-17 — Homepage header VOK blue
 - Homepage wordmark split NIB / VOK; VOK uses the blue accent (no registered mark).
 
