@@ -1,3 +1,6 @@
+## 2026-12-17 — Agent card pricing / Enterprise link
+- Agent cards show the current plan price by the agent name; added an Enterprise link to Billing.
+
 ## 2026-12-17 — Create agent flow
 - Added a Create agent button/process on /dashboard/agents/; creates locally or via /api/agents/provision and refreshes the roster.
 
