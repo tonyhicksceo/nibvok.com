@@ -290,6 +290,7 @@ header .nav-toggle{display:none!important}
 const TOOLS = [
   {
     num:"01", name:"AI Security Proxy",
+    page:"/pages/ai-security-proxy/", 
     type:"SaaS + Browser Extension", price:"$29/mo", priceLabel:"$29/mo",
     badge:"live", badgeClass:"badge-live",
     tags:["Runtime Governance","Policy Engine","MCP"],
@@ -301,6 +302,7 @@ const TOOLS = [
   },
   {
     num:"02", name:"NIBVOK Gateway",
+    page:"/pages/nibvok-gateway/", 
     type:"Open Source CLI", price:"Free", priceLabel:"Free",
     badge:"live", badgeClass:"badge-live",
     tags:["Open Source","CLI","MIT-0"],
@@ -312,6 +314,7 @@ const TOOLS = [
   },
   {
     num:"03", name:"Audit Trail",
+    page:"/pages/audit-trail/", 
     type:"Software", price:"$49", priceLabel:"$49",
     badge:"live", badgeClass:"badge-live",
     tags:["Compliance","Logging","SIEM"],
@@ -323,6 +326,7 @@ const TOOLS = [
   },
   {
     num:"04", name:"Court System",
+    page:"/pages/court-system/", 
     type:"Software", price:"$49", priceLabel:"$49",
     badge:"live", badgeClass:"badge-live",
     tags:["Enforcement","Arbitration","Policy"],
@@ -334,6 +338,7 @@ const TOOLS = [
   },
   {
     num:"05", name:"R42 Sentence Framework",
+    page:"/pages/r42-sentence-framework/", 
     type:"Software", price:"$29", priceLabel:"$29",
     badge:"live", badgeClass:"badge-live",
     tags:["Sentencing","Governance","Rules"],
@@ -345,6 +350,7 @@ const TOOLS = [
   },
   {
     num:"06", name:"NIBVOK Audit Toolkit",
+    page:"/pages/audit-toolkit/", 
     type:"Python Software", price:"$29", priceLabel:"$29",
     badge:"live", badgeClass:"badge-live",
     tags:["Open Source","Python","MIT-0"],
@@ -356,6 +362,7 @@ const TOOLS = [
   },
   {
     num:"07", name:"Tamper-Evident Audit Chain",
+    page:"/pages/tamper-evident-audit-chain/", 
     type:"Software (PQC-signed)", price:"$99", priceLabel:"$99",
     badge:"live", badgeClass:"badge-live",
     tags:["PQC","ML-DSA-65","Hash Chain","FIPS"],
@@ -367,6 +374,7 @@ const TOOLS = [
   },
   {
     num:"08", name:"MCP Security Extension",
+    page:"/pages/mcp-security-extension/", 
     type:"Open Source CLI + Managed", price:"Free", priceLabel:"Free",
     badge:"live", badgeClass:"badge-live",
     tags:["MCP","Open Source","npm","MIT-0"],
@@ -381,6 +389,7 @@ const TOOLS = [
 const EMBEDDED = [
   {
     num:"09", name:"Crash-Safe LMS Module",
+    page:"/pages/crash-safe-lms-module/", 
     type:"Embedded C/Python Library", price:"Contact for details", priceLabel:"Contact for details",
     badge:"new", badgeClass:"badge-new",
     tags:["RFC 8554","LMS","patent pending","Embedded"],
@@ -392,6 +401,7 @@ const EMBEDDED = [
   },
   {
     num:"10", name:"PQC Governance Stack",
+    page:"/pages/pqc-governance-stack/", 
     type:"SaaS Premium", price:"$299/mo", priceLabel:"$299/mo",
     badge:"new", badgeClass:"badge-new",
     tags:["ML-KEM","ML-DSA","SLH-DSA","FIPS 203-205"],
@@ -403,6 +413,7 @@ const EMBEDDED = [
   },
   {
     num:"11", name:"CNSA 2.0 Compliance Suite",
+    page:"/pages/cnsa-2-0-compliance-suite/", 
     type:"Software + Compliance Kit", price:"Contact for details", priceLabel:"Contact for details",
     badge:"new", badgeClass:"badge-new",
     tags:["CNSA 2.0","SHA-384","FIPS","NSA PP-26-4956"],
@@ -414,6 +425,7 @@ const EMBEDDED = [
   },
   {
     num:"12", name:"AI Trading Audit Trail",
+    page:"/pages/ai-trading-audit-trail/", 
     type:"SaaS + Compliance", price:"Contact for details", priceLabel:"Contact for details",
     badge:"new", badgeClass:"badge-new",
     tags:["SEC 17a-4","FINRA 3110","ML-DSA","Trading"],
@@ -425,6 +437,7 @@ const EMBEDDED = [
   },
   {
     num:"13", name:"Medical Device SDK",
+    page:"/pages/medical-device-sdk/", 
     type:"SDK + FDA Compliance Kit", price:"Contact for details", priceLabel:"Contact for details",
     badge:"new", badgeClass:"badge-new",
     tags:["FDA","PATCH Act","§524B","Medical"],
@@ -436,6 +449,7 @@ const EMBEDDED = [
   },
   {
     num:"14", name:"NPI Roadside Marker System",
+    page:"/pages/roadside-marker-system/", 
     type:"Hardware + SaaS (Joint Venture)", price:"$1–$5/marker/yr", priceLabel:"From $1/marker/yr",
     badge:"live", badgeClass:"badge-live",
     tags:["IoT","NPI","DOT","Production"],
@@ -447,6 +461,7 @@ const EMBEDDED = [
   },
   {
     num:"15", name:"Sovereign Data Lock",
+    page:"/pages/sovereign-data-lock/", 
     type:"SaaS Add-on", price:"Contact for details", priceLabel:"Contact for details",
     badge:"new", badgeClass:"badge-new",
     tags:["Data Governance","Jurisdiction","Crypto","Sovereignty"],
@@ -536,7 +551,8 @@ function renderProduct(p) {
     ? `<span class="price free">${p.price}</span>`
     : `<span class="price">${p.price}</span>`;
   const fromHtml = p.priceLabel.startsWith("From") ? `<span class="from">${p.priceLabel}</span>` : '';
-  return `<a href="/products/product-${p.num}.html" class="card" style="text-decoration:none;color:inherit">
+  const cardHref = `/products/product-${p.num}.html`;
+  return `<a href="${cardHref}" class="card" style="text-decoration:none;color:inherit">
     <div class="num">${p.num}</div>
     <div class="pname">${p.name}</div>
     <div class="ptype">${p.type}</div>
@@ -546,7 +562,7 @@ function renderProduct(p) {
       <div class="price ${priceClass}">${p.price}</div>
       ${badgeHtml}
     </div>
-  </a>`;
+  </a>${p.page ? `<div style="margin:-4px 0 14px"><a href="${p.page}" style="font-size:13px;font-weight:600">Full page →</a></div>` : ''}`;
 }
 
 function render() {
