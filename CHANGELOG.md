@@ -1,3 +1,6 @@
+## 2026-12-17 — Homepage footer VOK blue
+- Footer wordmark split NIB / VOK; VOK uses the footer blue.
+
 ## 2026-12-17 — Homepage footer reorganized
 - Brand/tagline/status + Investor access CTA; Company links; Legal six links; bottom copyright/rights. Removed duplicate taglines and Privacy duplicate.
 
