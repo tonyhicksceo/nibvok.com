@@ -1,3 +1,6 @@
+## 2026-12-17 — Homepage header VOK blue
+- Homepage wordmark split NIB / VOK; VOK uses the blue accent (no registered mark).
+
 ## 2026-12-17 — Homepage footer VOK blue
 - Footer wordmark split NIB / VOK; VOK uses the footer blue.
 
