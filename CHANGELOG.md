@@ -1,3 +1,6 @@
+## 2026-12-17 — Investor PPM flow
+- /investors/ form posts /api/investor/request with accredited boolean, category, and honeypot->website; pending/approved/declined/expired states; one-time /api/ppm/{token}; ppm-view placeholder; /investors/ root route.
+
 ## 2026-12-17 — Products page patent wording
 - /products/ data patched: patented → patent pending; added as a build route.
 

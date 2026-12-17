@@ -265,6 +265,8 @@ header .nav-toggle{display:none!important}
     o.accredited=(accreditedRaw==="Yes");
     o.category=o.accredited_category||"";
     o.website=o.hp||"";
+    delete o.accredited_category;
+    delete o.hp;
     if(!o.name||!o.email||!accreditedRaw||!o.preexisting||!o.consent){
       say("Please complete your name, email, accreditation status, pre-existing relationship, and consent.","err");
       return;
