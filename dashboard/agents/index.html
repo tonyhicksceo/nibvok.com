@@ -1060,7 +1060,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
     el.fSave.disabled = true;
     fetch("/api/agents/provision", {
       method:"POST",
-      headers: Object.assign({Content-Type:"application/json"}, authHeaders()),
+      headers: Object.assign({"Content-Type":"application/json"}, authHeaders()),
       body: JSON.stringify({
         name:name, role:panel.agent.role, industry_ruleset:panel.agent.industry_ruleset,
         tier: state.planKey || "runtime"
