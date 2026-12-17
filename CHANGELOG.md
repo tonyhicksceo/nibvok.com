@@ -1,3 +1,6 @@
+## 2026-12-17 — AI governance copy
+- Added "AI" before "governance layer" on the crash-safe landing and homepage.
+
 ## 2026-12-17 — Doctrine buy CTA
 - Added a Start Collaboration $29.99/mo checkout button to /pages/doctrine/.
 
