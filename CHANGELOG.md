@@ -1,3 +1,6 @@
+## 2026-12-17 — Moat copy
+- Homepage/landing moat line now: “Crash-safe signing ... is the moat. NIBVOK's governance layer is the evidence that makes it auditable.”
+
 ## 2026-12-17 — Homepage whitepaper CTA
 - Hero CTA now reads “See the whitepaper” and still points to the gated whitepaper page.
 
