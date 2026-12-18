@@ -100,23 +100,119 @@
   }
   @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
-</head>
+<style>
+header{background:#FCFBF8!important;border-bottom:1px solid #E5E0D5!important}
+header .wrap.nav{height:74px!important;gap:22px!important}
+header .brand{font-size:21px!important;letter-spacing:.07em!important}
+header .brand span{color:#1F49D6!important}
+header .nav-links{gap:30px!important;margin-left:12px!important}
+header .nav-links a,header .nav-links .trigger{font-family:"Helvetica Neue",Helvetica,"Segoe UI",Arial,system-ui,sans-serif!important;font-size:14px!important;letter-spacing:.01em!important;color:#575146!important}
+header .nav-links a:hover{color:#191611!important;text-decoration:underline!important}
+header .nav-actions{gap:22px!important}
+header .nav-signin,header .nav-demo{font-family:"Helvetica Neue",Helvetica,"Segoe UI",Arial,system-ui,sans-serif!important;font-size:13.5px!important;color:#191611!important}
+header .nav-demo{color:#575146!important;text-decoration:none!important}
+header .nav-demo:hover{color:#575146!important;text-decoration:none!important}
+header .nav-signin::after{content:none!important}
+header .nav-cta,header .btn{display:none!important}
+header .nav-toggle{display:none!important}
+.site-nav{display:flex;align-items:center;gap:22px;height:74px;white-space:nowrap}
+.site-brand{font-size:21px;font-weight:700;letter-spacing:.07em;text-decoration:none;flex:none}
+.site-brand-nib{color:#191611}
+.site-brand-vok{color:#1F49D6}
+.site-nav-links{display:flex;gap:30px;margin-left:12px}
+.site-nav-links a{font-family:"Helvetica Neue",Helvetica,"Segoe UI",Arial,system-ui,sans-serif;font-size:14px;letter-spacing:.01em;text-decoration:none;color:#575146}
+.site-nav-links a:hover{color:#191611;text-decoration:underline;text-underline-offset:4px}
+.site-nav-links .caret{font-size:10px;opacity:.7}
+.site-nav-actions{margin-left:auto;display:flex;align-items:center;gap:22px}
+.site-signin,.site-demo{font-family:"Helvetica Neue",Helvetica,"Segoe UI",Arial,system-ui,sans-serif;font-size:13.5px;color:#191611;min-height:44px;display:inline-flex;align-items:center;text-decoration:none}
+.site-demo{color:#575146}
+.site-signin:hover,.site-demo:hover{color:#1F49D6;text-decoration:none}
+.site-toggle{display:none;font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;font-size:13px;border:1px solid #D8D0BF;background:#FFFDF8;color:#191611;padding:9px 12px;border-radius:3px;cursor:pointer}
+.site-nav-links.open{display:flex;flex-wrap:wrap}
+@media (max-width:900px){
+  .site-nav{height:auto;flex-wrap:wrap;gap:12px;padding:12px 0}
+  .site-nav-links{order:3;flex-basis:100%;gap:16px;flex-wrap:wrap;margin-left:0}
+  .site-toggle{display:inline-flex;margin-left:auto}
+  .site-nav-actions{margin-left:0}
+}
+header{position:relative}
+.site-products{background:none;border:0;padding:0;font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;font-size:14px;color:#575146;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.site-products:hover{color:#191611}
+.site-products .caret{font-size:10px;opacity:.7}
+.site-mega{display:none;position:absolute;left:0;right:0;top:100%;background:#fff;border-top:1px solid #E5E0D5;box-shadow:0 24px 60px rgba(25,22,17,.16);z-index:80}
+header.site-mega-open .site-mega{display:block}
+.site-mega-inner{padding:24px 0 28px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px}
+.site-mega-col h3{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#6F6A5E;margin:0 0 10px}
+.site-mega-col a{display:block;padding:6px 0;color:#3E3A31;text-decoration:none;font-size:14px}
+.site-mega-col a:hover{color:#1F49D6}
+.site-mega-all{grid-column:1/-1;margin-top:6px;font-weight:600;color:#1F49D6;text-decoration:none}
+@media(max-width:900px){
+  .site-mega{position:static;border:0;box-shadow:none}
+  .site-mega-inner{grid-template-columns:1fr;gap:18px;padding:16px 0 20px}
+}
+</style></head>
 <body>
 <header>
-  <div class="wrap nav">
-    <a class="brand" href="homepage-v13.html">NIB<span>VOK</span></a>
-    <nav class="nav-links" aria-label="Main">
-      <a href="homepage-v13.html#library">Products</a>
-      <a href="security-v1.html">Security Governance</a>
-      <a href="agents-v3.html#roster">Trained AI Agents</a>
-      <a href="faq-v1.html">Resources</a>
-      <a href="about-v1.html">About</a>
+  <div class="wrap site-nav">
+    <a class="site-brand" href="/"><span class="site-brand-nib">NIB</span><span class="site-brand-vok">VOK</span></a>
+    <nav class="site-nav-links" aria-label="Main">
+      <button type="button" class="site-products" id="products-trigger" aria-expanded="false" aria-controls="products-mega">Products <span class="caret" aria-hidden="true">▾</span></button>
+      <a href="/pages/security-governance/">AI Security Governance</a>
+      <a href="/agents/">Trained AI Agents</a>
+      <a href="/faq/">Resources</a>
+      <a href="/about/">About</a>
+      <a href="/agents/request/">Hire an AI employee</a>
     </nav>
-    <button class="nav-toggle" aria-label="Menu" aria-expanded="false">☰ Menu</button>
-    <a class="nav-signin" href="signin-v3.html">Sign In</a>
-    <a class="btn btn-ghost" style="padding:10px 14px;font-size:13px" href="contact-v1.html">Book a demo</a>
-    <a class="btn btn-primary nav-cta" href="pricing-v1.html">Pricing</a>
+    <div class="site-nav-actions">
+      <button class="site-toggle" type="button" aria-label="Menu" aria-expanded="false">☰ Menu</button>
+      <a class="site-signin" href="/dashboard/">Sign In <span aria-hidden="true">→</span></a>
+      <a class="site-demo" href="/pages/pqc-demo/">Enterprise demo</a>
+    </div>
   </div>
+  <div class="site-mega" id="products-mega" role="region" aria-label="NIBVOK products">
+    <div class="site-mega-inner wrap">
+      <div class="site-mega-col">
+        <h3>Core software</h3>
+        <a href="/pages/ai-security-proxy/">AI Security Proxy</a>
+        <a href="/pages/nibvok-gateway/">NIBVOK Gateway</a>
+        <a href="/pages/audit-trail/">Audit Trail</a>
+        <a href="/pages/court-system/">Court System</a>
+        <a href="/pages/r42-sentence-framework/">R42 Sentence Framework</a>
+      </div>
+      <div class="site-mega-col">
+        <h3>Audit &amp; post-quantum</h3>
+        <a href="/pages/audit-toolkit/">NIBVOK Audit Toolkit</a>
+        <a href="/pages/tamper-evident-audit-chain/">Tamper-Evident Audit Chain</a>
+        <a href="/pages/mcp-security-extension/">MCP Security Extension</a>
+        <a href="/pages/pqc-governance-stack/">PQC Governance Stack</a>
+      </div>
+      <div class="site-mega-col">
+        <h3>Compliance &amp; data</h3>
+        <a href="/pages/cnsa-2-0-compliance-suite/">CNSA 2.0 Compliance Suite</a>
+        <a href="/pages/ai-trading-audit-trail/">AI Trading Audit Trail</a>
+        <a href="/pages/medical-device-sdk/">Medical Device SDK</a>
+        <a href="/pages/roadside-marker-system/">Roadside Marker System</a>
+        <a href="/pages/sovereign-data-lock/">Sovereign Data Lock</a>
+      </div>
+      <a class="site-mega-all" href="/pages/certification/">All products →</a>
+    </div>
+  </div>
+  <script>
+  (function(){
+    var t=document.querySelector(".site-toggle"),n=document.querySelector(".site-nav-links");
+    if(t&&n)t.addEventListener("click",function(){
+      var o=n.classList.toggle("open");
+      t.setAttribute("aria-expanded",o);
+      t.textContent=o?"✕ Close":"☰ Menu";
+    });
+    var pt=document.getElementById("products-trigger"),pm=document.getElementById("products-mega"),hdr=document.querySelector("header");
+    function openProducts(){if(!pt||!pm||!hdr)return;hdr.classList.add("site-mega-open");pt.setAttribute("aria-expanded","true");}
+    function closeProducts(){if(!pt||!pm||!hdr)return;hdr.classList.remove("site-mega-open");pt.setAttribute("aria-expanded","false");}
+    if(pt)pt.addEventListener("click",function(e){e.stopPropagation();hdr.classList.contains("site-mega-open")?closeProducts():openProducts();});
+    document.addEventListener("click",function(e){if(!hdr.contains(e.target))closeProducts();});
+    document.addEventListener("keydown",function(e){if(e.key==="Escape")closeProducts();});
+  })();
+  </script>
 </header>
 <script>
 document.querySelector('.nav-toggle').addEventListener('click',function(){var n=document.querySelector('.nav-links');var o=n.classList.toggle('open');this.setAttribute('aria-expanded',o);this.textContent=o?'✕ Close':'☰ Menu';});
@@ -126,7 +222,7 @@ document.querySelector('.nav-toggle').addEventListener('click',function(){var n=
     <p class="kicker"><b>NIBVOK · Audit &amp; compliance</b> · Live</p>
     <h1>Audit Trail</h1>
     <p class="lede">Immutable per-agent action logging with compliance-grade export.</p>
-    <div class="head-cta"><button class="btn btn-primary" type="button" data-checkout="audit_trail" onclick="buyNow(this)">Buy — $49</button> <a class="btn btn-ghost" href="/contact/">Contact sales →</a></div>
+    <div class="head-cta"><button class="btn btn-primary" type="button" data-checkout="audit_trail" onclick="buyNow(this)">Buy — $49</button> <a class="btn btn-ghost" href="../../contact/index.html">Contact sales →</a></div>
     <div class="glance">
       <div><span>Price</span><b>$49</b></div>
       <div><span>Status</span><b>Live</b></div>
@@ -158,18 +254,18 @@ document.querySelector('.nav-toggle').addEventListener('click',function(){var n=
   <section><div class="wrap narrow">
     <div class="sec-head"><p class="kicker"><b>Pricing</b></p><h2>Tiers</h2></div>
     <div class="tiers"><div class="tier"><b>$49 one-time</b></div><div class="tier"><b>$99/mo Managed (proposed)</b></div></div>
-    <div class="cta-row"><button class="btn btn-primary" type="button" data-checkout="audit_trail" onclick="buyNow(this)">Buy — $49</button> <a class="btn btn-ghost" href="/contact/">Contact sales →</a></div>
+    <div class="cta-row"><button class="btn btn-primary" type="button" data-checkout="audit_trail" onclick="buyNow(this)">Buy — $49</button> <a class="btn btn-ghost" href="../../contact/index.html">Contact sales →</a></div>
   </div></section>
 
   <section class="cta-band"><div class="wrap">
     <h2>Evaluate Audit Trail?</h2>
     <p>Talk to the NIBVOK team about deployment, integration and the right tier for your environment.</p>
-    <div class="btns"><button class="btn btn-primary" type="button" data-checkout="audit_trail" onclick="buyNow(this)">Buy — $49</button> <a class="btn btn-ghost" href="/contact/">Contact sales →</a> <a class="btn btn-ghost" href="homepage-v13.html#library">All products →</a></div>
+    <div class="btns"><button class="btn btn-primary" type="button" data-checkout="audit_trail" onclick="buyNow(this)">Buy — $49</button> <a class="btn btn-ghost" href="../../contact/index.html">Contact sales →</a> <a class="btn btn-ghost" href="../../index.html#library">All products →</a></div>
   </div></section>
 
   <section><div class="wrap">
     <div class="sec-head"><p class="kicker"><b>More</b></p><h2>Related products</h2></div>
-    <div class="rel-grid"><a class="rel-card" href="product-ai-security-proxy.html"><b>AI Security Proxy</b><span>Runtime gateway that intercepts and classifies every AI agent tool call in real time.</span></a><a class="rel-card" href="product-tamper-evident-audit-chain.html"><b>Tamper-Evident Audit Chain</b><span>ML-DSA-65 signed audit chain with FIPS 140-3 provider.</span></a><a class="rel-card" href="product-court-system.html"><b>Court System</b><span>Automated rule enforcement with proportionate consequences and human appeals.</span></a></div>
+    <div class="rel-grid"><a class="rel-card" href="../ai-security-proxy/index.html"><b>AI Security Proxy</b><span>Runtime gateway that intercepts and classifies every AI agent tool call in real time.</span></a><a class="rel-card" href="../tamper-evident-audit-chain/index.html"><b>Tamper-Evident Audit Chain</b><span>ML-DSA-65 signed audit chain with FIPS 140-3 provider.</span></a><a class="rel-card" href="../court-system/index.html"><b>Court System</b><span>Automated rule enforcement with proportionate consequences and human appeals.</span></a></div>
   </div></section>
 </main>
 <footer>
@@ -177,30 +273,30 @@ document.querySelector('.nav-toggle').addEventListener('click',function(){var n=
     <p class="kicker foot-kick"><b>NIBVOK collective</b> — the brain is not the boundary</p>
     <div class="foot-grid">
       <div class="foot-brand">
-        <a class="brand" href="homepage-v13.html">NIB<span>VOK</span></a>
+        <a class="brand" href="../../index.html">NIB<span>VOK</span></a>
         <p class="brandline">The open execution boundary for governed AI agents.</p>
         <span class="foot-cert">✔ NIBVOK-CERTIFIED · 40/44</span>
       </div>
       <div><h4>Product</h4><ul>
-        <li><a href="homepage-v13.html#library">Products</a></li>
-        <li><a href="downloads-v1.html">Downloads</a></li>
-        <li><a href="certification-v1.html">Certification</a></li>
+        <li><a href="../../index.html#library">Products</a></li>
+        <li><a href="../../downloads/index.html">Downloads</a></li>
+        <li><a href="../certification/index.html">Certification</a></li>
         <li><a href="https://github.com/tonyhicksceo/nibvok.com" target="_blank" rel="noopener">GitHub ↗</a></li>
-        <li><a href="pricing-v1.html">Pricing</a></li>
+        <li><a href="../../pricing/index.html">Pricing</a></li>
       </ul></div>
       <div><h4>Resources</h4><ul>
-        <li><a href="faq-v1.html">FAQ</a></li>
-        <li><a href="mcp-v1.html">NIBVOK for MCP users</a></li>
-        <li><a href="security-v1.html">Security</a></li>
-        <li><a href="contact-v1.html">Contact</a></li>
+        <li><a href="../../faq/index.html">FAQ</a></li>
+        <li><a href="../doctrine/index.html">NIBVOK for MCP users</a></li>
+        <li><a href="../security/index.html">Security</a></li>
+        <li><a href="../../contact/index.html">Contact</a></li>
       </ul></div>
       <div><h4>Legal</h4><ul>
         <li><a href="/pages/legal/">Legal hub</a></li>
-        <li><a href="privacy-v1.html">Privacy</a></li>
-        <li><a href="terms-v1.html">Terms</a></li>
-        <li><a href="refund-v1.html">Refund policy</a></li>
-        <li><a href="disclaimer-v1.html">Disclaimer</a></li>
-        <li><a href="content-license-v1.html">Content license</a></li>
+        <li><a href="../privacy/index.html">Privacy</a></li>
+        <li><a href="../terms/index.html">Terms</a></li>
+        <li><a href="../refund/index.html">Refund policy</a></li>
+        <li><a href="../disclaimer/index.html">Disclaimer</a></li>
+        <li><a href="../content-license/index.html">Content license</a></li>
       </ul></div>
     </div>
     <div class="copyright"><span>© 2026 NIBVOK LLC</span><span>every decision recorded · SHA-256 · fail-closed</span></div>
@@ -228,5 +324,41 @@ async function buyNow(btn){
   }
 }
 </script>
-</body>
+<script>
+(function(){
+  function paintText(node){
+    if(!node || node.nodeType !== 3) return;
+    var parent=node.parentNode;
+    if(!parent || /^(SCRIPT|STYLE|NOSCRIPT|TEXTAREA|INPUT)$/.test(parent.tagName)) return;
+    var text=node.nodeValue;
+    if(text.indexOf("NIBVOK") === -1) return;
+    var frag=document.createDocumentFragment();
+    var last=0, idx;
+    while((idx=text.indexOf("NIBVOK", last)) !== -1){
+      if(idx > last) frag.appendChild(document.createTextNode(text.slice(last, idx)));
+      var nib=document.createElement("span");
+      nib.className="brand-nib";
+      nib.textContent="NIB";
+      frag.appendChild(nib);
+      var sp=document.createElement("span");
+      sp.className="brand-vok";
+      sp.textContent="VOK";
+      frag.appendChild(sp);
+      last=idx+6;
+    }
+    frag.appendChild(document.createTextNode(text.slice(last)));
+    parent.replaceChild(frag, node);
+  }
+  function paint(root){
+    var walker=document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null);
+    var nodes=[], n;
+    while(n=walker.nextNode()) nodes.push(n);
+    nodes.forEach(paintText);
+  }
+  var style=document.createElement("style");
+  style.textContent=".brand-nib{color:#111 !important}.brand-vok{color:#1F49D6 !important}.site-foot .brand-nib{color:#EDE9DC !important}.site-foot .brand-vok{color:#8FA3E8 !important}";
+  document.head.appendChild(style);
+  if(document.body) paint(document.body);
+})();
+</script></body>
 </html>
