@@ -34,6 +34,8 @@
   .layers-head{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:32px;align-items:start;margin-bottom:26px}
   .layers-head .sec-head{margin-bottom:0}
   .layer-card-hero{padding:24px 26px}
+  .stack-figure{margin:0}
+  .stack-figure img{width:100%;height:auto;display:block;border-radius:6px;border:1px solid var(--line);box-shadow:0 18px 40px rgba(15,23,42,.18)}
   .layer-card{position:relative;border:1px solid var(--line);border-radius:6px;padding:24px 26px;background:var(--surface);display:flex;flex-direction:column;gap:10px}
   .layer-top{display:flex;align-items:center;gap:12px}
   .layer-num{flex:0 0 auto;font:600 12px/1 var(--mono);letter-spacing:.12em;color:var(--accent-ink);background:rgba(31,73,214,.08);border:1px solid rgba(31,73,214,.18);border-radius:999px;padding:5px 9px}
@@ -469,10 +471,9 @@ header.site-mega-open .site-mega{display:block}
           <h2>Security that outlasts the hardware.</h2>
           <p class="measure">Most security dies when the math breaks. Quantum computers will break today's crypto. NIBVOK built seven layers — from NIST-standard post-quantum algorithms to credential isolation — so your infrastructure stays verifiable for 20+ years. Four layers have patents filed.</p>
         </div>
-        <article class="layer-card">
-          <div class="layer-top"><span class="layer-num">01</span><h3>Quantum-Proof Crypto</h3></div>
-          <p>NIST-standard ML-KEM, ML-DSA, and SLH-DSA replace RSA and ECC. Federal mandate requires this by 2030. We ship it today.</p>
-        </article>
+        <figure class="stack-figure">
+          <img src="/assets/7-layers-stack.svg" alt="Colorful seven-layer AI protection stack with seven differently colored layers: quantum-proof crypto, 20-year signatures, FIPS-grade validation, tamper-proof audit chain, verdict-gated governance, sovereign data lock, and credential isolation.">
+        </figure>
       </div>
       <div class="layers-grid">
         <article class="layer-card">
