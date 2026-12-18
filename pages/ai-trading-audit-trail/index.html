@@ -164,6 +164,20 @@ header.site-mega-open .site-mega{display:block}
 .site-mega-col a{display:block;padding:6px 0;color:#3E3A31;text-decoration:none;font-size:14px}
 .site-mega-col a:hover{color:#1F49D6}
 .site-mega-all{grid-column:1/-1;margin-top:6px;font-weight:600;color:#1F49D6;text-decoration:none}
+.nav-item{position:relative}
+.nav-item .trigger{font-family:var(--sans);font-size:14px;color:#575146;background:none;border:0;padding:0;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.nav-item .trigger:hover{color:#191611}
+.nav-item .chev{transition:transform .15s ease;color:#575146;font-size:10px}
+.nav-item:hover .chev,.nav-item:focus-within .chev{transform:rotate(180deg)}
+.nav-item:hover .mega-industries,.nav-item:focus-within .mega-industries{display:grid}
+.mega-industries{position:absolute;top:100%;left:0;display:none;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px 18px;width:560px;background:#fff;border:1px solid #E5E0D5;border-top:none;border-radius:0 0 4px 4px;box-shadow:0 24px 60px rgba(25,22,17,.16);padding:16px;z-index:90}
+.mega-industries a{display:block;padding:8px 10px;border-radius:3px;text-decoration:none;color:#191611}
+.mega-industries a:hover{background:#F2EEE4}
+.mega-industries b{display:block;font-size:14px;line-height:1.25}
+.mega-industries span{display:block;font-size:12px;color:#6F695B;margin-top:2px}
+@media(max-width:900px){
+  .mega-industries{display:none!important;position:static}
+}
 @media(max-width:900px){
   .site-mega{position:static;border:0;box-shadow:none}
   .site-mega-inner{grid-template-columns:1fr;gap:18px;padding:16px 0 20px}
@@ -179,7 +193,24 @@ header.site-mega-open .site-mega{display:block}
       <a href="/agents/">Trained AI Agents</a>
       <a href="/faq/">Resources</a>
       <a href="/about/">About</a>
-      <a href="/agents/request/">Hire an AI employee</a>
+      <div class="nav-item">
+        <button type="button" class="trigger" id="industries-trigger" aria-expanded="false" aria-controls="industries-mega">AI Industries <span class="chev" aria-hidden="true">▾</span></button>
+        <div class="mega mega-industries" id="industries-mega" role="region" aria-label="AI industries">
+          <a href="/industries/healthcare/"><b>Healthcare</b><span>HIPAA / clinical data</span></a>
+          <a href="/industries/finance/"><b>Finance</b><span>SOX / GLBA / SEC</span></a>
+          <a href="/industries/legal/"><b>Legal</b><span>ABA / state bar</span></a>
+          <a href="/industries/logistics/"><b>Logistics</b><span>DOT / FMCSA</span></a>
+          <a href="/industries/transportation/"><b>Transportation</b><span>Transit / operations</span></a>
+          <a href="/industries/airlines/"><b>Airlines</b><span>Passenger / operational data</span></a>
+          <a href="/industries/construction/"><b>Construction</b><span>Safety / contract data</span></a>
+          <a href="/industries/ecommerce/"><b>E-commerce</b><span>Payments / PII</span></a>
+          <a href="/industries/education/"><b>Education</b><span>FERPA / student data</span></a>
+          <a href="/industries/government/"><b>Government</b><span>Federal / procurement</span></a>
+          <a href="/industries/hr/"><b>HR</b><span>Confidentiality / employee data</span></a>
+          <a href="/industries/real-estate/"><b>Real Estate</b><span>Leasing / property data</span></a>
+          <a href="/industries/private/"><b>Private / Enterprise</b><span>SMB &amp; enterprise deployments</span></a>
+        </div>
+      </div>
     </nav>
     <div class="site-nav-actions">
       <button class="site-toggle" type="button" aria-label="Menu" aria-expanded="false">☰ Menu</button>
@@ -229,6 +260,13 @@ header.site-mega-open .site-mega{display:block}
     if(pt)pt.addEventListener("click",function(e){e.stopPropagation();hdr.classList.contains("site-mega-open")?closeProducts():openProducts();});
     document.addEventListener("click",function(e){if(!hdr.contains(e.target))closeProducts();});
     document.addEventListener("keydown",function(e){if(e.key==="Escape")closeProducts();});
+    var ib=document.getElementById("industries-trigger"),im=document.getElementById("industries-mega");
+    if(ib&&im){
+      function setIndustries(v){ib.setAttribute("aria-expanded",String(v));im.style.display=v?"grid":"";}
+      ib.addEventListener("click",function(e){e.stopPropagation();setIndustries(ib.getAttribute("aria-expanded")!=="true");});
+      document.addEventListener("click",function(e){if(!ib.contains(e.target))setIndustries(false);});
+      document.addEventListener("keydown",function(e){if(e.key==="Escape")setIndustries(false);});
+    }
   })();
   </script>
 </header>

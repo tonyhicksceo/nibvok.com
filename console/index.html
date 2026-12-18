@@ -526,64 +526,28 @@
       sd.classList.remove("open");st.textContent="☰ Roster";
     });
   });
-  /* ===== Active agent — single source of truth =====
-     Owner 2026-12-17: "when user click agent, the agent supposed to change over."
-     Chip click -> chooseAgent(name) -> chip active state + header + placeholder
-     + localStorage nb_active_agent, and sendMsg() reads the same active agent.
-     No stream wipe: the conversation stays, the pill just announces the switch. */
-  var ACTIVE_AGENT_KEY = "nb_active_agent";
-  function getActiveAgent(){
-    try { return localStorage.getItem(ACTIVE_AGENT_KEY) || ""; } catch(e){ return ""; }
-  }
-  function setActiveAgent(name){
-    try { localStorage.setItem(ACTIVE_AGENT_KEY, name); } catch(e){}
-  }
-  function chipFor(name){
-    var chips = document.querySelectorAll(".agent-chip");
-    for (var i=0;i<chips.length;i++) if ((chips[i].dataset.agent||"").toLowerCase() === String(name).toLowerCase()) return chips[i];
-    return null;
-  }
-  function chooseAgent(name, opts){
-    opts = opts || {};
-    var b = chipFor(name);
-    if (!b) return;
-    name = b.dataset.agent || name;
-    document.querySelectorAll(".agent-chip").forEach(function(x){ x.classList.toggle("active", x===b); });
-    setActiveAgent(name);
-    var head = document.querySelector(".chat-head h1");
-    if (head){
-      var ic = b.querySelector(".ic"), r = b.querySelector(".r");
-      head.textContent = (ic?ic.textContent:"") + " " + name + (r ? " · " + r.textContent : "");
-    }
-    if (!opts.silent){
-      var st = document.querySelector(".stream");
-      if (st){
-        var pill = document.createElement("div");
-        pill.className = "session-pill";
-        pill.textContent = "CHAT WITH " + name.toUpperCase() + " · GOVERNED";
-        st.insertBefore(pill, st.firstChild);
-      }
-    }
-    var ta = document.querySelector(".composer textarea");
-    if (ta) ta.placeholder = "Delegate to " + name + " — plain language works…";
-  }
-  window.chooseAgent = chooseAgent;
-
-  function applyStoredAgent(){
-    var saved = getActiveAgent();
-    if (saved && chipFor(saved)) chooseAgent(saved, {silent:true});
-  }
-
   var strip=document.querySelector(".agents-strip");
   if(strip){
     strip.addEventListener("click",function(e){
       var b=e.target.closest(".agent-chip"); if(!b) return;
-      chooseAgent(b.dataset.agent||"");
+      var name=b.dataset.agent||"";
+      document.querySelectorAll(".agent-chip").forEach(function(x){x.classList.toggle("active", x===b);});
+      var head=document.querySelector(".chat-head h1");
+      if(head){
+        var ic=b.querySelector(".ic"), r=b.querySelector(".r");
+        head.textContent=(ic?ic.textContent:"")+" "+name+(r?" · "+r.textContent:"");
+      }
+      var st=document.querySelector(".stream");
+      if(st){
+        var pill=document.createElement("div");
+        pill.className="session-pill";
+        pill.textContent="CHAT WITH "+name.toUpperCase()+" · GOVERNED";
+        st.insertBefore(pill, st.firstChild);
+      }
+      var ta=document.querySelector(".composer textarea");
+      if(ta) ta.placeholder="Delegate to "+name+" — plain language works…";
     });
   }
-  /* restore last-used agent on load; the roster fetch below also re-applies it
-     after it replaces the chips (roster response is async). */
-  applyStoredAgent();
 </script>
 <script>
 (function(){
@@ -624,22 +588,14 @@
   }).then(function(j){
     var list = j.agents || j.roster || j.items || (Array.isArray(j) ? j : null);
     if (!list || !list.length || !strip) return;
-    var savedName = getActiveAgent();
-    var activeSet = false;
     strip.innerHTML = list.map(function(a, i){
       var name = a.name || a.id || a.agent || "Agent";
       var role = a.role || a.title || a.specialty || "";
       var ic = a.emoji || a.icon || "🤖";
-      var active = "";
-      if (savedName && String(name).toLowerCase() === String(savedName).toLowerCase()) { active = " active"; activeSet = true; }
+      var active = /tally/i.test(name) ? " active" : "";
       return '<button class="agent-chip'+active+'" data-agent="'+esc(name)+'"><span class="ic">'+ic+'</span> '+esc(name)+
              (role ? '<span class="r">'+esc(role)+'</span>' : '')+'</button>';
     }).join("");
-    if (!activeSet) {
-      var t = chipFor("Tally");
-      if (t) t.classList.add("active");
-    }
-    applyStoredAgent();
   }).catch(function(){ /* static roster stays */ });
 
   /* ---- Live chat: composer -> POST /api/chat/send ---- */
@@ -659,8 +615,7 @@
       var v = ta.value.trim();
       if (!v) return;
       ta.value = "";
-      var activeChip = document.querySelector(".agent-chip.active");
-      var agent = getActiveAgent() || (activeChip && activeChip.dataset ? activeChip.dataset.agent : "") || "Tally";
+      var agent = (document.querySelector(".agent-chip.active")||{}).dataset ? document.querySelector(".agent-chip.active").dataset.agent : "Tally";
       addMsg("msg-user", '<div class="meta">YOU · now</div>' + esc(v));
       try { document.dispatchEvent(new CustomEvent("nb_msg_sent", {detail: {text: v}})); } catch(e) {}
       fetch("/api/chat/send", {method: "POST", headers: authH(), body: JSON.stringify({message: v, agent: agent})})
@@ -977,20 +932,7 @@
     try{ var r=JSON.parse(raw); return Array.isArray(r)?r:[]; }catch(e){ return []; }
   })();
   function saveRoster(){ss(AGENTS_KEY,roster);}
-  /* Echo E-1: two writers to nb_active_agent — the chip path (setActiveAgent) stores a
-     RAW NAME, the sidebar path (activateAgent) stores the JSON id then overwrites it
-     with the raw name; activeId() used JSON.parse on it → "Atlas" threw → fell back to
-     Tally. Resolve BOTH shapes to a roster id. */
-  function activeId(){
-    var v="";
-    try{ v=localStorage.getItem(ACTIVE_KEY)||""; }catch(e){ v=""; }
-    if(!v) return roster[0]&&roster[0].id ? roster[0].id : "";
-    var id=v;
-    try{ var p=JSON.parse(v); if(typeof p==="string") id=p; }catch(e){ id=v; }
-    for(var i=0;i<roster.length;i++) if(roster[i].id===id) return id;
-    for(var i=0;i<roster.length;i++) if(String(roster[i].name).toLowerCase()===String(id).toLowerCase()) return roster[i].id;
-    return roster[0]&&roster[0].id ? roster[0].id : "";
-  }
+  function activeId(){return ls(ACTIVE_KEY, roster[0]&&roster[0].id)||"";}
 
   /* ---------- toast ---------- */
   var toastEl=document.getElementById("toast"), toastTimer=null;
@@ -1060,8 +1002,6 @@
     ss(ACTIVE_KEY,id);
     var chip=document.querySelector('.agent-chip[data-agent="'+CSS.escape(a.name)+'"]');
     if(chip) setActiveChip(chip);
-    /* keep the chat's active agent in step with the sidebar selection */
-    try { localStorage.setItem("nb_active_agent", a.name); } catch(e){}
     renderBlock(); updateHead(a);
     toast(a.name+" is now the active agent");
   }
@@ -1071,8 +1011,6 @@
     var name=chip.dataset.agent;
     var head=document.querySelector(".chat-head h1");
     if(head) head.textContent=chip.querySelector(".ic").textContent+" "+name+(chip.querySelector(".r")?" · "+chip.querySelector(".r").textContent:"");
-    var ta=document.querySelector(".composer textarea");
-    if(ta) ta.placeholder="Delegate to "+name+" — plain language works…";
   }
 
   function updateHead(a){

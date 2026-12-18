@@ -45,6 +45,10 @@
   .hero{padding:clamp(40px,7vh,72px) 0 0}
   .hero-grid{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:clamp(28px,4vw,56px);align-items:start}
   .hero h1{font-size:clamp(32px,4.4vw,52px);margin:14px 0 18px;max-width:20ch}
+  .headline-row{display:flex;align-items:center;gap:24px;flex-wrap:wrap;margin:14px 0 18px}
+  .headline-row h1{margin:0;max-width:20ch}
+  .headline-hire{font-family:"Helvetica Neue",Helvetica,"Segoe UI",Arial,system-ui,sans-serif;font-size:16px;font-weight:600;color:#1F49D6;text-decoration:none;white-space:nowrap;border-bottom:1px solid rgba(31,73,214,.35)}
+  .headline-hire:hover{border-bottom-color:#1F49D6}
   .hero .lede{font-size:clamp(18px,1.6vw,22px);color:#3C382E;max-width:58ch}
   .hero-ctas{display:flex;gap:14px;margin-top:26px;flex-wrap:wrap}
   .hero-guard{margin-top:22px;font-family:var(--mono);font-size:12.5px;color:var(--muted);border-left:2px solid var(--line-2);padding-left:14px;max-width:52ch}
@@ -308,6 +312,20 @@ header.site-mega-open .site-mega{display:block}
 .site-mega-col a{display:block;padding:6px 0;color:#3E3A31;text-decoration:none;font-size:14px}
 .site-mega-col a:hover{color:#1F49D6}
 .site-mega-all{grid-column:1/-1;margin-top:6px;font-weight:600;color:#1F49D6;text-decoration:none}
+.nav-item{position:relative}
+.nav-item .trigger{font-family:var(--sans);font-size:14px;color:#575146;background:none;border:0;padding:0;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.nav-item .trigger:hover{color:#191611}
+.nav-item .chev{transition:transform .15s ease;color:#575146;font-size:10px}
+.nav-item:hover .chev,.nav-item:focus-within .chev{transform:rotate(180deg)}
+.nav-item:hover .mega-industries,.nav-item:focus-within .mega-industries{display:grid}
+.mega-industries{position:absolute;top:100%;left:0;display:none;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px 18px;width:560px;background:#fff;border:1px solid #E5E0D5;border-top:none;border-radius:0 0 4px 4px;box-shadow:0 24px 60px rgba(25,22,17,.16);padding:16px;z-index:90}
+.mega-industries a{display:block;padding:8px 10px;border-radius:3px;text-decoration:none;color:#191611}
+.mega-industries a:hover{background:#F2EEE4}
+.mega-industries b{display:block;font-size:14px;line-height:1.25}
+.mega-industries span{display:block;font-size:12px;color:#6F695B;margin-top:2px}
+@media(max-width:900px){
+  .mega-industries{display:none!important;position:static}
+}
 @media(max-width:900px){
   .site-mega{position:static;border:0;box-shadow:none}
   .site-mega-inner{grid-template-columns:1fr;gap:18px;padding:16px 0 20px}
@@ -323,7 +341,24 @@ header.site-mega-open .site-mega{display:block}
       <a href="/agents/">Trained AI Agents</a>
       <a href="/faq/">Resources</a>
       <a href="/about/">About</a>
-      <a href="/agents/request/">Hire an AI employee</a>
+      <div class="nav-item">
+        <button type="button" class="trigger" id="industries-trigger" aria-expanded="false" aria-controls="industries-mega">AI Industries <span class="chev" aria-hidden="true">▾</span></button>
+        <div class="mega mega-industries" id="industries-mega" role="region" aria-label="AI industries">
+          <a href="/industries/healthcare/"><b>Healthcare</b><span>HIPAA / clinical data</span></a>
+          <a href="/industries/finance/"><b>Finance</b><span>SOX / GLBA / SEC</span></a>
+          <a href="/industries/legal/"><b>Legal</b><span>ABA / state bar</span></a>
+          <a href="/industries/logistics/"><b>Logistics</b><span>DOT / FMCSA</span></a>
+          <a href="/industries/transportation/"><b>Transportation</b><span>Transit / operations</span></a>
+          <a href="/industries/airlines/"><b>Airlines</b><span>Passenger / operational data</span></a>
+          <a href="/industries/construction/"><b>Construction</b><span>Safety / contract data</span></a>
+          <a href="/industries/ecommerce/"><b>E-commerce</b><span>Payments / PII</span></a>
+          <a href="/industries/education/"><b>Education</b><span>FERPA / student data</span></a>
+          <a href="/industries/government/"><b>Government</b><span>Federal / procurement</span></a>
+          <a href="/industries/hr/"><b>HR</b><span>Confidentiality / employee data</span></a>
+          <a href="/industries/real-estate/"><b>Real Estate</b><span>Leasing / property data</span></a>
+          <a href="/industries/private/"><b>Private / Enterprise</b><span>SMB &amp; enterprise deployments</span></a>
+        </div>
+      </div>
     </nav>
     <div class="site-nav-actions">
       <button class="site-toggle" type="button" aria-label="Menu" aria-expanded="false">☰ Menu</button>
@@ -373,6 +408,13 @@ header.site-mega-open .site-mega{display:block}
     if(pt)pt.addEventListener("click",function(e){e.stopPropagation();hdr.classList.contains("site-mega-open")?closeProducts():openProducts();});
     document.addEventListener("click",function(e){if(!hdr.contains(e.target))closeProducts();});
     document.addEventListener("keydown",function(e){if(e.key==="Escape")closeProducts();});
+    var ib=document.getElementById("industries-trigger"),im=document.getElementById("industries-mega");
+    if(ib&&im){
+      function setIndustries(v){ib.setAttribute("aria-expanded",String(v));im.style.display=v?"grid":"";}
+      ib.addEventListener("click",function(e){e.stopPropagation();setIndustries(ib.getAttribute("aria-expanded")!=="true");});
+      document.addEventListener("click",function(e){if(!ib.contains(e.target))setIndustries(false);});
+      document.addEventListener("keydown",function(e){if(e.key==="Escape")setIndustries(false);});
+    }
   })();
   </script>
 </header>
@@ -382,11 +424,14 @@ header.site-mega-open .site-mega{display:block}
     <div class="hero-grid">
       <div>
         <p class="kicker"><b>NIBVOK · AI Employees</b></p>
-        <h1>Hire AI employees. Not another liability.</h1>
+        <div class="headline-row">
+          <h1>Hire AI employees. Not another liability.</h1>
+          <a class="headline-hire" href="/agents/request/">Hire an AI employee →</a>
+        </div>
         <p class="lede">Lex, Tally, Ryder, Crystal and James run the briefings, the books, the routes and your inbox — on schedule, unprompted. They are roles of one collective, measured in agents governed — thousands strong, each attested to a live rule book. The difference: every task ships with a NIBVOK certificate — every tool call classified, scored and logged. The brain is not the boundary.</p>
         <div class="hero-ctas">
           <a class="btn btn-primary" href="#roster">Meet the roster</a>
-          <button type="button" class="btn btn-primary" data-key="collaboration_2999" onclick="buyNow(this)">Start Collaboration — $29.99/mo</button>
+          <button type="button" class="btn btn-primary" data-key="collab_2999" onclick="buyNow(this)">Start Collaboration — $29.99/mo</button>
           <a class="btn btn-ghost" href="#certificate">See the certificate</a>
         </div>
         <p class="hero-guard">every task · classified · scored · verdict · ledger — no exceptions &nbsp;|&nbsp; already hired? <a href="../dashboard/signin/index.html">sign in to the console →</a></p>
@@ -548,7 +593,7 @@ header.site-mega-open .site-mega{display:block}
             <li>Certificate of Governed Work on every task</li>
             <li>Violation ladder</li>
           </ul>
-          <button class="btn btn-primary" type="button" data-key="collaboration_2999" onclick="buyNow(this)">Start Collaboration — $29.99/mo</button>
+          <button class="btn btn-primary" type="button" data-key="collab_2999" onclick="buyNow(this)">Start Collaboration — $29.99/mo</button>
         </article>
         <article class="plan-card managed">
           <p class="kicker"><b>Higher tier</b></p>
@@ -710,7 +755,7 @@ header.site-mega-open .site-mega{display:block}
       </details>
       <details class="faq">
         <summary>Which industries are supported today?</summary>
-        <p class="ans">Thirteen rulesets ship ready: Healthcare (HIPAA), Finance, Legal, E-commerce, Education, Real Estate, HR, Logistics, Transportation, Airlines, Construction, Government, and Private deployments. Every landing page carries the same governed pipeline — the rulesets change, the boundary does not.</p>
+        <p class="ans">Twelve rulesets ship ready: Healthcare (HIPAA), Finance, Legal, E-commerce, Education, Real Estate, HR, Logistics, Transportation, Airlines, Construction, and Government. Private deployments are available separately. Every landing page carries the same governed pipeline — the rulesets change, the boundary does not.</p>
       </details>
     </div>
   </section>
@@ -764,11 +809,6 @@ header.site-mega-open .site-mega{display:block}
   </div>
 </footer>
 <script>
-function checkoutIdemKey(){
-  try { if (window.crypto && crypto.randomUUID) return crypto.randomUUID(); } catch(e){}
-  return "ck-" + Date.now().toString(36) + "-" + Math.random().toString(36).slice(2) + Math.random().toString(36).slice(2);
-}
-var CHECKOUT_IDEMPOTENCY_KEY = checkoutIdemKey();
 async function buyNow(btn){
   var k = btn.getAttribute("data-key");
   var l = btn.textContent;
@@ -777,7 +817,7 @@ async function buyNow(btn){
   try {
     var r = await fetch("/api/create-checkout", {
       method: "POST",
-      headers: {"Content-Type": "application/json", "Idempotency-Key": CHECKOUT_IDEMPOTENCY_KEY},
+      headers: {"Content-Type": "application/json"},
       body: JSON.stringify({price_key: k})
     });
     var d = await r.json();
