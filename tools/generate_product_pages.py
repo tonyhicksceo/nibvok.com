@@ -133,7 +133,10 @@ PRODUCTS = [
         "price": "$29",
         "status": "Live",
         "tiers": ["$29 one-time"],
-        "cta": {"kind": "buy", "label": "Buy — $29"},
+        "tags": "Open Source, Python, MIT-0",
+        "type": "Python Software",
+        "checkout": "nibvok_audit_toolkit",
+        "cta": {"kind": "checkout", "label": "Buy — $29"},
         "related": ["audit-trail", "nibvok-gateway", "tamper-evident-audit-chain"],
     },
     {
@@ -154,7 +157,11 @@ PRODUCTS = [
         "price": "$99 / $999/mo managed",
         "status": "Live",
         "tiers": ["$99 standalone", "$999/mo managed", "$5K–$15K/mo Enterprise"],
-        "cta": {"kind": "buy", "label": "Buy — $99"},
+        "tags": "PQC, ML-DSA-65, Hash Chain, FIPS",
+        "type": "Software (PQC-signed)",
+        "support": "Live on port 8084; 22+8+92+289 tests passing.",
+        "checkout": "audit_chain",
+        "cta": {"kind": "checkout", "label": "Buy — $99"},
         "related": ["audit-trail", "pqc-governance-stack", "sovereign-data-lock"],
     },
     {
@@ -175,6 +182,9 @@ PRODUCTS = [
         "price": "Free / $299/mo managed",
         "status": "Live (v1.0.6 on npm)",
         "tiers": ["Free MIT-0", "$299/mo Managed Gateway"],
+        "tags": "MCP, Open Source, npm, MIT-0",
+        "type": "Open Source CLI + Managed",
+        "support": "v1.0.6 on npm; free MIT-0 CLI, managed gateway $299/mo.",
         "cta": {"kind": "download", "label": "Download Free →"},
         "related": ["nibvok-gateway", "ai-security-proxy", "crash-safe-lms-module"],
     },
@@ -217,7 +227,11 @@ PRODUCTS = [
         "price": "$299/mo Premium / $999–$3,588/mo Enterprise",
         "status": "Built",
         "tiers": ["Free OSS", "$299/mo Premium", "$999–$3,588/mo Enterprise"],
-        "cta": {"kind": "buy", "label": "Buy — $299"},
+        "tags": "ML-KEM, ML-DSA, SLH-DSA, FIPS 203-205",
+        "type": "SaaS Premium",
+        "support": "Catalog price label $299/mo; card text $299–$999+ Enterprise.",
+        "checkout": "pqc_governance",
+        "cta": {"kind": "checkout", "label": "Subscribe — $299/mo"},
         "related": ["tamper-evident-audit-chain", "cnsa-2-0-compliance-suite", "sovereign-data-lock"],
     },
     {
@@ -508,6 +522,11 @@ def cta_html(p):
         return (f'<button class="btn btn-primary" type="button" disabled>{esc(c["label"])} '
                 f'<span class="pending-note">Checkout pending</span></button> '
                 '<a class="btn btn-ghost" href="contact-v1.html">Contact sales →</a>')
+    if c["kind"] == "checkout":
+        key = p.get("checkout") or ""
+        return (f'<button class="btn btn-primary" type="button" data-checkout="{esc(key)}" '
+                f'onclick="buyNow(this)">{esc(c["label"])}</button> '
+                '<a class="btn btn-ghost" href="contact-v1.html">Contact sales →</a>')
     return '<a class="btn btn-primary" href="contact-v1.html">Contact →</a> <a class="btn btn-ghost" href="homepage-v13.html#library">All products →</a>'
 
 
@@ -528,6 +547,30 @@ def details_html(p):
     <div class="grid3">{''.join(cards)}</div>
     {note}
   </div></section>'''
+
+
+BUY_SCRIPT = """<script>
+async function buyNow(btn){
+  const key = btn.getAttribute('data-checkout') || btn.getAttribute('data-key');
+  const label = btn.textContent;
+  btn.disabled = true;
+  btn.textContent = 'Opening checkout…';
+  try {
+    const r = await fetch('/api/create-checkout', {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({price_key: key})
+    });
+    const d = await r.json();
+    if (d && d.url) { window.location.href = d.url; return; }
+    throw new Error((d && d.error) || 'No checkout URL');
+  } catch (e) {
+    btn.disabled = false;
+    btn.textContent = label;
+    alert('Checkout unavailable — please try again shortly.');
+  }
+}
+</script>"""
 
 
 def render(p):
@@ -600,6 +643,7 @@ def render(p):
   </div></section>
 </main>
 {FOOTER}
+{BUY_SCRIPT}
 </body>
 </html>"""
 

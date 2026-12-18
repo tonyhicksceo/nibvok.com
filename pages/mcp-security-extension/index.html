@@ -54,6 +54,9 @@
   .tiers{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;max-width:960px;margin:0 0 24px}
   .tier{border:1px solid var(--line-2);border-radius:4px;padding:18px;background:var(--card)}
   .tier b{display:block;font-family:var(--sans);font-size:15px;line-height:1.4}
+  .tier span{display:block;font-size:14px;line-height:1.45;color:var(--muted);margin-top:6px}
+  .spec-note{background:var(--paper-2);border:1px solid var(--line);border-left:3px solid var(--accent);padding:18px 20px;margin-top:18px;max-width:960px;font-size:15px;line-height:1.55;color:#3C382E}
+  .spec-note b{display:block;font-family:var(--sans);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
   .cta-row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
   .cta-band{background:var(--ink);color:#EDE9DC;border:0;padding:54px 0;margin:40px 0}
   .cta-band h2{font-size:clamp(28px,4vw,42px);margin-bottom:12px}
@@ -242,6 +245,12 @@ document.querySelector('.nav-toggle').addEventListener('click',function(){var n=
     <ul class="feature-list"><li><span class="check">✓</span><span>CLI proxy for MCP agent communications</span></li><li><span class="check">✓</span><span>48 classifier rules + 49 policy functions</span></li><li><span class="check">✓</span><span>Hash-chained audit log</span></li><li><span class="check">✓</span><span>All MCP protocol support</span></li><li><span class="check">✓</span><span>Battle-tested in production</span></li><li><span class="check">✓</span><span>Open source (MIT-0)</span></li></ul>
   </div></section>
 
+  <section><div class="wrap">
+    <div class="sec-head"><p class="kicker"><b>Details</b></p><h2>Spec sheet</h2></div>
+    <div class="grid3"><div class="tier"><b>Tags</b><span>MCP, Open Source, npm, MIT-0</span></div><div class="tier"><b>Type</b><span>Open Source CLI + Managed</span></div><div class="tier"><b>Status</b><span>Live (v1.0.6 on npm)</span></div></div>
+    <div class="spec-note"><b>Support / notes</b><p>v1.0.6 on npm; free MIT-0 CLI, managed gateway $299/mo.</p></div>
+  </div></section>
+
   <section><div class="wrap narrow">
     <div class="sec-head"><p class="kicker"><b>Pricing</b></p><h2>Tiers</h2></div>
     <div class="tiers"><div class="tier"><b>Free MIT-0</b></div><div class="tier"><b>$299/mo Managed Gateway</b></div></div>
@@ -293,6 +302,28 @@ document.querySelector('.nav-toggle').addEventListener('click',function(){var n=
     <div class="copyright"><span>© 2026 NIBVOK LLC</span><span>every decision recorded · SHA-256 · fail-closed</span></div>
   </div>
 </footer>
+<script>
+async function buyNow(btn){
+  const key = btn.getAttribute('data-checkout') || btn.getAttribute('data-key');
+  const label = btn.textContent;
+  btn.disabled = true;
+  btn.textContent = 'Opening checkout…';
+  try {
+    const r = await fetch('/api/create-checkout', {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({price_key: key})
+    });
+    const d = await r.json();
+    if (d && d.url) { window.location.href = d.url; return; }
+    throw new Error((d && d.error) || 'No checkout URL');
+  } catch (e) {
+    btn.disabled = false;
+    btn.textContent = label;
+    alert('Checkout unavailable — please try again shortly.');
+  }
+}
+</script>
 <script>
 (function(){
   function paintText(node){
