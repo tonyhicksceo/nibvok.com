@@ -369,6 +369,541 @@ PRODUCTS = [
     },
 ]
 
+DECISION = {'ai-security-proxy': {'description': 'Runtime gateway intercepting every tool call an AI agent makes — sandboxing untrusted actions, '
+                                      'classifying by risk, blocking policy violations in real time. Browser extension or server-side '
+                                      'proxy, zero agent code changes.',
+                       'audience': 'DevOps teams, AI/ML + security teams running agents in production.',
+                       'hero': "Your agent's next tool call goes through us.",
+                       'sub': 'A runtime gate that sees every tool call, scores the risk, and stops the ones that should never have '
+                              'happened.',
+                       'problem': 'An agent with broad tool access is an attack surface with a natural-language interface. One injected '
+                                  'instruction turns a helpful assistant into data exfiltration, a destructive shell command, or an '
+                                  "unauthorized purchase. Most teams don't know which tools their agents call, in what order, with what "
+                                  'arguments — by the time they check, the call has run.',
+                       'primary': 'security engineers / platform leads, 20–500 person companies.',
+                       'secondary': 'solo devs and small teams with MCP-connected agents.',
+                       'trigger': 'a near-miss, a security review question they can\'t answer, a customer asking "what can your agent '
+                                  'actually touch?"',
+                       'how': ["Point the agent's tool endpoint at the proxy (or install the browser extension) — no agent code changes.",
+                               'Each tool call classified: ALLOW, CONFIRM (human approval), DENY — before anything runs.',
+                               'High-risk calls sandboxed; policy is a declarative file you can read and version in your repo.',
+                               'Every call recorded with verdict, rule, payload digest — exportable to SIEM.'],
+                       'specs': ['browser extension (Chrome/Edge) or Node.js reverse proxy',
+                                 'MCP over stdio and HTTP; generic JSON tool-call APIs',
+                                 'declarative rule file, hot-reloadable',
+                                 'verdicts ALLOW/CONFIRM/DENY',
+                                 'audit JSON lines, optional Syslog/CEF export',
+                                 'single-digit ms added latency on proxy path',
+                                 'Node 20+, Linux/macOS, no database for standalone',
+                                 'included: proxy, default policy pack, setup guide, 12 months updates.'],
+                       'differentiators': ['deterministic classifier — no model on the decision path, cannot be prompt-injected ↔ '
+                                           'competitors route classification through a model that can be argued with',
+                                           'policy rules versioned in your repo ↔ hosted black-box policy',
+                                           '$29/mo flat self-serve ↔ WitnessAI $29–$99/mo sales-led; AgentShield $29/mo',
+                                           'upgrade path to PQC-signed externally verifiable records ↔ logs that stop at "trust our '
+                                           'database".'],
+                       'features': ['real-time tool-call interception + classification',
+                                    'sandboxed execution for high-risk actions',
+                                    'policy-based allow/deny/flag rules',
+                                    'browser extension + server-side proxy',
+                                    'audit log of every intercepted call',
+                                    'zero-code integration.'],
+                       'tags': 'AI agent security, tool call interception, runtime governance, MCP proxy, AI policy engine, prompt '
+                               'injection defense, agent sandboxing, AI security proxy.',
+                       'status': 'Live',
+                       'price': '$29/mo',
+                       'tiers': ['Single $29/mo', 'Pro (proposed) $99/mo', 'Enterprise (proposed) $299/mo.'],
+                       'cta': {'kind': 'deploy', 'label': 'Start free — deploy the gate'},
+                       'cta_secondary': {'label': 'See a blocked call in 90 seconds', 'href': '/pages/pqc-demo/'}},
+ 'nibvok-gateway': {'description': 'Lightweight, transparent CLI gateway for developers who want full visibility into agent activity. Runs '
+                                   'on any Linux server, minimal dependencies.',
+                    'audience': 'Developers, open-source community, DIY security teams.',
+                    'hero': 'The gate is open source. Read every line.',
+                    'sub': 'An MIT-0 CLI gateway that puts per-tool policy, live activity and a readable ledger in front of your agents — '
+                           'with nothing hidden.',
+                    'problem': "You cannot govern what you cannot see. Commercial gateways ask you to trust a vendor's black box with the "
+                               'most sensitive part of your stack — decisions about what agents may do. For regulated, air-gapped or '
+                               'simply suspicious teams that trade is unacceptable, and building a gate from scratch takes weeks.',
+                    'primary': 'developers/platform engineers running agents on own infrastructure.',
+                    'secondary': 'security teams requiring source review; air-gapped / on-prem.',
+                    'trigger': "a vendor security questionnaire they can't answer, or a policy requirement no hosted product satisfies.",
+                    'how': ['Install CLI: npm i -g or clone from GitHub (Node 20+, Linux/macOS/WSL).',
+                            'Write a single YAML/JSON policy file — per-tool access rules, watch-and-reload.',
+                            'Route agent tool traffic through the gateway (MCP stdio + HTTP tool-call endpoints).',
+                            'Every call evaluated against policy and visible in real time; MIT-0.'],
+                    'specs': ['install via npm or GitHub',
+                              'Node 20+; Linux, macOS, WSL',
+                              'single YAML/JSON config with watch-and-reload',
+                              'MCP stdio + HTTP tool-call endpoints',
+                              'terminal table, JSONL ledger, Syslog output',
+                              'MIT-0 (no attribution)',
+                              'included: gateway source, example policy pack, README, rule-pack guide.'],
+                    'differentiators': ['agent-aware policy and MCP-native ↔ OPA/OpenTelemetry are general-purpose, you build agent '
+                                        'semantics yourself',
+                                        'free MIT-0 including classifier ↔ commercial gateways closed at every tier',
+                                        'runs fully offline ↔ hosted proxies need an outbound control plane',
+                                        'same policy model as paid products ↔ upgrading usually means re-platforming.'],
+                    'features': ['open source (MIT-0)',
+                                 'CLI-based deployment',
+                                 'per-tool access policies',
+                                 'real-time activity monitoring',
+                                 'runs on any Linux server',
+                                 'community rule packs.'],
+                    'tags': 'open source AI gateway, MIT-0, MCP gateway, AI access control, agent policy CLI, self-hosted AI security, '
+                            'tool call policy.',
+                    'status': 'Live',
+                    'price': 'Free (MIT-0)',
+                    'tiers': ['Open Source Free (MIT-0)', 'Managed (proposed) $29/mo.'],
+                    'cta': {'kind': 'download', 'label': 'Install from GitHub'},
+                    'cta_secondary': {'label': 'Read the policy file', 'href': '#policy'}},
+ 'audit-trail': {'description': 'Every tool call, decision and policy hit in an immutable audit log. SIEM export, compliance reports, '
+                                'session replay for post-incident analysis.',
+                 'audience': 'Compliance officers, SOC teams, regulated industries.',
+                 'hero': 'Every action. One immutable record.',
+                 'sub': 'Per-agent logging that survives an audit, exports to your SIEM, and replays the session that caused the incident.',
+                 'problem': "Agent logs are usually incomplete, scattered across providers, and editable by the same process they're "
+                            'supposed to incriminate. When a regulator or incident review asks "what did the agent do with that data at '
+                            '14:32?", the honest answer is often "we can\'t reconstruct it." That is not a logging problem — it\'s an '
+                            'evidence problem.',
+                 'primary': 'compliance officers/CISOs/ops leads at regulated SMBs deploying agents.',
+                 'secondary': 'consultancies handing clients a defensible activity record.',
+                 'trigger': 'an audit request, customer security review, or an incident with no rebuildable timeline.',
+                 'how': ['Deploy self-hosted (Docker or bare Node); point agents at it.',
+                         'Each tool call, decision and policy hit is an append-only record: agent, session, timestamp, tool, args digest, '
+                         'verdict, rule ID, previous-record hash.',
+                         'Export JSONL / Syslog RFC 5424 / CEF, or generate compliance reports.',
+                         'Replay an agent session; configurable retention.'],
+                 'specs': ['self-hosted Docker or bare Node',
+                           'append-only file store or Postgres',
+                           'record schema with previous-record hash',
+                           'JSONL / Syslog RFC 5424 / CEF export',
+                           'PDF + Markdown reports',
+                           'policy-driven per-agent retention',
+                           'included: service, schema docs, report templates, replay CLI, 12 months updates.'],
+                 'differentiators': ['$49 once ↔ WitnessAI audit add-on $49/month recurring',
+                                     'per-agent attribution with rule provenance ↔ most logs record the call, not the decision',
+                                     'tamper-evident chain included at this price ↔ usually an enterprise add-on',
+                                     'replay built in ↔ Splunk can search but not replay an agent session as a sequence of decisions.'],
+                 'features': ['immutable per-agent action log',
+                              'SIEM export',
+                              'compliance report generation',
+                              'session replay',
+                              'configurable retention',
+                              'tamper-evident audit chain.'],
+                 'tags': 'AI audit trail, agent action logging, SIEM export, immutable audit log, AI compliance evidence, session replay, '
+                         'tamper-evident logging.',
+                 'status': 'Live',
+                 'price': '$49',
+                 'tiers': ['One-time $49', 'Managed (proposed) $99/mo.'],
+                 'cta': {'kind': 'checkout', 'label': 'Buy Audit Trail — $49'}},
+ 'court-system': {'description': 'When an agent violates a policy, the Court System evaluates severity, applies proportionate '
+                                 'consequences, and logs the whole adjudication for human review.',
+                  'audience': 'AI governance teams, platform operators, enterprise compliance.',
+                  'hero': 'Rules without consequences are suggestions.',
+                  'sub': 'Automated enforcement with proportionate penalties, a written record, and an appeals path that a human actually '
+                         'controls.',
+                  'problem': 'Most teams publish agent rules and enforce them by hand, inconsistently, usually after something goes wrong. '
+                             'Two agents commit the same violation and get different treatment because two different humans were on call. '
+                             'No case record, no appeal, no way to show a regulator enforcement was systematic.',
+                  'primary': 'governance / agent-ops leads running multiple agents under shared rules.',
+                  'secondary': 'compliance teams demonstrating consistent enforcement; platform teams tired of being the informal judge.',
+                  'trigger': 'an incident handled by improvisation, or a policy audit asking "how is this enforced?"',
+                  'how': ['Run alongside Audit Trail (self-hosted).',
+                          'Feed audit events, policy rule IDs and a severity map.',
+                          'On a violation a case opens: severity tier, proportionate consequence, reviewer, appeal state.',
+                          'REST API + webhook on case open/close; email/Slack notifications; default severity matrix + appeals workflow '
+                          'included.'],
+                  'specs': ['self-hosted alongside Audit Trail',
+                            'inputs audit events, rule IDs, severity map',
+                            'case model: case ID, agent, rule, evidence refs, tier, decision, reviewer, appeal state',
+                            'REST API + webhooks',
+                            'email/Slack notification',
+                            'included: service, default severity matrix, case templates, appeals workflow, 12 months updates.'],
+                  'differentiators': ['adjudicates and records a case ↔ OPA-style engines return allow/deny, not a case file',
+                                      'proportionate escalating consequences ↔ most tooling is binary block/permit',
+                                      'appeals are first-class ↔ human review is usually an ad-hoc Slack thread',
+                                      '$49 one-time ↔ governance add-ons priced per seat per month.'],
+                  'features': ['automated policy enforcement',
+                               'proportionate consequence engine',
+                               'human-in-the-loop appeal process',
+                               'full adjudication audit trail',
+                               'configurable severity tiers',
+                               'Audit Trail integration.'],
+                  'tags': 'AI rule enforcement, agent governance, automated adjudication, AI appeals workflow, policy consequences, agent '
+                          'discipline, governance case management.',
+                  'status': 'Live',
+                  'price': '$49',
+                  'tiers': ['One-time $49.'],
+                  'cta': {'kind': 'checkout', 'label': 'Buy Court System — $49'}},
+ 'r42-sentence-framework': {'description': 'Structured framework mapping policy violations to proportionate responses — warnings, '
+                                           'capability restrictions, temporary suspension, permanent revocation.',
+                            'audience': 'AI policy authors, governance committees, compliance teams.',
+                            'hero': 'A sentence for every violation.',
+                            'sub': 'A published matrix that maps each rule break to a proportionate response — so discipline stops being a '
+                                   'judgment call.',
+                            'problem': 'Agent discipline is usually improvised: one team disables an agent for a week, another writes a '
+                                       'log line, a third does nothing because nobody owns the decision. Without a published sentencing '
+                                       'standard enforcement is arbitrary, escalation inconsistent, and no one can explain the policy to '
+                                       'an auditor, a customer or the agent itself.',
+                            'primary': 'governance leads and agent-ops managers needing enforceable, consistent rules.',
+                            'secondary': 'compliance and HR-adjacent functions applying workplace-style discipline to non-human workers.',
+                            'trigger': 'inconsistent responses to the same violation, or a governance review asking for a written '
+                                       'standard.',
+                            'how': ['Start from the framework: violation classes and severity factors.',
+                                    'Score a violation with the supplied spreadsheet to find its class.',
+                                    'Apply the matching sentence — warning / capability restriction → temporary suspension.',
+                                    'Appeal grounds and review cadence built in; imports directly as a Court System severity map.'],
+                            'specs': ['PDF + Markdown + CSV/JSON tables',
+                                      'violation classes, severity factors, sentence table, appeal grounds, review cadence',
+                                      'imports as a Court System severity map',
+                                      'included: framework doc, scoring spreadsheet, sentence templates, internal-use licence.'],
+                            'differentiators': ['a published sentencing standard ↔ governance frameworks describe principles, rarely the '
+                                                'consequence',
+                                                'machine-readable, not just prose ↔ policy docs are PDFs that cannot be executed',
+                                                'designed to be appealed ↔ enforcement tooling stops at the block',
+                                                "$29 ↔ comparable frameworks $39.99+ and still don't sentence."],
+                            'features': ['structured violation-to-response mapping',
+                                         'proportionate sentencing guidelines',
+                                         'warning → restriction → suspension tiers',
+                                         'appeals workflow support',
+                                         'compliance calendar integration',
+                                         'violation scoring matrix.'],
+                            'tags': 'AI sentencing framework, agent violation policy, proportionate consequences, AI governance rules, '
+                                    'escalation tiers, agent discipline matrix.',
+                            'status': 'Live',
+                            'price': '$29',
+                            'tiers': ['One-time $29.'],
+                            'cta': {'kind': 'checkout', 'label': 'Buy the framework — $29'}},
+ 'audit-toolkit': {'description': 'Drop into any Python environment and get a complete agent activity audit: tool calls, file access, '
+                                  'network requests, policy decisions. Human-readable reports + JSON export.',
+                   'audience': 'Python developers, security researchers, incident responders.',
+                   'hero': '943 lines. One dependency. Full audit.',
+                   'sub': 'A single-file Python engine that records what your agent touched — tools, files, network — and writes a report '
+                          'a human can read.',
+                   'problem': 'Standing up audit infrastructure is a project: agents, collectors, storage, dashboards, retention. Most '
+                              "teams don't need a project — they need to know what an agent did during a specific run, this week, without "
+                              "a procurement cycle. Free options are host-level tools or rule sets assuming a pipeline you don't have.",
+                   'primary': 'Python devs and SMB IT staff who need an audit result today.',
+                   'secondary': 'consultants producing one-off assessments; procurement/security reviewers needing evidence before '
+                                'purchase.',
+                   'trigger': '"We have to show what the agent accessed by Friday."',
+                   'how': ['Drop in any Python 3.10+ environment (943 lines, one dependency) — local CLI, no daemon.',
+                           'Run to capture tool invocations, file reads/writes, outbound HTTP, policy verdicts.',
+                           'Get plain-text report, JSON Lines, Markdown summary.',
+                           'MIT-0 licence.'],
+                   'specs': ['Python 3.10+',
+                             '943 lines, 1 external dependency',
+                             'captures tool invocations, file reads/writes, outbound HTTP, policy verdicts',
+                             'outputs plain-text, JSON Lines, Markdown',
+                             'local CLI, no daemon',
+                             'MIT-0',
+                             'included: engine source, sample reports, schema docs, usage guide.'],
+                   'differentiators': ['turnkey single file ↔ Sigma is a rule format, auditd is host-level, Falco needs a kernel stack',
+                                       'agent-aware semantics ↔ host tools see processes, not agent decisions',
+                                       '$29 one-time, source included ↔ comparable tooling subscription-priced',
+                                       'readable in an afternoon.'],
+                   'features': ['single-file deployment (943 lines)',
+                                'one dependency (stdlib + requests)',
+                                'agent activity audit: tools, files, network',
+                                'human-readable + JSON export',
+                                'drop-in, no config',
+                                'MIT-0.'],
+                   'tags': 'Python audit tool, AI agent audit, single file audit engine, MIT-0, agent activity report, lightweight audit, '
+                           'AI evidence toolkit.',
+                   'status': 'Live',
+                   'price': '$29',
+                   'tiers': ['One-time $29.'],
+                   'cta': {'kind': 'checkout', 'label': 'Buy the toolkit — $29'},
+                   'cta_secondary': {'label': 'Read the source first', 'href': 'https://github.com/tonyhicksceo/nibvok.com'}},
+ 'tamper-evident-audit-chain': {'description': 'Every record cryptographically signed and linked — any alteration breaks the chain. Live '
+                                               'with 22+8+92+289 tests passing. Crash-safe state management, fail-closed boot on integrity '
+                                               'failure.',
+                                'audience': 'Regulated enterprises, federal contractors, compliance officers.',
+                                'hero': 'Edit one record. Break the whole chain.',
+                                'sub': 'ML-DSA-65 signed, SHA-384 chained audit records behind a FIPS 140-3 provider — verification is a '
+                                       'GET request.',
+                                'problem': 'Audit logs live in databases admins can edit — fine until the log is the evidence. "The record '
+                                           'says so" is worth nothing if the record could have been changed. Classical signatures don\'t '
+                                           'close the gap: forgeable once quantum is available, and audit retention outlives most '
+                                           'cryptographic assumptions.',
+                                'primary': 'security architects and compliance leads in regulated enterprises.',
+                                'secondary': 'auditors and incident-response firms needing third-party-verifiable evidence.',
+                                'trigger': "a requirement to prove log integrity, or a retention period longer than current cryptography's "
+                                           'expected life.',
+                                'how': ['Append each record through the API — signed ML-DSA-65 (FIPS 204), SHA-384 hashed under OpenSSL '
+                                        'FIPS provider #5586.',
+                                        'Each record links to the previous hash — altering or deleting one breaks the chain.',
+                                        'Query, verify or export any time; verifier included.',
+                                        'Crash-safe atomic commit, fail-closed on integrity error; live on port 8084.'],
+                                'specs': ['live deployment port 8084',
+                                          'signing ML-DSA-65 (FIPS 204), SHA-384',
+                                          'provider OpenSSL FIPS provider #5586',
+                                          'API append/query/verify/export',
+                                          'crash-safe atomic commit, fail-closed',
+                                          'tests 22 signer + 8 chain + 92 verifier + 289 API assertions',
+                                          'tiers $99 standalone / $999/mo managed / $5K–$15K/mo enterprise',
+                                          'included (standalone): service, verifier CLI, API docs, deployment guide, 12 months updates.'],
+                                'differentiators': ["post-quantum signatures on every record ↔ Splunk/ELK store logs, don't sign them",
+                                                    'public verification endpoint ↔ "tamper-evident" usually means a vendor dashboard you '
+                                                    'trust',
+                                                    'FIPS 140-3 provider path ↔ most audit tools have no FIPS story',
+                                                    '$99 standalone ↔ enterprise log integrity priced in thousands/month',
+                                                    'fail-closed boot ↔ integrity failures often logged and ignored.'],
+                                'features': ['ML-DSA-65 signatures on every record',
+                                             'SHA-384 dual-path hash chain',
+                                             'FIPS 140-3 provider (#5586)',
+                                             '/v1/audit/verify endpoint',
+                                             'crash-safe state management',
+                                             'fail-closed boot.'],
+                                'tags': 'tamper-evident audit log, ML-DSA-65, post-quantum audit, hash chain, FIPS 140-3, audit '
+                                        'verification API, immutable log, CNSA 2.0.',
+                                'status': 'Live',
+                                'price': '$99',
+                                'tiers': ['Standalone $99', 'Managed (SaaS) $999/mo', 'Enterprise $5K–$15K/mo.'],
+                                'cta': {'kind': 'checkout', 'label': 'Buy standalone — $99'},
+                                'cta_secondary': {'label': 'Talk to us about managed', 'href': '/contact/'}},
+ 'mcp-security-extension': {'description': 'CLI proxy with a 1,684-line classifier engine and 49 policy functions, battle-tested in '
+                                           'production on the NIBVOK collective. Dedicated security layer for the Model Context Protocol.',
+                            'audience': 'MCP developers, AI agent platform teams, Claude/Cursor ecosystem.',
+                            'hero': 'The gate cannot be talked out of a decision.',
+                            'sub': 'A deterministic MCP proxy: allow, confirm or deny — decided by rules you can read, recorded in a chain '
+                                   'you can verify.',
+                            'problem': 'An MCP server exposes tools to an agent with no policy layer in between — the agent decides what '
+                                       'to call, the server runs it. Fine until the agent is manipulated: a poisoned document, a malicious '
+                                       'tool description, an injected instruction turns legitimate access into exfiltration or destructive '
+                                       'action. Approval, when it exists, happens in a chat window and leaves no record of who approved '
+                                       'what.',
+                            'primary': 'developers running MCP servers and platform engineers standardising agent tooling.',
+                            'secondary': 'security engineers needing a reviewable policy layer before MCP goes to production.',
+                            'trigger': 'an MCP rollout, a security review of agent tooling, or an incident traced to an unmediated tool '
+                                       'call.',
+                            'how': ['Install CLI (nibvok-mcp-security, npm; Node 20+).',
+                                    'Run as stdio proxy in front of your MCP server — 59 rules, 49 policy functions classify every call.',
+                                    'Policy verdicts applied per call, appended to a SHA-256 hash chain ledger.',
+                                    'Verify the ledger with the included verifier.'],
+                            'specs': ['package nibvok-mcp-security on npm',
+                                      'version v1.0.6 in repo (brief\'s "v1.0.0" stale — confirm published npm version before writing on '
+                                      'page)',
+                                      'Node 20+',
+                                      'CLI binary + stdio proxy',
+                                      'classifier 59 rules, 49 policy functions, 1,684 lines',
+                                      'SHA-256 hash chain, append-only, verifier included',
+                                      'free tier: classifier, ledger, verifier, five postures, stdio proxy',
+                                      'managed tier: hosted approval relay + shared ledger $299/mo',
+                                      'included: CLI, policy packs, verifier, README, changelog.'],
+                            'differentiators': ['no model on the decision path — cannot be prompt-injected ↔ proxies classifying with a '
+                                                'model that can be argued with',
+                                                "separate ledger writer holds a credential the agent does not ↔ AgentShield's chain is "
+                                                'written by the tool itself',
+                                                'chain head externally anchorable (OpenTimestamps) ↔ vendors ask you to trust their server',
+                                                'MIT-0 with published bypasses ↔ closed classifiers with undisclosed error rates',
+                                                'free core, not a trial ↔ commercial MCP proxies paid from first call.'],
+                            'features': ['CLI proxy for MCP agent communications',
+                                         '48 classifier rules + 49 policy functions',
+                                         'hash-chained audit log',
+                                         'all MCP protocol support',
+                                         'battle-tested in production',
+                                         'MIT-0.'],
+                            'tags': 'MCP security, Model Context Protocol, MCP proxy, AI agent security, deterministic policy, prompt '
+                                    'injection defense, hash-chained audit, npm security tool.',
+                            'status': 'Live',
+                            'price': 'Free',
+                            'tiers': ['Open Source Free (MIT-0)', 'Managed Gateway $299/mo.'],
+                            'cta': {'kind': 'download', 'label': 'Install free from npm'},
+                            'cta_secondary': {'label': 'See the policy postures', 'href': '#postures'}},
+ 'crash-safe-lms-module': {'description': 'RFC 8554 LMS/NTS hash-based signing engine with crash-safe reserve-sign-commit protocol. Pure '
+                                          'Python reference + C99 production state management for wolfSSL/wolfBoot integration. For OEMs, '
+                                          'medical devices, ICS.',
+                           'audience': 'OEMs, medical device makers, ICS vendors, hardware security teams.',
+                           'hero': "Power fails. The signature doesn't.",
+                           'sub': 'RFC 8554 hash-based signing that survives a power cut mid-signature — without ever reusing a one-time '
+                                  'key.',
+                           'problem': 'Stateful hash-based signatures fail catastrophically on key reuse, and the environments that need '
+                                      'them most — roadside infrastructure, industrial sensors, implantable medical devices — lose power '
+                                      "as a normal operating condition. Existing guidance assumes an HSM and stable power, which doesn't "
+                                      'survive a battery-powered device in a road cabinet.',
+                           'primary': 'firmware/security architects at hardware OEMs shipping 1K–100K units/yr.',
+                           'secondary': 'medical device makers, ICS vendors, roadside infrastructure suppliers with 10–20 year device '
+                                        'lifecycles.',
+                           'trigger': 'a CNSA 2.0 or FDA PQC requirement, or a design review flagging OTS state management as unresolved.',
+                           'how': ['Integrate the C99 module into firmware (e.g. wolfBoot build-time link) or the Python reference into '
+                                   'your stack.',
+                                   'Each signature uses RFC 8554 LMS/NTS hash-based signing with an NVM-resident leaf counter.',
+                                   'Reserve-sign-commit makes power loss safe: state either commits or recovers cleanly on restart.',
+                                   'Integrations: wolfBoot, REST bridge, Python module; NIST SP 800-208.'],
+                           'specs': ['C99 production module; Python 3 reference',
+                                     'RFC 8554 (LMS/NTS), NIST SP 800-208',
+                                     'integrations wolfBoot (build-time link), REST bridge, Python module',
+                                     'NVM-resident leaf counter, atomic reserve/commit, restart recovery',
+                                     'unit tests, concurrency tests, published test vectors',
+                                     'patent pending — apps 64/218,434 and 64/217,380 (not granted)',
+                                     'commercial binary licence, integration fee + per-device royalty',
+                                     'included: C module, Python reference, integration guide, test vectors, FIPS compliance report.'],
+                           'differentiators': ['reservation-commit recovery for uncontrolled power loss ↔ wolfSSL/wolfBoot has no '
+                                               'crash-safe LMS module',
+                                               'software-first, Cortex-M class hardware ↔ PQShield is hardware IP, Crypto4A is an HSM '
+                                               'appliance',
+                                               'designed for a $0.50–$2.00/device cost point ↔ HSM-backed approaches assume a bill of '
+                                               'materials constrained devices cannot carry',
+                                               'patent-pending protocol + published reference implementation ↔ competing guidance '
+                                               'describes the problem without a mechanism.'],
+                           'features': ['RFC 8554 LMS/NTS hash-based signing',
+                                        'crash-safe reservation-commit protocol',
+                                        'no state loss on power failure',
+                                        'C99 crash-safe state module for wolfSSL',
+                                        'Python reference + test vectors',
+                                        'FIPS 140-3 validation support.'],
+                           'tags': 'crash-safe LMS, RFC 8554, hash-based signatures, post-quantum embedded, wolfBoot, stateful signatures, '
+                                   'CNSA 2.0, embedded cryptography.',
+                           'status': 'Built, not sold live yet',
+                           'price': 'Contact',
+                           'tiers': ['Contact for pricing — Enterprise licensing.'],
+                           'cta': {'kind': 'contact', 'label': 'Request licensing terms'}},
+ 'pqc-governance-stack': {'description': 'Complete PQC suite: ML-KEM-768/1024 (FIPS 203), ML-DSA-65/87 (FIPS 204), SLH-DSA (FIPS 205). '
+                                         'Hybrid X25519+ML-KEM key exchange, algorithm agility, PQC-signed audit trail with credential '
+                                         'isolation.',
+                          'audience': 'Federal contractors, defense, financial services, any org needing PQC migration.',
+                          'hero': 'Post-quantum, end to end — including the proof.',
+                          'sub': 'ML-KEM, ML-DSA and SLH-DSA in one managed stack, with a PQC-signed audit trail and keys your agents '
+                                 'never hold.',
+                          'problem': "Three problems at once: audit trails use classical signatures that won't survive retention; agents "
+                                     'hold their own signing keys and can forge their own records; piecemeal PQC migration creates a '
+                                     'patchwork nobody can certify. Buying primitives from a cloud KMS gives algorithms, not governance.',
+                          'primary': 'mid-market companies (200–2,000 staff) with compliance obligations and agents in production.',
+                          'secondary': 'regulated enterprises needing algorithm agility and credential isolation without building a crypto '
+                                       'team.',
+                          'trigger': 'CNSA 2.0 planning, an EU AI Act or sectoral audit requirement, or a review flagging agent-held keys.',
+                          'how': ['Choose managed multi-tenant (Premium) or deploy yourself.',
+                                  'Algorithms: ML-KEM-768/1024 (FIPS 203), ML-DSA-65/87 (FIPS 204), SLH-DSA (FIPS 205), X25519 hybrid.',
+                                  'Keys live in a separate writer process (split-plane custody); records PQC-signed in a hash chain with a '
+                                  'verify endpoint.',
+                                  'Audit and verify any record through the API.'],
+                          'specs': ['algorithms ML-KEM-768/1024, ML-DSA-65/87, SLH-DSA, X25519 hybrid',
+                                    'standards FIPS 203, 204, 205',
+                                    'audit PQC-signed records, hash chain, verify endpoint',
+                                    'key custody separate writer process, split-plane',
+                                    'deployment managed multi-tenant (Premium), dedicated (Enterprise)',
+                                    'REST for sign/verify/audit; SDKs on request',
+                                    'tiers Free/OSS, Premium $299/mo, Enterprise $999–$3,588/mo',
+                                    'included: managed stack, onboarding, policy templates, support.'],
+                          'differentiators': ['all three NIST PQC standards in one governed stack ↔ WitnessAI/AgentShield are '
+                                              'classical-crypto governance tools',
+                                              'credential isolation as an architectural property ↔ most gateways let the agent hold its '
+                                              'own key',
+                                              'signed audit trail included, not an add-on ↔ audit integrity typically a separate purchase',
+                                              '$299/mo entry ↔ enterprise PQC platforms are six-figure annual contracts.'],
+                          'features': ['ML-KEM-768/1024 KEM (FIPS 203)',
+                                       'ML-DSA-65/87 signatures (FIPS 204)',
+                                       'SLH-DSA stateless hash-based signatures (FIPS 205)',
+                                       'hybrid X25519+ML-KEM key exchange',
+                                       'PQC-signed audit trail + credential isolation',
+                                       'algorithm agility for future cipher rotation.'],
+                          'tags': 'post-quantum cryptography, PQC governance, ML-KEM, ML-DSA, SLH-DSA, FIPS 203, FIPS 204, credential '
+                                  'isolation, CNSA 2.0.',
+                          'status': 'Built, not sold live yet',
+                          'price': '$299/mo',
+                          'tiers': ['Free/OSS $0 (MIT-0)', 'Premium (Managed) $299/mo', 'Enterprise $999–$3,588/mo.'],
+                          'cta': {'kind': 'checkout', 'label': 'Start Premium — $299/mo'},
+                          'cta_secondary': {'label': 'Talk to us about Enterprise', 'href': '/contact/'}},
+ 'cnsa-2-0-compliance-suite': {'description': 'Full CNSA 2.0 compliance deployment: cryptographic inventory and gap analysis, SHA-384 '
+                                              'migration path, dual-path hash chain architecture, FIPS 140-3 provider support (#5586), '
+                                              '53/53 compliance test suite.',
+                               'audience': 'Federal contractors, defense supply chain, regulated enterprises facing CNSA 2.0 deadlines.',
+                               'hero': "CNSA 2.0 isn't a checklist. It's a migration.",
+                               'sub': 'Inventory, SHA-384 migration, dual-path chain and a 53-test compliance suite — mapped to the 2030 '
+                                      'deadline.',
+                               'problem': 'Agencies and contractors are told to migrate to CNSA 2.0 by 2030 with no reliable picture of '
+                                          'what they run. Advisory engagements produce a slide deck and a number; the engineering work '
+                                          "still has to happen afterwards, usually by people who weren't in the room. That gap is where "
+                                          'deadlines are lost.',
+                               'primary': 'federal agencies and contractors with CNSA 2.0 obligations.',
+                               'secondary': 'regulated enterprises adopting CNSA 2.0 as de facto standard; integrators delivering to '
+                                            'government.',
+                               'trigger': 'NSA PP-26-4956, an ATO or assessment finding, or a 2030 deadline that suddenly looks close.',
+                               'how': ['Scoped engagement: cryptographic inventory and gap analysis.',
+                                       'Roadmap and SHA-384 migration path (dual-path hash chain during migration, OpenSSL FIPS provider '
+                                       '#5586).',
+                                       'Implementation support: FIPS 140-3 validation support, 53/53 passing compliance test suite.',
+                                       'Deliverables: inventory register, gap analysis, roadmap, compliance reports.'],
+                               'specs': ['engagement scoped discovery → inventory → roadmap → implementation support',
+                                         'hashing SHA-384 (dual-path during migration)',
+                                         'provider OpenSSL FIPS provider #5586',
+                                         'test suite 53 assertions, 53/53 passing',
+                                         'deliverables inventory register, gap analysis, roadmap, test report, compliance report',
+                                         'deployment on-prem, hybrid or managed',
+                                         'pricing custom engagement',
+                                         'included: assessment, kit, implementation support, test harness.'],
+                               'differentiators': ['assessment and the implementation kit ↔ NCC Group-style assessments ($50K–$150K) end '
+                                                   'at the report',
+                                                   "53/53 passing compliance tests, shown ↔ consultancies typically don't publish a test "
+                                                   'result',
+                                                   'dual-path chain for migration, not just target state ↔ most roadmaps assume a cutover',
+                                                   'fixed-scope engagement ↔ Big Four programmes are open-ended.'],
+                               'features': ['cryptographic inventory and gap analysis',
+                                            'SHA-384 migration path',
+                                            'dual-path hash chain architecture',
+                                            'FIPS 140-3 provider support (#5586)',
+                                            '53/53 compliance test suite',
+                                            'migration roadmap and compliance report.'],
+                               'tags': 'CNSA 2.0, post-quantum compliance, SHA-384 migration, cryptographic inventory, FIPS 140-3, NSA '
+                                       'PP-26-4956, federal AI compliance.',
+                               'status': 'Built, not sold live yet',
+                               'price': 'Contact',
+                               'tiers': ['Contact — custom engagement.'],
+                               'cta': {'kind': 'contact', 'label': 'Request a scoping call'}},
+ 'ai-trading-audit-trail': {'description': 'PQC-signed trade audit trail with hash chain integrity. SEC Rule 17a-4 and FINRA Rule 3110 '
+                                           'compliance. ML-DSA-65 signed records, dual-path hash chain, sub-millisecond latency for '
+                                           'algorithmic trading firms.',
+                            'audience': 'Hedge funds, prop trading firms, broker-dealers, market makers.',
+                            'hero': "Prove the trade record wasn't touched.",
+                            'sub': 'ML-DSA-signed trade events on a hash chain built for SEC 17a-4 and FINRA 3110 — at trading latency.',
+                            'problem': 'Trade audit trails are mutable by design. The people who can alter the database are often the '
+                                       'people the audit trail supervises — and "the log says so" is not evidence when the log is under '
+                                       "their control. Add retention measured in years and classical signatures that won't survive it, and "
+                                       'the record is forgeable today and unverifiable later.',
+                            'primary': 'CTO/COO and compliance officers at hedge funds and broker-dealers running algorithmic strategies.',
+                            'secondary': 'market surveillance and internal audit; trading infrastructure vendors.',
+                            'trigger': 'a 17a-4 or 3110 examination, a record-integrity finding, or a board post-quantum planning mandate.',
+                            'how': ['Join the design-partner programme to specify integration (FIX and REST).',
+                                    'Every trade decision signed with ML-DSA-65, appended to a dual-path hash chain.',
+                                    'Records retained for SEC 17a-4 and supervision under FINRA 3110; deletions/edits become detectable.',
+                                    'Export to SIEM; signature stays valid across the retention window.'],
+                            'specs': [],
+                            'differentiators': ['cryptographic proof of record integrity ↔ Bloomberg TOMS and FIS provide operational '
+                                                'audit logs, not signed evidence',
+                                                'post-quantum signatures across retention ↔ classical signatures expire before the records '
+                                                'do',
+                                                'credential isolation from the trading system ↔ DBAs can alter most audit stores',
+                                                'design-partner pricing ↔ Eventus-class platforms run $150K–$500K/yr.'],
+                            'features': ['SEC 17a-4 / FINRA 3110 compliance',
+                                         'ML-DSA-65 signed trade records',
+                                         'dual-path hash chain',
+                                         'sub-millisecond latency SLA',
+                                         'SIEM-compatible export',
+                                         'credential isolation.'],
+                            'tags': 'trading audit trail, SEC 17a-4, FINRA 3110, algorithmic trading compliance, ML-D',
+                            'status': 'In design (design-partner)',
+                            'price': 'Contact',
+                            'tiers': ['Contact — Enterprise licensing.'],
+                            'cta': {'kind': 'contact', 'label': 'Join the design partner programme'}}}
+
+
+TYPE = {
+    "ai-security-proxy": "SaaS + Browser Extension",
+    "nibvok-gateway": "Open Source CLI",
+    "audit-trail": "Software",
+    "court-system": "Software",
+    "r42-sentence-framework": "Software",
+    "audit-toolkit": "Python Software",
+    "tamper-evident-audit-chain": "Software (PQC-signed)",
+    "mcp-security-extension": "Open Source CLI + Managed",
+    "crash-safe-lms-module": "Embedded Library + Licensing",
+    "pqc-governance-stack": "SaaS Premium",
+    "cnsa-2-0-compliance-suite": "Software + Compliance Kit",
+    "ai-trading-audit-trail": "SaaS + Compliance",
+}
+
+
 CSS = """
   :root{--paper:#FAF8F2;--paper-2:#F2EEE4;--card:#FFFDF8;--ink:#191611;--muted:#6F695B;--line:#E2DCCC;--line-2:#C9C0AA;--accent:#1F49D6;--accent-ink:#17328F;--allow:#1D7A46;--block:#C03325;--confirm:#9C6A00;--gold:#B98A1C;--serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,"Times New Roman",serif;--sans:"Helvetica Neue",Helvetica,"Segoe UI",Arial,system-ui,sans-serif}
   *{margin:0;padding:0;box-sizing:border-box}
@@ -402,6 +937,23 @@ CSS = """
   .page-head{padding:clamp(40px,7vw,84px) 0 28px}
   .page-head h1{font-size:clamp(38px,6vw,68px);letter-spacing:-.02em;margin:14px 0 16px}
   .lede{font-size:clamp(19px,2.2vw,24px);line-height:1.45;max-width:900px;color:#3A352C}
+  .hero-line{font-size:clamp(24px,3.4vw,38px);line-height:1.18;letter-spacing:-.015em;max-width:980px;margin:6px 0 14px}
+  .audience-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;max-width:900px;margin:0 0 16px}
+  .audience-grid div{border:1px solid var(--line);background:var(--card);border-radius:4px;padding:16px 18px}
+  .audience-grid b{display:block;font-family:var(--sans);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+  .audience-grid span{font-size:16px;line-height:1.5}
+  .trigger{max-width:900px;padding:14px 18px;border-left:3px solid var(--gold);background:var(--paper-2);font-size:16px;line-height:1.55}
+  .trigger b{font-family:var(--sans);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+  .how-list{margin:0;padding:0;list-style:none;max-width:900px;counter-reset:how}
+  .how-list li{position:relative;padding:0 0 18px 44px;font-size:18px;line-height:1.55}
+  .how-list li::before{counter-increment:how;content:"0" counter(how);position:absolute;left:0;top:2px;font-family:var(--sans);font-size:13px;color:var(--accent)}
+  .spec-list{max-width:900px;margin:0;padding:0;list-style:none;display:grid;gap:10px}
+  .spec-list li{padding:12px 16px;border:1px solid var(--line);background:var(--card);border-radius:4px;font-size:16px;line-height:1.5}
+  .diff-list{max-width:900px;margin:0;padding:0;list-style:none;display:grid;gap:12px}
+  .diff-list li{padding:14px 18px;border:1px solid var(--line);background:var(--card);border-radius:4px;font-size:17px;line-height:1.5}
+  .diff-list li::before{content:"✓";color:var(--allow);font-weight:700;margin-right:10px}
+  .code{background:#191611;color:#EDE9DC;border-radius:4px;padding:18px 20px;overflow:auto;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:14px;line-height:1.55;max-width:900px}
+  .code code{color:#EDE9DC}
   .head-cta{display:flex;flex-wrap:wrap;gap:12px;margin:26px 0 22px}
   .glance{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:4px;overflow:hidden;max-width:900px}
   .glance>div{background:var(--card);padding:14px 16px}
@@ -528,21 +1080,24 @@ def esc(s):
 
 def cta_html(p):
     c = p["cta"]
+    label = esc(c.get("label", ""))
     if c["kind"] == "download":
         url = p.get("download_url") or "downloads-v1.html"
-        return f'<a class="btn btn-primary" href="{esc(url)}">Download Free →</a> <a class="btn btn-ghost" href="pricing-v1.html">See pricing</a>'
+        return f'<a class="btn btn-primary" href="{esc(url)}">{label or "Download Free →"}</a> <a class="btn btn-ghost" href="/pricing/">See pricing</a>'
     if c["kind"] == "deploy":
-        return '<a class="btn btn-primary" href="pricing-v1.html">Deploy Free →</a> <a class="btn btn-ghost" href="contact-v1.html">Talk to us</a>'
+        return f'<a class="btn btn-primary" href="/pricing/">{label or "Deploy Free →"}</a> <a class="btn btn-ghost" href="/contact/">Talk to us</a>'
     if c["kind"] == "buy":
         return (f'<button class="btn btn-primary" type="button" disabled>{esc(c["label"])} '
                 f'<span class="pending-note">Checkout pending</span></button> '
-                '<a class="btn btn-ghost" href="contact-v1.html">Contact sales →</a>')
+                '<a class="btn btn-ghost" href="/contact/">Contact sales →</a>')
     if c["kind"] == "checkout":
         key = p.get("checkout") or ""
         return (f'<button class="btn btn-primary" type="button" data-checkout="{esc(key)}" '
                 f'onclick="buyNow(this)">{esc(c["label"])}</button> '
-                '<a class="btn btn-ghost" href="contact-v1.html">Contact sales →</a>')
-    return '<a class="btn btn-primary" href="contact-v1.html">Contact →</a> <a class="btn btn-ghost" href="homepage-v13.html#library">All products →</a>'
+                '<a class="btn btn-ghost" href="/contact/">Contact sales →</a>')
+    if c["kind"] == "contact":
+        return f'<a class="btn btn-primary" href="/contact/">{label or "Contact →"}</a> <a class="btn btn-ghost" href="/index.html#library">All products →</a>'
+    return '<a class="btn btn-primary" href="/contact/">Contact →</a> <a class="btn btn-ghost" href="/index.html#library">All products →</a>'
 
 
 def details_html(p):
@@ -589,16 +1144,84 @@ async function buyNow(btn){
 
 
 def render(p):
+    p = {**p, **DECISION.get(p["slug"], {})}
+    p["type"] = TYPE.get(p["slug"], p.get("type"))
     by = {x["slug"]: x for x in PRODUCTS}
     features = "".join(f'<li><span class="check">✓</span><span>{esc(f)}</span></li>' for f in p["features"])
     tiers = "".join(f'<div class="tier"><b>{esc(t)}</b></div>' for t in p["tiers"])
+    how = "".join(f'<li>{esc(x)}</li>' for x in p.get("how", []))
+    specs = "".join(f'<li>{esc(x)}</li>' for x in p.get("specs", []))
+    diff = "".join(f'<li>{esc(x)}</li>' for x in p.get("differentiators", []))
+    cta = cta_html(p)
+    sec = p.get("cta_secondary")
+    if sec:
+        cta += f' <a class="btn btn-ghost" href="{esc(sec["href"])}">{esc(sec["label"])}</a>'
     related = []
     for slug in p["related"]:
         r = by.get(slug)
         if r:
             related.append(f'<a class="rel-card" href="product-{r["slug"]}.html"><b>{esc(r["name"])}</b><span>{esc(r["tagline"])}</span></a>')
     related_html = "".join(related) or '<a class="rel-card" href="homepage-v13.html#library"><b>All products</b><span>Browse the full NIBVOK product set →</span></a>'
-    cta = cta_html(p)
+    audience_extra = ""
+    if p.get("primary") or p.get("secondary"):
+        cards = []
+        if p.get("primary"):
+            cards.append(f'<div><b>Primary</b><span>{esc(p["primary"])}</span></div>')
+        if p.get("secondary"):
+            cards.append(f'<div><b>Secondary</b><span>{esc(p["secondary"])}</span></div>')
+        audience_extra = f'<div class="audience-grid">{"".join(cards)}</div>'
+    trigger_html = ""
+    if p.get("trigger"):
+        trigger_html = f'<p class="trigger"><b>Buying trigger</b><br>{esc(p["trigger"])}</p>'
+    problem_html = ""
+    if p.get("problem"):
+        problem_html = f'''<section><div class="wrap narrow">
+    <div class="sec-head"><p class="kicker"><b>Why now</b></p><h2>The problem</h2></div>
+    <p class="lead">{esc(p["problem"])}</p>
+  </div></section>'''
+    how_section = ""
+    if p.get("how"):
+        how_section = f'''<section><div class="wrap narrow">
+    <div class="sec-head"><p class="kicker"><b>In practice</b></p><h2>How it works</h2></div>
+    <ol class="how-list">{how}</ol>
+  </div></section>'''
+    specs_section = ""
+    if p.get("specs"):
+        specs_section = f'''<section><div class="wrap narrow">
+    <div class="sec-head"><p class="kicker"><b>Technical</b></p><h2>Specs</h2></div>
+    <ul class="spec-list">{specs}</ul>
+  </div></section>'''
+    diff_section = ""
+    if p.get("differentiators"):
+        diff_section = f'''<section><div class="wrap narrow">
+    <div class="sec-head"><p class="kicker"><b>Why NIBVOK</b></p><h2>Differentiators</h2></div>
+    <ul class="diff-list">{diff}</ul>
+  </div></section>'''
+    policy_section = ""
+    if p["slug"] == "nibvok-gateway":
+        policy_section = '''<section id="policy"><div class="wrap narrow">
+    <div class="sec-head"><p class="kicker"><b>Example</b></p><h2>Policy file</h2></div>
+    <pre class="code"><code>version: 1
+default: deny
+tools:
+  shell.exec:
+    allow: [ls, pwd, git status]
+    confirm: [rm, curl, ssh]
+  files.read:
+    allow: ["/workspace/**"]
+    deny: ["/etc/**", "~/.ssh/**"]</code></pre>
+    <p class="lead">Rules are declarative, hot-reloadable, and versioned in your repo.</p>
+  </div></section>'''
+    postures_section = ""
+    if p["slug"] == "mcp-security-extension":
+        postures_section = '''<section id="postures"><div class="wrap narrow">
+    <div class="sec-head"><p class="kicker"><b>Policy</b></p><h2>Postures</h2></div>
+    <ul class="diff-list">
+      <li><b>ALLOW</b> — the rule already decided the call is inside policy; it runs.</li>
+      <li><b>CONFIRM</b> — a human is asked before it runs; the approval is recorded on the ledger.</li>
+      <li><b>DENY</b> — it never runs; the denial is recorded.</li>
+    </ul>
+  </div></section>'''
     return f"""<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -614,7 +1237,8 @@ def render(p):
   <div class="wrap page-head">
     <p class="kicker"><b>{esc(p['kicker'])}</b> · {esc(p['status'])}</p>
     <h1>{esc(p['name'])}</h1>
-    <p class="lede">{esc(p['tagline'])}</p>
+    <p class="hero-line">{esc(p.get('hero') or p['tagline'])}</p>
+    <p class="lede">{esc(p.get('sub') or p['tagline'])}</p>
     <div class="head-cta">{cta}</div>
     <div class="glance">
       <div><span>Price</span><b>{esc(p['price'])}</b></div>
@@ -631,12 +1255,22 @@ def render(p):
   <section><div class="wrap narrow">
     <div class="sec-head"><p class="kicker"><b>Audience</b></p><h2>Who it's for</h2></div>
     <p class="lead">{esc(p['audience'])}</p>
+    {audience_extra}
+    {trigger_html}
   </div></section>
+
+  {problem_html}
+  {how_section}
 
   <section><div class="wrap">
     <div class="sec-head"><p class="kicker"><b>Features</b></p><h2>Key features</h2></div>
     <ul class="feature-list">{features}</ul>
   </div></section>
+
+  {specs_section}
+  {diff_section}
+  {policy_section}
+  {postures_section}
 
   {details_html(p)}
 

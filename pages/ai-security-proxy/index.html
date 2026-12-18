@@ -38,6 +38,23 @@
   .page-head{padding:clamp(40px,7vw,84px) 0 28px}
   .page-head h1{font-size:clamp(38px,6vw,68px);letter-spacing:-.02em;margin:14px 0 16px}
   .lede{font-size:clamp(19px,2.2vw,24px);line-height:1.45;max-width:900px;color:#3A352C}
+  .hero-line{font-size:clamp(24px,3.4vw,38px);line-height:1.18;letter-spacing:-.015em;max-width:980px;margin:6px 0 14px}
+  .audience-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;max-width:900px;margin:0 0 16px}
+  .audience-grid div{border:1px solid var(--line);background:var(--card);border-radius:4px;padding:16px 18px}
+  .audience-grid b{display:block;font-family:var(--sans);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+  .audience-grid span{font-size:16px;line-height:1.5}
+  .trigger{max-width:900px;padding:14px 18px;border-left:3px solid var(--gold);background:var(--paper-2);font-size:16px;line-height:1.55}
+  .trigger b{font-family:var(--sans);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+  .how-list{margin:0;padding:0;list-style:none;max-width:900px;counter-reset:how}
+  .how-list li{position:relative;padding:0 0 18px 44px;font-size:18px;line-height:1.55}
+  .how-list li::before{counter-increment:how;content:"0" counter(how);position:absolute;left:0;top:2px;font-family:var(--sans);font-size:13px;color:var(--accent)}
+  .spec-list{max-width:900px;margin:0;padding:0;list-style:none;display:grid;gap:10px}
+  .spec-list li{padding:12px 16px;border:1px solid var(--line);background:var(--card);border-radius:4px;font-size:16px;line-height:1.5}
+  .diff-list{max-width:900px;margin:0;padding:0;list-style:none;display:grid;gap:12px}
+  .diff-list li{padding:14px 18px;border:1px solid var(--line);background:var(--card);border-radius:4px;font-size:17px;line-height:1.5}
+  .diff-list li::before{content:"✓";color:var(--allow);font-weight:700;margin-right:10px}
+  .code{background:#191611;color:#EDE9DC;border-radius:4px;padding:18px 20px;overflow:auto;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:14px;line-height:1.55;max-width:900px}
+  .code code{color:#EDE9DC}
   .head-cta{display:flex;flex-wrap:wrap;gap:12px;margin:26px 0 22px}
   .glance{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:4px;overflow:hidden;max-width:900px}
   .glance>div{background:var(--card);padding:14px 16px}
@@ -221,8 +238,9 @@ document.querySelector('.nav-toggle').addEventListener('click',function(){var n=
   <div class="wrap page-head">
     <p class="kicker"><b>NIBVOK · Runtime security</b> · Live</p>
     <h1>AI Security Proxy</h1>
-    <p class="lede">Runtime gateway that intercepts and classifies every AI agent tool call in real time.</p>
-    <div class="head-cta"><a class="btn btn-primary" href="../../pricing/index.html">Deploy Free →</a> <a class="btn btn-ghost" href="../../contact/index.html">Talk to us</a></div>
+    <p class="hero-line">Your agent's next tool call goes through us.</p>
+    <p class="lede">A runtime gate that sees every tool call, scores the risk, and stops the ones that should never have happened.</p>
+    <div class="head-cta"><a class="btn btn-primary" href="/pricing/">Start free — deploy the gate</a> <a class="btn btn-ghost" href="/contact/">Talk to us</a> <a class="btn btn-ghost" href="/pages/pqc-demo/">See a blocked call in 90 seconds</a></div>
     <div class="glance">
       <div><span>Price</span><b>$29/mo</b></div>
       <div><span>Status</span><b>Live</b></div>
@@ -232,35 +250,57 @@ document.querySelector('.nav-toggle').addEventListener('click',function(){var n=
 
   <section><div class="wrap narrow">
     <div class="sec-head"><p class="kicker"><b>Overview</b></p><h2>What it does</h2></div>
-    <p class="lead">A runtime gateway that intercepts every tool call your AI agents make — sandboxing untrusted actions, classifying requests by risk level, and blocking policy violations in real time. Deploys as a browser extension or server-side proxy with zero code changes to your agents.</p>
+    <p class="lead">Runtime gateway intercepting every tool call an AI agent makes — sandboxing untrusted actions, classifying by risk, blocking policy violations in real time. Browser extension or server-side proxy, zero agent code changes.</p>
   </div></section>
 
   <section><div class="wrap narrow">
     <div class="sec-head"><p class="kicker"><b>Audience</b></p><h2>Who it's for</h2></div>
-    <p class="lead">DevOps teams, AI/ML engineers, security teams deploying AI agents in production.</p>
+    <p class="lead">DevOps teams, AI/ML + security teams running agents in production.</p>
+    <div class="audience-grid"><div><b>Primary</b><span>security engineers / platform leads, 20–500 person companies.</span></div><div><b>Secondary</b><span>solo devs and small teams with MCP-connected agents.</span></div></div>
+    <p class="trigger"><b>Buying trigger</b><br>a near-miss, a security review question they can't answer, a customer asking &quot;what can your agent actually touch?&quot;</p>
+  </div></section>
+
+  <section><div class="wrap narrow">
+    <div class="sec-head"><p class="kicker"><b>Why now</b></p><h2>The problem</h2></div>
+    <p class="lead">An agent with broad tool access is an attack surface with a natural-language interface. One injected instruction turns a helpful assistant into data exfiltration, a destructive shell command, or an unauthorized purchase. Most teams don't know which tools their agents call, in what order, with what arguments — by the time they check, the call has run.</p>
+  </div></section>
+  <section><div class="wrap narrow">
+    <div class="sec-head"><p class="kicker"><b>In practice</b></p><h2>How it works</h2></div>
+    <ol class="how-list"><li>Point the agent's tool endpoint at the proxy (or install the browser extension) — no agent code changes.</li><li>Each tool call classified: ALLOW, CONFIRM (human approval), DENY — before anything runs.</li><li>High-risk calls sandboxed; policy is a declarative file you can read and version in your repo.</li><li>Every call recorded with verdict, rule, payload digest — exportable to SIEM.</li></ol>
   </div></section>
 
   <section><div class="wrap">
     <div class="sec-head"><p class="kicker"><b>Features</b></p><h2>Key features</h2></div>
-    <ul class="feature-list"><li><span class="check">✓</span><span>Real-time tool-call interception and classification</span></li><li><span class="check">✓</span><span>Sandboxed execution for high-risk actions</span></li><li><span class="check">✓</span><span>Policy-based allow/deny/flag rules</span></li><li><span class="check">✓</span><span>Browser extension + server-side proxy</span></li><li><span class="check">✓</span><span>Audit log of every intercepted call</span></li><li><span class="check">✓</span><span>Zero-code agent integration</span></li></ul>
+    <ul class="feature-list"><li><span class="check">✓</span><span>real-time tool-call interception + classification</span></li><li><span class="check">✓</span><span>sandboxed execution for high-risk actions</span></li><li><span class="check">✓</span><span>policy-based allow/deny/flag rules</span></li><li><span class="check">✓</span><span>browser extension + server-side proxy</span></li><li><span class="check">✓</span><span>audit log of every intercepted call</span></li><li><span class="check">✓</span><span>zero-code integration.</span></li></ul>
   </div></section>
+
+  <section><div class="wrap narrow">
+    <div class="sec-head"><p class="kicker"><b>Technical</b></p><h2>Specs</h2></div>
+    <ul class="spec-list"><li>browser extension (Chrome/Edge) or Node.js reverse proxy</li><li>MCP over stdio and HTTP; generic JSON tool-call APIs</li><li>declarative rule file, hot-reloadable</li><li>verdicts ALLOW/CONFIRM/DENY</li><li>audit JSON lines, optional Syslog/CEF export</li><li>single-digit ms added latency on proxy path</li><li>Node 20+, Linux/macOS, no database for standalone</li><li>included: proxy, default policy pack, setup guide, 12 months updates.</li></ul>
+  </div></section>
+  <section><div class="wrap narrow">
+    <div class="sec-head"><p class="kicker"><b>Why NIBVOK</b></p><h2>Differentiators</h2></div>
+    <ul class="diff-list"><li>deterministic classifier — no model on the decision path, cannot be prompt-injected ↔ competitors route classification through a model that can be argued with</li><li>policy rules versioned in your repo ↔ hosted black-box policy</li><li>$29/mo flat self-serve ↔ WitnessAI $29–$99/mo sales-led; AgentShield $29/mo</li><li>upgrade path to PQC-signed externally verifiable records ↔ logs that stop at &quot;trust our database&quot;.</li></ul>
+  </div></section>
+  
+  
 
   <section><div class="wrap">
     <div class="sec-head"><p class="kicker"><b>Details</b></p><h2>Spec sheet</h2></div>
-    <div class="grid3"><div class="tier"><b>Tags</b><span>Runtime Governance, Policy Engine, MCP</span></div><div class="tier"><b>Type</b><span>SaaS + Browser Extension</span></div><div class="tier"><b>Status</b><span>Live</span></div></div>
+    <div class="grid3"><div class="tier"><b>Tags</b><span>AI agent security, tool call interception, runtime governance, MCP proxy, AI policy engine, prompt injection defense, agent sandboxing, AI security proxy.</span></div><div class="tier"><b>Type</b><span>SaaS + Browser Extension</span></div><div class="tier"><b>Status</b><span>Live</span></div></div>
     
   </div></section>
 
   <section><div class="wrap narrow">
     <div class="sec-head"><p class="kicker"><b>Pricing</b></p><h2>Tiers</h2></div>
-    <div class="tiers"><div class="tier"><b>$29/mo Single</b></div><div class="tier"><b>$99/mo Pro</b></div><div class="tier"><b>$299/mo Enterprise</b></div></div>
-    <div class="cta-row"><a class="btn btn-primary" href="../../pricing/index.html">Deploy Free →</a> <a class="btn btn-ghost" href="../../contact/index.html">Talk to us</a></div>
+    <div class="tiers"><div class="tier"><b>Single $29/mo</b></div><div class="tier"><b>Pro (proposed) $99/mo</b></div><div class="tier"><b>Enterprise (proposed) $299/mo.</b></div></div>
+    <div class="cta-row"><a class="btn btn-primary" href="/pricing/">Start free — deploy the gate</a> <a class="btn btn-ghost" href="/contact/">Talk to us</a> <a class="btn btn-ghost" href="/pages/pqc-demo/">See a blocked call in 90 seconds</a></div>
   </div></section>
 
   <section class="cta-band"><div class="wrap">
     <h2>Evaluate AI Security Proxy?</h2>
     <p>Talk to the NIBVOK team about deployment, integration and the right tier for your environment.</p>
-    <div class="btns"><a class="btn btn-primary" href="../../pricing/index.html">Deploy Free →</a> <a class="btn btn-ghost" href="../../contact/index.html">Talk to us</a> <a class="btn btn-ghost" href="../../index.html#library">All products →</a></div>
+    <div class="btns"><a class="btn btn-primary" href="/pricing/">Start free — deploy the gate</a> <a class="btn btn-ghost" href="/contact/">Talk to us</a> <a class="btn btn-ghost" href="/pages/pqc-demo/">See a blocked call in 90 seconds</a> <a class="btn btn-ghost" href="../../index.html#library">All products →</a></div>
   </div></section>
 
   <section><div class="wrap">

@@ -38,6 +38,23 @@
   .page-head{padding:clamp(40px,7vw,84px) 0 28px}
   .page-head h1{font-size:clamp(38px,6vw,68px);letter-spacing:-.02em;margin:14px 0 16px}
   .lede{font-size:clamp(19px,2.2vw,24px);line-height:1.45;max-width:900px;color:#3A352C}
+  .hero-line{font-size:clamp(24px,3.4vw,38px);line-height:1.18;letter-spacing:-.015em;max-width:980px;margin:6px 0 14px}
+  .audience-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;max-width:900px;margin:0 0 16px}
+  .audience-grid div{border:1px solid var(--line);background:var(--card);border-radius:4px;padding:16px 18px}
+  .audience-grid b{display:block;font-family:var(--sans);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+  .audience-grid span{font-size:16px;line-height:1.5}
+  .trigger{max-width:900px;padding:14px 18px;border-left:3px solid var(--gold);background:var(--paper-2);font-size:16px;line-height:1.55}
+  .trigger b{font-family:var(--sans);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+  .how-list{margin:0;padding:0;list-style:none;max-width:900px;counter-reset:how}
+  .how-list li{position:relative;padding:0 0 18px 44px;font-size:18px;line-height:1.55}
+  .how-list li::before{counter-increment:how;content:"0" counter(how);position:absolute;left:0;top:2px;font-family:var(--sans);font-size:13px;color:var(--accent)}
+  .spec-list{max-width:900px;margin:0;padding:0;list-style:none;display:grid;gap:10px}
+  .spec-list li{padding:12px 16px;border:1px solid var(--line);background:var(--card);border-radius:4px;font-size:16px;line-height:1.5}
+  .diff-list{max-width:900px;margin:0;padding:0;list-style:none;display:grid;gap:12px}
+  .diff-list li{padding:14px 18px;border:1px solid var(--line);background:var(--card);border-radius:4px;font-size:17px;line-height:1.5}
+  .diff-list li::before{content:"✓";color:var(--allow);font-weight:700;margin-right:10px}
+  .code{background:#191611;color:#EDE9DC;border-radius:4px;padding:18px 20px;overflow:auto;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:14px;line-height:1.55;max-width:900px}
+  .code code{color:#EDE9DC}
   .head-cta{display:flex;flex-wrap:wrap;gap:12px;margin:26px 0 22px}
   .glance{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:4px;overflow:hidden;max-width:900px}
   .glance>div{background:var(--card);padding:14px 16px}
@@ -54,6 +71,9 @@
   .tiers{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;max-width:960px;margin:0 0 24px}
   .tier{border:1px solid var(--line-2);border-radius:4px;padding:18px;background:var(--card)}
   .tier b{display:block;font-family:var(--sans);font-size:15px;line-height:1.4}
+  .tier span{display:block;font-size:14px;line-height:1.45;color:var(--muted);margin-top:6px}
+  .spec-note{background:var(--paper-2);border:1px solid var(--line);border-left:3px solid var(--accent);padding:18px 20px;margin-top:18px;max-width:960px;font-size:15px;line-height:1.55;color:#3C382E}
+  .spec-note b{display:block;font-family:var(--sans);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
   .cta-row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
   .cta-band{background:var(--ink);color:#EDE9DC;border:0;padding:54px 0;margin:40px 0}
   .cta-band h2{font-size:clamp(28px,4vw,42px);margin-bottom:12px}
@@ -216,42 +236,71 @@ document.querySelector('.nav-toggle').addEventListener('click',function(){var n=
 </script>
 <main>
   <div class="wrap page-head">
-    <p class="kicker"><b>NIBVOK · Embedded</b> · Built &amp; tested</p>
+    <p class="kicker"><b>NIBVOK · Embedded</b> · Built, not sold live yet</p>
     <h1>Crash-Safe LMS Module</h1>
-    <p class="lede">RFC 8554 hash-based signing engine for embedded OEM systems.</p>
-    <div class="head-cta"><a class="btn btn-primary" href="../../contact/index.html">Contact →</a> <a class="btn btn-ghost" href="../../index.html#library">All products →</a></div>
+    <p class="hero-line">Power fails. The signature doesn't.</p>
+    <p class="lede">RFC 8554 hash-based signing that survives a power cut mid-signature — without ever reusing a one-time key.</p>
+    <div class="head-cta"><a class="btn btn-primary" href="/contact/">Request licensing terms</a> <a class="btn btn-ghost" href="/index.html#library">All products →</a></div>
     <div class="glance">
-      <div><span>Price</span><b>Contact for details</b></div>
-      <div><span>Status</span><b>Built &amp; tested</b></div>
-      <div><span>Tiers</span><b>3 options</b></div>
+      <div><span>Price</span><b>Contact</b></div>
+      <div><span>Status</span><b>Built, not sold live yet</b></div>
+      <div><span>Tiers</span><b>1 options</b></div>
     </div>
   </div>
 
   <section><div class="wrap narrow">
     <div class="sec-head"><p class="kicker"><b>Overview</b></p><h2>What it does</h2></div>
-    <p class="lead">RFC 8554 LMS/NTS hash-based signing engine with a crash-safe reserve-sign-commit protocol. Pure Python reference implementation plus C99 production state management for wolfSSL/wolfBoot integration. For OEMs, medical devices, and ICS.</p>
+    <p class="lead">RFC 8554 LMS/NTS hash-based signing engine with crash-safe reserve-sign-commit protocol. Pure Python reference + C99 production state management for wolfSSL/wolfBoot integration. For OEMs, medical devices, ICS.</p>
   </div></section>
 
   <section><div class="wrap narrow">
     <div class="sec-head"><p class="kicker"><b>Audience</b></p><h2>Who it's for</h2></div>
-    <p class="lead">OEMs, medical device manufacturers, ICS vendors, hardware security teams.</p>
+    <p class="lead">OEMs, medical device makers, ICS vendors, hardware security teams.</p>
+    <div class="audience-grid"><div><b>Primary</b><span>firmware/security architects at hardware OEMs shipping 1K–100K units/yr.</span></div><div><b>Secondary</b><span>medical device makers, ICS vendors, roadside infrastructure suppliers with 10–20 year device lifecycles.</span></div></div>
+    <p class="trigger"><b>Buying trigger</b><br>a CNSA 2.0 or FDA PQC requirement, or a design review flagging OTS state management as unresolved.</p>
+  </div></section>
+
+  <section><div class="wrap narrow">
+    <div class="sec-head"><p class="kicker"><b>Why now</b></p><h2>The problem</h2></div>
+    <p class="lead">Stateful hash-based signatures fail catastrophically on key reuse, and the environments that need them most — roadside infrastructure, industrial sensors, implantable medical devices — lose power as a normal operating condition. Existing guidance assumes an HSM and stable power, which doesn't survive a battery-powered device in a road cabinet.</p>
+  </div></section>
+  <section><div class="wrap narrow">
+    <div class="sec-head"><p class="kicker"><b>In practice</b></p><h2>How it works</h2></div>
+    <ol class="how-list"><li>Integrate the C99 module into firmware (e.g. wolfBoot build-time link) or the Python reference into your stack.</li><li>Each signature uses RFC 8554 LMS/NTS hash-based signing with an NVM-resident leaf counter.</li><li>Reserve-sign-commit makes power loss safe: state either commits or recovers cleanly on restart.</li><li>Integrations: wolfBoot, REST bridge, Python module; NIST SP 800-208.</li></ol>
   </div></section>
 
   <section><div class="wrap">
     <div class="sec-head"><p class="kicker"><b>Features</b></p><h2>Key features</h2></div>
-    <ul class="feature-list"><li><span class="check">✓</span><span>RFC 8554 LMS/NTS hash-based signing</span></li><li><span class="check">✓</span><span>Crash-safe reservation-commit protocol</span></li><li><span class="check">✓</span><span>Crash-safe — no state loss on power failure</span></li><li><span class="check">✓</span><span>C99 crash-safe state module for wolfSSL</span></li><li><span class="check">✓</span><span>Python reference implementation + test vectors</span></li><li><span class="check">✓</span><span>FIPS 140-3 validation support</span></li></ul>
+    <ul class="feature-list"><li><span class="check">✓</span><span>RFC 8554 LMS/NTS hash-based signing</span></li><li><span class="check">✓</span><span>crash-safe reservation-commit protocol</span></li><li><span class="check">✓</span><span>no state loss on power failure</span></li><li><span class="check">✓</span><span>C99 crash-safe state module for wolfSSL</span></li><li><span class="check">✓</span><span>Python reference + test vectors</span></li><li><span class="check">✓</span><span>FIPS 140-3 validation support.</span></li></ul>
+  </div></section>
+
+  <section><div class="wrap narrow">
+    <div class="sec-head"><p class="kicker"><b>Technical</b></p><h2>Specs</h2></div>
+    <ul class="spec-list"><li>C99 production module; Python 3 reference</li><li>RFC 8554 (LMS/NTS), NIST SP 800-208</li><li>integrations wolfBoot (build-time link), REST bridge, Python module</li><li>NVM-resident leaf counter, atomic reserve/commit, restart recovery</li><li>unit tests, concurrency tests, published test vectors</li><li>patent pending — apps 64/218,434 and 64/217,380 (not granted)</li><li>commercial binary licence, integration fee + per-device royalty</li><li>included: C module, Python reference, integration guide, test vectors, FIPS compliance report.</li></ul>
+  </div></section>
+  <section><div class="wrap narrow">
+    <div class="sec-head"><p class="kicker"><b>Why NIBVOK</b></p><h2>Differentiators</h2></div>
+    <ul class="diff-list"><li>reservation-commit recovery for uncontrolled power loss ↔ wolfSSL/wolfBoot has no crash-safe LMS module</li><li>software-first, Cortex-M class hardware ↔ PQShield is hardware IP, Crypto4A is an HSM appliance</li><li>designed for a $0.50–$2.00/device cost point ↔ HSM-backed approaches assume a bill of materials constrained devices cannot carry</li><li>patent-pending protocol + published reference implementation ↔ competing guidance describes the problem without a mechanism.</li></ul>
+  </div></section>
+  
+  
+
+  <section><div class="wrap">
+    <div class="sec-head"><p class="kicker"><b>Details</b></p><h2>Spec sheet</h2></div>
+    <div class="grid3"><div class="tier"><b>Tags</b><span>crash-safe LMS, RFC 8554, hash-based signatures, post-quantum embedded, wolfBoot, stateful signatures, CNSA 2.0, embedded cryptography.</span></div><div class="tier"><b>Type</b><span>Embedded Library + Licensing</span></div><div class="tier"><b>Status</b><span>Built, not sold live yet</span></div></div>
+    
   </div></section>
 
   <section><div class="wrap narrow">
     <div class="sec-head"><p class="kicker"><b>Pricing</b></p><h2>Tiers</h2></div>
-    <div class="tiers"><div class="tier"><b>Community Free (MIT-0)</b></div><div class="tier"><b>Commercial Binary contact</b></div><div class="tier"><b>Enterprise OEM custom</b></div></div>
-    <div class="cta-row"><a class="btn btn-primary" href="../../contact/index.html">Contact →</a> <a class="btn btn-ghost" href="../../index.html#library">All products →</a></div>
+    <div class="tiers"><div class="tier"><b>Contact for pricing — Enterprise licensing.</b></div></div>
+    <div class="cta-row"><a class="btn btn-primary" href="/contact/">Request licensing terms</a> <a class="btn btn-ghost" href="/index.html#library">All products →</a></div>
   </div></section>
 
   <section class="cta-band"><div class="wrap">
     <h2>Evaluate Crash-Safe LMS Module?</h2>
     <p>Talk to the NIBVOK team about deployment, integration and the right tier for your environment.</p>
-    <div class="btns"><a class="btn btn-primary" href="../../contact/index.html">Contact →</a> <a class="btn btn-ghost" href="../../index.html#library">All products →</a> <a class="btn btn-ghost" href="../../index.html#library">All products →</a></div>
+    <div class="btns"><a class="btn btn-primary" href="/contact/">Request licensing terms</a> <a class="btn btn-ghost" href="/index.html#library">All products →</a> <a class="btn btn-ghost" href="../../index.html#library">All products →</a></div>
   </div></section>
 
   <section><div class="wrap">
@@ -293,6 +342,28 @@ document.querySelector('.nav-toggle').addEventListener('click',function(){var n=
     <div class="copyright"><span>© 2026 NIBVOK LLC</span><span>every decision recorded · SHA-256 · fail-closed</span></div>
   </div>
 </footer>
+<script>
+async function buyNow(btn){
+  const key = btn.getAttribute('data-checkout') || btn.getAttribute('data-key');
+  const label = btn.textContent;
+  btn.disabled = true;
+  btn.textContent = 'Opening checkout…';
+  try {
+    const r = await fetch('/api/create-checkout', {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({price_key: key})
+    });
+    const d = await r.json();
+    if (d && d.url) { window.location.href = d.url; return; }
+    throw new Error((d && d.error) || 'No checkout URL');
+  } catch (e) {
+    btn.disabled = false;
+    btn.textContent = label;
+    alert('Checkout unavailable — please try again shortly.');
+  }
+}
+</script>
 <script>
 (function(){
   function paintText(node){

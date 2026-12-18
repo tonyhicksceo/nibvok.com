@@ -38,6 +38,23 @@
   .page-head{padding:clamp(40px,7vw,84px) 0 28px}
   .page-head h1{font-size:clamp(38px,6vw,68px);letter-spacing:-.02em;margin:14px 0 16px}
   .lede{font-size:clamp(19px,2.2vw,24px);line-height:1.45;max-width:900px;color:#3A352C}
+  .hero-line{font-size:clamp(24px,3.4vw,38px);line-height:1.18;letter-spacing:-.015em;max-width:980px;margin:6px 0 14px}
+  .audience-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;max-width:900px;margin:0 0 16px}
+  .audience-grid div{border:1px solid var(--line);background:var(--card);border-radius:4px;padding:16px 18px}
+  .audience-grid b{display:block;font-family:var(--sans);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+  .audience-grid span{font-size:16px;line-height:1.5}
+  .trigger{max-width:900px;padding:14px 18px;border-left:3px solid var(--gold);background:var(--paper-2);font-size:16px;line-height:1.55}
+  .trigger b{font-family:var(--sans);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+  .how-list{margin:0;padding:0;list-style:none;max-width:900px;counter-reset:how}
+  .how-list li{position:relative;padding:0 0 18px 44px;font-size:18px;line-height:1.55}
+  .how-list li::before{counter-increment:how;content:"0" counter(how);position:absolute;left:0;top:2px;font-family:var(--sans);font-size:13px;color:var(--accent)}
+  .spec-list{max-width:900px;margin:0;padding:0;list-style:none;display:grid;gap:10px}
+  .spec-list li{padding:12px 16px;border:1px solid var(--line);background:var(--card);border-radius:4px;font-size:16px;line-height:1.5}
+  .diff-list{max-width:900px;margin:0;padding:0;list-style:none;display:grid;gap:12px}
+  .diff-list li{padding:14px 18px;border:1px solid var(--line);background:var(--card);border-radius:4px;font-size:17px;line-height:1.5}
+  .diff-list li::before{content:"✓";color:var(--allow);font-weight:700;margin-right:10px}
+  .code{background:#191611;color:#EDE9DC;border-radius:4px;padding:18px 20px;overflow:auto;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:14px;line-height:1.55;max-width:900px}
+  .code code{color:#EDE9DC}
   .head-cta{display:flex;flex-wrap:wrap;gap:12px;margin:26px 0 22px}
   .glance{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:4px;overflow:hidden;max-width:900px}
   .glance>div{background:var(--card);padding:14px 16px}
@@ -221,8 +238,9 @@ document.querySelector('.nav-toggle').addEventListener('click',function(){var n=
   <div class="wrap page-head">
     <p class="kicker"><b>NIBVOK · Policy</b> · Live</p>
     <h1>R42 Sentence Framework</h1>
-    <p class="lede">Structured sentencing guidelines for AI rule violations.</p>
-    <div class="head-cta"><button class="btn btn-primary" type="button" data-checkout="r42_sentence" onclick="buyNow(this)">Buy — $29</button> <a class="btn btn-ghost" href="../../contact/index.html">Contact sales →</a></div>
+    <p class="hero-line">A sentence for every violation.</p>
+    <p class="lede">A published matrix that maps each rule break to a proportionate response — so discipline stops being a judgment call.</p>
+    <div class="head-cta"><button class="btn btn-primary" type="button" data-checkout="r42_sentence" onclick="buyNow(this)">Buy the framework — $29</button> <a class="btn btn-ghost" href="/contact/">Contact sales →</a></div>
     <div class="glance">
       <div><span>Price</span><b>$29</b></div>
       <div><span>Status</span><b>Live</b></div>
@@ -232,35 +250,57 @@ document.querySelector('.nav-toggle').addEventListener('click',function(){var n=
 
   <section><div class="wrap narrow">
     <div class="sec-head"><p class="kicker"><b>Overview</b></p><h2>What it does</h2></div>
-    <p class="lead">A structured framework that maps policy violations to proportionate responses — from warnings and capability restrictions to temporary suspension and permanent revocation.</p>
+    <p class="lead">Structured framework mapping policy violations to proportionate responses — warnings, capability restrictions, temporary suspension, permanent revocation.</p>
   </div></section>
 
   <section><div class="wrap narrow">
     <div class="sec-head"><p class="kicker"><b>Audience</b></p><h2>Who it's for</h2></div>
     <p class="lead">AI policy authors, governance committees, compliance teams.</p>
+    <div class="audience-grid"><div><b>Primary</b><span>governance leads and agent-ops managers needing enforceable, consistent rules.</span></div><div><b>Secondary</b><span>compliance and HR-adjacent functions applying workplace-style discipline to non-human workers.</span></div></div>
+    <p class="trigger"><b>Buying trigger</b><br>inconsistent responses to the same violation, or a governance review asking for a written standard.</p>
+  </div></section>
+
+  <section><div class="wrap narrow">
+    <div class="sec-head"><p class="kicker"><b>Why now</b></p><h2>The problem</h2></div>
+    <p class="lead">Agent discipline is usually improvised: one team disables an agent for a week, another writes a log line, a third does nothing because nobody owns the decision. Without a published sentencing standard enforcement is arbitrary, escalation inconsistent, and no one can explain the policy to an auditor, a customer or the agent itself.</p>
+  </div></section>
+  <section><div class="wrap narrow">
+    <div class="sec-head"><p class="kicker"><b>In practice</b></p><h2>How it works</h2></div>
+    <ol class="how-list"><li>Start from the framework: violation classes and severity factors.</li><li>Score a violation with the supplied spreadsheet to find its class.</li><li>Apply the matching sentence — warning / capability restriction → temporary suspension.</li><li>Appeal grounds and review cadence built in; imports directly as a Court System severity map.</li></ol>
   </div></section>
 
   <section><div class="wrap">
     <div class="sec-head"><p class="kicker"><b>Features</b></p><h2>Key features</h2></div>
-    <ul class="feature-list"><li><span class="check">✓</span><span>Structured violation-to-response mapping</span></li><li><span class="check">✓</span><span>Proportionate sentencing guidelines</span></li><li><span class="check">✓</span><span>Warning → restriction → suspension tiers</span></li><li><span class="check">✓</span><span>Appeals workflow support</span></li><li><span class="check">✓</span><span>Compliance calendar integration</span></li><li><span class="check">✓</span><span>Policy violation scoring matrix</span></li></ul>
+    <ul class="feature-list"><li><span class="check">✓</span><span>structured violation-to-response mapping</span></li><li><span class="check">✓</span><span>proportionate sentencing guidelines</span></li><li><span class="check">✓</span><span>warning → restriction → suspension tiers</span></li><li><span class="check">✓</span><span>appeals workflow support</span></li><li><span class="check">✓</span><span>compliance calendar integration</span></li><li><span class="check">✓</span><span>violation scoring matrix.</span></li></ul>
   </div></section>
+
+  <section><div class="wrap narrow">
+    <div class="sec-head"><p class="kicker"><b>Technical</b></p><h2>Specs</h2></div>
+    <ul class="spec-list"><li>PDF + Markdown + CSV/JSON tables</li><li>violation classes, severity factors, sentence table, appeal grounds, review cadence</li><li>imports as a Court System severity map</li><li>included: framework doc, scoring spreadsheet, sentence templates, internal-use licence.</li></ul>
+  </div></section>
+  <section><div class="wrap narrow">
+    <div class="sec-head"><p class="kicker"><b>Why NIBVOK</b></p><h2>Differentiators</h2></div>
+    <ul class="diff-list"><li>a published sentencing standard ↔ governance frameworks describe principles, rarely the consequence</li><li>machine-readable, not just prose ↔ policy docs are PDFs that cannot be executed</li><li>designed to be appealed ↔ enforcement tooling stops at the block</li><li>$29 ↔ comparable frameworks $39.99+ and still don't sentence.</li></ul>
+  </div></section>
+  
+  
 
   <section><div class="wrap">
     <div class="sec-head"><p class="kicker"><b>Details</b></p><h2>Spec sheet</h2></div>
-    <div class="grid3"><div class="tier"><b>Tags</b><span>Sentencing, Governance, Rules</span></div><div class="tier"><b>Type</b><span>Software</span></div><div class="tier"><b>Status</b><span>Live</span></div></div>
+    <div class="grid3"><div class="tier"><b>Tags</b><span>AI sentencing framework, agent violation policy, proportionate consequences, AI governance rules, escalation tiers, agent discipline matrix.</span></div><div class="tier"><b>Type</b><span>Software</span></div><div class="tier"><b>Status</b><span>Live</span></div></div>
     
   </div></section>
 
   <section><div class="wrap narrow">
     <div class="sec-head"><p class="kicker"><b>Pricing</b></p><h2>Tiers</h2></div>
-    <div class="tiers"><div class="tier"><b>$29 one-time</b></div></div>
-    <div class="cta-row"><button class="btn btn-primary" type="button" data-checkout="r42_sentence" onclick="buyNow(this)">Buy — $29</button> <a class="btn btn-ghost" href="../../contact/index.html">Contact sales →</a></div>
+    <div class="tiers"><div class="tier"><b>One-time $29.</b></div></div>
+    <div class="cta-row"><button class="btn btn-primary" type="button" data-checkout="r42_sentence" onclick="buyNow(this)">Buy the framework — $29</button> <a class="btn btn-ghost" href="/contact/">Contact sales →</a></div>
   </div></section>
 
   <section class="cta-band"><div class="wrap">
     <h2>Evaluate R42 Sentence Framework?</h2>
     <p>Talk to the NIBVOK team about deployment, integration and the right tier for your environment.</p>
-    <div class="btns"><button class="btn btn-primary" type="button" data-checkout="r42_sentence" onclick="buyNow(this)">Buy — $29</button> <a class="btn btn-ghost" href="../../contact/index.html">Contact sales →</a> <a class="btn btn-ghost" href="../../index.html#library">All products →</a></div>
+    <div class="btns"><button class="btn btn-primary" type="button" data-checkout="r42_sentence" onclick="buyNow(this)">Buy the framework — $29</button> <a class="btn btn-ghost" href="/contact/">Contact sales →</a> <a class="btn btn-ghost" href="../../index.html#library">All products →</a></div>
   </div></section>
 
   <section><div class="wrap">

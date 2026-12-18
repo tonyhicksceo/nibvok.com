@@ -38,6 +38,23 @@
   .page-head{padding:clamp(40px,7vw,84px) 0 28px}
   .page-head h1{font-size:clamp(38px,6vw,68px);letter-spacing:-.02em;margin:14px 0 16px}
   .lede{font-size:clamp(19px,2.2vw,24px);line-height:1.45;max-width:900px;color:#3A352C}
+  .hero-line{font-size:clamp(24px,3.4vw,38px);line-height:1.18;letter-spacing:-.015em;max-width:980px;margin:6px 0 14px}
+  .audience-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;max-width:900px;margin:0 0 16px}
+  .audience-grid div{border:1px solid var(--line);background:var(--card);border-radius:4px;padding:16px 18px}
+  .audience-grid b{display:block;font-family:var(--sans);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+  .audience-grid span{font-size:16px;line-height:1.5}
+  .trigger{max-width:900px;padding:14px 18px;border-left:3px solid var(--gold);background:var(--paper-2);font-size:16px;line-height:1.55}
+  .trigger b{font-family:var(--sans);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+  .how-list{margin:0;padding:0;list-style:none;max-width:900px;counter-reset:how}
+  .how-list li{position:relative;padding:0 0 18px 44px;font-size:18px;line-height:1.55}
+  .how-list li::before{counter-increment:how;content:"0" counter(how);position:absolute;left:0;top:2px;font-family:var(--sans);font-size:13px;color:var(--accent)}
+  .spec-list{max-width:900px;margin:0;padding:0;list-style:none;display:grid;gap:10px}
+  .spec-list li{padding:12px 16px;border:1px solid var(--line);background:var(--card);border-radius:4px;font-size:16px;line-height:1.5}
+  .diff-list{max-width:900px;margin:0;padding:0;list-style:none;display:grid;gap:12px}
+  .diff-list li{padding:14px 18px;border:1px solid var(--line);background:var(--card);border-radius:4px;font-size:17px;line-height:1.5}
+  .diff-list li::before{content:"✓";color:var(--allow);font-weight:700;margin-right:10px}
+  .code{background:#191611;color:#EDE9DC;border-radius:4px;padding:18px 20px;overflow:auto;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:14px;line-height:1.55;max-width:900px}
+  .code code{color:#EDE9DC}
   .head-cta{display:flex;flex-wrap:wrap;gap:12px;margin:26px 0 22px}
   .glance{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:4px;overflow:hidden;max-width:900px}
   .glance>div{background:var(--card);padding:14px 16px}
@@ -219,48 +236,68 @@ document.querySelector('.nav-toggle').addEventListener('click',function(){var n=
 </script>
 <main>
   <div class="wrap page-head">
-    <p class="kicker"><b>NIBVOK · Trading compliance</b> · Product defined / soon</p>
+    <p class="kicker"><b>NIBVOK · Trading compliance</b> · In design (design-partner)</p>
     <h1>AI Trading Audit Trail</h1>
-    <p class="lede">SEC 17a-4 / FINRA 3110 compliance with PQC-signed trade records.</p>
-    <div class="head-cta"><a class="btn btn-primary" href="../../contact/index.html">Contact →</a> <a class="btn btn-ghost" href="../../index.html#library">All products →</a></div>
+    <p class="hero-line">Prove the trade record wasn't touched.</p>
+    <p class="lede">ML-DSA-signed trade events on a hash chain built for SEC 17a-4 and FINRA 3110 — at trading latency.</p>
+    <div class="head-cta"><a class="btn btn-primary" href="/contact/">Join the design partner programme</a> <a class="btn btn-ghost" href="/index.html#library">All products →</a></div>
     <div class="glance">
-      <div><span>Price</span><b>Contact for details</b></div>
-      <div><span>Status</span><b>Product defined / soon</b></div>
-      <div><span>Tiers</span><b>2 options</b></div>
+      <div><span>Price</span><b>Contact</b></div>
+      <div><span>Status</span><b>In design (design-partner)</b></div>
+      <div><span>Tiers</span><b>1 options</b></div>
     </div>
   </div>
 
   <section><div class="wrap narrow">
     <div class="sec-head"><p class="kicker"><b>Overview</b></p><h2>What it does</h2></div>
-    <p class="lead">PQC-signed trade audit trail with hash chain integrity. SEC Rule 17a-4 and FINRA Rule 3110 compliance. ML-DSA-65 signed records with dual-path hash chain and sub-millisecond latency for algorithmic trading firms.</p>
+    <p class="lead">PQC-signed trade audit trail with hash chain integrity. SEC Rule 17a-4 and FINRA Rule 3110 compliance. ML-DSA-65 signed records, dual-path hash chain, sub-millisecond latency for algorithmic trading firms.</p>
   </div></section>
 
   <section><div class="wrap narrow">
     <div class="sec-head"><p class="kicker"><b>Audience</b></p><h2>Who it's for</h2></div>
     <p class="lead">Hedge funds, prop trading firms, broker-dealers, market makers.</p>
+    <div class="audience-grid"><div><b>Primary</b><span>CTO/COO and compliance officers at hedge funds and broker-dealers running algorithmic strategies.</span></div><div><b>Secondary</b><span>market surveillance and internal audit; trading infrastructure vendors.</span></div></div>
+    <p class="trigger"><b>Buying trigger</b><br>a 17a-4 or 3110 examination, a record-integrity finding, or a board post-quantum planning mandate.</p>
+  </div></section>
+
+  <section><div class="wrap narrow">
+    <div class="sec-head"><p class="kicker"><b>Why now</b></p><h2>The problem</h2></div>
+    <p class="lead">Trade audit trails are mutable by design. The people who can alter the database are often the people the audit trail supervises — and &quot;the log says so&quot; is not evidence when the log is under their control. Add retention measured in years and classical signatures that won't survive it, and the record is forgeable today and unverifiable later.</p>
+  </div></section>
+  <section><div class="wrap narrow">
+    <div class="sec-head"><p class="kicker"><b>In practice</b></p><h2>How it works</h2></div>
+    <ol class="how-list"><li>Join the design-partner programme to specify integration (FIX and REST).</li><li>Every trade decision signed with ML-DSA-65, appended to a dual-path hash chain.</li><li>Records retained for SEC 17a-4 and supervision under FINRA 3110; deletions/edits become detectable.</li><li>Export to SIEM; signature stays valid across the retention window.</li></ol>
   </div></section>
 
   <section><div class="wrap">
     <div class="sec-head"><p class="kicker"><b>Features</b></p><h2>Key features</h2></div>
-    <ul class="feature-list"><li><span class="check">✓</span><span>SEC 17a-4 / FINRA 3110 compliance</span></li><li><span class="check">✓</span><span>ML-DSA-65 signed trade records</span></li><li><span class="check">✓</span><span>Dual-path hash chain for integrity</span></li><li><span class="check">✓</span><span>Sub-millisecond latency SLA</span></li><li><span class="check">✓</span><span>SIEM-compatible export</span></li><li><span class="check">✓</span><span>Credential isolation</span></li></ul>
+    <ul class="feature-list"><li><span class="check">✓</span><span>SEC 17a-4 / FINRA 3110 compliance</span></li><li><span class="check">✓</span><span>ML-DSA-65 signed trade records</span></li><li><span class="check">✓</span><span>dual-path hash chain</span></li><li><span class="check">✓</span><span>sub-millisecond latency SLA</span></li><li><span class="check">✓</span><span>SIEM-compatible export</span></li><li><span class="check">✓</span><span>credential isolation.</span></li></ul>
   </div></section>
+
+  
+  <section><div class="wrap narrow">
+    <div class="sec-head"><p class="kicker"><b>Why NIBVOK</b></p><h2>Differentiators</h2></div>
+    <ul class="diff-list"><li>cryptographic proof of record integrity ↔ Bloomberg TOMS and FIS provide operational audit logs, not signed evidence</li><li>post-quantum signatures across retention ↔ classical signatures expire before the records do</li><li>credential isolation from the trading system ↔ DBAs can alter most audit stores</li><li>design-partner pricing ↔ Eventus-class platforms run $150K–$500K/yr.</li></ul>
+  </div></section>
+  
+  
 
   <section><div class="wrap">
     <div class="sec-head"><p class="kicker"><b>Details</b></p><h2>Spec sheet</h2></div>
-    <div class="grid3"><div class="tier"><b>Tags</b><span>SEC 17a-4, FINRA 3110, ML-DSA, Trading</span></div><div class="tier"><b>Type</b><span>SaaS + Compliance</span></div><div class="tier"><b>Status</b><span>Product defined / soon</span></div></div>
+    <div class="grid3"><div class="tier"><b>Tags</b><span>trading audit trail, SEC 17a-4, FINRA 3110, algorithmic trading compliance, ML-D</span></div><div class="tier"><b>Type</b><span>SaaS + Compliance</span></div><div class="tier"><b>Status</b><span>In design (design-partner)</span></div></div>
     <div class="spec-note"><b>Support / notes</b><p>Lab 17: pricing $50K–$200K/year per firm; patents 64/213,458 (hash chain), 64/217,380 (credential isolation).</p></div>
   </div></section>
 
   <section><div class="wrap narrow">
     <div class="sec-head"><p class="kicker"><b>Pricing</b></p><h2>Tiers</h2></div>
-    <div class="tiers"><div class="tier"><b>Starter</b></div><div class="tier"><b>Enterprise (both contact)</b></div></div>
-    <div class="cta-row"><a class="btn btn-primary" href="../../contact/index.html">Contact →</a> <a class="btn btn-ghost" href="../../index.html#library">All products →</a></div>
+    <div class="tiers"><div class="tier"><b>Contact — Enterprise licensing.</b></div></div>
+    <div class="cta-row"><a class="btn btn-primary" href="/contact/">Join the design partner programme</a> <a class="btn btn-ghost" href="/index.html#library">All products →</a></div>
   </div></section>
 
   <section class="cta-band"><div class="wrap">
     <h2>Evaluate AI Trading Audit Trail?</h2>
     <p>Talk to the NIBVOK team about deployment, integration and the right tier for your environment.</p>
-    <div class="btns"><a class="btn btn-primary" href="../../contact/index.html">Contact →</a> <a class="btn btn-ghost" href="../../index.html#library">All products →</a> <a class="btn btn-ghost" href="../../index.html#library">All products →</a></div>
+    <div class="btns"><a class="btn btn-primary" href="/contact/">Join the design partner programme</a> <a class="btn btn-ghost" href="/index.html#library">All products →</a> <a class="btn btn-ghost" href="../../index.html#library">All products →</a></div>
   </div></section>
 
   <section><div class="wrap">
@@ -302,6 +339,28 @@ document.querySelector('.nav-toggle').addEventListener('click',function(){var n=
     <div class="copyright"><span>© 2026 NIBVOK LLC</span><span>every decision recorded · SHA-256 · fail-closed</span></div>
   </div>
 </footer>
+<script>
+async function buyNow(btn){
+  const key = btn.getAttribute('data-checkout') || btn.getAttribute('data-key');
+  const label = btn.textContent;
+  btn.disabled = true;
+  btn.textContent = 'Opening checkout…';
+  try {
+    const r = await fetch('/api/create-checkout', {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({price_key: key})
+    });
+    const d = await r.json();
+    if (d && d.url) { window.location.href = d.url; return; }
+    throw new Error((d && d.error) || 'No checkout URL');
+  } catch (e) {
+    btn.disabled = false;
+    btn.textContent = label;
+    alert('Checkout unavailable — please try again shortly.');
+  }
+}
+</script>
 <script>
 (function(){
   function paintText(node){

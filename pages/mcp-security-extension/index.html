@@ -38,6 +38,23 @@
   .page-head{padding:clamp(40px,7vw,84px) 0 28px}
   .page-head h1{font-size:clamp(38px,6vw,68px);letter-spacing:-.02em;margin:14px 0 16px}
   .lede{font-size:clamp(19px,2.2vw,24px);line-height:1.45;max-width:900px;color:#3A352C}
+  .hero-line{font-size:clamp(24px,3.4vw,38px);line-height:1.18;letter-spacing:-.015em;max-width:980px;margin:6px 0 14px}
+  .audience-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;max-width:900px;margin:0 0 16px}
+  .audience-grid div{border:1px solid var(--line);background:var(--card);border-radius:4px;padding:16px 18px}
+  .audience-grid b{display:block;font-family:var(--sans);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+  .audience-grid span{font-size:16px;line-height:1.5}
+  .trigger{max-width:900px;padding:14px 18px;border-left:3px solid var(--gold);background:var(--paper-2);font-size:16px;line-height:1.55}
+  .trigger b{font-family:var(--sans);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+  .how-list{margin:0;padding:0;list-style:none;max-width:900px;counter-reset:how}
+  .how-list li{position:relative;padding:0 0 18px 44px;font-size:18px;line-height:1.55}
+  .how-list li::before{counter-increment:how;content:"0" counter(how);position:absolute;left:0;top:2px;font-family:var(--sans);font-size:13px;color:var(--accent)}
+  .spec-list{max-width:900px;margin:0;padding:0;list-style:none;display:grid;gap:10px}
+  .spec-list li{padding:12px 16px;border:1px solid var(--line);background:var(--card);border-radius:4px;font-size:16px;line-height:1.5}
+  .diff-list{max-width:900px;margin:0;padding:0;list-style:none;display:grid;gap:12px}
+  .diff-list li{padding:14px 18px;border:1px solid var(--line);background:var(--card);border-radius:4px;font-size:17px;line-height:1.5}
+  .diff-list li::before{content:"✓";color:var(--allow);font-weight:700;margin-right:10px}
+  .code{background:#191611;color:#EDE9DC;border-radius:4px;padding:18px 20px;overflow:auto;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:14px;line-height:1.55;max-width:900px}
+  .code code{color:#EDE9DC}
   .head-cta{display:flex;flex-wrap:wrap;gap:12px;margin:26px 0 22px}
   .glance{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:4px;overflow:hidden;max-width:900px}
   .glance>div{background:var(--card);padding:14px 16px}
@@ -219,48 +236,78 @@ document.querySelector('.nav-toggle').addEventListener('click',function(){var n=
 </script>
 <main>
   <div class="wrap page-head">
-    <p class="kicker"><b>NIBVOK · MCP security</b> · Live (v1.0.6 on npm)</p>
+    <p class="kicker"><b>NIBVOK · MCP security</b> · Live</p>
     <h1>MCP Security Extension</h1>
-    <p class="lede">Standalone security layer for the Model Context Protocol.</p>
-    <div class="head-cta"><a class="btn btn-primary" href="../../downloads/index.html">Download Free →</a> <a class="btn btn-ghost" href="../../pricing/index.html">See pricing</a></div>
+    <p class="hero-line">The gate cannot be talked out of a decision.</p>
+    <p class="lede">A deterministic MCP proxy: allow, confirm or deny — decided by rules you can read, recorded in a chain you can verify.</p>
+    <div class="head-cta"><a class="btn btn-primary" href="../../downloads/index.html">Install free from npm</a> <a class="btn btn-ghost" href="/pricing/">See pricing</a> <a class="btn btn-ghost" href="#postures">See the policy postures</a></div>
     <div class="glance">
-      <div><span>Price</span><b>Free / $299/mo managed</b></div>
-      <div><span>Status</span><b>Live (v1.0.6 on npm)</b></div>
+      <div><span>Price</span><b>Free</b></div>
+      <div><span>Status</span><b>Live</b></div>
       <div><span>Tiers</span><b>2 options</b></div>
     </div>
   </div>
 
   <section><div class="wrap narrow">
     <div class="sec-head"><p class="kicker"><b>Overview</b></p><h2>What it does</h2></div>
-    <p class="lead">CLI proxy with a 1,684-line classifier engine and 49 policy functions, battle-tested in production on the NIBVOK collective. A dedicated security layer for the Model Context Protocol.</p>
+    <p class="lead">CLI proxy with a 1,684-line classifier engine and 49 policy functions, battle-tested in production on the NIBVOK collective. Dedicated security layer for the Model Context Protocol.</p>
   </div></section>
 
   <section><div class="wrap narrow">
     <div class="sec-head"><p class="kicker"><b>Audience</b></p><h2>Who it's for</h2></div>
     <p class="lead">MCP developers, AI agent platform teams, Claude/Cursor ecosystem.</p>
+    <div class="audience-grid"><div><b>Primary</b><span>developers running MCP servers and platform engineers standardising agent tooling.</span></div><div><b>Secondary</b><span>security engineers needing a reviewable policy layer before MCP goes to production.</span></div></div>
+    <p class="trigger"><b>Buying trigger</b><br>an MCP rollout, a security review of agent tooling, or an incident traced to an unmediated tool call.</p>
+  </div></section>
+
+  <section><div class="wrap narrow">
+    <div class="sec-head"><p class="kicker"><b>Why now</b></p><h2>The problem</h2></div>
+    <p class="lead">An MCP server exposes tools to an agent with no policy layer in between — the agent decides what to call, the server runs it. Fine until the agent is manipulated: a poisoned document, a malicious tool description, an injected instruction turns legitimate access into exfiltration or destructive action. Approval, when it exists, happens in a chat window and leaves no record of who approved what.</p>
+  </div></section>
+  <section><div class="wrap narrow">
+    <div class="sec-head"><p class="kicker"><b>In practice</b></p><h2>How it works</h2></div>
+    <ol class="how-list"><li>Install CLI (nibvok-mcp-security, npm; Node 20+).</li><li>Run as stdio proxy in front of your MCP server — 59 rules, 49 policy functions classify every call.</li><li>Policy verdicts applied per call, appended to a SHA-256 hash chain ledger.</li><li>Verify the ledger with the included verifier.</li></ol>
   </div></section>
 
   <section><div class="wrap">
     <div class="sec-head"><p class="kicker"><b>Features</b></p><h2>Key features</h2></div>
-    <ul class="feature-list"><li><span class="check">✓</span><span>CLI proxy for MCP agent communications</span></li><li><span class="check">✓</span><span>48 classifier rules + 49 policy functions</span></li><li><span class="check">✓</span><span>Hash-chained audit log</span></li><li><span class="check">✓</span><span>All MCP protocol support</span></li><li><span class="check">✓</span><span>Battle-tested in production</span></li><li><span class="check">✓</span><span>Open source (MIT-0)</span></li></ul>
+    <ul class="feature-list"><li><span class="check">✓</span><span>CLI proxy for MCP agent communications</span></li><li><span class="check">✓</span><span>48 classifier rules + 49 policy functions</span></li><li><span class="check">✓</span><span>hash-chained audit log</span></li><li><span class="check">✓</span><span>all MCP protocol support</span></li><li><span class="check">✓</span><span>battle-tested in production</span></li><li><span class="check">✓</span><span>MIT-0.</span></li></ul>
+  </div></section>
+
+  <section><div class="wrap narrow">
+    <div class="sec-head"><p class="kicker"><b>Technical</b></p><h2>Specs</h2></div>
+    <ul class="spec-list"><li>package nibvok-mcp-security on npm</li><li>version v1.0.6 in repo (brief's &quot;v1.0.0&quot; stale — confirm published npm version before writing on page)</li><li>Node 20+</li><li>CLI binary + stdio proxy</li><li>classifier 59 rules, 49 policy functions, 1,684 lines</li><li>SHA-256 hash chain, append-only, verifier included</li><li>free tier: classifier, ledger, verifier, five postures, stdio proxy</li><li>managed tier: hosted approval relay + shared ledger $299/mo</li><li>included: CLI, policy packs, verifier, README, changelog.</li></ul>
+  </div></section>
+  <section><div class="wrap narrow">
+    <div class="sec-head"><p class="kicker"><b>Why NIBVOK</b></p><h2>Differentiators</h2></div>
+    <ul class="diff-list"><li>no model on the decision path — cannot be prompt-injected ↔ proxies classifying with a model that can be argued with</li><li>separate ledger writer holds a credential the agent does not ↔ AgentShield's chain is written by the tool itself</li><li>chain head externally anchorable (OpenTimestamps) ↔ vendors ask you to trust their server</li><li>MIT-0 with published bypasses ↔ closed classifiers with undisclosed error rates</li><li>free core, not a trial ↔ commercial MCP proxies paid from first call.</li></ul>
+  </div></section>
+  
+  <section id="postures"><div class="wrap narrow">
+    <div class="sec-head"><p class="kicker"><b>Policy</b></p><h2>Postures</h2></div>
+    <ul class="diff-list">
+      <li><b>ALLOW</b> — the rule already decided the call is inside policy; it runs.</li>
+      <li><b>CONFIRM</b> — a human is asked before it runs; the approval is recorded on the ledger.</li>
+      <li><b>DENY</b> — it never runs; the denial is recorded.</li>
+    </ul>
   </div></section>
 
   <section><div class="wrap">
     <div class="sec-head"><p class="kicker"><b>Details</b></p><h2>Spec sheet</h2></div>
-    <div class="grid3"><div class="tier"><b>Tags</b><span>MCP, Open Source, npm, MIT-0</span></div><div class="tier"><b>Type</b><span>Open Source CLI + Managed</span></div><div class="tier"><b>Status</b><span>Live (v1.0.6 on npm)</span></div></div>
+    <div class="grid3"><div class="tier"><b>Tags</b><span>MCP security, Model Context Protocol, MCP proxy, AI agent security, deterministic policy, prompt injection defense, hash-chained audit, npm security tool.</span></div><div class="tier"><b>Type</b><span>Open Source CLI + Managed</span></div><div class="tier"><b>Status</b><span>Live</span></div></div>
     <div class="spec-note"><b>Support / notes</b><p>v1.0.6 on npm; free MIT-0 CLI, managed gateway $299/mo.</p></div>
   </div></section>
 
   <section><div class="wrap narrow">
     <div class="sec-head"><p class="kicker"><b>Pricing</b></p><h2>Tiers</h2></div>
-    <div class="tiers"><div class="tier"><b>Free MIT-0</b></div><div class="tier"><b>$299/mo Managed Gateway</b></div></div>
-    <div class="cta-row"><a class="btn btn-primary" href="../../downloads/index.html">Download Free →</a> <a class="btn btn-ghost" href="../../pricing/index.html">See pricing</a></div>
+    <div class="tiers"><div class="tier"><b>Open Source Free (MIT-0)</b></div><div class="tier"><b>Managed Gateway $299/mo.</b></div></div>
+    <div class="cta-row"><a class="btn btn-primary" href="../../downloads/index.html">Install free from npm</a> <a class="btn btn-ghost" href="/pricing/">See pricing</a> <a class="btn btn-ghost" href="#postures">See the policy postures</a></div>
   </div></section>
 
   <section class="cta-band"><div class="wrap">
     <h2>Evaluate MCP Security Extension?</h2>
     <p>Talk to the NIBVOK team about deployment, integration and the right tier for your environment.</p>
-    <div class="btns"><a class="btn btn-primary" href="../../downloads/index.html">Download Free →</a> <a class="btn btn-ghost" href="../../pricing/index.html">See pricing</a> <a class="btn btn-ghost" href="../../index.html#library">All products →</a></div>
+    <div class="btns"><a class="btn btn-primary" href="../../downloads/index.html">Install free from npm</a> <a class="btn btn-ghost" href="/pricing/">See pricing</a> <a class="btn btn-ghost" href="#postures">See the policy postures</a> <a class="btn btn-ghost" href="../../index.html#library">All products →</a></div>
   </div></section>
 
   <section><div class="wrap">

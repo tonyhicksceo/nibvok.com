@@ -38,6 +38,23 @@
   .page-head{padding:clamp(40px,7vw,84px) 0 28px}
   .page-head h1{font-size:clamp(38px,6vw,68px);letter-spacing:-.02em;margin:14px 0 16px}
   .lede{font-size:clamp(19px,2.2vw,24px);line-height:1.45;max-width:900px;color:#3A352C}
+  .hero-line{font-size:clamp(24px,3.4vw,38px);line-height:1.18;letter-spacing:-.015em;max-width:980px;margin:6px 0 14px}
+  .audience-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;max-width:900px;margin:0 0 16px}
+  .audience-grid div{border:1px solid var(--line);background:var(--card);border-radius:4px;padding:16px 18px}
+  .audience-grid b{display:block;font-family:var(--sans);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+  .audience-grid span{font-size:16px;line-height:1.5}
+  .trigger{max-width:900px;padding:14px 18px;border-left:3px solid var(--gold);background:var(--paper-2);font-size:16px;line-height:1.55}
+  .trigger b{font-family:var(--sans);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+  .how-list{margin:0;padding:0;list-style:none;max-width:900px;counter-reset:how}
+  .how-list li{position:relative;padding:0 0 18px 44px;font-size:18px;line-height:1.55}
+  .how-list li::before{counter-increment:how;content:"0" counter(how);position:absolute;left:0;top:2px;font-family:var(--sans);font-size:13px;color:var(--accent)}
+  .spec-list{max-width:900px;margin:0;padding:0;list-style:none;display:grid;gap:10px}
+  .spec-list li{padding:12px 16px;border:1px solid var(--line);background:var(--card);border-radius:4px;font-size:16px;line-height:1.5}
+  .diff-list{max-width:900px;margin:0;padding:0;list-style:none;display:grid;gap:12px}
+  .diff-list li{padding:14px 18px;border:1px solid var(--line);background:var(--card);border-radius:4px;font-size:17px;line-height:1.5}
+  .diff-list li::before{content:"✓";color:var(--allow);font-weight:700;margin-right:10px}
+  .code{background:#191611;color:#EDE9DC;border-radius:4px;padding:18px 20px;overflow:auto;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:14px;line-height:1.55;max-width:900px}
+  .code code{color:#EDE9DC}
   .head-cta{display:flex;flex-wrap:wrap;gap:12px;margin:26px 0 22px}
   .glance{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:4px;overflow:hidden;max-width:900px}
   .glance>div{background:var(--card);padding:14px 16px}
@@ -221,8 +238,9 @@ document.querySelector('.nav-toggle').addEventListener('click',function(){var n=
   <div class="wrap page-head">
     <p class="kicker"><b>NIBVOK · Open source</b> · Live</p>
     <h1>NIBVOK Gateway</h1>
-    <p class="lede">Open-source CLI gateway for AI tool access control.</p>
-    <div class="head-cta"><a class="btn btn-primary" href="/downloads/">Download Free →</a> <a class="btn btn-ghost" href="../../pricing/index.html">See pricing</a></div>
+    <p class="hero-line">The gate is open source. Read every line.</p>
+    <p class="lede">An MIT-0 CLI gateway that puts per-tool policy, live activity and a readable ledger in front of your agents — with nothing hidden.</p>
+    <div class="head-cta"><a class="btn btn-primary" href="/downloads/">Install from GitHub</a> <a class="btn btn-ghost" href="/pricing/">See pricing</a> <a class="btn btn-ghost" href="#policy">Read the policy file</a></div>
     <div class="glance">
       <div><span>Price</span><b>Free (MIT-0)</b></div>
       <div><span>Status</span><b>Live</b></div>
@@ -232,35 +250,69 @@ document.querySelector('.nav-toggle').addEventListener('click',function(){var n=
 
   <section><div class="wrap narrow">
     <div class="sec-head"><p class="kicker"><b>Overview</b></p><h2>What it does</h2></div>
-    <p class="lead">Lightweight, transparent CLI gateway built for developers who want full visibility into what their agents are doing. Runs on any Linux server with minimal dependencies.</p>
+    <p class="lead">Lightweight, transparent CLI gateway for developers who want full visibility into agent activity. Runs on any Linux server, minimal dependencies.</p>
   </div></section>
 
   <section><div class="wrap narrow">
     <div class="sec-head"><p class="kicker"><b>Audience</b></p><h2>Who it's for</h2></div>
     <p class="lead">Developers, open-source community, DIY security teams.</p>
+    <div class="audience-grid"><div><b>Primary</b><span>developers/platform engineers running agents on own infrastructure.</span></div><div><b>Secondary</b><span>security teams requiring source review; air-gapped / on-prem.</span></div></div>
+    <p class="trigger"><b>Buying trigger</b><br>a vendor security questionnaire they can't answer, or a policy requirement no hosted product satisfies.</p>
+  </div></section>
+
+  <section><div class="wrap narrow">
+    <div class="sec-head"><p class="kicker"><b>Why now</b></p><h2>The problem</h2></div>
+    <p class="lead">You cannot govern what you cannot see. Commercial gateways ask you to trust a vendor's black box with the most sensitive part of your stack — decisions about what agents may do. For regulated, air-gapped or simply suspicious teams that trade is unacceptable, and building a gate from scratch takes weeks.</p>
+  </div></section>
+  <section><div class="wrap narrow">
+    <div class="sec-head"><p class="kicker"><b>In practice</b></p><h2>How it works</h2></div>
+    <ol class="how-list"><li>Install CLI: npm i -g or clone from GitHub (Node 20+, Linux/macOS/WSL).</li><li>Write a single YAML/JSON policy file — per-tool access rules, watch-and-reload.</li><li>Route agent tool traffic through the gateway (MCP stdio + HTTP tool-call endpoints).</li><li>Every call evaluated against policy and visible in real time; MIT-0.</li></ol>
   </div></section>
 
   <section><div class="wrap">
     <div class="sec-head"><p class="kicker"><b>Features</b></p><h2>Key features</h2></div>
-    <ul class="feature-list"><li><span class="check">✓</span><span>Open-source (MIT-0 license)</span></li><li><span class="check">✓</span><span>CLI-based deployment</span></li><li><span class="check">✓</span><span>Per-tool access policies</span></li><li><span class="check">✓</span><span>Real-time activity monitoring</span></li><li><span class="check">✓</span><span>Lightweight — runs on any Linux server</span></li><li><span class="check">✓</span><span>Community-contributed rule packs</span></li></ul>
+    <ul class="feature-list"><li><span class="check">✓</span><span>open source (MIT-0)</span></li><li><span class="check">✓</span><span>CLI-based deployment</span></li><li><span class="check">✓</span><span>per-tool access policies</span></li><li><span class="check">✓</span><span>real-time activity monitoring</span></li><li><span class="check">✓</span><span>runs on any Linux server</span></li><li><span class="check">✓</span><span>community rule packs.</span></li></ul>
   </div></section>
+
+  <section><div class="wrap narrow">
+    <div class="sec-head"><p class="kicker"><b>Technical</b></p><h2>Specs</h2></div>
+    <ul class="spec-list"><li>install via npm or GitHub</li><li>Node 20+; Linux, macOS, WSL</li><li>single YAML/JSON config with watch-and-reload</li><li>MCP stdio + HTTP tool-call endpoints</li><li>terminal table, JSONL ledger, Syslog output</li><li>MIT-0 (no attribution)</li><li>included: gateway source, example policy pack, README, rule-pack guide.</li></ul>
+  </div></section>
+  <section><div class="wrap narrow">
+    <div class="sec-head"><p class="kicker"><b>Why NIBVOK</b></p><h2>Differentiators</h2></div>
+    <ul class="diff-list"><li>agent-aware policy and MCP-native ↔ OPA/OpenTelemetry are general-purpose, you build agent semantics yourself</li><li>free MIT-0 including classifier ↔ commercial gateways closed at every tier</li><li>runs fully offline ↔ hosted proxies need an outbound control plane</li><li>same policy model as paid products ↔ upgrading usually means re-platforming.</li></ul>
+  </div></section>
+  <section id="policy"><div class="wrap narrow">
+    <div class="sec-head"><p class="kicker"><b>Example</b></p><h2>Policy file</h2></div>
+    <pre class="code"><code>version: 1
+default: deny
+tools:
+  shell.exec:
+    allow: [ls, pwd, git status]
+    confirm: [rm, curl, ssh]
+  files.read:
+    allow: ["/workspace/**"]
+    deny: ["/etc/**", "~/.ssh/**"]</code></pre>
+    <p class="lead">Rules are declarative, hot-reloadable, and versioned in your repo.</p>
+  </div></section>
+  
 
   <section><div class="wrap">
     <div class="sec-head"><p class="kicker"><b>Details</b></p><h2>Spec sheet</h2></div>
-    <div class="grid3"><div class="tier"><b>Tags</b><span>Open Source, CLI, MIT-0</span></div><div class="tier"><b>Type</b><span>Open Source CLI</span></div><div class="tier"><b>Status</b><span>Live</span></div></div>
+    <div class="grid3"><div class="tier"><b>Tags</b><span>open source AI gateway, MIT-0, MCP gateway, AI access control, agent policy CLI, self-hosted AI security, tool call policy.</span></div><div class="tier"><b>Type</b><span>Open Source CLI</span></div><div class="tier"><b>Status</b><span>Live</span></div></div>
     
   </div></section>
 
   <section><div class="wrap narrow">
     <div class="sec-head"><p class="kicker"><b>Pricing</b></p><h2>Tiers</h2></div>
-    <div class="tiers"><div class="tier"><b>Free MIT-0</b></div><div class="tier"><b>$29/mo Managed (proposed)</b></div></div>
-    <div class="cta-row"><a class="btn btn-primary" href="/downloads/">Download Free →</a> <a class="btn btn-ghost" href="../../pricing/index.html">See pricing</a></div>
+    <div class="tiers"><div class="tier"><b>Open Source Free (MIT-0)</b></div><div class="tier"><b>Managed (proposed) $29/mo.</b></div></div>
+    <div class="cta-row"><a class="btn btn-primary" href="/downloads/">Install from GitHub</a> <a class="btn btn-ghost" href="/pricing/">See pricing</a> <a class="btn btn-ghost" href="#policy">Read the policy file</a></div>
   </div></section>
 
   <section class="cta-band"><div class="wrap">
     <h2>Evaluate NIBVOK Gateway?</h2>
     <p>Talk to the NIBVOK team about deployment, integration and the right tier for your environment.</p>
-    <div class="btns"><a class="btn btn-primary" href="/downloads/">Download Free →</a> <a class="btn btn-ghost" href="../../pricing/index.html">See pricing</a> <a class="btn btn-ghost" href="../../index.html#library">All products →</a></div>
+    <div class="btns"><a class="btn btn-primary" href="/downloads/">Install from GitHub</a> <a class="btn btn-ghost" href="/pricing/">See pricing</a> <a class="btn btn-ghost" href="#policy">Read the policy file</a> <a class="btn btn-ghost" href="../../index.html#library">All products →</a></div>
   </div></section>
 
   <section><div class="wrap">

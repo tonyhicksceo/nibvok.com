@@ -38,6 +38,23 @@
   .page-head{padding:clamp(40px,7vw,84px) 0 28px}
   .page-head h1{font-size:clamp(38px,6vw,68px);letter-spacing:-.02em;margin:14px 0 16px}
   .lede{font-size:clamp(19px,2.2vw,24px);line-height:1.45;max-width:900px;color:#3A352C}
+  .hero-line{font-size:clamp(24px,3.4vw,38px);line-height:1.18;letter-spacing:-.015em;max-width:980px;margin:6px 0 14px}
+  .audience-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;max-width:900px;margin:0 0 16px}
+  .audience-grid div{border:1px solid var(--line);background:var(--card);border-radius:4px;padding:16px 18px}
+  .audience-grid b{display:block;font-family:var(--sans);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+  .audience-grid span{font-size:16px;line-height:1.5}
+  .trigger{max-width:900px;padding:14px 18px;border-left:3px solid var(--gold);background:var(--paper-2);font-size:16px;line-height:1.55}
+  .trigger b{font-family:var(--sans);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+  .how-list{margin:0;padding:0;list-style:none;max-width:900px;counter-reset:how}
+  .how-list li{position:relative;padding:0 0 18px 44px;font-size:18px;line-height:1.55}
+  .how-list li::before{counter-increment:how;content:"0" counter(how);position:absolute;left:0;top:2px;font-family:var(--sans);font-size:13px;color:var(--accent)}
+  .spec-list{max-width:900px;margin:0;padding:0;list-style:none;display:grid;gap:10px}
+  .spec-list li{padding:12px 16px;border:1px solid var(--line);background:var(--card);border-radius:4px;font-size:16px;line-height:1.5}
+  .diff-list{max-width:900px;margin:0;padding:0;list-style:none;display:grid;gap:12px}
+  .diff-list li{padding:14px 18px;border:1px solid var(--line);background:var(--card);border-radius:4px;font-size:17px;line-height:1.5}
+  .diff-list li::before{content:"✓";color:var(--allow);font-weight:700;margin-right:10px}
+  .code{background:#191611;color:#EDE9DC;border-radius:4px;padding:18px 20px;overflow:auto;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:14px;line-height:1.55;max-width:900px}
+  .code code{color:#EDE9DC}
   .head-cta{display:flex;flex-wrap:wrap;gap:12px;margin:26px 0 22px}
   .glance{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:4px;overflow:hidden;max-width:900px}
   .glance>div{background:var(--card);padding:14px 16px}
@@ -221,8 +238,9 @@ document.querySelector('.nav-toggle').addEventListener('click',function(){var n=
   <div class="wrap page-head">
     <p class="kicker"><b>NIBVOK · Audit &amp; compliance</b> · Live</p>
     <h1>Audit Trail</h1>
-    <p class="lede">Immutable per-agent action logging with compliance-grade export.</p>
-    <div class="head-cta"><button class="btn btn-primary" type="button" data-checkout="audit_trail" onclick="buyNow(this)">Buy — $49</button> <a class="btn btn-ghost" href="../../contact/index.html">Contact sales →</a></div>
+    <p class="hero-line">Every action. One immutable record.</p>
+    <p class="lede">Per-agent logging that survives an audit, exports to your SIEM, and replays the session that caused the incident.</p>
+    <div class="head-cta"><button class="btn btn-primary" type="button" data-checkout="audit_trail" onclick="buyNow(this)">Buy Audit Trail — $49</button> <a class="btn btn-ghost" href="/contact/">Contact sales →</a></div>
     <div class="glance">
       <div><span>Price</span><b>$49</b></div>
       <div><span>Status</span><b>Live</b></div>
@@ -232,35 +250,57 @@ document.querySelector('.nav-toggle').addEventListener('click',function(){var n=
 
   <section><div class="wrap narrow">
     <div class="sec-head"><p class="kicker"><b>Overview</b></p><h2>What it does</h2></div>
-    <p class="lead">Every tool call, every decision, every policy hit — recorded in an immutable audit log. Export to SIEM, generate compliance reports, and replay agent sessions for post-incident analysis.</p>
+    <p class="lead">Every tool call, decision and policy hit in an immutable audit log. SIEM export, compliance reports, session replay for post-incident analysis.</p>
   </div></section>
 
   <section><div class="wrap narrow">
     <div class="sec-head"><p class="kicker"><b>Audience</b></p><h2>Who it's for</h2></div>
     <p class="lead">Compliance officers, SOC teams, regulated industries.</p>
+    <div class="audience-grid"><div><b>Primary</b><span>compliance officers/CISOs/ops leads at regulated SMBs deploying agents.</span></div><div><b>Secondary</b><span>consultancies handing clients a defensible activity record.</span></div></div>
+    <p class="trigger"><b>Buying trigger</b><br>an audit request, customer security review, or an incident with no rebuildable timeline.</p>
+  </div></section>
+
+  <section><div class="wrap narrow">
+    <div class="sec-head"><p class="kicker"><b>Why now</b></p><h2>The problem</h2></div>
+    <p class="lead">Agent logs are usually incomplete, scattered across providers, and editable by the same process they're supposed to incriminate. When a regulator or incident review asks &quot;what did the agent do with that data at 14:32?&quot;, the honest answer is often &quot;we can't reconstruct it.&quot; That is not a logging problem — it's an evidence problem.</p>
+  </div></section>
+  <section><div class="wrap narrow">
+    <div class="sec-head"><p class="kicker"><b>In practice</b></p><h2>How it works</h2></div>
+    <ol class="how-list"><li>Deploy self-hosted (Docker or bare Node); point agents at it.</li><li>Each tool call, decision and policy hit is an append-only record: agent, session, timestamp, tool, args digest, verdict, rule ID, previous-record hash.</li><li>Export JSONL / Syslog RFC 5424 / CEF, or generate compliance reports.</li><li>Replay an agent session; configurable retention.</li></ol>
   </div></section>
 
   <section><div class="wrap">
     <div class="sec-head"><p class="kicker"><b>Features</b></p><h2>Key features</h2></div>
-    <ul class="feature-list"><li><span class="check">✓</span><span>Immutable per-agent action log</span></li><li><span class="check">✓</span><span>SIEM-compatible export (JSON, Syslog)</span></li><li><span class="check">✓</span><span>Compliance report generation</span></li><li><span class="check">✓</span><span>Session replay for incident analysis</span></li><li><span class="check">✓</span><span>Configurable retention policies</span></li><li><span class="check">✓</span><span>Tamper-evident audit chain</span></li></ul>
+    <ul class="feature-list"><li><span class="check">✓</span><span>immutable per-agent action log</span></li><li><span class="check">✓</span><span>SIEM export</span></li><li><span class="check">✓</span><span>compliance report generation</span></li><li><span class="check">✓</span><span>session replay</span></li><li><span class="check">✓</span><span>configurable retention</span></li><li><span class="check">✓</span><span>tamper-evident audit chain.</span></li></ul>
   </div></section>
+
+  <section><div class="wrap narrow">
+    <div class="sec-head"><p class="kicker"><b>Technical</b></p><h2>Specs</h2></div>
+    <ul class="spec-list"><li>self-hosted Docker or bare Node</li><li>append-only file store or Postgres</li><li>record schema with previous-record hash</li><li>JSONL / Syslog RFC 5424 / CEF export</li><li>PDF + Markdown reports</li><li>policy-driven per-agent retention</li><li>included: service, schema docs, report templates, replay CLI, 12 months updates.</li></ul>
+  </div></section>
+  <section><div class="wrap narrow">
+    <div class="sec-head"><p class="kicker"><b>Why NIBVOK</b></p><h2>Differentiators</h2></div>
+    <ul class="diff-list"><li>$49 once ↔ WitnessAI audit add-on $49/month recurring</li><li>per-agent attribution with rule provenance ↔ most logs record the call, not the decision</li><li>tamper-evident chain included at this price ↔ usually an enterprise add-on</li><li>replay built in ↔ Splunk can search but not replay an agent session as a sequence of decisions.</li></ul>
+  </div></section>
+  
+  
 
   <section><div class="wrap">
     <div class="sec-head"><p class="kicker"><b>Details</b></p><h2>Spec sheet</h2></div>
-    <div class="grid3"><div class="tier"><b>Tags</b><span>Compliance, Logging, SIEM</span></div><div class="tier"><b>Type</b><span>Software</span></div><div class="tier"><b>Status</b><span>Live</span></div></div>
+    <div class="grid3"><div class="tier"><b>Tags</b><span>AI audit trail, agent action logging, SIEM export, immutable audit log, AI compliance evidence, session replay, tamper-evident logging.</span></div><div class="tier"><b>Type</b><span>Software</span></div><div class="tier"><b>Status</b><span>Live</span></div></div>
     
   </div></section>
 
   <section><div class="wrap narrow">
     <div class="sec-head"><p class="kicker"><b>Pricing</b></p><h2>Tiers</h2></div>
-    <div class="tiers"><div class="tier"><b>$49 one-time</b></div><div class="tier"><b>$99/mo Managed (proposed)</b></div></div>
-    <div class="cta-row"><button class="btn btn-primary" type="button" data-checkout="audit_trail" onclick="buyNow(this)">Buy — $49</button> <a class="btn btn-ghost" href="../../contact/index.html">Contact sales →</a></div>
+    <div class="tiers"><div class="tier"><b>One-time $49</b></div><div class="tier"><b>Managed (proposed) $99/mo.</b></div></div>
+    <div class="cta-row"><button class="btn btn-primary" type="button" data-checkout="audit_trail" onclick="buyNow(this)">Buy Audit Trail — $49</button> <a class="btn btn-ghost" href="/contact/">Contact sales →</a></div>
   </div></section>
 
   <section class="cta-band"><div class="wrap">
     <h2>Evaluate Audit Trail?</h2>
     <p>Talk to the NIBVOK team about deployment, integration and the right tier for your environment.</p>
-    <div class="btns"><button class="btn btn-primary" type="button" data-checkout="audit_trail" onclick="buyNow(this)">Buy — $49</button> <a class="btn btn-ghost" href="../../contact/index.html">Contact sales →</a> <a class="btn btn-ghost" href="../../index.html#library">All products →</a></div>
+    <div class="btns"><button class="btn btn-primary" type="button" data-checkout="audit_trail" onclick="buyNow(this)">Buy Audit Trail — $49</button> <a class="btn btn-ghost" href="/contact/">Contact sales →</a> <a class="btn btn-ghost" href="../../index.html#library">All products →</a></div>
   </div></section>
 
   <section><div class="wrap">

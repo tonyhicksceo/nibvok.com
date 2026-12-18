@@ -38,6 +38,23 @@
   .page-head{padding:clamp(40px,7vw,84px) 0 28px}
   .page-head h1{font-size:clamp(38px,6vw,68px);letter-spacing:-.02em;margin:14px 0 16px}
   .lede{font-size:clamp(19px,2.2vw,24px);line-height:1.45;max-width:900px;color:#3A352C}
+  .hero-line{font-size:clamp(24px,3.4vw,38px);line-height:1.18;letter-spacing:-.015em;max-width:980px;margin:6px 0 14px}
+  .audience-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;max-width:900px;margin:0 0 16px}
+  .audience-grid div{border:1px solid var(--line);background:var(--card);border-radius:4px;padding:16px 18px}
+  .audience-grid b{display:block;font-family:var(--sans);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+  .audience-grid span{font-size:16px;line-height:1.5}
+  .trigger{max-width:900px;padding:14px 18px;border-left:3px solid var(--gold);background:var(--paper-2);font-size:16px;line-height:1.55}
+  .trigger b{font-family:var(--sans);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+  .how-list{margin:0;padding:0;list-style:none;max-width:900px;counter-reset:how}
+  .how-list li{position:relative;padding:0 0 18px 44px;font-size:18px;line-height:1.55}
+  .how-list li::before{counter-increment:how;content:"0" counter(how);position:absolute;left:0;top:2px;font-family:var(--sans);font-size:13px;color:var(--accent)}
+  .spec-list{max-width:900px;margin:0;padding:0;list-style:none;display:grid;gap:10px}
+  .spec-list li{padding:12px 16px;border:1px solid var(--line);background:var(--card);border-radius:4px;font-size:16px;line-height:1.5}
+  .diff-list{max-width:900px;margin:0;padding:0;list-style:none;display:grid;gap:12px}
+  .diff-list li{padding:14px 18px;border:1px solid var(--line);background:var(--card);border-radius:4px;font-size:17px;line-height:1.5}
+  .diff-list li::before{content:"✓";color:var(--allow);font-weight:700;margin-right:10px}
+  .code{background:#191611;color:#EDE9DC;border-radius:4px;padding:18px 20px;overflow:auto;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:14px;line-height:1.55;max-width:900px}
+  .code code{color:#EDE9DC}
   .head-cta{display:flex;flex-wrap:wrap;gap:12px;margin:26px 0 22px}
   .glance{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:4px;overflow:hidden;max-width:900px}
   .glance>div{background:var(--card);padding:14px 16px}
@@ -221,8 +238,9 @@ document.querySelector('.nav-toggle').addEventListener('click',function(){var n=
   <div class="wrap page-head">
     <p class="kicker"><b>NIBVOK · Developer tooling</b> · Live</p>
     <h1>NIBVOK Audit Toolkit</h1>
-    <p class="lede">Single-file Python audit engine — 943 lines, one dependency.</p>
-    <div class="head-cta"><button class="btn btn-primary" type="button" data-checkout="nibvok_audit_toolkit" onclick="buyNow(this)">Buy — $29</button> <a class="btn btn-ghost" href="../../contact/index.html">Contact sales →</a></div>
+    <p class="hero-line">943 lines. One dependency. Full audit.</p>
+    <p class="lede">A single-file Python engine that records what your agent touched — tools, files, network — and writes a report a human can read.</p>
+    <div class="head-cta"><button class="btn btn-primary" type="button" data-checkout="nibvok_audit_toolkit" onclick="buyNow(this)">Buy the toolkit — $29</button> <a class="btn btn-ghost" href="/contact/">Contact sales →</a> <a class="btn btn-ghost" href="https://github.com/tonyhicksceo/nibvok.com">Read the source first</a></div>
     <div class="glance">
       <div><span>Price</span><b>$29</b></div>
       <div><span>Status</span><b>Live</b></div>
@@ -232,35 +250,57 @@ document.querySelector('.nav-toggle').addEventListener('click',function(){var n=
 
   <section><div class="wrap narrow">
     <div class="sec-head"><p class="kicker"><b>Overview</b></p><h2>What it does</h2></div>
-    <p class="lead">Drop it into any Python environment and get a complete agent activity audit: tool calls, file access, network requests, and policy decisions. Generates human-readable reports and JSON exports.</p>
+    <p class="lead">Drop into any Python environment and get a complete agent activity audit: tool calls, file access, network requests, policy decisions. Human-readable reports + JSON export.</p>
   </div></section>
 
   <section><div class="wrap narrow">
     <div class="sec-head"><p class="kicker"><b>Audience</b></p><h2>Who it's for</h2></div>
     <p class="lead">Python developers, security researchers, incident responders.</p>
+    <div class="audience-grid"><div><b>Primary</b><span>Python devs and SMB IT staff who need an audit result today.</span></div><div><b>Secondary</b><span>consultants producing one-off assessments; procurement/security reviewers needing evidence before purchase.</span></div></div>
+    <p class="trigger"><b>Buying trigger</b><br>&quot;We have to show what the agent accessed by Friday.&quot;</p>
+  </div></section>
+
+  <section><div class="wrap narrow">
+    <div class="sec-head"><p class="kicker"><b>Why now</b></p><h2>The problem</h2></div>
+    <p class="lead">Standing up audit infrastructure is a project: agents, collectors, storage, dashboards, retention. Most teams don't need a project — they need to know what an agent did during a specific run, this week, without a procurement cycle. Free options are host-level tools or rule sets assuming a pipeline you don't have.</p>
+  </div></section>
+  <section><div class="wrap narrow">
+    <div class="sec-head"><p class="kicker"><b>In practice</b></p><h2>How it works</h2></div>
+    <ol class="how-list"><li>Drop in any Python 3.10+ environment (943 lines, one dependency) — local CLI, no daemon.</li><li>Run to capture tool invocations, file reads/writes, outbound HTTP, policy verdicts.</li><li>Get plain-text report, JSON Lines, Markdown summary.</li><li>MIT-0 licence.</li></ol>
   </div></section>
 
   <section><div class="wrap">
     <div class="sec-head"><p class="kicker"><b>Features</b></p><h2>Key features</h2></div>
-    <ul class="feature-list"><li><span class="check">✓</span><span>Single-file deployment (943 lines)</span></li><li><span class="check">✓</span><span>One dependency (stdlib + requests)</span></li><li><span class="check">✓</span><span>Agent activity audit: tools, files, network</span></li><li><span class="check">✓</span><span>Human-readable and JSON report export</span></li><li><span class="check">✓</span><span>Drop-in — no config needed</span></li><li><span class="check">✓</span><span>Open source (MIT-0)</span></li></ul>
+    <ul class="feature-list"><li><span class="check">✓</span><span>single-file deployment (943 lines)</span></li><li><span class="check">✓</span><span>one dependency (stdlib + requests)</span></li><li><span class="check">✓</span><span>agent activity audit: tools, files, network</span></li><li><span class="check">✓</span><span>human-readable + JSON export</span></li><li><span class="check">✓</span><span>drop-in, no config</span></li><li><span class="check">✓</span><span>MIT-0.</span></li></ul>
   </div></section>
+
+  <section><div class="wrap narrow">
+    <div class="sec-head"><p class="kicker"><b>Technical</b></p><h2>Specs</h2></div>
+    <ul class="spec-list"><li>Python 3.10+</li><li>943 lines, 1 external dependency</li><li>captures tool invocations, file reads/writes, outbound HTTP, policy verdicts</li><li>outputs plain-text, JSON Lines, Markdown</li><li>local CLI, no daemon</li><li>MIT-0</li><li>included: engine source, sample reports, schema docs, usage guide.</li></ul>
+  </div></section>
+  <section><div class="wrap narrow">
+    <div class="sec-head"><p class="kicker"><b>Why NIBVOK</b></p><h2>Differentiators</h2></div>
+    <ul class="diff-list"><li>turnkey single file ↔ Sigma is a rule format, auditd is host-level, Falco needs a kernel stack</li><li>agent-aware semantics ↔ host tools see processes, not agent decisions</li><li>$29 one-time, source included ↔ comparable tooling subscription-priced</li><li>readable in an afternoon.</li></ul>
+  </div></section>
+  
+  
 
   <section><div class="wrap">
     <div class="sec-head"><p class="kicker"><b>Details</b></p><h2>Spec sheet</h2></div>
-    <div class="grid3"><div class="tier"><b>Tags</b><span>Open Source, Python, MIT-0</span></div><div class="tier"><b>Type</b><span>Python Software</span></div><div class="tier"><b>Status</b><span>Live</span></div></div>
+    <div class="grid3"><div class="tier"><b>Tags</b><span>Python audit tool, AI agent audit, single file audit engine, MIT-0, agent activity report, lightweight audit, AI evidence toolkit.</span></div><div class="tier"><b>Type</b><span>Python Software</span></div><div class="tier"><b>Status</b><span>Live</span></div></div>
     
   </div></section>
 
   <section><div class="wrap narrow">
     <div class="sec-head"><p class="kicker"><b>Pricing</b></p><h2>Tiers</h2></div>
-    <div class="tiers"><div class="tier"><b>$29 one-time</b></div></div>
-    <div class="cta-row"><button class="btn btn-primary" type="button" data-checkout="nibvok_audit_toolkit" onclick="buyNow(this)">Buy — $29</button> <a class="btn btn-ghost" href="../../contact/index.html">Contact sales →</a></div>
+    <div class="tiers"><div class="tier"><b>One-time $29.</b></div></div>
+    <div class="cta-row"><button class="btn btn-primary" type="button" data-checkout="nibvok_audit_toolkit" onclick="buyNow(this)">Buy the toolkit — $29</button> <a class="btn btn-ghost" href="/contact/">Contact sales →</a> <a class="btn btn-ghost" href="https://github.com/tonyhicksceo/nibvok.com">Read the source first</a></div>
   </div></section>
 
   <section class="cta-band"><div class="wrap">
     <h2>Evaluate NIBVOK Audit Toolkit?</h2>
     <p>Talk to the NIBVOK team about deployment, integration and the right tier for your environment.</p>
-    <div class="btns"><button class="btn btn-primary" type="button" data-checkout="nibvok_audit_toolkit" onclick="buyNow(this)">Buy — $29</button> <a class="btn btn-ghost" href="../../contact/index.html">Contact sales →</a> <a class="btn btn-ghost" href="../../index.html#library">All products →</a></div>
+    <div class="btns"><button class="btn btn-primary" type="button" data-checkout="nibvok_audit_toolkit" onclick="buyNow(this)">Buy the toolkit — $29</button> <a class="btn btn-ghost" href="/contact/">Contact sales →</a> <a class="btn btn-ghost" href="https://github.com/tonyhicksceo/nibvok.com">Read the source first</a> <a class="btn btn-ghost" href="../../index.html#library">All products →</a></div>
   </div></section>
 
   <section><div class="wrap">
@@ -360,31 +400,5 @@ async function buyNow(btn){
   document.head.appendChild(style);
   if(document.body) paint(document.body);
 })();
-</script><script>
-(function(){
-  /* Echo RT on cdaf46b: one random Idempotency-Key per page load so a double-click
-     (same page) is ONE Stripe Checkout session; the button is disabled while the
-     request is in flight; the label is restored on failure. */
-  var CHECKOUT_IDEMPOTENCY_KEY = (function(){
-    try { if (window.crypto && crypto.randomUUID) return crypto.randomUUID(); } catch(e){}
-    return "ck-" + Date.now().toString(36) + "-" + Math.random().toString(36).slice(2) + Math.random().toString(36).slice(2);
-  })();
-  document.querySelectorAll('[data-checkout]').forEach(function(btn){
-    btn.addEventListener('click', function(ev){
-      ev.preventDefault();
-      if (btn.disabled) return;
-      var key = btn.getAttribute('data-checkout');
-      var label = btn.textContent;
-      var btns = Array.prototype.slice.call(document.querySelectorAll('[data-checkout]'));
-      btns.forEach(function(b){ b.disabled = true; });
-      btn.setAttribute('aria-busy','true');
-      fetch('/api/create-checkout', {method:'POST', headers:{'Content-Type':'application/json','Idempotency-Key':CHECKOUT_IDEMPOTENCY_KEY}, body: JSON.stringify({price_key:key})})
-        .then(function(r){return r.json();})
-        .then(function(d){ if(d && d.url){ window.location.href = d.url; } else { alert((d && (d.detail||d.error)) || 'Checkout unavailable — try again shortly.'); btns.forEach(function(b){ b.disabled = false; }); btn.textContent = label; btn.removeAttribute('aria-busy'); } })
-        .catch(function(){ alert('Checkout unavailable — try again shortly.'); btns.forEach(function(b){ b.disabled = false; }); btn.textContent = label; btn.removeAttribute('aria-busy'); });
-    });
-  });
-})();
-</script>
-</body>
+</script></body>
 </html>

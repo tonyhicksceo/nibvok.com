@@ -38,6 +38,23 @@
   .page-head{padding:clamp(40px,7vw,84px) 0 28px}
   .page-head h1{font-size:clamp(38px,6vw,68px);letter-spacing:-.02em;margin:14px 0 16px}
   .lede{font-size:clamp(19px,2.2vw,24px);line-height:1.45;max-width:900px;color:#3A352C}
+  .hero-line{font-size:clamp(24px,3.4vw,38px);line-height:1.18;letter-spacing:-.015em;max-width:980px;margin:6px 0 14px}
+  .audience-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;max-width:900px;margin:0 0 16px}
+  .audience-grid div{border:1px solid var(--line);background:var(--card);border-radius:4px;padding:16px 18px}
+  .audience-grid b{display:block;font-family:var(--sans);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+  .audience-grid span{font-size:16px;line-height:1.5}
+  .trigger{max-width:900px;padding:14px 18px;border-left:3px solid var(--gold);background:var(--paper-2);font-size:16px;line-height:1.55}
+  .trigger b{font-family:var(--sans);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+  .how-list{margin:0;padding:0;list-style:none;max-width:900px;counter-reset:how}
+  .how-list li{position:relative;padding:0 0 18px 44px;font-size:18px;line-height:1.55}
+  .how-list li::before{counter-increment:how;content:"0" counter(how);position:absolute;left:0;top:2px;font-family:var(--sans);font-size:13px;color:var(--accent)}
+  .spec-list{max-width:900px;margin:0;padding:0;list-style:none;display:grid;gap:10px}
+  .spec-list li{padding:12px 16px;border:1px solid var(--line);background:var(--card);border-radius:4px;font-size:16px;line-height:1.5}
+  .diff-list{max-width:900px;margin:0;padding:0;list-style:none;display:grid;gap:12px}
+  .diff-list li{padding:14px 18px;border:1px solid var(--line);background:var(--card);border-radius:4px;font-size:17px;line-height:1.5}
+  .diff-list li::before{content:"✓";color:var(--allow);font-weight:700;margin-right:10px}
+  .code{background:#191611;color:#EDE9DC;border-radius:4px;padding:18px 20px;overflow:auto;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:14px;line-height:1.55;max-width:900px}
+  .code code{color:#EDE9DC}
   .head-cta{display:flex;flex-wrap:wrap;gap:12px;margin:26px 0 22px}
   .glance{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:4px;overflow:hidden;max-width:900px}
   .glance>div{background:var(--card);padding:14px 16px}
@@ -219,48 +236,71 @@ document.querySelector('.nav-toggle').addEventListener('click',function(){var n=
 </script>
 <main>
   <div class="wrap page-head">
-    <p class="kicker"><b>NIBVOK · Compliance</b> · Built (53/53 tests passing)</p>
+    <p class="kicker"><b>NIBVOK · Compliance</b> · Built, not sold live yet</p>
     <h1>CNSA 2.0 Compliance Suite</h1>
-    <p class="lede">SHA-384 migration, dual-path hash chain, 53/53 compliance tests passing.</p>
-    <div class="head-cta"><a class="btn btn-primary" href="../../contact/index.html">Contact →</a> <a class="btn btn-ghost" href="../../index.html#library">All products →</a></div>
+    <p class="hero-line">CNSA 2.0 isn't a checklist. It's a migration.</p>
+    <p class="lede">Inventory, SHA-384 migration, dual-path chain and a 53-test compliance suite — mapped to the 2030 deadline.</p>
+    <div class="head-cta"><a class="btn btn-primary" href="/contact/">Request a scoping call</a> <a class="btn btn-ghost" href="/index.html#library">All products →</a></div>
     <div class="glance">
-      <div><span>Price</span><b>Contact for details</b></div>
-      <div><span>Status</span><b>Built (53/53 tests passing)</b></div>
-      <div><span>Tiers</span><b>3 options</b></div>
+      <div><span>Price</span><b>Contact</b></div>
+      <div><span>Status</span><b>Built, not sold live yet</b></div>
+      <div><span>Tiers</span><b>1 options</b></div>
     </div>
   </div>
 
   <section><div class="wrap narrow">
     <div class="sec-head"><p class="kicker"><b>Overview</b></p><h2>What it does</h2></div>
-    <p class="lead">Full CNSA 2.0 compliance deployment: cryptographic inventory and gap analysis, SHA-384 migration path, dual-path hash chain architecture, FIPS 140-3 provider support (#5586), and 53/53 compliance test suite.</p>
+    <p class="lead">Full CNSA 2.0 compliance deployment: cryptographic inventory and gap analysis, SHA-384 migration path, dual-path hash chain architecture, FIPS 140-3 provider support (#5586), 53/53 compliance test suite.</p>
   </div></section>
 
   <section><div class="wrap narrow">
     <div class="sec-head"><p class="kicker"><b>Audience</b></p><h2>Who it's for</h2></div>
     <p class="lead">Federal contractors, defense supply chain, regulated enterprises facing CNSA 2.0 deadlines.</p>
+    <div class="audience-grid"><div><b>Primary</b><span>federal agencies and contractors with CNSA 2.0 obligations.</span></div><div><b>Secondary</b><span>regulated enterprises adopting CNSA 2.0 as de facto standard; integrators delivering to government.</span></div></div>
+    <p class="trigger"><b>Buying trigger</b><br>NSA PP-26-4956, an ATO or assessment finding, or a 2030 deadline that suddenly looks close.</p>
+  </div></section>
+
+  <section><div class="wrap narrow">
+    <div class="sec-head"><p class="kicker"><b>Why now</b></p><h2>The problem</h2></div>
+    <p class="lead">Agencies and contractors are told to migrate to CNSA 2.0 by 2030 with no reliable picture of what they run. Advisory engagements produce a slide deck and a number; the engineering work still has to happen afterwards, usually by people who weren't in the room. That gap is where deadlines are lost.</p>
+  </div></section>
+  <section><div class="wrap narrow">
+    <div class="sec-head"><p class="kicker"><b>In practice</b></p><h2>How it works</h2></div>
+    <ol class="how-list"><li>Scoped engagement: cryptographic inventory and gap analysis.</li><li>Roadmap and SHA-384 migration path (dual-path hash chain during migration, OpenSSL FIPS provider #5586).</li><li>Implementation support: FIPS 140-3 validation support, 53/53 passing compliance test suite.</li><li>Deliverables: inventory register, gap analysis, roadmap, compliance reports.</li></ol>
   </div></section>
 
   <section><div class="wrap">
     <div class="sec-head"><p class="kicker"><b>Features</b></p><h2>Key features</h2></div>
-    <ul class="feature-list"><li><span class="check">✓</span><span>Cryptographic inventory and gap analysis</span></li><li><span class="check">✓</span><span>SHA-384 migration path</span></li><li><span class="check">✓</span><span>Dual-path hash chain architecture</span></li><li><span class="check">✓</span><span>FIPS 140-3 provider support (#5586)</span></li><li><span class="check">✓</span><span>53/53 compliance test suite</span></li><li><span class="check">✓</span><span>Migration roadmap and compliance report</span></li></ul>
+    <ul class="feature-list"><li><span class="check">✓</span><span>cryptographic inventory and gap analysis</span></li><li><span class="check">✓</span><span>SHA-384 migration path</span></li><li><span class="check">✓</span><span>dual-path hash chain architecture</span></li><li><span class="check">✓</span><span>FIPS 140-3 provider support (#5586)</span></li><li><span class="check">✓</span><span>53/53 compliance test suite</span></li><li><span class="check">✓</span><span>migration roadmap and compliance report.</span></li></ul>
   </div></section>
+
+  <section><div class="wrap narrow">
+    <div class="sec-head"><p class="kicker"><b>Technical</b></p><h2>Specs</h2></div>
+    <ul class="spec-list"><li>engagement scoped discovery → inventory → roadmap → implementation support</li><li>hashing SHA-384 (dual-path during migration)</li><li>provider OpenSSL FIPS provider #5586</li><li>test suite 53 assertions, 53/53 passing</li><li>deliverables inventory register, gap analysis, roadmap, test report, compliance report</li><li>deployment on-prem, hybrid or managed</li><li>pricing custom engagement</li><li>included: assessment, kit, implementation support, test harness.</li></ul>
+  </div></section>
+  <section><div class="wrap narrow">
+    <div class="sec-head"><p class="kicker"><b>Why NIBVOK</b></p><h2>Differentiators</h2></div>
+    <ul class="diff-list"><li>assessment and the implementation kit ↔ NCC Group-style assessments ($50K–$150K) end at the report</li><li>53/53 passing compliance tests, shown ↔ consultancies typically don't publish a test result</li><li>dual-path chain for migration, not just target state ↔ most roadmaps assume a cutover</li><li>fixed-scope engagement ↔ Big Four programmes are open-ended.</li></ul>
+  </div></section>
+  
+  
 
   <section><div class="wrap">
     <div class="sec-head"><p class="kicker"><b>Details</b></p><h2>Spec sheet</h2></div>
-    <div class="grid3"><div class="tier"><b>Tags</b><span>CNSA 2.0, SHA-384, FIPS, NSA PP-26-4956</span></div><div class="tier"><b>Type</b><span>Software + Compliance Kit</span></div><div class="tier"><b>Status</b><span>Built (53/53 tests passing)</span></div></div>
+    <div class="grid3"><div class="tier"><b>Tags</b><span>CNSA 2.0, post-quantum compliance, SHA-384 migration, cryptographic inventory, FIPS 140-3, NSA PP-26-4956, federal AI compliance.</span></div><div class="tier"><b>Type</b><span>Software + Compliance Kit</span></div><div class="tier"><b>Status</b><span>Built, not sold live yet</span></div></div>
     <div class="spec-note"><b>Support / notes</b><p>CNSA-2-0-TIMELINE.md — NSA advisory PP-26-4956 (Dec 2, 2026); deadlines: new firmware PQC 2025 (past), all deployed firmware 2030; algorithms ML-KEM-1024, ML-DSA-87, LMS/XMSS, SHA-384.</p></div>
   </div></section>
 
   <section><div class="wrap narrow">
     <div class="sec-head"><p class="kicker"><b>Pricing</b></p><h2>Tiers</h2></div>
-    <div class="tiers"><div class="tier"><b>Assessment</b></div><div class="tier"><b>Full Deployment</b></div><div class="tier"><b>Managed annual (all contact)</b></div></div>
-    <div class="cta-row"><a class="btn btn-primary" href="../../contact/index.html">Contact →</a> <a class="btn btn-ghost" href="../../index.html#library">All products →</a></div>
+    <div class="tiers"><div class="tier"><b>Contact — custom engagement.</b></div></div>
+    <div class="cta-row"><a class="btn btn-primary" href="/contact/">Request a scoping call</a> <a class="btn btn-ghost" href="/index.html#library">All products →</a></div>
   </div></section>
 
   <section class="cta-band"><div class="wrap">
     <h2>Evaluate CNSA 2.0 Compliance Suite?</h2>
     <p>Talk to the NIBVOK team about deployment, integration and the right tier for your environment.</p>
-    <div class="btns"><a class="btn btn-primary" href="../../contact/index.html">Contact →</a> <a class="btn btn-ghost" href="../../index.html#library">All products →</a> <a class="btn btn-ghost" href="../../index.html#library">All products →</a></div>
+    <div class="btns"><a class="btn btn-primary" href="/contact/">Request a scoping call</a> <a class="btn btn-ghost" href="/index.html#library">All products →</a> <a class="btn btn-ghost" href="../../index.html#library">All products →</a></div>
   </div></section>
 
   <section><div class="wrap">
@@ -302,6 +342,28 @@ document.querySelector('.nav-toggle').addEventListener('click',function(){var n=
     <div class="copyright"><span>© 2026 NIBVOK LLC</span><span>every decision recorded · SHA-256 · fail-closed</span></div>
   </div>
 </footer>
+<script>
+async function buyNow(btn){
+  const key = btn.getAttribute('data-checkout') || btn.getAttribute('data-key');
+  const label = btn.textContent;
+  btn.disabled = true;
+  btn.textContent = 'Opening checkout…';
+  try {
+    const r = await fetch('/api/create-checkout', {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({price_key: key})
+    });
+    const d = await r.json();
+    if (d && d.url) { window.location.href = d.url; return; }
+    throw new Error((d && d.error) || 'No checkout URL');
+  } catch (e) {
+    btn.disabled = false;
+    btn.textContent = label;
+    alert('Checkout unavailable — please try again shortly.');
+  }
+}
+</script>
 <script>
 (function(){
   function paintText(node){
