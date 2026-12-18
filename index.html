@@ -460,7 +460,56 @@ header.site-mega-open .site-mega{display:block}
       
     </div>
 
-  <div class="diagram-wide">
+  <!-- 7 LAYERS OF PROTECTION -->
+  <section id="layers">
+    <div class="wrap">
+            <div class="layers-head">
+        <div class="sec-head">
+          <p class="kicker layers-kicker"><b>7 layers of protection</b></p>
+          <h2>Security that outlasts the hardware.</h2>
+          <p class="measure">Most security dies when the math breaks. Quantum computers will break today's crypto. NIBVOK built seven layers — from NIST-standard post-quantum algorithms to credential isolation — so your infrastructure stays verifiable for 20+ years. Four layers have patents filed.</p>
+        </div>
+        <article class="layer-card">
+          <div class="layer-top"><span class="layer-num">01</span><h3>Quantum-Proof Crypto</h3></div>
+          <p>NIST-standard ML-KEM, ML-DSA, and SLH-DSA replace RSA and ECC. Federal mandate requires this by 2030. We ship it today.</p>
+        </article>
+      </div>
+      <div class="layers-grid">
+        <article class="layer-card">
+          <div class="layer-top"><span class="layer-num">02</span><h3>20-Year Signatures</h3></div>
+          <p>LMS/XMSS hash-based signatures — NSA-recommended for infrastructure. Data you sign today will still verify in 2046. No lattice math, no quantum risk.</p>
+        </article>
+        <article class="layer-card">
+          <div class="layer-top"><span class="layer-num">03</span><h3>FIPS-Grade Validation</h3></div>
+          <p>Government-grade cryptographic boundary via OpenSSL FIPS 140-3 provider. DOT, DOD, and federal primes require it. Ours is live.</p>
+        </article>
+        <article class="layer-card">
+          <div class="layer-top"><span class="layer-num">04</span><h3>Tamper-Proof Audit Chain</h3></div>
+          <p>Every action is hash-chained. Change one entry, every entry after it breaks. Gaps are flagged. Data becomes legally provable evidence.</p>
+        </article>
+        <article class="layer-card">
+          <div class="layer-top"><span class="layer-num">05</span><h3>Verdict-Gated Governance</h3></div>
+          <p>Every action passes a deterministic classifier: ALLOW, CONFIRM, or DENY. One compromised sensor can't poison the whole system.</p>
+        </article>
+        <article class="layer-card">
+          <div class="layer-top"><span class="layer-num">06</span><h3>Sovereign Data Lock</h3></div>
+          <p>Data bound to geographic jurisdiction — US stays in US, EU stays in EU. Enforced in software, not a line in the TOS. FedRAMP and GDPR, same system.</p>
+        </article>
+        <article class="layer-card">
+          <div class="layer-top"><span class="layer-num">07</span><h3>Credential Isolation</h3></div>
+          <p>The signing key never touches the data-collection device. A stolen sensor returns temperature readings, not cryptographic forgery. No keys to extract. No credentials to compromise.</p>
+        </article>
+      </div>
+<div class="verdicts">
+        <span class="verdict v-allow" style="background:var(--accent);color:#fff">5 patents pending</span>
+        <span class="verdict v-confirm" style="background:var(--accent);color:#fff">NIST FIPS 203/204/205</span>
+        <span class="verdict v-deny" style="background:var(--accent);color:#fff">NSA-recommended</span>
+        <span class="v-note">Built for infrastructure that needs to last — roads, fleets, energy, defense.</span>
+      </div>
+    </div>
+  </section>
+
+<div class="diagram-wide">
 <svg width="1200" height="1000" viewBox="0 0 1200 1000" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Containment version of the NIBVOK execution boundary: the brain sits inside a blue execution-boundary ring drawn by the security engine; decisions cross the perimeter to allowed or blocked outcomes, which are sealed into a hash-chained SHA-256 + SHA-384 ledger.">
   <defs>
     <pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse">
@@ -599,54 +648,7 @@ header.site-mega-open .site-mega{display:block}
 </svg>
   </div>
 
-  <!-- 7 LAYERS OF PROTECTION -->
-  <section id="layers">
-    <div class="wrap">
-            <div class="layers-head">
-        <div class="sec-head">
-          <p class="kicker layers-kicker"><b>7 layers of protection</b></p>
-          <h2>Security that outlasts the hardware.</h2>
-          <p class="measure">Most security dies when the math breaks. Quantum computers will break today's crypto. NIBVOK built seven layers — from NIST-standard post-quantum algorithms to credential isolation — so your infrastructure stays verifiable for 20+ years. Four layers have patents filed.</p>
-        </div>
-        <article class="layer-card">
-          <div class="layer-top"><span class="layer-num">01</span><h3>Quantum-Proof Crypto</h3></div>
-          <p>NIST-standard ML-KEM, ML-DSA, and SLH-DSA replace RSA and ECC. Federal mandate requires this by 2030. We ship it today.</p>
-        </article>
-      </div>
-      <div class="layers-grid">
-        <article class="layer-card">
-          <div class="layer-top"><span class="layer-num">02</span><h3>20-Year Signatures</h3></div>
-          <p>LMS/XMSS hash-based signatures — NSA-recommended for infrastructure. Data you sign today will still verify in 2046. No lattice math, no quantum risk.</p>
-        </article>
-        <article class="layer-card">
-          <div class="layer-top"><span class="layer-num">03</span><h3>FIPS-Grade Validation</h3></div>
-          <p>Government-grade cryptographic boundary via OpenSSL FIPS 140-3 provider. DOT, DOD, and federal primes require it. Ours is live.</p>
-        </article>
-        <article class="layer-card">
-          <div class="layer-top"><span class="layer-num">04</span><h3>Tamper-Proof Audit Chain</h3></div>
-          <p>Every action is hash-chained. Change one entry, every entry after it breaks. Gaps are flagged. Data becomes legally provable evidence.</p>
-        </article>
-        <article class="layer-card">
-          <div class="layer-top"><span class="layer-num">05</span><h3>Verdict-Gated Governance</h3></div>
-          <p>Every action passes a deterministic classifier: ALLOW, CONFIRM, or DENY. One compromised sensor can't poison the whole system.</p>
-        </article>
-        <article class="layer-card">
-          <div class="layer-top"><span class="layer-num">06</span><h3>Sovereign Data Lock</h3></div>
-          <p>Data bound to geographic jurisdiction — US stays in US, EU stays in EU. Enforced in software, not a line in the TOS. FedRAMP and GDPR, same system.</p>
-        </article>
-        <article class="layer-card">
-          <div class="layer-top"><span class="layer-num">07</span><h3>Credential Isolation</h3></div>
-          <p>The signing key never touches the data-collection device. A stolen sensor returns temperature readings, not cryptographic forgery. No keys to extract. No credentials to compromise.</p>
-        </article>
-      </div>
-<div class="verdicts">
-        <span class="verdict v-allow" style="background:var(--accent);color:#fff">5 patents pending</span>
-        <span class="verdict v-confirm" style="background:var(--accent);color:#fff">NIST FIPS 203/204/205</span>
-        <span class="verdict v-deny" style="background:var(--accent);color:#fff">NSA-recommended</span>
-        <span class="v-note">Built for infrastructure that needs to last — roads, fleets, energy, defense.</span>
-      </div>
-    </div>
-  </section>
+  
 
 <!-- LIBRARY -->
   <section class="library" id="library">
