@@ -38,6 +38,23 @@
   .page-head{padding:clamp(40px,7vw,84px) 0 28px}
   .page-head h1{font-size:clamp(38px,6vw,68px);letter-spacing:-.02em;margin:14px 0 16px}
   .lede{font-size:clamp(19px,2.2vw,24px);line-height:1.45;max-width:900px;color:#3A352C}
+  .hero-line{font-size:clamp(24px,3.4vw,38px);line-height:1.18;letter-spacing:-.015em;max-width:980px;margin:6px 0 14px}
+  .audience-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;max-width:900px;margin:0 0 16px}
+  .audience-grid div{border:1px solid var(--line);background:var(--card);border-radius:4px;padding:16px 18px}
+  .audience-grid b{display:block;font-family:var(--sans);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+  .audience-grid span{font-size:16px;line-height:1.5}
+  .trigger{max-width:900px;padding:14px 18px;border-left:3px solid var(--gold);background:var(--paper-2);font-size:16px;line-height:1.55}
+  .trigger b{font-family:var(--sans);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+  .how-list{margin:0;padding:0;list-style:none;max-width:900px;counter-reset:how}
+  .how-list li{position:relative;padding:0 0 18px 44px;font-size:18px;line-height:1.55}
+  .how-list li::before{counter-increment:how;content:"0" counter(how);position:absolute;left:0;top:2px;font-family:var(--sans);font-size:13px;color:var(--accent)}
+  .spec-list{max-width:900px;margin:0;padding:0;list-style:none;display:grid;gap:10px}
+  .spec-list li{padding:12px 16px;border:1px solid var(--line);background:var(--card);border-radius:4px;font-size:16px;line-height:1.5}
+  .diff-list{max-width:900px;margin:0;padding:0;list-style:none;display:grid;gap:12px}
+  .diff-list li{padding:14px 18px;border:1px solid var(--line);background:var(--card);border-radius:4px;font-size:17px;line-height:1.5}
+  .diff-list li::before{content:"✓";color:var(--allow);font-weight:700;margin-right:10px}
+  .code{background:#191611;color:#EDE9DC;border-radius:4px;padding:18px 20px;overflow:auto;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:14px;line-height:1.55;max-width:900px}
+  .code code{color:#EDE9DC}
   .head-cta{display:flex;flex-wrap:wrap;gap:12px;margin:26px 0 22px}
   .glance{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:4px;overflow:hidden;max-width:900px}
   .glance>div{background:var(--card);padding:14px 16px}
@@ -90,6 +107,7 @@
     .nav-cta{order:4}
     .glance{grid-template-columns:1fr}
     .grid3,.rel-grid{grid-template-columns:1fr}
+    .audience-grid{grid-template-columns:1fr}
     .tiers{grid-template-columns:1fr}
     .foot-grid{grid-template-columns:1fr 1fr}
     .copyright{flex-direction:column}
@@ -221,8 +239,9 @@ document.querySelector('.nav-toggle').addEventListener('click',function(){var n=
   <div class="wrap page-head">
     <p class="kicker"><b>NIBVOK · Data residency</b> · Product defined / soon</p>
     <h1>Sovereign Data Lock</h1>
-    <p class="lede">Cryptographic jurisdiction enforcement — bind data to a geographic region at the crypto level.</p>
-    <div class="head-cta"><a class="btn btn-primary" href="../../contact/index.html">Contact →</a> <a class="btn btn-ghost" href="../../index.html#library">All products →</a></div>
+    <p class="hero-line">Data residency enforced by cryptography, not policy.</p>
+    <p class="lede">Bind data to a jurisdiction with outbound blocking, in-region keys, and a local audit chain.</p>
+    <div class="head-cta"><a class="btn btn-primary" href="/contact/">Discuss a jurisdiction</a> <a class="btn btn-ghost" href="/index.html#library">All products →</a></div>
     <div class="glance">
       <div><span>Price</span><b>Contact for details</b></div>
       <div><span>Status</span><b>Product defined / soon</b></div>
@@ -238,12 +257,34 @@ document.querySelector('.nav-toggle').addEventListener('click',function(){var n=
   <section><div class="wrap narrow">
     <div class="sec-head"><p class="kicker"><b>Audience</b></p><h2>Who it's for</h2></div>
     <p class="lead">Multi-national enterprises, government agencies, cloud providers, legal/compliance.</p>
+    <div class="audience-grid"><div><b>Primary</b><span>Multi-national enterprises and government agencies.</span></div><div><b>Secondary</b><span>Cloud providers and legal/compliance teams.</span></div></div>
+    <p class="trigger"><b>Buying trigger</b><br>a data-residency finding, a regulatory deadline, or a requirement that data cannot leave a jurisdiction.</p>
+  </div></section>
+
+  <section><div class="wrap narrow">
+    <div class="sec-head"><p class="kicker"><b>Why now</b></p><h2>The problem</h2></div>
+    <p class="lead">A contractual data-residency clause is only as strong as the team that enforces it. If keys, data, and audit records can leave the jurisdiction, the policy is a promise — not a control.</p>
+  </div></section>
+  <section><div class="wrap narrow">
+    <div class="sec-head"><p class="kicker"><b>In practice</b></p><h2>How it works</h2></div>
+    <ol class="how-list"><li>Deploy the data lock and define the jurisdiction boundary.</li><li>Generate keys in-region and keep them under the lock.</li><li>Enforce outbound data blocking by policy.</li><li>Maintain a local audit chain per jurisdiction.</li></ol>
   </div></section>
 
   <section><div class="wrap">
     <div class="sec-head"><p class="kicker"><b>Features</b></p><h2>Key features</h2></div>
     <ul class="feature-list"><li><span class="check">✓</span><span>Cryptographic jurisdiction binding</span></li><li><span class="check">✓</span><span>Outbound data blocking by policy</span></li><li><span class="check">✓</span><span>In-region PQC key generation</span></li><li><span class="check">✓</span><span>Local audit chain per jurisdiction</span></li><li><span class="check">✓</span><span>No contractual policy — crypto enforcement</span></li><li><span class="check">✓</span><span>Single-region and multi-region support</span></li></ul>
   </div></section>
+
+  <section><div class="wrap narrow">
+    <div class="sec-head"><p class="kicker"><b>Technical</b></p><h2>Specs</h2></div>
+    <ul class="spec-list"><li>Cryptographic jurisdiction binding</li><li>Outbound data blocking by policy</li><li>In-region PQC key generation</li><li>Local audit chain per jurisdiction</li><li>No contractual policy — crypto enforcement</li><li>Single-region and multi-region support</li></ul>
+  </div></section>
+  <section><div class="wrap narrow">
+    <div class="sec-head"><p class="kicker"><b>Why NIBVOK</b></p><h2>Differentiators</h2></div>
+    <ul class="diff-list"><li>Crypto enforcement instead of a contractual checkbox ↔ policy-only residency controls</li><li>In-region key generation ↔ keys that can leave the jurisdiction</li><li>Local audit chain per jurisdiction ↔ a central log that can be moved</li><li>Single-region and multi-region support ↔ all-or-nothing deployments</li></ul>
+  </div></section>
+  
+  
 
   <section><div class="wrap">
     <div class="sec-head"><p class="kicker"><b>Details</b></p><h2>Spec sheet</h2></div>
@@ -254,13 +295,13 @@ document.querySelector('.nav-toggle').addEventListener('click',function(){var n=
   <section><div class="wrap narrow">
     <div class="sec-head"><p class="kicker"><b>Pricing</b></p><h2>Tiers</h2></div>
     <div class="tiers"><div class="tier"><b>Single-Region Add-on</b></div><div class="tier"><b>Multi-Region Enterprise (both contact)</b></div></div>
-    <div class="cta-row"><a class="btn btn-primary" href="../../contact/index.html">Contact →</a> <a class="btn btn-ghost" href="../../index.html#library">All products →</a></div>
+    <div class="cta-row"><a class="btn btn-primary" href="/contact/">Discuss a jurisdiction</a> <a class="btn btn-ghost" href="/index.html#library">All products →</a></div>
   </div></section>
 
   <section class="cta-band"><div class="wrap">
     <h2>Evaluate Sovereign Data Lock?</h2>
     <p>Talk to the NIBVOK team about deployment, integration and the right tier for your environment.</p>
-    <div class="btns"><a class="btn btn-primary" href="../../contact/index.html">Contact →</a> <a class="btn btn-ghost" href="../../index.html#library">All products →</a> <a class="btn btn-ghost" href="../../index.html#library">All products →</a></div>
+    <div class="btns"><a class="btn btn-primary" href="/contact/">Discuss a jurisdiction</a> <a class="btn btn-ghost" href="/index.html#library">All products →</a> <a class="btn btn-ghost" href="../../index.html#library">All products →</a></div>
   </div></section>
 
   <section><div class="wrap">
@@ -302,6 +343,28 @@ document.querySelector('.nav-toggle').addEventListener('click',function(){var n=
     <div class="copyright"><span>© 2026 NIBVOK LLC</span><span>every decision recorded · SHA-256 · fail-closed</span></div>
   </div>
 </footer>
+<script>
+async function buyNow(btn){
+  const key = btn.getAttribute('data-checkout') || btn.getAttribute('data-key');
+  const label = btn.textContent;
+  btn.disabled = true;
+  btn.textContent = 'Opening checkout…';
+  try {
+    const r = await fetch('/api/create-checkout', {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({price_key: key})
+    });
+    const d = await r.json();
+    if (d && d.url) { window.location.href = d.url; return; }
+    throw new Error((d && d.error) || 'No checkout URL');
+  } catch (e) {
+    btn.disabled = false;
+    btn.textContent = label;
+    alert('Checkout unavailable — please try again shortly.');
+  }
+}
+</script>
 <script>
 (function(){
   function paintText(node){

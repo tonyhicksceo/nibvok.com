@@ -38,6 +38,23 @@
   .page-head{padding:clamp(40px,7vw,84px) 0 28px}
   .page-head h1{font-size:clamp(38px,6vw,68px);letter-spacing:-.02em;margin:14px 0 16px}
   .lede{font-size:clamp(19px,2.2vw,24px);line-height:1.45;max-width:900px;color:#3A352C}
+  .hero-line{font-size:clamp(24px,3.4vw,38px);line-height:1.18;letter-spacing:-.015em;max-width:980px;margin:6px 0 14px}
+  .audience-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;max-width:900px;margin:0 0 16px}
+  .audience-grid div{border:1px solid var(--line);background:var(--card);border-radius:4px;padding:16px 18px}
+  .audience-grid b{display:block;font-family:var(--sans);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+  .audience-grid span{font-size:16px;line-height:1.5}
+  .trigger{max-width:900px;padding:14px 18px;border-left:3px solid var(--gold);background:var(--paper-2);font-size:16px;line-height:1.55}
+  .trigger b{font-family:var(--sans);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+  .how-list{margin:0;padding:0;list-style:none;max-width:900px;counter-reset:how}
+  .how-list li{position:relative;padding:0 0 18px 44px;font-size:18px;line-height:1.55}
+  .how-list li::before{counter-increment:how;content:"0" counter(how);position:absolute;left:0;top:2px;font-family:var(--sans);font-size:13px;color:var(--accent)}
+  .spec-list{max-width:900px;margin:0;padding:0;list-style:none;display:grid;gap:10px}
+  .spec-list li{padding:12px 16px;border:1px solid var(--line);background:var(--card);border-radius:4px;font-size:16px;line-height:1.5}
+  .diff-list{max-width:900px;margin:0;padding:0;list-style:none;display:grid;gap:12px}
+  .diff-list li{padding:14px 18px;border:1px solid var(--line);background:var(--card);border-radius:4px;font-size:17px;line-height:1.5}
+  .diff-list li::before{content:"✓";color:var(--allow);font-weight:700;margin-right:10px}
+  .code{background:#191611;color:#EDE9DC;border-radius:4px;padding:18px 20px;overflow:auto;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:14px;line-height:1.55;max-width:900px}
+  .code code{color:#EDE9DC}
   .head-cta{display:flex;flex-wrap:wrap;gap:12px;margin:26px 0 22px}
   .glance{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:4px;overflow:hidden;max-width:900px}
   .glance>div{background:var(--card);padding:14px 16px}
@@ -90,6 +107,7 @@
     .nav-cta{order:4}
     .glance{grid-template-columns:1fr}
     .grid3,.rel-grid{grid-template-columns:1fr}
+    .audience-grid{grid-template-columns:1fr}
     .tiers{grid-template-columns:1fr}
     .foot-grid{grid-template-columns:1fr 1fr}
     .copyright{flex-direction:column}
@@ -221,8 +239,9 @@ document.querySelector('.nav-toggle').addEventListener('click',function(){var n=
   <div class="wrap page-head">
     <p class="kicker"><b>NIBVOK · Infrastructure</b> · Live production (14,152 readings)</p>
     <h1>Roadside Marker System</h1>
-    <p class="lede">50-sensor live fleet with 14,152 signed readings and DOT data subscription.</p>
-    <div class="head-cta"><a class="btn btn-primary" href="../../contact/index.html">Contact →</a> <a class="btn btn-ghost" href="../../index.html#library">All products →</a></div>
+    <p class="hero-line">14,152 readings. One signature chain.</p>
+    <p class="lede">Live 50-sensor fleet with PQC signing, credential isolation, and a DOT data subscription.</p>
+    <div class="head-cta"><a class="btn btn-primary" href="/contact/">Talk to us about the fleet</a> <a class="btn btn-ghost" href="/index.html#library">All products →</a></div>
     <div class="glance">
       <div><span>Price</span><b>$1–$5 per marker</b></div>
       <div><span>Status</span><b>Live production (14,152 readings)</b></div>
@@ -238,12 +257,34 @@ document.querySelector('.nav-toggle').addEventListener('click',function(){var n=
   <section><div class="wrap narrow">
     <div class="sec-head"><p class="kicker"><b>Audience</b></p><h2>Who it's for</h2></div>
     <p class="lead">State DOTs, infrastructure contractors, smart city programs, federal infrastructure.</p>
+    <div class="audience-grid"><div><b>Primary</b><span>State DOTs and infrastructure contractors.</span></div><div><b>Secondary</b><span>Smart city programs and federal infrastructure teams.</span></div></div>
+    <p class="trigger"><b>Buying trigger</b><br>a DOT data-subscription requirement, an integrity audit, or a fleet deployment that needs verifiable readings.</p>
+  </div></section>
+
+  <section><div class="wrap narrow">
+    <div class="sec-head"><p class="kicker"><b>Why now</b></p><h2>The problem</h2></div>
+    <p class="lead">Roadside infrastructure loses power, gets serviced by crews, and must produce evidence that a reading was real and unmodified. A marker that holds its own key turns a roadside cabinet into a key-exfiltration target.</p>
+  </div></section>
+  <section><div class="wrap narrow">
+    <div class="sec-head"><p class="kicker"><b>In practice</b></p><h2>How it works</h2></div>
+    <ol class="how-list"><li>Deploy the 50-sensor marker fleet and connect it to the cloud signer.</li><li>Sign each reading with ML-DSA-65; the marker holds no key.</li><li>Enforce jurisdiction with the Sovereign Data Lock.</li><li>Export DOT data and support the data subscription.</li></ol>
   </div></section>
 
   <section><div class="wrap">
     <div class="sec-head"><p class="kicker"><b>Features</b></p><h2>Key features</h2></div>
     <ul class="feature-list"><li><span class="check">✓</span><span>14,152 signed/verified production readings</span></li><li><span class="check">✓</span><span>50-sensor live fleet deployment</span></li><li><span class="check">✓</span><span>ML-DSA-65 signing per reading</span></li><li><span class="check">✓</span><span>Credential isolation — marker holds no key</span></li><li><span class="check">✓</span><span>Sovereign data lock for jurisdiction control</span></li><li><span class="check">✓</span><span>State DOT data subscription model</span></li></ul>
   </div></section>
+
+  <section><div class="wrap narrow">
+    <div class="sec-head"><p class="kicker"><b>Technical</b></p><h2>Specs</h2></div>
+    <ul class="spec-list"><li>14,152 signed/verified production readings</li><li>50-sensor live fleet deployment</li><li>ML-DSA-65 signing per reading</li><li>Credential isolation — marker holds no key</li><li>Sovereign data lock for jurisdiction control</li><li>State DOT data subscription model</li></ul>
+  </div></section>
+  <section><div class="wrap narrow">
+    <div class="sec-head"><p class="kicker"><b>Why NIBVOK</b></p><h2>Differentiators</h2></div>
+    <ul class="diff-list"><li>Live fleet numbers and production readings ↔ pilot claims without operational data</li><li>Marker holds no key; cloud-only signing ↔ markers that carry key material</li><li>Sovereign data lock for jurisdiction control ↔ generic IoT dashboards</li><li>DOT data subscription model ↔ one-off hardware sales</li></ul>
+  </div></section>
+  
+  
 
   <section><div class="wrap">
     <div class="sec-head"><p class="kicker"><b>Details</b></p><h2>Spec sheet</h2></div>
@@ -254,13 +295,13 @@ document.querySelector('.nav-toggle').addEventListener('click',function(){var n=
   <section><div class="wrap narrow">
     <div class="sec-head"><p class="kicker"><b>Pricing</b></p><h2>Tiers</h2></div>
     <div class="tiers"><div class="tier"><b>Marker Hardware $50–$200/marker</b></div><div class="tier"><b>Governance Subscription $1–$5/marker/yr</b></div><div class="tier"><b>DOT Data Subscription $10K–$100K/yr</b></div></div>
-    <div class="cta-row"><a class="btn btn-primary" href="../../contact/index.html">Contact →</a> <a class="btn btn-ghost" href="../../index.html#library">All products →</a></div>
+    <div class="cta-row"><a class="btn btn-primary" href="/contact/">Talk to us about the fleet</a> <a class="btn btn-ghost" href="/index.html#library">All products →</a></div>
   </div></section>
 
   <section class="cta-band"><div class="wrap">
     <h2>Evaluate Roadside Marker System?</h2>
     <p>Talk to the NIBVOK team about deployment, integration and the right tier for your environment.</p>
-    <div class="btns"><a class="btn btn-primary" href="../../contact/index.html">Contact →</a> <a class="btn btn-ghost" href="../../index.html#library">All products →</a> <a class="btn btn-ghost" href="../../index.html#library">All products →</a></div>
+    <div class="btns"><a class="btn btn-primary" href="/contact/">Talk to us about the fleet</a> <a class="btn btn-ghost" href="/index.html#library">All products →</a> <a class="btn btn-ghost" href="../../index.html#library">All products →</a></div>
   </div></section>
 
   <section><div class="wrap">
@@ -302,6 +343,28 @@ document.querySelector('.nav-toggle').addEventListener('click',function(){var n=
     <div class="copyright"><span>© 2026 NIBVOK LLC</span><span>every decision recorded · SHA-256 · fail-closed</span></div>
   </div>
 </footer>
+<script>
+async function buyNow(btn){
+  const key = btn.getAttribute('data-checkout') || btn.getAttribute('data-key');
+  const label = btn.textContent;
+  btn.disabled = true;
+  btn.textContent = 'Opening checkout…';
+  try {
+    const r = await fetch('/api/create-checkout', {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({price_key: key})
+    });
+    const d = await r.json();
+    if (d && d.url) { window.location.href = d.url; return; }
+    throw new Error((d && d.error) || 'No checkout URL');
+  } catch (e) {
+    btn.disabled = false;
+    btn.textContent = label;
+    alert('Checkout unavailable — please try again shortly.');
+  }
+}
+</script>
 <script>
 (function(){
   function paintText(node){

@@ -38,6 +38,23 @@
   .page-head{padding:clamp(40px,7vw,84px) 0 28px}
   .page-head h1{font-size:clamp(38px,6vw,68px);letter-spacing:-.02em;margin:14px 0 16px}
   .lede{font-size:clamp(19px,2.2vw,24px);line-height:1.45;max-width:900px;color:#3A352C}
+  .hero-line{font-size:clamp(24px,3.4vw,38px);line-height:1.18;letter-spacing:-.015em;max-width:980px;margin:6px 0 14px}
+  .audience-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;max-width:900px;margin:0 0 16px}
+  .audience-grid div{border:1px solid var(--line);background:var(--card);border-radius:4px;padding:16px 18px}
+  .audience-grid b{display:block;font-family:var(--sans);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+  .audience-grid span{font-size:16px;line-height:1.5}
+  .trigger{max-width:900px;padding:14px 18px;border-left:3px solid var(--gold);background:var(--paper-2);font-size:16px;line-height:1.55}
+  .trigger b{font-family:var(--sans);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+  .how-list{margin:0;padding:0;list-style:none;max-width:900px;counter-reset:how}
+  .how-list li{position:relative;padding:0 0 18px 44px;font-size:18px;line-height:1.55}
+  .how-list li::before{counter-increment:how;content:"0" counter(how);position:absolute;left:0;top:2px;font-family:var(--sans);font-size:13px;color:var(--accent)}
+  .spec-list{max-width:900px;margin:0;padding:0;list-style:none;display:grid;gap:10px}
+  .spec-list li{padding:12px 16px;border:1px solid var(--line);background:var(--card);border-radius:4px;font-size:16px;line-height:1.5}
+  .diff-list{max-width:900px;margin:0;padding:0;list-style:none;display:grid;gap:12px}
+  .diff-list li{padding:14px 18px;border:1px solid var(--line);background:var(--card);border-radius:4px;font-size:17px;line-height:1.5}
+  .diff-list li::before{content:"✓";color:var(--allow);font-weight:700;margin-right:10px}
+  .code{background:#191611;color:#EDE9DC;border-radius:4px;padding:18px 20px;overflow:auto;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:14px;line-height:1.55;max-width:900px}
+  .code code{color:#EDE9DC}
   .head-cta{display:flex;flex-wrap:wrap;gap:12px;margin:26px 0 22px}
   .glance{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:4px;overflow:hidden;max-width:900px}
   .glance>div{background:var(--card);padding:14px 16px}
@@ -90,6 +107,7 @@
     .nav-cta{order:4}
     .glance{grid-template-columns:1fr}
     .grid3,.rel-grid{grid-template-columns:1fr}
+    .audience-grid{grid-template-columns:1fr}
     .tiers{grid-template-columns:1fr}
     .foot-grid{grid-template-columns:1fr 1fr}
     .copyright{flex-direction:column}
@@ -221,8 +239,9 @@ document.querySelector('.nav-toggle').addEventListener('click',function(){var n=
   <div class="wrap page-head">
     <p class="kicker"><b>NIBVOK · MedTech</b> · Product defined / soon</p>
     <h1>Medical Device SDK</h1>
-    <p class="lede">PQC signing SDK for 15-20 year medical device lifecycles.</p>
-    <div class="head-cta"><a class="btn btn-primary" href="../../contact/index.html">Contact →</a> <a class="btn btn-ghost" href="../../index.html#library">All products →</a></div>
+    <p class="hero-line">Built for a 15-year life. Signed for 15 years.</p>
+    <p class="lede">PQC signing SDK for long-lived medical devices, with FDA submission support and explicit limits.</p>
+    <div class="head-cta"><a class="btn btn-primary" href="/contact/">Request a scoping call</a> <a class="btn btn-ghost" href="/index.html#library">All products →</a></div>
     <div class="glance">
       <div><span>Price</span><b>Contact for details</b></div>
       <div><span>Status</span><b>Product defined / soon</b></div>
@@ -238,12 +257,34 @@ document.querySelector('.nav-toggle').addEventListener('click',function(){var n=
   <section><div class="wrap narrow">
     <div class="sec-head"><p class="kicker"><b>Audience</b></p><h2>Who it's for</h2></div>
     <p class="lead">Medical device OEMs, FDA submission teams, MedTech firms.</p>
+    <div class="audience-grid"><div><b>Primary</b><span>Medical device OEMs and FDA submission teams.</span></div><div><b>Secondary</b><span>MedTech firms and regulatory consultants supporting PQC migration.</span></div></div>
+    <p class="trigger"><b>Buying trigger</b><br>an FDA PQC requirement, a design review, or a 15-20 year lifecycle that outlives the current algorithm plan.</p>
+  </div></section>
+
+  <section><div class="wrap narrow">
+    <div class="sec-head"><p class="kicker"><b>Why now</b></p><h2>The problem</h2></div>
+    <p class="lead">A medical device may stay in the field for 15-20 years, but today's crypto keys and signatures may not outlive the deployment. Teams need active-device signing now, archival signing for the long tail, and an FDA narrative that does not overreach.</p>
+  </div></section>
+  <section><div class="wrap narrow">
+    <div class="sec-head"><p class="kicker"><b>In practice</b></p><h2>How it works</h2></div>
+    <ol class="how-list"><li>Integrate the SDK into the device firmware or build pipeline.</li><li>Sign active device records with ML-DSA-65/87; keep archival LMS separate and explicitly out of scope.</li><li>Generate the FDA submission template and compliance report.</li><li>Plan the 15-20 year lifecycle with algorithm agility and re-signing paths.</li></ol>
   </div></section>
 
   <section><div class="wrap">
     <div class="sec-head"><p class="kicker"><b>Features</b></p><h2>Key features</h2></div>
     <ul class="feature-list"><li><span class="check">✓</span><span>ML-DSA-65/87 for active device signing</span></li><li><span class="check">✓</span><span>Hash-chain audit trail</span></li><li><span class="check">✓</span><span>Credential isolation</span></li><li><span class="check">✓</span><span>FDA submission template + compliance report</span></li><li><span class="check">✓</span><span>15-20 year device lifecycle support</span></li></ul>
   </div></section>
+
+  <section><div class="wrap narrow">
+    <div class="sec-head"><p class="kicker"><b>Technical</b></p><h2>Specs</h2></div>
+    <ul class="spec-list"><li>ML-DSA-65/87 for active device signing</li><li>Hash-chain audit trail</li><li>Credential isolation</li><li>FDA submission template + compliance report</li><li>15-20 year device lifecycle support</li><li>Archival LMS is a stub and is not part of this SDK</li></ul>
+  </div></section>
+  <section><div class="wrap narrow">
+    <div class="sec-head"><p class="kicker"><b>Why NIBVOK</b></p><h2>Differentiators</h2></div>
+    <ul class="diff-list"><li>Long-lived device lifecycle design ↔ generic PQC libraries assume a short deployment window</li><li>Active signing and archival LMS kept separate ↔ one-size-fits-all claims overreach</li><li>FDA submission template + compliance report ↔ teams assemble the regulatory pack themselves</li><li>Explicit stub disclosure ↔ products that claim crash-safe LMS before it exists</li></ul>
+  </div></section>
+  
+  
 
   <section><div class="wrap">
     <div class="sec-head"><p class="kicker"><b>Details</b></p><h2>Spec sheet</h2></div>
@@ -254,13 +295,13 @@ document.querySelector('.nav-toggle').addEventListener('click',function(){var n=
   <section><div class="wrap narrow">
     <div class="sec-head"><p class="kicker"><b>Pricing</b></p><h2>Tiers</h2></div>
     <div class="tiers"><div class="tier"><b>Per-Device</b></div><div class="tier"><b>FDA Submission Kit</b></div><div class="tier"><b>Enterprise (all contact)</b></div></div>
-    <div class="cta-row"><a class="btn btn-primary" href="../../contact/index.html">Contact →</a> <a class="btn btn-ghost" href="../../index.html#library">All products →</a></div>
+    <div class="cta-row"><a class="btn btn-primary" href="/contact/">Request a scoping call</a> <a class="btn btn-ghost" href="/index.html#library">All products →</a></div>
   </div></section>
 
   <section class="cta-band"><div class="wrap">
     <h2>Evaluate Medical Device SDK?</h2>
     <p>Talk to the NIBVOK team about deployment, integration and the right tier for your environment.</p>
-    <div class="btns"><a class="btn btn-primary" href="../../contact/index.html">Contact →</a> <a class="btn btn-ghost" href="../../index.html#library">All products →</a> <a class="btn btn-ghost" href="../../index.html#library">All products →</a></div>
+    <div class="btns"><a class="btn btn-primary" href="/contact/">Request a scoping call</a> <a class="btn btn-ghost" href="/index.html#library">All products →</a> <a class="btn btn-ghost" href="../../index.html#library">All products →</a></div>
   </div></section>
 
   <section><div class="wrap">
@@ -302,6 +343,28 @@ document.querySelector('.nav-toggle').addEventListener('click',function(){var n=
     <div class="copyright"><span>© 2026 NIBVOK LLC</span><span>every decision recorded · SHA-256 · fail-closed</span></div>
   </div>
 </footer>
+<script>
+async function buyNow(btn){
+  const key = btn.getAttribute('data-checkout') || btn.getAttribute('data-key');
+  const label = btn.textContent;
+  btn.disabled = true;
+  btn.textContent = 'Opening checkout…';
+  try {
+    const r = await fetch('/api/create-checkout', {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({price_key: key})
+    });
+    const d = await r.json();
+    if (d && d.url) { window.location.href = d.url; return; }
+    throw new Error((d && d.error) || 'No checkout URL');
+  } catch (e) {
+    btn.disabled = false;
+    btn.textContent = label;
+    alert('Checkout unavailable — please try again shortly.');
+  }
+}
+</script>
 <script>
 (function(){
   function paintText(node){

@@ -901,6 +901,111 @@ TYPE = {
     "pqc-governance-stack": "SaaS Premium",
     "cnsa-2-0-compliance-suite": "Software + Compliance Kit",
     "ai-trading-audit-trail": "SaaS + Compliance",
+    "medical-device-sdk": "SDK + FDA Compliance Kit",
+    "roadside-marker-system": "Hardware + SaaS (Joint Venture)",
+    "sovereign-data-lock": "SaaS Add-on",
+}
+
+DECISION_EXTRA = {
+    "medical-device-sdk": {
+        "hero": "Built for a 15-year life. Signed for 15 years.",
+        "sub": "PQC signing SDK for long-lived medical devices, with FDA submission support and explicit limits.",
+        "problem": "A medical device may stay in the field for 15-20 years, but today's crypto keys and signatures may not outlive the deployment. Teams need active-device signing now, archival signing for the long tail, and an FDA narrative that does not overreach.",
+        "primary": "Medical device OEMs and FDA submission teams.",
+        "secondary": "MedTech firms and regulatory consultants supporting PQC migration.",
+        "trigger": "an FDA PQC requirement, a design review, or a 15-20 year lifecycle that outlives the current algorithm plan.",
+        "how": [
+            "Integrate the SDK into the device firmware or build pipeline.",
+            "Sign active device records with ML-DSA-65/87; keep archival LMS separate and explicitly out of scope.",
+            "Generate the FDA submission template and compliance report.",
+            "Plan the 15-20 year lifecycle with algorithm agility and re-signing paths.",
+        ],
+        "specs": [
+            "ML-DSA-65/87 for active device signing",
+            "Hash-chain audit trail",
+            "Credential isolation",
+            "FDA submission template + compliance report",
+            "15-20 year device lifecycle support",
+            "Archival LMS is a stub and is not part of this SDK",
+        ],
+        "differentiators": [
+            "Long-lived device lifecycle design ↔ generic PQC libraries assume a short deployment window",
+            "Active signing and archival LMS kept separate ↔ one-size-fits-all claims overreach",
+            "FDA submission template + compliance report ↔ teams assemble the regulatory pack themselves",
+            "Explicit stub disclosure ↔ products that claim crash-safe LMS before it exists",
+        ],
+        "tags": "FDA, PATCH Act, §524B, Medical",
+        "type": "SDK + FDA Compliance Kit",
+        "status": "Product defined / soon",
+        "price": "Contact for details",
+        "cta": {"kind": "contact", "label": "Request a scoping call"},
+    },
+    "roadside-marker-system": {
+        "hero": "14,152 readings. One signature chain.",
+        "sub": "Live 50-sensor fleet with PQC signing, credential isolation, and a DOT data subscription.",
+        "problem": "Roadside infrastructure loses power, gets serviced by crews, and must produce evidence that a reading was real and unmodified. A marker that holds its own key turns a roadside cabinet into a key-exfiltration target.",
+        "primary": "State DOTs and infrastructure contractors.",
+        "secondary": "Smart city programs and federal infrastructure teams.",
+        "trigger": "a DOT data-subscription requirement, an integrity audit, or a fleet deployment that needs verifiable readings.",
+        "how": [
+            "Deploy the 50-sensor marker fleet and connect it to the cloud signer.",
+            "Sign each reading with ML-DSA-65; the marker holds no key.",
+            "Enforce jurisdiction with the Sovereign Data Lock.",
+            "Export DOT data and support the data subscription.",
+        ],
+        "specs": [
+            "14,152 signed/verified production readings",
+            "50-sensor live fleet deployment",
+            "ML-DSA-65 signing per reading",
+            "Credential isolation — marker holds no key",
+            "Sovereign data lock for jurisdiction control",
+            "State DOT data subscription model",
+        ],
+        "differentiators": [
+            "Live fleet numbers and production readings ↔ pilot claims without operational data",
+            "Marker holds no key; cloud-only signing ↔ markers that carry key material",
+            "Sovereign data lock for jurisdiction control ↔ generic IoT dashboards",
+            "DOT data subscription model ↔ one-off hardware sales",
+        ],
+        "tags": "IoT, NPI, DOT, Production",
+        "type": "Hardware + SaaS (Joint Venture)",
+        "status": "Live production (14,152 readings)",
+        "price": "$1–$5 per marker",
+        "cta": {"kind": "contact", "label": "Talk to us about the fleet"},
+    },
+    "sovereign-data-lock": {
+        "hero": "Data residency enforced by cryptography, not policy.",
+        "sub": "Bind data to a jurisdiction with outbound blocking, in-region keys, and a local audit chain.",
+        "problem": "A contractual data-residency clause is only as strong as the team that enforces it. If keys, data, and audit records can leave the jurisdiction, the policy is a promise — not a control.",
+        "primary": "Multi-national enterprises and government agencies.",
+        "secondary": "Cloud providers and legal/compliance teams.",
+        "trigger": "a data-residency finding, a regulatory deadline, or a requirement that data cannot leave a jurisdiction.",
+        "how": [
+            "Deploy the data lock and define the jurisdiction boundary.",
+            "Generate keys in-region and keep them under the lock.",
+            "Enforce outbound data blocking by policy.",
+            "Maintain a local audit chain per jurisdiction.",
+        ],
+        "specs": [
+            "Cryptographic jurisdiction binding",
+            "Outbound data blocking by policy",
+            "In-region PQC key generation",
+            "Local audit chain per jurisdiction",
+            "No contractual policy — crypto enforcement",
+            "Single-region and multi-region support",
+        ],
+        "differentiators": [
+            "Crypto enforcement instead of a contractual checkbox ↔ policy-only residency controls",
+            "In-region key generation ↔ keys that can leave the jurisdiction",
+            "Local audit chain per jurisdiction ↔ a central log that can be moved",
+            "Single-region and multi-region support ↔ all-or-nothing deployments",
+        ],
+        "tags": "Data Governance, Jurisdiction, Crypto, Sovereignty",
+        "type": "SaaS Add-on",
+        "status": "Product defined / soon",
+        "price": "Contact for details",
+        "cta": {"kind": "contact", "label": "Discuss a jurisdiction"},
+    },
 }
 
 
@@ -1006,6 +1111,7 @@ CSS = """
     .nav-cta{order:4}
     .glance{grid-template-columns:1fr}
     .grid3,.rel-grid{grid-template-columns:1fr}
+    .audience-grid{grid-template-columns:1fr}
     .tiers{grid-template-columns:1fr}
     .foot-grid{grid-template-columns:1fr 1fr}
     .copyright{flex-direction:column}
@@ -1144,7 +1250,7 @@ async function buyNow(btn){
 
 
 def render(p):
-    p = {**p, **DECISION.get(p["slug"], {})}
+    p = {**p, **DECISION.get(p["slug"], {}), **DECISION_EXTRA.get(p["slug"], {})}
     p["type"] = TYPE.get(p["slug"], p.get("type"))
     by = {x["slug"]: x for x in PRODUCTS}
     features = "".join(f'<li><span class="check">✓</span><span>{esc(f)}</span></li>' for f in p["features"])
