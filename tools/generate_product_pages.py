@@ -28,6 +28,8 @@ PRODUCTS = [
         "price": "$29/mo",
         "status": "Live",
         "tiers": ["$29/mo Single", "$99/mo Pro", "$299/mo Enterprise"],
+        "tags": "Runtime Governance, Policy Engine, MCP",
+        "type": "SaaS + Browser Extension",
         "cta": {"kind": "deploy", "label": "Deploy Free →"},
         "related": ["nibvok-gateway", "audit-trail", "tamper-evident-audit-chain"],
     },
@@ -49,6 +51,9 @@ PRODUCTS = [
         "price": "Free (MIT-0)",
         "status": "Live",
         "tiers": ["Free MIT-0", "$29/mo Managed (proposed)"],
+        "tags": "Open Source, CLI, MIT-0",
+        "type": "Open Source CLI",
+        "download_url": "/downloads/",
         "cta": {"kind": "download", "label": "Download Free →"},
         "related": ["ai-security-proxy", "mcp-security-extension", "audit-toolkit"],
     },
@@ -70,7 +75,10 @@ PRODUCTS = [
         "price": "$49",
         "status": "Live",
         "tiers": ["$49 one-time", "$99/mo Managed (proposed)"],
-        "cta": {"kind": "buy", "label": "Buy — $49"},
+        "tags": "Compliance, Logging, SIEM",
+        "type": "Software",
+        "checkout": "audit_trail",
+        "cta": {"kind": "checkout", "label": "Buy — $49"},
         "related": ["ai-security-proxy", "tamper-evident-audit-chain", "court-system"],
     },
     {
@@ -91,7 +99,10 @@ PRODUCTS = [
         "price": "$49",
         "status": "Live",
         "tiers": ["$49 one-time"],
-        "cta": {"kind": "buy", "label": "Buy — $49"},
+        "tags": "Enforcement, Arbitration, Policy",
+        "type": "Software",
+        "checkout": "court_system",
+        "cta": {"kind": "checkout", "label": "Buy — $49"},
         "related": ["audit-trail", "r42-sentence-framework", "ai-security-proxy"],
     },
     {
@@ -112,7 +123,10 @@ PRODUCTS = [
         "price": "$29",
         "status": "Live",
         "tiers": ["$29 one-time"],
-        "cta": {"kind": "buy", "label": "Buy — $29"},
+        "tags": "Sentencing, Governance, Rules",
+        "type": "Software",
+        "checkout": "r42_sentence",
+        "cta": {"kind": "checkout", "label": "Buy — $29"},
         "related": ["court-system", "audit-trail", "r42-sentence-framework"],
     },
     {
@@ -515,7 +529,8 @@ def esc(s):
 def cta_html(p):
     c = p["cta"]
     if c["kind"] == "download":
-        return '<a class="btn btn-primary" href="downloads-v1.html">Download Free →</a> <a class="btn btn-ghost" href="pricing-v1.html">See pricing</a>'
+        url = p.get("download_url") or "downloads-v1.html"
+        return f'<a class="btn btn-primary" href="{esc(url)}">Download Free →</a> <a class="btn btn-ghost" href="pricing-v1.html">See pricing</a>'
     if c["kind"] == "deploy":
         return '<a class="btn btn-primary" href="pricing-v1.html">Deploy Free →</a> <a class="btn btn-ghost" href="contact-v1.html">Talk to us</a>'
     if c["kind"] == "buy":

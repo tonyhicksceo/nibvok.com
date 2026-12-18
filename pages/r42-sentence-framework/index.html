@@ -54,6 +54,9 @@
   .tiers{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;max-width:960px;margin:0 0 24px}
   .tier{border:1px solid var(--line-2);border-radius:4px;padding:18px;background:var(--card)}
   .tier b{display:block;font-family:var(--sans);font-size:15px;line-height:1.4}
+  .tier span{display:block;font-size:14px;line-height:1.45;color:var(--muted);margin-top:6px}
+  .spec-note{background:var(--paper-2);border:1px solid var(--line);border-left:3px solid var(--accent);padding:18px 20px;margin-top:18px;max-width:960px;font-size:15px;line-height:1.55;color:#3C382E}
+  .spec-note b{display:block;font-family:var(--sans);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
   .cta-row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
   .cta-band{background:var(--ink);color:#EDE9DC;border:0;padding:54px 0;margin:40px 0}
   .cta-band h2{font-size:clamp(28px,4vw,42px);margin-bottom:12px}
@@ -219,7 +222,7 @@ document.querySelector('.nav-toggle').addEventListener('click',function(){var n=
     <p class="kicker"><b>NIBVOK · Policy</b> · Live</p>
     <h1>R42 Sentence Framework</h1>
     <p class="lede">Structured sentencing guidelines for AI rule violations.</p>
-    <div class="head-cta"><button class="btn btn-primary" type="button" data-checkout="r42_sentence">Buy — $29</button> <a class="btn btn-ghost" href="../../contact/index.html">Contact sales →</a></div>
+    <div class="head-cta"><button class="btn btn-primary" type="button" data-checkout="r42_sentence" onclick="buyNow(this)">Buy — $29</button> <a class="btn btn-ghost" href="../../contact/index.html">Contact sales →</a></div>
     <div class="glance">
       <div><span>Price</span><b>$29</b></div>
       <div><span>Status</span><b>Live</b></div>
@@ -242,16 +245,22 @@ document.querySelector('.nav-toggle').addEventListener('click',function(){var n=
     <ul class="feature-list"><li><span class="check">✓</span><span>Structured violation-to-response mapping</span></li><li><span class="check">✓</span><span>Proportionate sentencing guidelines</span></li><li><span class="check">✓</span><span>Warning → restriction → suspension tiers</span></li><li><span class="check">✓</span><span>Appeals workflow support</span></li><li><span class="check">✓</span><span>Compliance calendar integration</span></li><li><span class="check">✓</span><span>Policy violation scoring matrix</span></li></ul>
   </div></section>
 
+  <section><div class="wrap">
+    <div class="sec-head"><p class="kicker"><b>Details</b></p><h2>Spec sheet</h2></div>
+    <div class="grid3"><div class="tier"><b>Tags</b><span>Sentencing, Governance, Rules</span></div><div class="tier"><b>Type</b><span>Software</span></div><div class="tier"><b>Status</b><span>Live</span></div></div>
+    
+  </div></section>
+
   <section><div class="wrap narrow">
     <div class="sec-head"><p class="kicker"><b>Pricing</b></p><h2>Tiers</h2></div>
     <div class="tiers"><div class="tier"><b>$29 one-time</b></div></div>
-    <div class="cta-row"><button class="btn btn-primary" type="button" data-checkout="r42_sentence">Buy — $29</button> <a class="btn btn-ghost" href="../../contact/index.html">Contact sales →</a></div>
+    <div class="cta-row"><button class="btn btn-primary" type="button" data-checkout="r42_sentence" onclick="buyNow(this)">Buy — $29</button> <a class="btn btn-ghost" href="../../contact/index.html">Contact sales →</a></div>
   </div></section>
 
   <section class="cta-band"><div class="wrap">
     <h2>Evaluate R42 Sentence Framework?</h2>
     <p>Talk to the NIBVOK team about deployment, integration and the right tier for your environment.</p>
-    <div class="btns"><button class="btn btn-primary" type="button" data-checkout="r42_sentence">Buy — $29</button> <a class="btn btn-ghost" href="../../contact/index.html">Contact sales →</a> <a class="btn btn-ghost" href="../../index.html#library">All products →</a></div>
+    <div class="btns"><button class="btn btn-primary" type="button" data-checkout="r42_sentence" onclick="buyNow(this)">Buy — $29</button> <a class="btn btn-ghost" href="../../contact/index.html">Contact sales →</a> <a class="btn btn-ghost" href="../../index.html#library">All products →</a></div>
   </div></section>
 
   <section><div class="wrap">
@@ -294,6 +303,28 @@ document.querySelector('.nav-toggle').addEventListener('click',function(){var n=
   </div>
 </footer>
 <script>
+async function buyNow(btn){
+  const key = btn.getAttribute('data-checkout') || btn.getAttribute('data-key');
+  const label = btn.textContent;
+  btn.disabled = true;
+  btn.textContent = 'Opening checkout…';
+  try {
+    const r = await fetch('/api/create-checkout', {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({price_key: key})
+    });
+    const d = await r.json();
+    if (d && d.url) { window.location.href = d.url; return; }
+    throw new Error((d && d.error) || 'No checkout URL');
+  } catch (e) {
+    btn.disabled = false;
+    btn.textContent = label;
+    alert('Checkout unavailable — please try again shortly.');
+  }
+}
+</script>
+<script>
 (function(){
   function paintText(node){
     if(!node || node.nodeType !== 3) return;
@@ -329,31 +360,5 @@ document.querySelector('.nav-toggle').addEventListener('click',function(){var n=
   document.head.appendChild(style);
   if(document.body) paint(document.body);
 })();
-</script><script>
-(function(){
-  /* Echo RT on cdaf46b: one random Idempotency-Key per page load so a double-click
-     (same page) is ONE Stripe Checkout session; the button is disabled while the
-     request is in flight; the label is restored on failure. */
-  var CHECKOUT_IDEMPOTENCY_KEY = (function(){
-    try { if (window.crypto && crypto.randomUUID) return crypto.randomUUID(); } catch(e){}
-    return "ck-" + Date.now().toString(36) + "-" + Math.random().toString(36).slice(2) + Math.random().toString(36).slice(2);
-  })();
-  document.querySelectorAll('[data-checkout]').forEach(function(btn){
-    btn.addEventListener('click', function(ev){
-      ev.preventDefault();
-      if (btn.disabled) return;
-      var key = btn.getAttribute('data-checkout');
-      var label = btn.textContent;
-      var btns = Array.prototype.slice.call(document.querySelectorAll('[data-checkout]'));
-      btns.forEach(function(b){ b.disabled = true; });
-      btn.setAttribute('aria-busy','true');
-      fetch('/api/create-checkout', {method:'POST', headers:{'Content-Type':'application/json','Idempotency-Key':CHECKOUT_IDEMPOTENCY_KEY}, body: JSON.stringify({price_key:key})})
-        .then(function(r){return r.json();})
-        .then(function(d){ if(d && d.url){ window.location.href = d.url; } else { alert((d && (d.detail||d.error)) || 'Checkout unavailable — try again shortly.'); btns.forEach(function(b){ b.disabled = false; }); btn.textContent = label; btn.removeAttribute('aria-busy'); } })
-        .catch(function(){ alert('Checkout unavailable — try again shortly.'); btns.forEach(function(b){ b.disabled = false; }); btn.textContent = label; btn.removeAttribute('aria-busy'); });
-    });
-  });
-})();
-</script>
-</body>
+</script></body>
 </html>
