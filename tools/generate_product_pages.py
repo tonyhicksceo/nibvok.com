@@ -906,6 +906,10 @@ TYPE = {
     "sovereign-data-lock": "SaaS Add-on",
 }
 
+TAG_FIX = {
+    "ai-trading-audit-trail": "trading audit trail, SEC 17a-4, FINRA 3110, algorithmic trading compliance, ML-DSA, hash chain, credential isolation, design partners",
+}
+
 DECISION_EXTRA = {
     "medical-device-sdk": {
         "hero": "Built for a 15-year life. Signed for 15 years.",
@@ -1252,6 +1256,7 @@ async function buyNow(btn){
 def render(p):
     p = {**p, **DECISION.get(p["slug"], {}), **DECISION_EXTRA.get(p["slug"], {})}
     p["type"] = TYPE.get(p["slug"], p.get("type"))
+    p["tags"] = TAG_FIX.get(p["slug"], p.get("tags"))
     by = {x["slug"]: x for x in PRODUCTS}
     features = "".join(f'<li><span class="check">✓</span><span>{esc(f)}</span></li>' for f in p["features"])
     tiers = "".join(f'<div class="tier"><b>{esc(t)}</b></div>' for t in p["tiers"])
