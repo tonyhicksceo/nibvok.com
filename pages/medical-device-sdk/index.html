@@ -54,6 +54,9 @@
   .tiers{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;max-width:960px;margin:0 0 24px}
   .tier{border:1px solid var(--line-2);border-radius:4px;padding:18px;background:var(--card)}
   .tier b{display:block;font-family:var(--sans);font-size:15px;line-height:1.4}
+  .tier span{display:block;font-size:14px;line-height:1.45;color:var(--muted);margin-top:6px}
+  .spec-note{background:var(--paper-2);border:1px solid var(--line);border-left:3px solid var(--accent);padding:18px 20px;margin-top:18px;max-width:960px;font-size:15px;line-height:1.55;color:#3C382E}
+  .spec-note b{display:block;font-family:var(--sans);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
   .cta-row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
   .cta-band{background:var(--ink);color:#EDE9DC;border:0;padding:54px 0;margin:40px 0}
   .cta-band h2{font-size:clamp(28px,4vw,42px);margin-bottom:12px}
@@ -216,20 +219,20 @@ document.querySelector('.nav-toggle').addEventListener('click',function(){var n=
 </script>
 <main>
   <div class="wrap page-head">
-    <p class="kicker"><b>NIBVOK · MedTech</b> · Product defined</p>
+    <p class="kicker"><b>NIBVOK · MedTech</b> · Product defined / soon</p>
     <h1>Medical Device SDK</h1>
     <p class="lede">PQC signing SDK for 15-20 year medical device lifecycles.</p>
     <div class="head-cta"><a class="btn btn-primary" href="../../contact/index.html">Contact →</a> <a class="btn btn-ghost" href="../../index.html#library">All products →</a></div>
     <div class="glance">
       <div><span>Price</span><b>Contact for details</b></div>
-      <div><span>Status</span><b>Product defined</b></div>
+      <div><span>Status</span><b>Product defined / soon</b></div>
       <div><span>Tiers</span><b>3 options</b></div>
     </div>
   </div>
 
   <section><div class="wrap narrow">
     <div class="sec-head"><p class="kicker"><b>Overview</b></p><h2>What it does</h2></div>
-    <p class="lead">PQC signing SDK for long-lived medical devices with 15-20 year service life. ML-DSA-65/87 for active device signing, crash-safe LMS for archival signatures. FDA PATCH Act and §524B compliance with submission support.</p>
+    <p class="lead">PQC signing SDK for long-lived medical devices with 15-20 year service life. ML-DSA-65/87 for active device signing. FDA PATCH Act and §524B compliance with submission support. Archival LMS is a stub and is not part of this SDK.</p>
   </div></section>
 
   <section><div class="wrap narrow">
@@ -239,7 +242,13 @@ document.querySelector('.nav-toggle').addEventListener('click',function(){var n=
 
   <section><div class="wrap">
     <div class="sec-head"><p class="kicker"><b>Features</b></p><h2>Key features</h2></div>
-    <ul class="feature-list"><li><span class="check">✓</span><span>ML-DSA-65/87 for active device signing</span></li><li><span class="check">✓</span><span>Crash-safe LMS archival (RFC 8554)</span></li><li><span class="check">✓</span><span>Hash-chain audit trail</span></li><li><span class="check">✓</span><span>Credential isolation</span></li><li><span class="check">✓</span><span>FDA submission template + compliance report</span></li><li><span class="check">✓</span><span>15-20 year device lifecycle support</span></li></ul>
+    <ul class="feature-list"><li><span class="check">✓</span><span>ML-DSA-65/87 for active device signing</span></li><li><span class="check">✓</span><span>Hash-chain audit trail</span></li><li><span class="check">✓</span><span>Credential isolation</span></li><li><span class="check">✓</span><span>FDA submission template + compliance report</span></li><li><span class="check">✓</span><span>15-20 year device lifecycle support</span></li></ul>
+  </div></section>
+
+  <section><div class="wrap">
+    <div class="sec-head"><p class="kicker"><b>Details</b></p><h2>Spec sheet</h2></div>
+    <div class="grid3"><div class="tier"><b>Tags</b><span>FDA, PATCH Act, §524B, Medical</span></div><div class="tier"><b>Type</b><span>SDK + FDA Compliance Kit</span></div><div class="tier"><b>Status</b><span>Product defined / soon</span></div></div>
+    <div class="spec-note"><b>Support / notes</b><p>Lab 19: $1–$10/device/year + $25K–$75K per FDA submission. LMS archival is a stub (not implemented) — this page does not overclaim crash-safe LMS here. Support: FDA-MEDICAL-DEVICE-CYBERSECURITY-SCOPE.md</p></div>
   </div></section>
 
   <section><div class="wrap narrow">

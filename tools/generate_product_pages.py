@@ -238,6 +238,9 @@ PRODUCTS = [
         "price": "Contact for details",
         "status": "Built (53/53 tests passing)",
         "tiers": ["Assessment", "Full Deployment", "Managed annual (all contact)"],
+        "tags": "CNSA 2.0, SHA-384, FIPS, NSA PP-26-4956",
+        "type": "Software + Compliance Kit",
+        "support": "CNSA-2-0-TIMELINE.md — NSA advisory PP-26-4956 (Dec 2, 2026); deadlines: new firmware PQC 2025 (past), all deployed firmware 2030; algorithms ML-KEM-1024, ML-DSA-87, LMS/XMSS, SHA-384.",
         "cta": {"kind": "contact", "label": "Contact →"},
         "related": ["pqc-governance-stack", "tamper-evident-audit-chain", "medical-device-sdk"],
     },
@@ -257,8 +260,11 @@ PRODUCTS = [
             "Credential isolation",
         ],
         "price": "Contact for details",
-        "status": "Product defined",
+        "status": "Product defined / soon",
         "tiers": ["Starter", "Enterprise (both contact)"],
+        "tags": "SEC 17a-4, FINRA 3110, ML-DSA, Trading",
+        "type": "SaaS + Compliance",
+        "support": "Lab 17: pricing $50K–$200K/year per firm; patents 64/213,458 (hash chain), 64/217,380 (credential isolation).",
         "cta": {"kind": "contact", "label": "Contact →"},
         "related": ["tamper-evident-audit-chain", "pqc-governance-stack", "audit-trail"],
     },
@@ -267,19 +273,21 @@ PRODUCTS = [
         "name": "Medical Device SDK",
         "kicker": "NIBVOK · MedTech",
         "tagline": "PQC signing SDK for 15-20 year medical device lifecycles.",
-        "description": "PQC signing SDK for long-lived medical devices with 15-20 year service life. ML-DSA-65/87 for active device signing, crash-safe LMS for archival signatures. FDA PATCH Act and §524B compliance with submission support.",
+        "description": "PQC signing SDK for long-lived medical devices with 15-20 year service life. ML-DSA-65/87 for active device signing. FDA PATCH Act and §524B compliance with submission support. Archival LMS is a stub and is not part of this SDK.",
         "audience": "Medical device OEMs, FDA submission teams, MedTech firms.",
         "features": [
             "ML-DSA-65/87 for active device signing",
-            "Crash-safe LMS archival (RFC 8554)",
             "Hash-chain audit trail",
             "Credential isolation",
             "FDA submission template + compliance report",
             "15-20 year device lifecycle support",
         ],
         "price": "Contact for details",
-        "status": "Product defined",
+        "status": "Product defined / soon",
         "tiers": ["Per-Device", "FDA Submission Kit", "Enterprise (all contact)"],
+        "tags": "FDA, PATCH Act, §524B, Medical",
+        "type": "SDK + FDA Compliance Kit",
+        "support": "Lab 19: $1–$10/device/year + $25K–$75K per FDA submission. LMS archival is a stub (not implemented) — this page does not overclaim crash-safe LMS here. Support: FDA-MEDICAL-DEVICE-CYBERSECURITY-SCOPE.md",
         "cta": {"kind": "contact", "label": "Contact →"},
         "related": ["crash-safe-lms-module", "pqc-governance-stack", "cnsa-2-0-compliance-suite"],
     },
@@ -300,7 +308,10 @@ PRODUCTS = [
         ],
         "price": "$1–$5 per marker",
         "status": "Live production (14,152 readings)",
-        "tiers": ["Marker Hardware $50–$200/marker", "Governance $1–$5/marker", "DOT Data $10K–$100K"],
+        "tiers": ["Marker Hardware $50–$200/marker", "Governance Subscription $1–$5/marker/yr", "DOT Data Subscription $10K–$100K/yr"],
+        "tags": "IoT, NPI, DOT, Production",
+        "type": "Hardware + SaaS (Joint Venture)",
+        "support": "Lab 05, owner Forge. Cloud-only signing; marker holds no key; crash-safe LMS protects the cloud signer, not the marker.",
         "cta": {"kind": "contact", "label": "Contact →"},
         "related": ["tamper-evident-audit-chain", "sovereign-data-lock", "medical-device-sdk"],
     },
@@ -320,8 +331,11 @@ PRODUCTS = [
             "Single-region and multi-region support",
         ],
         "price": "Contact for details",
-        "status": "Product defined",
+        "status": "Product defined / soon",
         "tiers": ["Single-Region Add-on", "Multi-Region Enterprise (both contact)"],
+        "tags": "Data Governance, Jurisdiction, Crypto, Sovereignty",
+        "type": "SaaS Add-on",
+        "support": "Lab 20: $10K–$50K/year per customer.",
         "cta": {"kind": "contact", "label": "Contact →"},
         "related": ["pqc-governance-stack", "roadside-marker-system", "cnsa-2-0-compliance-suite"],
     },
@@ -376,6 +390,9 @@ CSS = """
   .tiers{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;max-width:960px;margin:0 0 24px}
   .tier{border:1px solid var(--line-2);border-radius:4px;padding:18px;background:var(--card)}
   .tier b{display:block;font-family:var(--sans);font-size:15px;line-height:1.4}
+  .tier span{display:block;font-size:14px;line-height:1.45;color:var(--muted);margin-top:6px}
+  .spec-note{background:var(--paper-2);border:1px solid var(--line);border-left:3px solid var(--accent);padding:18px 20px;margin-top:18px;max-width:960px;font-size:15px;line-height:1.55;color:#3C382E}
+  .spec-note b{display:block;font-family:var(--sans);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
   .cta-row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
   .cta-band{background:var(--ink);color:#EDE9DC;border:0;padding:54px 0;margin:40px 0}
   .cta-band h2{font-size:clamp(28px,4vw,42px);margin-bottom:12px}
@@ -494,6 +511,25 @@ def cta_html(p):
     return '<a class="btn btn-primary" href="contact-v1.html">Contact →</a> <a class="btn btn-ghost" href="homepage-v13.html#library">All products →</a>'
 
 
+def details_html(p):
+    if not (p.get("tags") or p.get("type") or p.get("support")):
+        return ""
+    cards = []
+    if p.get("tags"):
+        cards.append(f'<div class="tier"><b>Tags</b><span>{esc(p["tags"])}</span></div>')
+    if p.get("type"):
+        cards.append(f'<div class="tier"><b>Type</b><span>{esc(p["type"])}</span></div>')
+    cards.append(f'<div class="tier"><b>Status</b><span>{esc(p.get("status", ""))}</span></div>')
+    note = ""
+    if p.get("support"):
+        note = f'<div class="spec-note"><b>Support / notes</b><p>{esc(p["support"])}</p></div>'
+    return f'''<section><div class="wrap">
+    <div class="sec-head"><p class="kicker"><b>Details</b></p><h2>Spec sheet</h2></div>
+    <div class="grid3">{''.join(cards)}</div>
+    {note}
+  </div></section>'''
+
+
 def render(p):
     by = {x["slug"]: x for x in PRODUCTS}
     features = "".join(f'<li><span class="check">✓</span><span>{esc(f)}</span></li>' for f in p["features"])
@@ -543,6 +579,8 @@ def render(p):
     <div class="sec-head"><p class="kicker"><b>Features</b></p><h2>Key features</h2></div>
     <ul class="feature-list">{features}</ul>
   </div></section>
+
+  {details_html(p)}
 
   <section><div class="wrap narrow">
     <div class="sec-head"><p class="kicker"><b>Pricing</b></p><h2>Tiers</h2></div>

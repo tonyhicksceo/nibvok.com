@@ -54,6 +54,9 @@
   .tiers{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;max-width:960px;margin:0 0 24px}
   .tier{border:1px solid var(--line-2);border-radius:4px;padding:18px;background:var(--card)}
   .tier b{display:block;font-family:var(--sans);font-size:15px;line-height:1.4}
+  .tier span{display:block;font-size:14px;line-height:1.45;color:var(--muted);margin-top:6px}
+  .spec-note{background:var(--paper-2);border:1px solid var(--line);border-left:3px solid var(--accent);padding:18px 20px;margin-top:18px;max-width:960px;font-size:15px;line-height:1.55;color:#3C382E}
+  .spec-note b{display:block;font-family:var(--sans);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
   .cta-row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
   .cta-band{background:var(--ink);color:#EDE9DC;border:0;padding:54px 0;margin:40px 0}
   .cta-band h2{font-size:clamp(28px,4vw,42px);margin-bottom:12px}
@@ -216,13 +219,13 @@ document.querySelector('.nav-toggle').addEventListener('click',function(){var n=
 </script>
 <main>
   <div class="wrap page-head">
-    <p class="kicker"><b>NIBVOK · Data residency</b> · Product defined</p>
+    <p class="kicker"><b>NIBVOK · Data residency</b> · Product defined / soon</p>
     <h1>Sovereign Data Lock</h1>
     <p class="lede">Cryptographic jurisdiction enforcement — bind data to a geographic region at the crypto level.</p>
     <div class="head-cta"><a class="btn btn-primary" href="../../contact/index.html">Contact →</a> <a class="btn btn-ghost" href="../../index.html#library">All products →</a></div>
     <div class="glance">
       <div><span>Price</span><b>Contact for details</b></div>
-      <div><span>Status</span><b>Product defined</b></div>
+      <div><span>Status</span><b>Product defined / soon</b></div>
       <div><span>Tiers</span><b>2 options</b></div>
     </div>
   </div>
@@ -240,6 +243,12 @@ document.querySelector('.nav-toggle').addEventListener('click',function(){var n=
   <section><div class="wrap">
     <div class="sec-head"><p class="kicker"><b>Features</b></p><h2>Key features</h2></div>
     <ul class="feature-list"><li><span class="check">✓</span><span>Cryptographic jurisdiction binding</span></li><li><span class="check">✓</span><span>Outbound data blocking by policy</span></li><li><span class="check">✓</span><span>In-region PQC key generation</span></li><li><span class="check">✓</span><span>Local audit chain per jurisdiction</span></li><li><span class="check">✓</span><span>No contractual policy — crypto enforcement</span></li><li><span class="check">✓</span><span>Single-region and multi-region support</span></li></ul>
+  </div></section>
+
+  <section><div class="wrap">
+    <div class="sec-head"><p class="kicker"><b>Details</b></p><h2>Spec sheet</h2></div>
+    <div class="grid3"><div class="tier"><b>Tags</b><span>Data Governance, Jurisdiction, Crypto, Sovereignty</span></div><div class="tier"><b>Type</b><span>SaaS Add-on</span></div><div class="tier"><b>Status</b><span>Product defined / soon</span></div></div>
+    <div class="spec-note"><b>Support / notes</b><p>Lab 20: $10K–$50K/year per customer.</p></div>
   </div></section>
 
   <section><div class="wrap narrow">

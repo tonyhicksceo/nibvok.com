@@ -54,6 +54,9 @@
   .tiers{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;max-width:960px;margin:0 0 24px}
   .tier{border:1px solid var(--line-2);border-radius:4px;padding:18px;background:var(--card)}
   .tier b{display:block;font-family:var(--sans);font-size:15px;line-height:1.4}
+  .tier span{display:block;font-size:14px;line-height:1.45;color:var(--muted);margin-top:6px}
+  .spec-note{background:var(--paper-2);border:1px solid var(--line);border-left:3px solid var(--accent);padding:18px 20px;margin-top:18px;max-width:960px;font-size:15px;line-height:1.55;color:#3C382E}
+  .spec-note b{display:block;font-family:var(--sans);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
   .cta-row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
   .cta-band{background:var(--ink);color:#EDE9DC;border:0;padding:54px 0;margin:40px 0}
   .cta-band h2{font-size:clamp(28px,4vw,42px);margin-bottom:12px}
@@ -216,13 +219,13 @@ document.querySelector('.nav-toggle').addEventListener('click',function(){var n=
 </script>
 <main>
   <div class="wrap page-head">
-    <p class="kicker"><b>NIBVOK · Trading compliance</b> · Product defined</p>
+    <p class="kicker"><b>NIBVOK · Trading compliance</b> · Product defined / soon</p>
     <h1>AI Trading Audit Trail</h1>
     <p class="lede">SEC 17a-4 / FINRA 3110 compliance with PQC-signed trade records.</p>
     <div class="head-cta"><a class="btn btn-primary" href="../../contact/index.html">Contact →</a> <a class="btn btn-ghost" href="../../index.html#library">All products →</a></div>
     <div class="glance">
       <div><span>Price</span><b>Contact for details</b></div>
-      <div><span>Status</span><b>Product defined</b></div>
+      <div><span>Status</span><b>Product defined / soon</b></div>
       <div><span>Tiers</span><b>2 options</b></div>
     </div>
   </div>
@@ -240,6 +243,12 @@ document.querySelector('.nav-toggle').addEventListener('click',function(){var n=
   <section><div class="wrap">
     <div class="sec-head"><p class="kicker"><b>Features</b></p><h2>Key features</h2></div>
     <ul class="feature-list"><li><span class="check">✓</span><span>SEC 17a-4 / FINRA 3110 compliance</span></li><li><span class="check">✓</span><span>ML-DSA-65 signed trade records</span></li><li><span class="check">✓</span><span>Dual-path hash chain for integrity</span></li><li><span class="check">✓</span><span>Sub-millisecond latency SLA</span></li><li><span class="check">✓</span><span>SIEM-compatible export</span></li><li><span class="check">✓</span><span>Credential isolation</span></li></ul>
+  </div></section>
+
+  <section><div class="wrap">
+    <div class="sec-head"><p class="kicker"><b>Details</b></p><h2>Spec sheet</h2></div>
+    <div class="grid3"><div class="tier"><b>Tags</b><span>SEC 17a-4, FINRA 3110, ML-DSA, Trading</span></div><div class="tier"><b>Type</b><span>SaaS + Compliance</span></div><div class="tier"><b>Status</b><span>Product defined / soon</span></div></div>
+    <div class="spec-note"><b>Support / notes</b><p>Lab 17: pricing $50K–$200K/year per firm; patents 64/213,458 (hash chain), 64/217,380 (credential isolation).</p></div>
   </div></section>
 
   <section><div class="wrap narrow">

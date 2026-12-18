@@ -54,6 +54,9 @@
   .tiers{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;max-width:960px;margin:0 0 24px}
   .tier{border:1px solid var(--line-2);border-radius:4px;padding:18px;background:var(--card)}
   .tier b{display:block;font-family:var(--sans);font-size:15px;line-height:1.4}
+  .tier span{display:block;font-size:14px;line-height:1.45;color:var(--muted);margin-top:6px}
+  .spec-note{background:var(--paper-2);border:1px solid var(--line);border-left:3px solid var(--accent);padding:18px 20px;margin-top:18px;max-width:960px;font-size:15px;line-height:1.55;color:#3C382E}
+  .spec-note b{display:block;font-family:var(--sans);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
   .cta-row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
   .cta-band{background:var(--ink);color:#EDE9DC;border:0;padding:54px 0;margin:40px 0}
   .cta-band h2{font-size:clamp(28px,4vw,42px);margin-bottom:12px}
@@ -240,6 +243,12 @@ document.querySelector('.nav-toggle').addEventListener('click',function(){var n=
   <section><div class="wrap">
     <div class="sec-head"><p class="kicker"><b>Features</b></p><h2>Key features</h2></div>
     <ul class="feature-list"><li><span class="check">✓</span><span>Cryptographic inventory and gap analysis</span></li><li><span class="check">✓</span><span>SHA-384 migration path</span></li><li><span class="check">✓</span><span>Dual-path hash chain architecture</span></li><li><span class="check">✓</span><span>FIPS 140-3 provider support (#5586)</span></li><li><span class="check">✓</span><span>53/53 compliance test suite</span></li><li><span class="check">✓</span><span>Migration roadmap and compliance report</span></li></ul>
+  </div></section>
+
+  <section><div class="wrap">
+    <div class="sec-head"><p class="kicker"><b>Details</b></p><h2>Spec sheet</h2></div>
+    <div class="grid3"><div class="tier"><b>Tags</b><span>CNSA 2.0, SHA-384, FIPS, NSA PP-26-4956</span></div><div class="tier"><b>Type</b><span>Software + Compliance Kit</span></div><div class="tier"><b>Status</b><span>Built (53/53 tests passing)</span></div></div>
+    <div class="spec-note"><b>Support / notes</b><p>CNSA-2-0-TIMELINE.md — NSA advisory PP-26-4956 (Dec 2, 2026); deadlines: new firmware PQC 2025 (past), all deployed firmware 2030; algorithms ML-KEM-1024, ML-DSA-87, LMS/XMSS, SHA-384.</p></div>
   </div></section>
 
   <section><div class="wrap narrow">
