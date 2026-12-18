@@ -219,7 +219,7 @@ document.querySelector('.nav-toggle').addEventListener('click',function(){var n=
     <p class="kicker"><b>NIBVOK · Enforcement</b> · Live</p>
     <h1>Court System</h1>
     <p class="lede">Automated rule enforcement with proportionate consequences and human appeals.</p>
-    <div class="head-cta"><button class="btn btn-primary" type="button" disabled>Buy — $49 <span class="pending-note">Checkout pending</span></button> <a class="btn btn-ghost" href="../../contact/index.html">Contact sales →</a></div>
+    <div class="head-cta"><button class="btn btn-primary" type="button" data-checkout="court_system">Buy — $49</button> <a class="btn btn-ghost" href="../../contact/index.html">Contact sales →</a></div>
     <div class="glance">
       <div><span>Price</span><b>$49</b></div>
       <div><span>Status</span><b>Live</b></div>
@@ -245,13 +245,13 @@ document.querySelector('.nav-toggle').addEventListener('click',function(){var n=
   <section><div class="wrap narrow">
     <div class="sec-head"><p class="kicker"><b>Pricing</b></p><h2>Tiers</h2></div>
     <div class="tiers"><div class="tier"><b>$49 one-time</b></div></div>
-    <div class="cta-row"><button class="btn btn-primary" type="button" disabled>Buy — $49 <span class="pending-note">Checkout pending</span></button> <a class="btn btn-ghost" href="../../contact/index.html">Contact sales →</a></div>
+    <div class="cta-row"><button class="btn btn-primary" type="button" data-checkout="court_system">Buy — $49</button> <a class="btn btn-ghost" href="../../contact/index.html">Contact sales →</a></div>
   </div></section>
 
   <section class="cta-band"><div class="wrap">
     <h2>Evaluate Court System?</h2>
     <p>Talk to the NIBVOK team about deployment, integration and the right tier for your environment.</p>
-    <div class="btns"><button class="btn btn-primary" type="button" disabled>Buy — $49 <span class="pending-note">Checkout pending</span></button> <a class="btn btn-ghost" href="../../contact/index.html">Contact sales →</a> <a class="btn btn-ghost" href="../../index.html#library">All products →</a></div>
+    <div class="btns"><button class="btn btn-primary" type="button" data-checkout="court_system">Buy — $49</button> <a class="btn btn-ghost" href="../../contact/index.html">Contact sales →</a> <a class="btn btn-ghost" href="../../index.html#library">All products →</a></div>
   </div></section>
 
   <section><div class="wrap">
@@ -329,5 +329,31 @@ document.querySelector('.nav-toggle').addEventListener('click',function(){var n=
   document.head.appendChild(style);
   if(document.body) paint(document.body);
 })();
-</script></body>
+</script><script>
+(function(){
+  /* Echo RT on cdaf46b: one random Idempotency-Key per page load so a double-click
+     (same page) is ONE Stripe Checkout session; the button is disabled while the
+     request is in flight; the label is restored on failure. */
+  var CHECKOUT_IDEMPOTENCY_KEY = (function(){
+    try { if (window.crypto && crypto.randomUUID) return crypto.randomUUID(); } catch(e){}
+    return "ck-" + Date.now().toString(36) + "-" + Math.random().toString(36).slice(2) + Math.random().toString(36).slice(2);
+  })();
+  document.querySelectorAll('[data-checkout]').forEach(function(btn){
+    btn.addEventListener('click', function(ev){
+      ev.preventDefault();
+      if (btn.disabled) return;
+      var key = btn.getAttribute('data-checkout');
+      var label = btn.textContent;
+      var btns = Array.prototype.slice.call(document.querySelectorAll('[data-checkout]'));
+      btns.forEach(function(b){ b.disabled = true; });
+      btn.setAttribute('aria-busy','true');
+      fetch('/api/create-checkout', {method:'POST', headers:{'Content-Type':'application/json','Idempotency-Key':CHECKOUT_IDEMPOTENCY_KEY}, body: JSON.stringify({price_key:key})})
+        .then(function(r){return r.json();})
+        .then(function(d){ if(d && d.url){ window.location.href = d.url; } else { alert((d && (d.detail||d.error)) || 'Checkout unavailable — try again shortly.'); btns.forEach(function(b){ b.disabled = false; }); btn.textContent = label; btn.removeAttribute('aria-busy'); } })
+        .catch(function(){ alert('Checkout unavailable — try again shortly.'); btns.forEach(function(b){ b.disabled = false; }); btn.textContent = label; btn.removeAttribute('aria-busy'); });
+    });
+  });
+})();
+</script>
+</body>
 </html>

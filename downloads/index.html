@@ -274,8 +274,8 @@ header.site-mega-open .site-mega{display:block}
 </div>
 <section style="padding-top:24px"><div class="wrap">
   <div class="list-card">
-    <div class="dl"><div><b>🔋 Agent Battery Health Meter</b><span class="free">Free · limited time</span></div><p class="desc">See which of your agents are healthy, idle, or broken — at a glance. Dashboard with live battery bars for every agent.</p><a class="btn btn-primary" href="../contact/index.html">Get free →</a></div>
-    <div class="dl"><div><b>NIBVOK MCP Security Server v2</b></div><p class="desc">Stops bad AI actions before they happen.</p><span class="size">12 KB</span><a class="btn btn-ghost" href="../contact/index.html">Download →</a></div>
+    <div class="dl"><div><b>🔋 Agent Battery Health Meter</b><span class="free">Free · limited time</span></div><p class="desc">See which of your agents are healthy, idle, or broken — at a glance. Dashboard with live battery bars for every agent.</p><a class="btn btn-primary" href="#" data-free-download="agent-battery-health-meter">Get free →</a></div>
+    <div class="dl"><div><b>NIBVOK MCP Security Server v2</b></div><p class="desc">Stops bad AI actions before they happen.</p><span class="size">12 KB</span><a class="btn btn-ghost" href="#" data-free-download="nibvok-mcp-security">Download →</a></div>
     <div class="dl"><div><b>NIBVOK Audit Toolkit</b></div><p class="desc">Checks your whole site for broken links and bad code.</p><a class="btn btn-ghost" href="https://nibvok.com/audit-toolkit-download/audit-toolkit.zip">Download →</a></div>
     <div class="dl"><div><b>Audit Report (PDF)</b></div><p class="desc">What our security test found.</p><span class="size">26 KB</span><a class="btn btn-ghost" href="https://nibvok.com/audit-toolkit-download/audit-report.pdf">Download →</a></div>
     <div class="dl"><div><b>GUMBALL Audit Toolkit v1.0</b></div><p class="desc">Run your own security tests.</p><span class="size">31 KB</span><a class="btn btn-ghost" href="https://nibvok.com/packages/gumball-audit-toolkit-v1.0.0.tar.gz">Download →</a></div>
@@ -361,5 +361,103 @@ header.site-mega-open .site-mega{display:block}
   document.head.appendChild(style);
   if(document.body) paint(document.body);
 })();
-</script></body>
+</script>
+
+<!-- Free-download email gate: click a free item -> capture email + consent -> download -->
+<div id="fd-overlay" style="display:none;position:fixed;inset:0;z-index:200;background:rgba(25,22,17,.55);align-items:center;justify-content:center;padding:20px">
+  <div role="dialog" aria-modal="true" aria-labelledby="fd-title" style="background:#FFFDF8;border:1px solid #C9C0AA;border-radius:8px;max-width:440px;width:100%;padding:28px 26px;box-shadow:0 24px 56px -18px rgba(25,22,17,.45)">
+    <h3 id="fd-title" style="font-size:22px;margin:0 0 6px">Get your free download</h3>
+    <p id="fd-desc" style="font-size:15px;color:#6F695B;margin:0 0 16px">Enter your email and we'll take you straight to the download.</p>
+    <form id="fd-form" novalidate style="display:grid;gap:12px">
+      <input id="fd-email" type="email" autocomplete="email" placeholder="you@example.com" required
+        style="width:100%;box-sizing:border-box;padding:12px 14px;border:1px solid #C9C0AA;border-radius:4px;font-size:16px;background:#FFFDF8;color:#191611">
+      <input id="fd-website" type="text" tabindex="-1" autocomplete="off" aria-hidden="true"
+        style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
+      <label style="display:flex;gap:9px;align-items:flex-start;font-size:13.5px;color:#3C382E">
+        <input id="fd-consent" type="checkbox" style="margin-top:3px">
+        <span>I agree to receive this free download and occasional NIBVOK updates. I can unsubscribe at any time.</span>
+      </label>
+      <p id="fd-error" style="display:none;color:#C03325;font-size:14px;margin:0"></p>
+      <div style="display:flex;gap:10px;margin-top:4px">
+        <button id="fd-submit" type="submit" style="flex:1;background:#1F49D6;color:#fff;border:1px solid #1F49D6;border-radius:4px;padding:13px 18px;font-size:14px;letter-spacing:.03em;cursor:pointer">Get free download</button>
+        <button id="fd-cancel" type="button" style="background:transparent;color:#6F695B;border:1px solid #C9C0AA;border-radius:4px;padding:13px 16px;font-size:14px;cursor:pointer">Cancel</button>
+      </div>
+    </form>
+  </div>
+</div>
+<script>
+(function(){
+  var overlay=document.getElementById('fd-overlay');
+  var form=document.getElementById('fd-form');
+  var emailEl=document.getElementById('fd-email');
+  var consentEl=document.getElementById('fd-consent');
+  var websiteEl=document.getElementById('fd-website');
+  var errEl=document.getElementById('fd-error');
+  var submitEl=document.getElementById('fd-submit');
+  var descEl=document.getElementById('fd-desc');
+  var slug='';
+
+  function showError(msg){ errEl.textContent=msg; errEl.style.display='block'; }
+  function clearError(){ errEl.style.display='none'; errEl.textContent=''; }
+
+  function looksLikeEmail(v){
+    v=(v||'').trim();
+    if(!v || v.indexOf(' ')!==-1 || v.split('@').length!==2) return false;
+    var p=v.split('@');
+    return !!p[0] && p[1].indexOf('.')!==-1 && p[1][0]!=='.' && p[1].slice(-1)!=='.';
+  }
+
+  function openGate(slugName, label){
+    slug=slugName; clearError();
+    emailEl.value=''; consentEl.checked=false; websiteEl.value='';
+    submitEl.disabled=false; submitEl.textContent='Get free download';
+    descEl.textContent='Enter your email and we\'ll take you straight to '+(label||'the download')+'.';
+    overlay.style.display='flex';
+    setTimeout(function(){ emailEl.focus(); }, 20);
+  }
+  function closeGate(){ overlay.style.display='none'; }
+
+  document.querySelectorAll('[data-free-download]').forEach(function(btn){
+    btn.addEventListener('click', function(e){
+      e.preventDefault();
+      var name=(btn.closest('.dl') && btn.closest('.dl').querySelector('b')) ? btn.closest('.dl').querySelector('b').textContent : 'the download';
+      openGate(btn.getAttribute('data-free-download'), name);
+    });
+  });
+  document.getElementById('fd-cancel').addEventListener('click', closeGate);
+  overlay.addEventListener('click', function(e){ if(e.target===overlay) closeGate(); });
+  document.addEventListener('keydown', function(e){ if(e.key==='Escape' && overlay.style.display==='flex') closeGate(); });
+
+  form.addEventListener('submit', async function(e){
+    e.preventDefault();
+    clearError();
+    var email=emailEl.value.trim();
+    if(!looksLikeEmail(email)){ showError('Enter a valid email address so we can send your download.'); return; }
+    if(consentEl.checked !== true){ showError('Please tick the box to confirm we can email you the download.'); return; }
+
+    submitEl.disabled=true; submitEl.textContent='Preparing…';
+    try{
+      var res=await fetch('/api/public/free-download', {
+        method:'POST',
+        headers:{'Content-Type':'application/json'},
+        body: JSON.stringify({ email:email, magnet_slug:slug, consent:true, website:websiteEl.value })
+      });
+      var data=await res.json().catch(function(){ return {}; });
+      if(!res.ok){ showError(data.detail || 'That could not be prepared. Please try again.'); submitEl.disabled=false; submitEl.textContent='Get free download'; return; }
+      if(data.download_url){
+        submitEl.textContent='Starting download…';
+        window.location.href=data.download_url;
+        setTimeout(closeGate, 1200);
+      } else {
+        showError('That could not be prepared. Please try again.');
+        submitEl.disabled=false; submitEl.textContent='Get free download';
+      }
+    } catch(err){
+      showError('Could not reach the server. Please try again in a moment.');
+      submitEl.disabled=false; submitEl.textContent='Get free download';
+    }
+  });
+})();
+</script>
+</body>
 </html>

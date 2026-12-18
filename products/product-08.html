@@ -341,13 +341,20 @@
   </div>
 </footer>
 <script>
+  var CHECKOUT_IDEMPOTENCY_KEY = (function(){
+    try { if (window.crypto && crypto.randomUUID) return crypto.randomUUID(); } catch(e){}
+    return "ck-" + Date.now().toString(36) + "-" + Math.random().toString(36).slice(2) + Math.random().toString(36).slice(2);
+  })();
   document.querySelectorAll('[data-checkout]').forEach(function(btn){
     btn.addEventListener('click', function(ev){
       ev.preventDefault();
+      if (btn.disabled) return;
       var key = btn.getAttribute('data-checkout');
+      var btns = Array.prototype.slice.call(document.querySelectorAll('[data-checkout]'));
+      btns.forEach(function(b){ b.disabled = true; });
       btn.setAttribute('aria-busy','true');
       fetch('/api/create-checkout', {
-        method:'POST', headers:{'Content-Type':'application/json'},
+        method:'POST', headers:{'Content-Type':'application/json','Idempotency-Key':CHECKOUT_IDEMPOTENCY_KEY},
         body: JSON.stringify({price_key:key})
       }).then(function(r){return r.json();}).then(function(d){
         if(d && d.url){ window.location.href = d.url; }

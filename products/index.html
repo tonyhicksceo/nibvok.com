@@ -438,7 +438,7 @@ const EMBEDDED = [
     features:["RFC 8554 LMS/NTS hash-based signing","patent pending reservation-commit protocol (64/218,434)","Crash-safe — no state loss on power failure","C99 crash-safe state module for wolfSSL","Python reference implementation + test vectors","FIPS 140-3 validation support"],
     margin:"80–95%", comparable:"wolfSSL $5K–$25K/yr (no crash-safe LMS)",
     tier:[{name:"Contact for pricing",price:"Enterprise licensing"}],
-    key:"crash_safe_lms", free:false, soon:false
+    key:"crash_safe_lms", free:false, soon:false, contact:true
   },
   {
     num:"10", name:"PQC Governance Stack",
@@ -460,7 +460,7 @@ const EMBEDDED = [
     features:["Cryptographic inventory and gap analysis","SHA-384 migration path","Dual-path hash chain architecture","FIPS 140-3 provider support (#5586)","53/53 compliance test suite","Migration roadmap and compliance report"],
     margin:"67–93%", comparable:"NCC Group CNSA assessment $50K–$150K",
     tier:[{name:"Contact for pricing",price:"Custom engagement"}],
-    key:"cnsa_compliance", free:false, soon:false
+    key:"cnsa_compliance", free:false, soon:false, contact:true
   },
   {
     num:"12", name:"AI Trading Audit Trail",
@@ -493,7 +493,7 @@ const EMBEDDED = [
     features:["14,152 signed/verified production readings","50-sensor live fleet deployment","ML-DSA-65 signing per reading","Credential isolation — marker holds no key","Sovereign data lock for jurisdiction control","State DOT data subscription model"],
     margin:"60–90%", comparable:"No direct comparable (unique JV)",
     tier:[{name:"Marker Hardware",price:"$50–$200/marker"},{name:"Governance Subscription",price:"$1–$5/marker/yr"},{name:"DOT Data Subscription",price:"$10K–$100K/yr"}],
-    key:"npi_roadside", free:false, soon:false
+    key:"npi_roadside", free:false, soon:false, contact:true
   },
   {
     num:"15", name:"Sovereign Data Lock",
@@ -617,11 +617,13 @@ function showDetail(id) {
     : '';
   const marginHtml = p.margin ? `<div class="m-section">Cost Basis</div><div style="margin-bottom:16px;font-size:15px;color:#3C382E"><strong>Margin:</strong> ${p.margin} &nbsp;·&nbsp; <strong>Comparable:</strong> ${p.comparable}</div>` : '';
 
-  const buyBtn = p.soon
-    ? `<button class="m-buy soon">Coming soon</button>`
-    : p.free
-      ? `<a href="/downloads/" class="m-buy" style="text-decoration:none;display:inline-block">Download Free →</a>`
-      : `<button class="m-buy" onclick="buyNow('${p.key}')">Buy — ${p.priceLabel}</button>`;
+  const buyBtn = p.contact
+    ? `<a href="/contact/?product=${encodeURIComponent(p.name)}" class="m-buy" style="text-decoration:none;display:inline-block">Contact sales →</a>`
+    : p.soon
+      ? `<button class="m-buy soon">Coming soon</button>`
+      : p.free
+        ? `<a href="/downloads/" class="m-buy" style="text-decoration:none;display:inline-block">Download Free →</a>`
+        : `<button class="m-buy" onclick="buyNow('${p.key}')">Buy — ${p.priceLabel}</button>`;
 
   const priceClass = p.free ? 'free' : '';
 

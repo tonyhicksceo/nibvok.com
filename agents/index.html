@@ -386,7 +386,7 @@ header.site-mega-open .site-mega{display:block}
         <p class="lede">Lex, Tally, Ryder, Crystal and James run the briefings, the books, the routes and your inbox — on schedule, unprompted. They are roles of one collective, measured in agents governed — thousands strong, each attested to a live rule book. The difference: every task ships with a NIBVOK certificate — every tool call classified, scored and logged. The brain is not the boundary.</p>
         <div class="hero-ctas">
           <a class="btn btn-primary" href="#roster">Meet the roster</a>
-          <button type="button" class="btn btn-primary" data-key="collab_2999" onclick="buyNow(this)">Start Collaboration — $29.99/mo</button>
+          <button type="button" class="btn btn-primary" data-key="collaboration_2999" onclick="buyNow(this)">Start Collaboration — $29.99/mo</button>
           <a class="btn btn-ghost" href="#certificate">See the certificate</a>
         </div>
         <p class="hero-guard">every task · classified · scored · verdict · ledger — no exceptions &nbsp;|&nbsp; already hired? <a href="../dashboard/signin/index.html">sign in to the console →</a></p>
@@ -548,7 +548,7 @@ header.site-mega-open .site-mega{display:block}
             <li>Certificate of Governed Work on every task</li>
             <li>Violation ladder</li>
           </ul>
-          <button class="btn btn-primary" type="button" data-key="collab_2999" onclick="buyNow(this)">Start Collaboration — $29.99/mo</button>
+          <button class="btn btn-primary" type="button" data-key="collaboration_2999" onclick="buyNow(this)">Start Collaboration — $29.99/mo</button>
         </article>
         <article class="plan-card managed">
           <p class="kicker"><b>Higher tier</b></p>
@@ -710,7 +710,7 @@ header.site-mega-open .site-mega{display:block}
       </details>
       <details class="faq">
         <summary>Which industries are supported today?</summary>
-        <p class="ans">Twelve rulesets ship ready: Healthcare (HIPAA), Finance, Legal, E-commerce, Education, Real Estate, HR, Logistics, Transportation, Airlines, Construction, and Government. Private deployments are available separately. Every landing page carries the same governed pipeline — the rulesets change, the boundary does not.</p>
+        <p class="ans">Thirteen rulesets ship ready: Healthcare (HIPAA), Finance, Legal, E-commerce, Education, Real Estate, HR, Logistics, Transportation, Airlines, Construction, Government, and Private deployments. Every landing page carries the same governed pipeline — the rulesets change, the boundary does not.</p>
       </details>
     </div>
   </section>
@@ -764,6 +764,11 @@ header.site-mega-open .site-mega{display:block}
   </div>
 </footer>
 <script>
+function checkoutIdemKey(){
+  try { if (window.crypto && crypto.randomUUID) return crypto.randomUUID(); } catch(e){}
+  return "ck-" + Date.now().toString(36) + "-" + Math.random().toString(36).slice(2) + Math.random().toString(36).slice(2);
+}
+var CHECKOUT_IDEMPOTENCY_KEY = checkoutIdemKey();
 async function buyNow(btn){
   var k = btn.getAttribute("data-key");
   var l = btn.textContent;
@@ -772,7 +777,7 @@ async function buyNow(btn){
   try {
     var r = await fetch("/api/create-checkout", {
       method: "POST",
-      headers: {"Content-Type": "application/json"},
+      headers: {"Content-Type": "application/json", "Idempotency-Key": CHECKOUT_IDEMPOTENCY_KEY},
       body: JSON.stringify({price_key: k})
     });
     var d = await r.json();

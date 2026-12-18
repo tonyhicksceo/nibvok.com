@@ -273,11 +273,14 @@ header.site-mega-open .site-mega{display:block}
   <p class="lede">Have a question about AI governance, security, or the collective? Drop us a message — we answer honestly, including whether you need to pay us.</p>
 </div>
 <section style="padding-top:24px"><div class="wrap">
-  <form class="contact" action="#" method="post">
+  <form class="contact" id="contactForm" action="#" method="post">
     <div class="field"><label for="name">Name</label><input id="name" name="name" type="text" placeholder="Your name" autocomplete="name"></div>
     <div class="field"><label for="email">Email</label><input id="email" name="email" type="email" placeholder="you@company.com" autocomplete="email" required></div>
     <div class="field"><label for="message">Message</label><textarea id="message" name="message" rows="6" placeholder="How many agents are you running, and what do they touch?" required></textarea></div>
-    <div><button class="btn btn-primary" type="submit">Send message</button></div>
+    <input type="text" name="website" id="contactWebsite" tabindex="-1" autocomplete="off" style="display:none" aria-hidden="true">
+    <label class="qcheck" style="display:block;margin:6px 0 12px;font-size:14px"><input type="checkbox" id="contactConsent" name="consent" required> <span>I agree to be contacted about this message.</span></label>
+    <div><button class="btn btn-primary" type="submit" id="contactSend">Send message</button></div>
+    <p id="contactMsg" role="status" style="margin-top:12px;font-size:14px"></p>
   </form>
   <p style="margin-top:22px;font-family:var(--mono);font-size:13px;color:var(--muted)">or email data@nibvok.com · every session logged to the SHA-256 ledger · fail-closed</p>
 </div></section>
@@ -354,5 +357,27 @@ header.site-mega-open .site-mega{display:block}
   document.head.appendChild(style);
   if(document.body) paint(document.body);
 })();
-</script></body>
+</script><script>
+(function(){
+  var f=document.getElementById('contactForm'); if(!f) return;
+  var m=document.getElementById('contactMsg'), b=document.getElementById('contactSend');
+  f.addEventListener('submit', function(ev){
+    ev.preventDefault();
+    var n=(document.getElementById('name')||{}).value||'';
+    var e=(document.getElementById('email')||{}).value||'';
+    var t=(document.getElementById('message')||{}).value||'';
+    var c=(document.getElementById('contactConsent')||{}).checked===true;
+    var w=(document.getElementById('contactWebsite')||{}).value||'';
+    if(!e||!t){ m.textContent='Please fill in your email and message.'; return; }
+    if(!c){ m.textContent='Please tick the consent box so we can reply.'; return; }
+    b.disabled=true; m.textContent='Sending…';
+    fetch('/api/public/contact',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:n,email:e,message:t,consent:c,website:w})})
+      .then(function(r){return r.json().then(function(d){return {ok:r.ok,d:d};});})
+      .then(function(x){ if(x.ok&&x.d&&x.d.ok){ m.textContent=x.d.message||'Thanks — your message is in.'; f.reset(); } else { m.textContent=(x.d&&x.d.detail)||'Could not send — try again.'; } })
+      .catch(function(){ m.textContent='Could not send — try again.'; })
+      .finally(function(){ b.disabled=false; });
+  });
+})();
+</script>
+</body>
 </html>
