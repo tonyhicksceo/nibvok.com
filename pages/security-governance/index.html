@@ -88,6 +88,13 @@
   .hero .lede{max-width:62ch}
   .hero-ctas{display:flex;flex-wrap:wrap;gap:14px;margin-top:34px}
   .hero-note{margin-top:26px;font-family:var(--mono);font-size:13px;color:var(--muted);border-left:2px solid var(--line-2);padding-left:14px}
+  .hero-case{margin-top:28px;max-width:780px;padding:20px 22px;border:1px solid var(--line-2);border-left:3px solid var(--accent);background:#FFFDF8}
+  .hero-case .case-kicker{font:600 11px/1.4 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--accent-ink);margin:0 0 10px}
+  .hero-case p{font-size:16px;line-height:1.6;color:#3C382E;margin:0 0 12px}
+  .hero-case p:last-child{margin-bottom:0}
+  .hero-case .case-list{margin:0 0 12px;padding-left:20px;font-size:16px;line-height:1.6;color:#3C382E}
+  .hero-case .case-list li{margin:4px 0}
+  .hero-case .case-close{font-weight:600;color:var(--ink)}
 
   /* ---------- Diagram ---------- */
   .diagram{
@@ -417,6 +424,18 @@ header.site-mega-open .site-mega{display:block}
         <p class="kicker"><b>NIBVOK</b> · Open AI agent governance</p>
         <h1 class="hero-copy">ChatGPT and its buddies sell you the brain.<br><em>NIBVOK</em> governs what the brain is allowed to do.</h1>
         <p class="lede">NIBVOK provides one of the most AI security governance software platforms on the market — <a href="/pages/doctrine/">read and find out why →</a></p>
+        <div class="hero-case">
+          <p class="case-kicker">1904 Cameron Regional Medical Center</p>
+          <p>Anubis “unleashed an AI agent” on the hospital’s data to find the most sensitive files. It analyzed troves of data and found the most sensitive information.</p>
+          <p>If their agent had been the one reaching for those files, our gateway would have:</p>
+          <ol class="case-list">
+            <li>blocked the read by path/permission rule</li>
+            <li>blocked PII/SSN from leaving</li>
+            <li>refused a destructive/ransom action as deny</li>
+            <li>logged the whole chain</li>
+          </ol>
+          <p class="case-close">That is our exact boundary — governed tool calls.</p>
+        </div>
         <div class="hero-ctas">
           <a class="btn btn-primary" href="pricing/index.html">Deploy the gateway →</a>
           <a class="btn btn-ghost" href="/pages/doctrine/">NIBVOK for MCP users</a>
