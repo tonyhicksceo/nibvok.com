@@ -445,6 +445,9 @@ header.site-mega-open .site-mega{display:block}
     <marker id="arrowRed" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
       <path d="M0 0L10 5L0 10z" fill="#C03325"/>
     </marker>
+    <marker id="arrowBlue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0L10 5L0 10z" fill="#1F49D6"/>
+    </marker>
     <style>
       .kick{font:600 11.5px ui-monospace,SFMono-Regular,Menlo,monospace;fill:#17328F;letter-spacing:2.2px}
       .title{font:600 40px Georgia,"Times New Roman",serif;fill:#191611;letter-spacing:-.3px}
@@ -463,6 +466,7 @@ header.site-mega-open .site-mega{display:block}
       .outcome-sub{font:400 11px ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.3px}
       .ledger-title{font:600 17px ui-monospace,SFMono-Regular,Menlo,monospace;fill:#DCE4FF;letter-spacing:1.2px}
       .ledger-sub{font:400 12px ui-monospace,SFMono-Regular,Menlo,monospace;fill:#B9C6EA}
+      .loop-label{font:600 11px ui-monospace,SFMono-Regular,Menlo,monospace;fill:#1F49D6;letter-spacing:.6px}
       .foot{font:400 10.5px ui-monospace,SFMono-Regular,Menlo,monospace;fill:#6F695B;letter-spacing:1.6px}
     </style>
   </defs>
@@ -489,6 +493,8 @@ header.site-mega-open .site-mega{display:block}
   <text x="525" y="262" class="card-sub">any model · any provider</text>
 
   <line x1="600" y1="300" x2="600" y2="344" stroke="#6F695B" stroke-width="2.5" marker-end="url(#arrowGray)"/>
+  <path d="M1100 420 H1140 V240 H770" fill="none" stroke="#1F49D6" stroke-width="2.5" stroke-dasharray="6 5" marker-end="url(#arrowBlue)"/>
+  <text x="1160" y="330" transform="rotate(-90 1160 330)" class="loop-label" text-anchor="middle">verdict → allow / block</text>
 
   <!-- engine -->
   <rect x="100" y="350" width="1000" height="210" rx="18" fill="#FFFDF8" stroke="#DED5C2"/>
