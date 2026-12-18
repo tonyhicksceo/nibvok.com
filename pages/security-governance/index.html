@@ -29,6 +29,15 @@
   h1,h2,h3{font-weight:600;line-height:1.12;text-wrap:pretty}
   p{text-wrap:pretty}
   .measure{max-width:62ch}
+  .layers-kicker{font-size:15px;letter-spacing:.12em}
+  .layers-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:8px}
+  .layer-card{position:relative;border:1px solid var(--line);border-radius:6px;padding:24px 26px;background:var(--surface);display:flex;flex-direction:column;gap:10px}
+  .layer-top{display:flex;align-items:center;gap:12px}
+  .layer-num{flex:0 0 auto;font:600 12px/1 var(--mono);letter-spacing:.12em;color:var(--accent-ink);background:rgba(31,73,214,.08);border:1px solid rgba(31,73,214,.18);border-radius:999px;padding:5px 9px}
+  .layer-card h3{font-size:22px;line-height:1.25;margin:0;color:var(--ink);font-weight:600}
+  .layer-card p{font-size:16px;line-height:1.62;color:var(--muted);margin:0}
+  .layer-card.wide{grid-column:1/-1}
+  @media (max-width:900px){.layers-grid{grid-template-columns:1fr}}
 
   /* ---------- Buttons: one system ---------- */
   .btn{
@@ -471,7 +480,7 @@ header.site-mega-open .site-mega{display:block}
       <path d="M0 0L10 5L0 10z" fill="#1F49D6"/>
     </marker>
     <style>
-      .kick{font:600 11.5px ui-monospace,SFMono-Regular,Menlo,monospace;fill:#17328F;letter-spacing:2.2px}
+      .kick{font:700 15px ui-monospace,SFMono-Regular,Menlo,monospace;fill:#17328F;letter-spacing:1.6px}
       .title{font:600 40px Georgia,"Times New Roman",serif;fill:#191611;letter-spacing:-.3px}
       .sub{font:400 15px/1.4 Georgia,"Times New Roman",serif;fill:#6F695B}
       .badge{font:600 10px ui-monospace,SFMono-Regular,Menlo,monospace;fill:#EDE9DC;letter-spacing:1.4px}
@@ -591,44 +600,40 @@ header.site-mega-open .site-mega{display:block}
   <section id="layers">
     <div class="wrap">
       <div class="sec-head">
-        <p class="kicker"><b>7 layers of protection</b></p>
+        <p class="kicker layers-kicker"><b>7 layers of protection</b></p>
         <h2>Security that outlasts the hardware.</h2>
         <p class="measure">Most security dies when the math breaks. Quantum computers will break today's crypto. NIBVOK built seven layers — from NIST-standard post-quantum algorithms to credential isolation — so your infrastructure stays verifiable for 20+ years. Four layers have patents filed.</p>
       </div>
-      <div class="pipeline">
-        <div class="step">
-          <h3>1. Quantum-Proof Crypto</h3>
-          <p>NIST-standard ML-KEM, ML-DSA, and SLH-DSA replace RSA and ECC. Federal mandate requires this by 2030. We ship it today.</p>
-        </div>
-        <div class="step">
-          <h3>2. 20-Year Signatures</h3>
-          <p>LMS/XMSS hash-based signatures — NSA-recommended for infrastructure. Data you sign today will still verify in 2046. No lattice math, no quantum risk.</p>
-        </div>
-        <div class="step">
-          <h3>3. FIPS-Grade Validation</h3>
-          <p>Government-grade cryptographic boundary via OpenSSL FIPS 140-3 provider. DOT, DOD, and federal primes require it. Ours is live.</p>
-        </div>
-      </div>
-      <div class="pipeline" style="margin-top:0">
-        <div class="step">
-          <h3>4. Tamper-Proof Audit Chain</h3>
-          <p>Every action is hash-chained. Change one entry, every entry after it breaks. Gaps are flagged. Data becomes legally provable evidence.</p>
-        </div>
-        <div class="step">
-          <h3>5. Verdict-Gated Governance</h3>
-          <p>Every action passes a deterministic classifier: ALLOW, CONFIRM, or DENY. One compromised sensor can't poison the whole system.</p>
-        </div>
-        <div class="step">
-          <h3>6. Sovereign Data Lock</h3>
-          <p>Data bound to geographic jurisdiction — US stays in US, EU stays in EU. Enforced in software, not a line in the TOS. FedRAMP and GDPR, same system.</p>
-        </div>
-      </div>
-      <div class="pipeline" style="margin-top:0">
-        <div class="step" style="width:100%">
-          <h3>7. Credential Isolation</h3>
-          <p>The signing key never touches the data-collection device. A stolen sensor returns temperature readings, not cryptographic forgery. No keys to extract. No credentials to compromise.</p>
-        </div>
-      </div>
+      <div class="layers-grid">
+      <article class="layer-card">
+        <div class="layer-top"><span class="layer-num">01</span><h3>Quantum-Proof Crypto</h3></div>
+        <p>NIST-standard ML-KEM, ML-DSA, and SLH-DSA replace RSA and ECC. Federal mandate requires this by 2030. We ship it today.</p>
+      </article>
+      <article class="layer-card">
+        <div class="layer-top"><span class="layer-num">02</span><h3>20-Year Signatures</h3></div>
+        <p>LMS/XMSS hash-based signatures — NSA-recommended for infrastructure. Data you sign today will still verify in 2046. No lattice math, no quantum risk.</p>
+      </article>
+      <article class="layer-card">
+        <div class="layer-top"><span class="layer-num">03</span><h3>FIPS-Grade Validation</h3></div>
+        <p>Government-grade cryptographic boundary via OpenSSL FIPS 140-3 provider. DOT, DOD, and federal primes require it. Ours is live.</p>
+      </article>
+      <article class="layer-card">
+        <div class="layer-top"><span class="layer-num">04</span><h3>Tamper-Proof Audit Chain</h3></div>
+        <p>Every action is hash-chained. Change one entry, every entry after it breaks. Gaps are flagged. Data becomes legally provable evidence.</p>
+      </article>
+      <article class="layer-card">
+        <div class="layer-top"><span class="layer-num">05</span><h3>Verdict-Gated Governance</h3></div>
+        <p>Every action passes a deterministic classifier: ALLOW, CONFIRM, or DENY. One compromised sensor can't poison the whole system.</p>
+      </article>
+      <article class="layer-card">
+        <div class="layer-top"><span class="layer-num">06</span><h3>Sovereign Data Lock</h3></div>
+        <p>Data bound to geographic jurisdiction — US stays in US, EU stays in EU. Enforced in software, not a line in the TOS. FedRAMP and GDPR, same system.</p>
+      </article>
+      <article class="layer-card wide">
+        <div class="layer-top"><span class="layer-num">07</span><h3>Credential Isolation</h3></div>
+        <p>The signing key never touches the data-collection device. A stolen sensor returns temperature readings, not cryptographic forgery. No keys to extract. No credentials to compromise.</p>
+      </article>
+    </div>
       <div class="verdicts">
         <span class="verdict v-allow" style="background:var(--accent);color:#fff">3 patents pending</span>
         <span class="verdict v-confirm" style="background:var(--accent);color:#fff">NIST FIPS 203/204/205</span>
