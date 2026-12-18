@@ -257,6 +257,7 @@ header.site-mega-open .site-mega{display:block}
     function closeProducts(){if(!pt||!pm||!hdr)return;hdr.classList.remove("site-mega-open");pt.setAttribute("aria-expanded","false");}
     if(pt)pt.addEventListener("click",function(e){e.stopPropagation();hdr.classList.contains("site-mega-open")?closeProducts():openProducts();});
     document.addEventListener("click",function(e){if(!hdr.contains(e.target))closeProducts();});
+    document.addEventListener("click",function(e){if(e.target.closest("#products-mega") && e.target.closest("a"))closeProducts();});
     document.addEventListener("keydown",function(e){if(e.key==="Escape")closeProducts();});
     var ib=document.getElementById("industries-trigger"),im=document.getElementById("industries-mega");
     if(ib&&im){
