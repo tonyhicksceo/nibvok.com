@@ -91,6 +91,10 @@
   .nav-signin{font-family:var(--mono);font-size:14px;letter-spacing:.02em;color:#575146;text-decoration:none}
   .nav-signin:hover{color:var(--ink)}
   .nav-signin::after{content:" →"}
+  .nav-phone{display:inline-flex;align-items:center;gap:7px;font-family:var(--sans,Arial,Helvetica,sans-serif);font-size:13.5px;font-weight:700;color:#191611;text-decoration:none;white-space:nowrap}
+  .nav-phone:hover{color:var(--accent-ink)}
+  .nav-phone svg{width:16px;height:16px;fill:currentColor;flex:none}
+
 
   /* ---------- Hero ---------- */
   .hero{padding:clamp(56px,9vh,96px) 0 40px;position:relative}
@@ -256,6 +260,7 @@
     /* mobile nav: hamburger + slide-down menu */
     .nav-toggle{display:inline-flex;margin-left:auto;align-items:center;gap:6px}
     .nav-signin{margin-left:0}
+  .nav-phone{display:none}
     .nav-links{
       display:none;position:absolute;top:100%;left:0;right:0;
       background:var(--paper);border-bottom:1px solid var(--line);box-shadow:0 18px 36px -18px rgba(25,22,17,.3);
@@ -370,6 +375,9 @@ header .nav-toggle{display:none!important}
 .site-nav-links a:hover{color:#191611;text-decoration:underline;text-underline-offset:4px}
 .site-nav-links .caret{font-size:10px;opacity:.7}
 .site-nav-actions{margin-left:auto;display:flex;align-items:center;gap:22px}
+.site-phone{display:inline-flex;align-items:center;gap:7px;font-family:"Helvetica Neue",Helvetica,"Segoe UI",Arial,system-ui,sans-serif;font-size:13.5px;font-weight:700;color:#191611;text-decoration:none;white-space:nowrap}
+.site-phone:hover{color:#1F49D6}
+.site-phone svg{width:16px;height:16px;fill:currentColor;flex:none}
 .site-signin,.site-demo{font-family:"Helvetica Neue",Helvetica,"Segoe UI",Arial,system-ui,sans-serif;font-size:13.5px;color:#191611;min-height:44px;display:inline-flex;align-items:center;text-decoration:none}
 .site-demo{color:#575146}
 .site-signin:hover,.site-demo:hover{color:#1F49D6;text-decoration:none}
@@ -380,6 +388,8 @@ header .nav-toggle{display:none!important}
   .site-nav-links{order:3;flex-basis:100%;gap:16px;flex-wrap:wrap;margin-left:0}
   .site-toggle{display:inline-flex;margin-left:auto}
   .site-nav-actions{margin-left:0}
+  .site-phone span{display:none}
+  .site-phone{gap:0;padding:8px;border:1px solid #D8D0BF;border-radius:3px}
 }
 header{position:relative}
 .site-products{background:none;border:0;padding:0;font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;font-size:14px;color:#575146;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
@@ -422,8 +432,8 @@ header.site-mega-open .site-mega{display:block}
       <a href="/agents/index.html#roster">Trained AI Agents</a>
       <a href="../crash-safe.html">Crash-Safe</a>
     </nav>
-    
-    <button class="nav-toggle" aria-label="Menu" aria-expanded="false">☰ Menu</button>
+    <a class="nav-phone" href="tel:+18144845904"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.5.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.6 21 3 13.4 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.2.2 2.4.6 3.5.1.4 0 .8-.2 1l-2.3 2.2z"/></svg><span>(814) 484-5904</span></a>
+        <button class="nav-toggle" aria-label="Menu" aria-expanded="false">☰ Menu</button>
     <a class="nav-signin" href="dashboard/signin/index.html">Sign In <span aria-hidden="true">→</span></a>
     <a class="nav-demo" href="pages/pqc-demo/index.html">Enterprise demo</a>
   </div>
