@@ -112,6 +112,7 @@
   .hero-sidebar ol{list-style:none;margin:0;padding:0;counter-reset:sb}
   .hero-sidebar li{counter-increment:sb;display:flex;gap:10px;padding:8px 0;border-top:1px solid var(--line);font-size:13.5px;line-height:1.35}
   .hero-sidebar li::before{content:counter(sb);flex:0 0 20px;height:20px;border-radius:50%;background:var(--accent);color:#fff;display:grid;place-items:center;font:700 10px/1 var(--mono)}
+  .hero-sidebar .sb-note{font-size:11.5px;line-height:1.4;color:var(--muted);margin:10px 0 0;border-top:1px solid var(--line);padding-top:8px}
   .hero h1{font-size:clamp(40px,5.6vw,68px);margin:18px 0 20px;letter-spacing:-.01em}
   .hero h1 em{font-style:italic;color:var(--accent-ink)}
   .hero .lede{font-size:clamp(19px,1.6vw,23px);color:#3C382E;max-width:34ch}
@@ -552,6 +553,7 @@ header.site-mega-open .site-mega{display:block}
           <li>SquareX</li>
           <li>Menlo Security</li>
         </ol>
+        <p class="sb-note">NIBVOK's own selection of browser-based AI security vendors (a different category from the agent-governance lane ranked in the article below). Not an independent ranking.</p>
       </aside>
       <div class="hero-grid">
       <div>
@@ -622,6 +624,8 @@ header.site-mega-open .site-mega{display:block}
             <li><span>5 · Lakera</span><span class="score">0/5</span></li>
             <li><span>6 · Cranium AI</span><span class="score">0/5</span></li>
           </ol>
+          <p>Entries 7–10 were not re-verified in this pass and are therefore cut from the ranking: Prompt Security, SentinelOne AI Security, Wiz AI-SPM, Cisco AI Defense. Note: SentinelOne has acquired Prompt Security, so those two are the same vendor, not two entries.</p>
+
 
           <h3>4. The scoring — and how it works</h3>
           <p>Five rows; one point per row; no weighting. A row is ✅ only if the vendor's own material states it — we did not run their products. Scores are NIBVOK's assessment from vendor sites + our 2026-12-18 competitor scan; not an independent audit of the competitors.</p>
@@ -639,6 +643,19 @@ header.site-mega-open .site-mega{display:block}
             </table>
           </div>
           <p>Where a hash chain could not be confirmed we mark ❌ rather than "partial" — the scan's finding was "audit logs, not hash-chained as a product line". A "partial" that can't be defined doesn't belong in the row the thesis rests on.</p>
+
+          <h3>Adjacent capabilities, plainly — where NIBVOK loses.</h3>
+          <p>(✅ only where the vendor's own site claims the capability; no "partial" here either — same standard as the lane row.)</p>
+          <div class="table-scroll">
+            <table>
+              <thead><tr><th>Adjacent capability</th><th>NIBVOK</th><th>HiddenLayer</th><th>Arthur</th><th>Lakera</th></tr></thead>
+              <tbody>
+                <tr><td>Prompt-injection detection</td><td class="no">❌</td><td class="ok">✅</td><td class="ok">✅</td><td class="ok">✅</td></tr>
+                <tr><td>SIEM export</td><td class="no">❌</td><td class="ok">✅</td><td class="ok">✅</td><td class="ok">✅</td></tr>
+                <tr><td>Compliance mapping</td><td class="no">❌</td><td class="ok">✅</td><td class="ok">✅</td><td class="ok">✅</td></tr>
+              </tbody>
+            </table>
+          </div>
 
           <h3>5. Why this matters to a buyer</h3>
           <p>A prompt firewall decides whether to let a prompt through. A model scanner decides whether a model is safe. Neither decides what the agent is allowed to do next. The hospital case is the point: the value was not in the malware — it was in the agent's next call. That call is checkable. Deterministically. Before it runs. With a receipt.</p>

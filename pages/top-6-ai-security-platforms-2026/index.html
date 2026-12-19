@@ -156,6 +156,7 @@ header.site-mega-open .site-mega{display:block}
     <a href="#incidents">2. Three incidents from 2026</a>
     <a href="#top6">3. The Top 6</a>
     <a href="#scoring">4. The scoring</a>
+    <a href="#adjacent">Adjacent capabilities</a>
     <a href="#buyer">5. Why this matters to a buyer</a>
     <a href="#method">Method and limitations</a>
   </aside>
@@ -207,6 +208,8 @@ header.site-mega-open .site-mega{display:block}
       <li><strong>Cranium AI</strong> — Cranium ONE: Discover, Observe, Govern, Secure, Prove; NIST AI RMF + EU AI Act mapping; Gartner Magic Quadrant for AI Governance Platforms (2026 — a placement it cites on its own site). Governance/proof specialist, not per-call enforcement. <b>Lane score 0/5.</b></li>
     </ol>
 
+    <p>Entries 7–10 were not re-verified in this pass and are therefore cut from the ranking: Prompt Security, SentinelOne AI Security, Wiz AI-SPM, Cisco AI Defense. Note: SentinelOne has acquired Prompt Security, so those two are the same vendor, not two entries.</p>
+
     <h2 id="scoring">4. The scoring — and how it works</h2>
     <p>Five rows; one point per row; no weighting. A row is ✅ only if the vendor's own material states it — we did not run their products. Scores are NIBVOK's assessment from vendor sites + our 2026-12-18 competitor scan; not an independent audit of the competitors.</p>
     <div class="table-scroll">
@@ -223,6 +226,19 @@ header.site-mega-open .site-mega{display:block}
       </table>
     </div>
     <p>Where a hash chain could not be confirmed we mark ❌ rather than "partial" — the scan's finding was "audit logs, not hash-chained as a product line". A "partial" that can't be defined doesn't belong in the row the thesis rests on.</p>
+
+    <h2 id="adjacent">Adjacent capabilities, plainly — where NIBVOK loses.</h2>
+    <p>(✅ only where the vendor's own site claims the capability; no "partial" here either — same standard as the lane row.)</p>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>Adjacent capability</th><th>NIBVOK</th><th>HiddenLayer</th><th>Arthur</th><th>Lakera</th></tr></thead>
+        <tbody>
+          <tr><td>Prompt-injection detection</td><td class="no">❌</td><td class="ok">✅</td><td class="ok">✅</td><td class="ok">✅</td></tr>
+          <tr><td>SIEM export</td><td class="no">❌</td><td class="ok">✅</td><td class="ok">✅</td><td class="ok">✅</td></tr>
+          <tr><td>Compliance mapping</td><td class="no">❌</td><td class="ok">✅</td><td class="ok">✅</td><td class="ok">✅</td></tr>
+        </tbody>
+      </table>
+    </div>
 
     <h2 id="buyer">5. Why this matters to a buyer</h2>
     <p>A prompt firewall decides whether to let a prompt through. A model scanner decides whether a model is safe. Neither decides what the agent is allowed to do next.</p>
