@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Product manuals — NIBVOK</title>
+<style>
+  :root{--paper:#FAF8F2;--card:#FFFDF8;--ink:#191611;--muted:#6F695B;--line:#E2DCCC;--accent:#1F49D6;--accent-ink:#17328F;--serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,"Times New Roman",serif;--mono:"Helvetica Neue",Helvetica,"Segoe UI",Arial,system-ui,sans-serif}
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{background:var(--paper);color:var(--ink);font-family:var(--serif);font-size:18px;line-height:1.65}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 clamp(20px,5vw,64px)}
+  .kicker{font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-top:48px}
+  h1{font-size:clamp(32px,5vw,48px);font-weight:600;line-height:1.1;margin:10px 0 14px}
+  .muted{color:var(--muted)}
+  .dl{background:var(--card);border:1px solid var(--line);border-radius:4px;padding:18px 20px;margin:12px 0;display:flex;flex-wrap:wrap;align-items:center;gap:10px;justify-content:space-between}
+  .dl .desc{width:100%;color:var(--muted);font-size:15px;margin:4px 0 8px}
+  .btn{display:inline-block;font-family:var(--mono);font-size:14px;padding:10px 16px;border-radius:3px;border:1px solid var(--accent);text-decoration:none;color:var(--accent-ink)}
+  .btn:hover{background:#fff}
+  footer{margin:56px 0 40px;font-size:14px;color:var(--muted)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <p class="kicker">NIBVOK · Downloads</p>
+  <h1>Product manuals</h1>
+  <p class="muted">One manual per product — what it does, how to install and run it, and the governance note. Every manual is available as a web page and as a PDF.</p>
+<div class="dl"><div><b>01 · AI Security Proxy</b></div><p class="desc">A runtime gateway that intercepts every tool call your AI agents make — sandboxing untrusted actions, classifying requests by risk level, an</p><a class="btn btn-ghost" href="/pages/ai-security-proxy/manual/">Read manual →</a> <a class="btn btn-ghost" href="/downloads/manuals/ai-security-proxy.pdf" download>Download PDF</a></div>
+<div class="dl"><div><b>02 · NIBVOK Gateway</b></div><p class="desc">An open-source CLI gateway for AI tool access control. Lightweight, transparent, and built for developers who want full visibility into what</p><a class="btn btn-ghost" href="/pages/nibvok-gateway/manual/">Read manual →</a> <a class="btn btn-ghost" href="/downloads/manuals/nibvok-gateway.pdf" download>Download PDF</a></div>
+<div class="dl"><div><b>03 · Audit Trail</b></div><p class="desc">Per-agent action-level logging and compliance trail. Every tool call, every decision, every policy hit — recorded in an immutable audit log.</p><a class="btn btn-ghost" href="/pages/audit-trail/manual/">Read manual →</a> <a class="btn btn-ghost" href="/downloads/manuals/audit-trail.pdf" download>Download PDF</a></div>
+<div class="dl"><div><b>04 · Court System</b></div><p class="desc">Automated rule enforcement with arbitration and appeals. When an agent violates a policy, the Court System evaluates the severity, applies p</p><a class="btn btn-ghost" href="/pages/court-system/manual/">Read manual →</a> <a class="btn btn-ghost" href="/downloads/manuals/court-system.pdf" download>Download PDF</a></div>
+<div class="dl"><div><b>05 · R42 Sentence Framework</b></div><p class="desc">Sentencing guidelines for AI rule violations. A structured framework that maps policy violations to proportionate responses — from warnings </p><a class="btn btn-ghost" href="/pages/r42-sentence-framework/manual/">Read manual →</a> <a class="btn btn-ghost" href="/downloads/manuals/r42-sentence-framework.pdf" download>Download PDF</a></div>
+<div class="dl"><div><b>06 · NIBVOK Audit Toolkit</b></div><p class="desc">A single-file Python audit engine — 943 lines, one dependency. Drop it into any Python environment and get a complete agent activity audit: </p><a class="btn btn-ghost" href="/pages/audit-toolkit/manual/">Read manual →</a> <a class="btn btn-ghost" href="/downloads/manuals/audit-toolkit.pdf" download>Download PDF</a></div>
+<div class="dl"><div><b>07 · Tamper-Evident Audit Chain</b></div><p class="desc">ML-DSA-65 signed audit chain with SHA-384 hashing and FIPS 140-3 provider. Every record cryptographically signed and linked — any alteration</p><a class="btn btn-ghost" href="/pages/tamper-evident-audit-chain/manual/">Read manual →</a> <a class="btn btn-ghost" href="/downloads/manuals/tamper-evident-audit-chain.pdf" download>Download PDF</a></div>
+<div class="dl"><div><b>08 · MCP Security Extension</b></div><p class="desc">The first standalone MCP security layer. CLI proxy with 1,684-line classifier engine and 49 policy functions, battle-tested in production on</p><a class="btn btn-ghost" href="/pages/mcp-security-extension/manual/">Read manual →</a> <a class="btn btn-ghost" href="/downloads/manuals/mcp-security-extension.pdf" download>Download PDF</a></div>
+<div class="dl"><div><b>09 · Crash-Safe LMS Module</b></div><p class="desc">RFC 8554 hash-based signing engine with a patent pending crash-safe reserve-sign-commit protocol. Pure Python reference implementation plus </p><a class="btn btn-ghost" href="/pages/crash-safe-lms-module/manual/">Read manual →</a> <a class="btn btn-ghost" href="/downloads/manuals/crash-safe-lms-module.pdf" download>Download PDF</a></div>
+<div class="dl"><div><b>10 · PQC Governance Stack</b></div><p class="desc">Full post-quantum cryptography suite: ML-KEM-768/1024 (FIPS 203), ML-DSA-65/87 (FIPS 204), SLH-DSA (FIPS 205). Hybrid key exchange, algorith</p><a class="btn btn-ghost" href="/pages/pqc-governance-stack/manual/">Read manual →</a> <a class="btn btn-ghost" href="/downloads/manuals/pqc-governance-stack.pdf" download>Download PDF</a></div>
+<div class="dl"><div><b>11 · CNSA 2.0 Compliance Suite</b></div><p class="desc">CNSA 2.0 readiness engagement: SHA-384 migration, dual-path hash chain, FIPS 140-3 provider support (#5586), and a 53-assertion test suite. </p><a class="btn btn-ghost" href="/pages/cnsa-2-0-compliance-suite/manual/">Read manual →</a> <a class="btn btn-ghost" href="/downloads/manuals/cnsa-2-0-compliance-suite.pdf" download>Download PDF</a></div>
+<div class="dl"><div><b>12 · AI Trading Audit Trail</b></div><p class="desc">PQC-signed trade audit trail with hash chain integrity — ML-DSA-65 signed records, dual-path hash chain; mapped to SEC Rule 17a-4 and FINRA </p><a class="btn btn-ghost" href="/pages/ai-trading-audit-trail/manual/">Read manual →</a> <a class="btn btn-ghost" href="/downloads/manuals/ai-trading-audit-trail.pdf" download>Download PDF</a></div>
+<div class="dl"><div><b>13 · Medical Device SDK</b></div><p class="desc">PQC signing SDK for long-lived medical devices (15–20 year service life): ML-DSA-65/87 active signing, crash-safe LMS archival. Design-partn</p><a class="btn btn-ghost" href="/pages/medical-device-sdk/manual/">Read manual →</a> <a class="btn btn-ghost" href="/downloads/manuals/medical-device-sdk.pdf" download>Download PDF</a></div>
+<div class="dl"><div><b>14 · NPI Roadside Marker System</b></div><p class="desc">50-sensor roadside marker fleet with 14,152 signed/verified readings. Live production deployment with PQC audit chain, credential isolation,</p><a class="btn btn-ghost" href="/pages/roadside-marker-system/manual/">Read manual →</a> <a class="btn btn-ghost" href="/downloads/manuals/roadside-marker-system.pdf" download>Download PDF</a></div>
+<div class="dl"><div><b>15 · Sovereign Data Lock</b></div><p class="desc">Cryptographic jurisdiction enforcement — binds data to a geographic jurisdiction at the cryptographic level.</p><a class="btn btn-ghost" href="/pages/sovereign-data-lock/manual/">Read manual →</a> <a class="btn btn-ghost" href="/downloads/manuals/sovereign-data-lock.pdf" download>Download PDF</a></div>
+  <footer>© NIBVOK · <a href="/downloads/">All downloads</a> · <a href="/products/">Products</a></footer>
+</div>
+</body>
+</html>
