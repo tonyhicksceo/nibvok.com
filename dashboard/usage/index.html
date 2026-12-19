@@ -209,8 +209,13 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
   function pct(a,b){ if(!b) return 0; return Math.min(100, Math.round(a/b*100)); }
 
   var DEMO=false;
+  function authHeaders(){
+    var h={Accept:"application/json"};
+    try{var t=localStorage.getItem("nibvok_session");if(t)h.Authorization="Bearer "+t;}catch(e){}
+    return h;
+  }
   function get(path){
-    return fetch(path,{headers:{Accept:"application/json"},cache:"no-store"}).then(function(r){
+    return fetch(path,{headers:authHeaders(),cache:"no-store"}).then(function(r){
       if(r.status===401||r.status===404||r.status===405) throw new Error("no-backend");
       if(!r.ok) throw new Error("http "+r.status);
       return r.json();
