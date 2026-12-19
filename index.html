@@ -471,46 +471,68 @@ header.site-mega-open .site-mega{display:block}
 </header><div class="trust-strip"><p>Trust is a feeling. <span>Verification is a control.</span></p></div>
 
 <main>
-  <!-- RESOURCES BANNER — TOP 9 AI SECURITY SOLUTIONS -->
-  <section class="resource-banner" aria-labelledby="top9-title">
+  <!-- RESOURCES BANNER — TOP 6 AI SECURITY PLATFORMS -->
+  <section class="resource-banner" aria-labelledby="top6-title">
     <style>
-      .resource-banner{position:relative;overflow:hidden;color:#fff;background:linear-gradient(115deg,#071A33 0%,#102A55 52%,#1F49D6 125%);padding:clamp(42px,6vw,72px) clamp(20px,5vw,72px)}
-      .resource-banner::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 82% 35%,rgba(34,211,238,.22),transparent 55%);pointer-events:none}
-      .rb-wrap{position:relative;max-width:1240px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:32px;align-items:center}
-      .rb-crumb{position:relative;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:#B9CBE8;margin:0 0 22px}
+      .resource-banner{position:relative;overflow:hidden;color:#fff;background:linear-gradient(115deg,#071A33 0%,#102A55 52%,#1F49D6 125%);padding:clamp(24px,3vw,38px) clamp(18px,4vw,48px)}
+      .resource-banner::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 82% 30%,rgba(34,211,238,.18),transparent 55%);pointer-events:none}
+      .rb-wrap{position:relative;max-width:1240px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:28px;align-items:center}
+      .rb-crumb{position:relative;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:#B9CBE8;margin:0 0 10px}
       .rb-crumb a{color:#fff;text-decoration:none}
       .rb-crumb a:hover{text-decoration:underline}
-      .rb-title{position:relative;font-size:clamp(38px,5.4vw,76px);line-height:.98;letter-spacing:-.035em;font-weight:800;margin:0 0 18px;max-width:940px}
+      .rb-title{position:relative;font-size:clamp(26px,3.4vw,42px);line-height:1;letter-spacing:-.03em;font-weight:800;margin:0 0 10px;max-width:760px}
       .rb-title span{color:#7FE3EF}
-      .rb-sub{position:relative;font-size:clamp(15px,1.6vw,20px);line-height:1.45;color:#DCE6F5;max-width:720px;margin:0}
-      .rb-cta{position:relative;display:inline-block;margin-top:18px;color:#fff;border:1px solid rgba(255,255,255,.55);padding:10px 14px;border-radius:3px;font-size:13px;text-decoration:none}
-      .rb-art{position:relative;width:min(56vw,620px);height:260px;opacity:.95}
+      .rb-list{position:relative;display:grid;gap:1px;margin:0 0 12px;padding:0;list-style:none;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:11.5px;line-height:1.3}
+      .rb-list li{display:flex;justify-content:space-between;gap:14px;padding:3px 0;border-bottom:1px solid rgba(255,255,255,.16)}
+      .rb-list li:last-child{border-bottom:0}
+      .rb-list .score{color:#7FE3EF;white-space:nowrap}
+      .rb-cta{position:relative;display:inline-block;color:#fff;border:1px solid rgba(255,255,255,.55);padding:8px 12px;border-radius:3px;font-size:11.5px;text-decoration:none}
+      .rb-art{position:relative;width:min(42vw,460px);height:240px;opacity:.95}
       .rb-art svg{width:100%;height:100%;display:block}
       @media(max-width:900px){
         .rb-wrap{grid-template-columns:1fr}
-        .rb-art{position:absolute;right:0;top:0;width:100%;height:240px;opacity:.22}
-        .rb-crumb,.rb-title,.rb-sub{position:relative;z-index:1}
+        .rb-art{position:absolute;right:0;top:0;width:100%;height:220px;opacity:.18}
+        .rb-crumb,.rb-title,.rb-list,.rb-cta{position:relative;z-index:1}
+        .rb-list{font-size:11px}
       }
     </style>
     <div class="rb-wrap">
       <div>
-        <p class="rb-crumb"><a href="/faq/">Resources</a> / Top 9 AI Security Solutions for 2026</p>
-        <h2 class="rb-title" id="top9-title">Top 9 AI Security Solutions for<br><span>2026</span></h2>
-        <p class="rb-sub">Compare nine AI security solutions for visibility, data protection, and governance</p>
-        <a class="rb-cta" href="/pages/top-9-ai-security-solutions-2026/">Read the full guide →</a>
+        <p class="rb-crumb"><a href="/faq/">Resources</a> / Top 6 AI Security Platforms of 2026</p>
+        <h2 class="rb-title" id="top6-title">Top 6 AI Security Platforms<br><span>of 2026</span></h2>
+        <ul class="rb-list">
+          <li><span>1 · NIBVOK</span><span class="score">5/5</span></li>
+          <li><span>2 · HiddenLayer</span><span class="score">1/5</span></li>
+          <li><span>3 · Palo Alto Prisma AIRS</span><span class="score">0/5</span></li>
+          <li><span>4 · Arthur</span><span class="score">0/5</span></li>
+          <li><span>5 · Lakera</span><span class="score">0/5</span></li>
+          <li><span>6 · Cranium AI</span><span class="score">0/5</span></li>
+        </ul>
+        <a class="rb-cta" href="/pages/top-6-ai-security-platforms-2026/">Read the full guide →</a>
       </div>
       <div class="rb-art" aria-hidden="true">
-        <svg viewBox="0 0 620 320" preserveAspectRatio="xMidYMid slice">
-          <defs>
-            <pattern id="rbDots" width="16" height="16" patternUnits="userSpaceOnUse">
-              <rect x="3" y="3" width="5" height="5" fill="#22D3EE"/>
-            </pattern>
-            <clipPath id="rbWave">
-              <path d="M-20 360 C80 250 160 390 300 280 S520 80 660 220 V340 H-20Z"/>
-            </clipPath>
-          </defs>
-          <rect width="620" height="320" fill="url(#rbDots)" clip-path="url(#rbWave)" opacity=".78"/>
-          <path d="M-20 360 C80 250 160 390 300 280 S520 80 660 220" fill="none" stroke="#22D3EE" stroke-width="2" opacity=".65"/>
+        <svg viewBox="0 0 520 320" preserveAspectRatio="xMidYMid slice">
+          <rect x="18" y="22" width="484" height="276" rx="14" fill="rgba(8,24,45,.38)" stroke="rgba(34,211,238,.42)"/>
+          <text x="34" y="50" fill="#7FE3EF" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="10" letter-spacing="1.6">EXECUTION BOUNDARY</text>
+          <g font-family="Arial,Helvetica,sans-serif" font-size="13" font-weight="700">
+            <rect x="34" y="122" width="112" height="48" rx="8" fill="#123A6B" stroke="#2E6BD6"/>
+            <text x="90" y="152" text-anchor="middle" fill="#fff">AGENT</text>
+            <rect x="180" y="104" width="150" height="80" rx="10" fill="#1F49D6" stroke="#7FE3EF"/>
+            <text x="255" y="138" text-anchor="middle" fill="#fff" font-size="15">POLICY GATE</text>
+            <text x="255" y="162" text-anchor="middle" fill="#DCE6F5" font-size="11" font-weight="400">before the call runs</text>
+            <rect x="366" y="92" width="120" height="44" rx="8" fill="#0B1B33" stroke="#2E6BD6"/>
+            <text x="426" y="120" text-anchor="middle" fill="#fff">TOOL CALL</text>
+            <rect x="366" y="170" width="120" height="44" rx="8" fill="#0B1B33" stroke="#2E6BD6"/>
+            <text x="426" y="198" text-anchor="middle" fill="#fff">AUDIT CHAIN</text>
+          </g>
+          <line x1="146" y1="146" x2="180" y2="146" stroke="#7FE3EF" stroke-width="2"/>
+          <polygon points="180,138 194,146 180,154" fill="#7FE3EF"/>
+          <line x1="330" y1="124" x2="366" y2="114" stroke="#7FE3EF" stroke-width="2"/>
+          <polygon points="366,106 380,114 366,122" fill="#7FE3EF"/>
+          <line x1="330" y1="164" x2="366" y2="192" stroke="#7FE3EF" stroke-width="2"/>
+          <polygon points="366,202 378,192 374,176" fill="#7FE3EF"/>
+          <text x="34" y="222" fill="#B9CBE8" font-family="Arial,Helvetica,sans-serif" font-size="11">Deterministic · hash-chained · PQC-signed</text>
+          <text x="34" y="246" fill="#7FE3EF" font-family="Arial,Helvetica,sans-serif" font-size="11">ALLOW / DENY · every call logged</text>
         </svg>
       </div>
     </div>
