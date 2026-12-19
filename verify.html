@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Verify your email — NIBVOK</title>
+<style>
+:root{--paper:#FAF8F2;--card:#FFFDF8;--ink:#191611;--muted:#6F695B;--line:#E2DCCC;--line-2:#C9C0AA;--accent:#1F49D6;--accent-ink:#17328F;--ok:#1D7A46;--err:#B3261E;--serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;--sans:"Helvetica Neue",Helvetica,"Segoe UI",Arial,system-ui,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased}
+a{color:var(--accent-ink)}
+.wrap{max-width:560px;margin:0 auto;padding:32px 22px 64px}
+.topbar{border-bottom:1px solid var(--line);background:rgba(250,248,242,.96);position:sticky;top:0;z-index:10}
+.topbar .wrap{display:flex;align-items:center;gap:12px;height:62px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:16px;color:var(--ink);text-decoration:none}
+.brand .mark{width:24px;height:24px;border-radius:50%;background:radial-gradient(circle at 32% 30%,#7EA6FF,#1F49D6 68%);display:inline-block}
+main{padding-top:44px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:32px;box-shadow:0 18px 50px -30px rgba(25,22,17,.35)}
+.kicker{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin:0 0 10px}
+h1{font-family:var(--serif);font-size:34px;line-height:1.12;margin:0 0 12px}
+p{color:#3C382E;margin:0 0 16px}
+.muted{color:var(--muted);font-size:14px}
+button{font-family:var(--sans);font-size:15px;font-weight:600;border:0;border-radius:3px;padding:12px 18px;cursor:pointer;background:var(--accent);color:#fff}
+button:hover{background:var(--accent-ink)}
+button:disabled{opacity:.55;cursor:wait}
+button.ghost{background:transparent;border:1px solid var(--line-2);color:var(--ink)}
+button.ghost:hover{border-color:var(--ink)}
+input{width:100%;font:inherit;padding:12px 14px;border:1px solid var(--line-2);border-radius:3px;background:#fff;margin:8px 0 14px}
+input:focus{outline:2px solid var(--accent);outline-offset:1px}
+.msg{margin-top:16px;padding:12px 14px;border-radius:3px;font-size:14px;border:1px solid var(--line);background:var(--paper)}
+.msg.ok{border-color:#B9D6BF;background:#EEF6EF;color:#14512C}
+.msg.err{border-color:#E3C0BA;background:#FBEEEB;color:#7C231B}
+.msg.info{border-color:#B9C8F2;background:#EEF2FE;color:#17328F}
+.actions{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-top:18px}
+.small{font-size:13px;color:var(--muted)}
+.spinner{display:inline-block;width:14px;height:14px;border:2px solid rgba(255,255,255,.45);border-top-color:#fff;border-radius:50%;vertical-align:-2px;margin-right:8px;animation:spin .7s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+</style>
+<style>
+header{background:#FCFBF8!important;border-bottom:1px solid #E5E0D5!important}
+.trust-strip{background:#191611;color:#F3EFE6;padding:14px 16px;text-align:center;font-size:18px;line-height:1.45}
+.trust-strip p{margin:0}
+.trust-strip span{color:#8FB3FF;font-weight:700}
+header .wrap.nav{height:74px!important;gap:22px!important}
+header .brand{font-size:21px!important;letter-spacing:.07em!important}
+header .brand span{color:#1F49D6!important}
+header .nav-links{gap:30px!important;margin-left:12px!important}
+header .nav-links a,header .nav-links .trigger{font-family:"Helvetica Neue",Helvetica,"Segoe UI",Arial,system-ui,sans-serif!important;font-size:14px!important;letter-spacing:.01em!important;color:#575146!important}
+header .nav-links a:hover{color:#191611!important;text-decoration:underline!important}
+header .nav-actions{gap:22px!important}
+header .nav-signin,header .nav-demo{font-family:"Helvetica Neue",Helvetica,"Segoe UI",Arial,system-ui,sans-serif!important;font-size:13.5px!important;color:#191611!important}
+header .nav-demo{color:#575146!important;text-decoration:none!important}
+header .nav-demo:hover{color:#575146!important;text-decoration:none!important}
+header .nav-signin::after{content:none!important}
+header .nav-cta,header .btn{display:none!important}
+header .nav-toggle{display:none!important}
+.site-nav{display:flex;align-items:center;gap:22px;height:74px;white-space:nowrap}
+.site-brand{font-size:21px;font-weight:700;letter-spacing:.07em;text-decoration:none;flex:none}
+.site-brand-nib{color:#191611}
+.site-brand-vok{color:#1F49D6}
+.site-nav-links{display:flex;gap:30px;margin-left:12px}
+.site-nav-links a{font-family:"Helvetica Neue",Helvetica,"Segoe UI",Arial,system-ui,sans-serif;font-size:14px;letter-spacing:.01em;text-decoration:none;color:#575146}
+.site-nav-links a:hover{color:#191611;text-decoration:underline;text-underline-offset:4px}
+.site-nav-links .caret{font-size:10px;opacity:.7}
+.site-nav-actions{margin-left:auto;display:flex;align-items:center;gap:22px}
+.site-signin,.site-demo{font-family:"Helvetica Neue",Helvetica,"Segoe UI",Arial,system-ui,sans-serif;font-size:13.5px;color:#191611;min-height:44px;display:inline-flex;align-items:center;text-decoration:none}
+.site-demo{color:#575146}
+.site-signin:hover,.site-demo:hover{color:#1F49D6;text-decoration:none}
+.site-toggle{display:none;font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;font-size:13px;border:1px solid #D8D0BF;background:#FFFDF8;color:#191611;padding:9px 12px;border-radius:3px;cursor:pointer}
+.site-nav-links.open{display:flex;flex-wrap:wrap}
+@media (max-width:900px){
+  .site-nav{height:auto;flex-wrap:wrap;gap:12px;padding:12px 0}
+  .site-nav-links{order:3;flex-basis:100%;gap:16px;flex-wrap:wrap;margin-left:0}
+  .site-toggle{display:inline-flex;margin-left:auto}
+  .site-nav-actions{margin-left:0}
+}
+header{position:relative}
+.site-products{background:none;border:0;padding:0;font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;font-size:14px;color:#575146;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.site-products:hover{color:#191611}
+.site-products .caret{font-size:10px;opacity:.7}
+.site-mega{display:none;position:absolute;left:0;right:0;top:100%;background:#fff;border-top:1px solid #E5E0D5;box-shadow:0 24px 60px rgba(25,22,17,.16);z-index:80}
+header.site-mega-open .site-mega{display:block}
+.site-mega-inner{padding:24px 0 28px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px}
+.site-mega-col h3{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#6F6A5E;margin:0 0 10px}
+.site-mega-col a{display:block;padding:6px 0;color:#3E3A31;text-decoration:none;font-size:14px}
+.site-mega-col a:hover{color:#1F49D6}
+.site-mega-all{grid-column:1/-1;margin-top:6px;font-weight:600;color:#1F49D6;text-decoration:none}
+.nav-item{position:relative}
+.nav-item .trigger{font-family:var(--sans);font-size:14px;color:#575146;background:none;border:0;padding:0;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.nav-item .trigger:hover{color:#191611}
+.nav-item .chev{transition:transform .15s ease;color:#575146;font-size:10px}
+.nav-item:hover .chev,.nav-item:focus-within .chev{transform:rotate(180deg)}
+.nav-item:hover .mega-industries,.nav-item:focus-within .mega-industries{display:grid}
+.mega-industries{position:absolute;top:100%;left:0;display:none;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px 18px;width:560px;background:#fff;border:1px solid #E5E0D5;border-top:none;border-radius:0 0 4px 4px;box-shadow:0 24px 60px rgba(25,22,17,.16);padding:16px;z-index:90}
+.mega-industries a{display:block;padding:8px 10px;border-radius:3px;text-decoration:none;color:#191611}
+.mega-industries a:hover{background:#F2EEE4}
+.mega-industries b{display:block;font-size:14px;line-height:1.25}
+.mega-industries span{display:block;font-size:12px;color:#6F695B;margin-top:2px}
+@media(max-width:900px){
+  .mega-industries{position:static;display:grid;width:auto;grid-template-columns:1fr}
+}
+@media(max-width:900px){
+  .site-mega{position:static;border:0;box-shadow:none}
+  .site-mega-inner{grid-template-columns:1fr;gap:18px;padding:16px 0 20px}
+}
+</style></head>
+<body>
+<div class="topbar"><div class="wrap"><a class="brand" href="/"><span class="mark"></span> NIBVOK</a></div></div>
+<main class="wrap">
+  <div class="card">
+    <p class="kicker">NIBVOK · Account verification</p>
+    <h1 id="title">Verify your email</h1>
+    <p id="lede">Click the button below to confirm this email address.</p>
+
+    <div class="actions">
+      <button id="verify" type="button">Verify email</button>
+      <button id="resend" class="ghost" type="button" hidden>Email me a new link</button>
+    </div>
+
+    <div id="msg" class="msg" hidden></div>
+    <div id="resend-box" hidden style="margin-top:18px">
+      <p class="muted">Enter the email for this account and we’ll send a fresh verification link.</p>
+      <input id="email" type="email" placeholder="you@company.com" autocomplete="email">
+      <button id="send" type="button" class="ghost">Send new link</button>
+    </div>
+
+    <p class="small" id="footer" style="margin-top:22px">Never received it? Check spam, then request a new link.</p>
+  </div>
+</main>
+
+<script>
+(function(){
+  var token = new URLSearchParams(location.search).get("token") || "";
+  var msg = document.getElementById("msg");
+  var verify = document.getElementById("verify");
+  var resend = document.getElementById("resend");
+  var resendBox = document.getElementById("resend-box");
+  var email = document.getElementById("email");
+  var footer = document.getElementById("footer");
+
+  function show(kind, text){
+    msg.hidden = false;
+    msg.className = "msg " + kind;
+    msg.textContent = text;
+  }
+  function clear(){ msg.hidden = true; }
+
+  function verifyToken(){
+    if (!token) {
+      show("err", "This link is missing its token. Open the verification email from NIBVOK and try the link again.");
+      verify.disabled = true;
+      resend.hidden = false;
+      resendBox.hidden = false;
+      return;
+    }
+    verify.disabled = true;
+    verify.innerHTML = '<span class="spinner"></span> Verifying…';
+    fetch("/api/auth/verify", {
+      method: "POST",
+      headers: {"Content-Type":"application/json"},
+      body: JSON.stringify({token: token})
+    }).then(function(r){
+      return r.text().then(function(t){
+        var j = {};
+        try { j = JSON.parse(t); } catch(e) {}
+        if (r.ok) {
+          document.getElementById("title").textContent = "Email verified";
+          document.getElementById("lede").textContent = "Your email is confirmed. You can sign in now.";
+          verify.hidden = true;
+          resend.hidden = true;
+          resendBox.hidden = true;
+          footer.innerHTML = '<a href="/dashboard/signin/">Go to sign in →</a>';
+          show("ok", "Email verified.");
+          return;
+        }
+        if (r.status === 400) {
+          document.getElementById("title").textContent = "This link has expired";
+          document.getElementById("lede").textContent = "Request a fresh verification email and try again.";
+          verify.disabled = true;
+          resend.hidden = false;
+          resendBox.hidden = false;
+          show("err", "This verification link is invalid or has expired.");
+          return;
+        }
+        throw new Error("HTTP " + r.status);
+      });
+    }).catch(function(e){
+      verify.disabled = false;
+      verify.textContent = "Verify email";
+      show("err", "We could not verify that link (" + (e && e.message || "network") + "). Try again or request a new link.");
+      resend.hidden = false;
+      resendBox.hidden = false;
+    });
+  }
+
+  verify.addEventListener("click", verifyToken);
+
+  resend.addEventListener("click", function(){
+    resendBox.hidden = false;
+    email.focus();
+  });
+
+  document.getElementById("send").addEventListener("click", function(){
+    var em = email.value.trim();
+    if (!em) { show("err", "Enter your email first."); return; }
+    var btn = this;
+    btn.disabled = true;
+    btn.textContent = "Sending…";
+    fetch("/api/auth/resend", {
+      method: "POST",
+      headers: {"Content-Type":"application/json"},
+      body: JSON.stringify({email: em, token: token})
+    }).then(function(r){
+      return r.text().then(function(t){ try { return JSON.parse(t); } catch(e){ return {}; } });
+    }).then(function(j){
+      show("ok", "If that email has a pending verification, a new link is on its way.");
+      btn.textContent = "Sent";
+    }).catch(function(){
+      show("err", "Could not send a new link right now. Try again shortly.");
+      btn.textContent = "Send new link";
+    }).then(function(){ btn.disabled = false; });
+  });
+
+  if (token) verifyToken();
+})();
+</script>
+<script>
+(function(){
+  function paintText(node){
+    if(!node || node.nodeType !== 3) return;
+    var parent=node.parentNode;
+    if(!parent || /^(SCRIPT|STYLE|NOSCRIPT|TEXTAREA|INPUT)$/.test(parent.tagName)) return;
+    var text=node.nodeValue;
+    if(text.indexOf("NIBVOK") === -1) return;
+    var frag=document.createDocumentFragment();
+    var last=0, idx;
+    while((idx=text.indexOf("NIBVOK", last)) !== -1){
+      if(idx > last) frag.appendChild(document.createTextNode(text.slice(last, idx)));
+      var nib=document.createElement("span");
+      nib.className="brand-nib";
+      nib.textContent="NIB";
+      frag.appendChild(nib);
+      var sp=document.createElement("span");
+      sp.className="brand-vok";
+      sp.textContent="VOK";
+      frag.appendChild(sp);
+      last=idx+6;
+    }
+    frag.appendChild(document.createTextNode(text.slice(last)));
+    parent.replaceChild(frag, node);
+  }
+  function paint(root){
+    var walker=document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null);
+    var nodes=[], n;
+    while(n=walker.nextNode()) nodes.push(n);
+    nodes.forEach(paintText);
+  }
+  var style=document.createElement("style");
+  style.textContent=".brand-nib{color:#111 !important}.brand-vok{color:#1F49D6 !important}.site-foot .brand-nib{color:#EDE9DC !important}.site-foot .brand-vok{color:#8FA3E8 !important}";
+  document.head.appendChild(style);
+  if(document.body) paint(document.body);
+})();
+</script></body>
+</html>

@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My purchases — NIBVOK</title>
+<style>
+:root{--paper:#FAF8F2;--card:#FFFDF8;--ink:#191611;--muted:#6F695B;--line:#E2DCCC;--line-2:#C9C0AA;--accent:#1F49D6;--accent-ink:#17328F;--ok:#1D7A46;--serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;--sans:"Helvetica Neue",Helvetica,"Segoe UI",Arial,system-ui,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased}
+a{color:var(--accent-ink);text-decoration:none} a:hover{text-decoration:underline}
+.wrap{max-width:1080px;margin:0 auto;padding:0 22px}
+.topbar{border-bottom:1px solid var(--line);background:rgba(250,248,242,.96);position:sticky;top:0;z-index:20}
+.topbar .wrap{display:flex;align-items:center;gap:18px;height:64px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:16px;color:var(--ink)}
+.brand .mark{width:24px;height:24px;border-radius:50%;background:radial-gradient(circle at 32% 30%,#7EA6FF,#1F49D6 68%);display:inline-block}
+.topnav{margin-left:auto;display:flex;gap:16px;align-items:center;font-size:13.5px}
+.topnav a{color:var(--muted)} .topnav a:hover{color:var(--ink);text-decoration:none}
+main{padding:32px 0 64px}
+h1{font-family:var(--serif);font-size:38px;line-height:1.12;margin:0 0 10px}
+.lede{color:#3C382E;font-size:17px;max-width:78ch;margin:0 0 22px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:7px;padding:22px 24px;margin-top:18px}
+.table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:4px;background:#fff}
+table{width:100%;min-width:780px;border-collapse:collapse;font-size:14px}
+th{text-align:left;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);background:var(--paper);padding:12px;border-bottom:1px solid var(--line-2);white-space:nowrap}
+td{padding:12px;border-bottom:1px solid var(--line);vertical-align:top}
+tr:last-child td{border-bottom:0}
+.tag{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:10.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:4px 8px;border:1px solid var(--line-2);border-radius:3px;color:var(--muted)}
+.tag.ok{color:#14512C;border-color:#B9D6BF;background:#EEF6EF}
+.empty{border:1px dashed var(--line-2);border-radius:6px;padding:28px 20px;text-align:center;color:var(--muted)}
+.empty strong{display:block;color:var(--ink);font-size:17px;margin-bottom:6px}
+.msg{margin-top:16px;padding:12px 14px;border:1px solid var(--line);background:var(--paper);font-size:14px}
+.msg.err{border-color:#E3C0BA;background:#FBEEEB;color:#7C231B}
+footer{border-top:1px solid var(--line);padding:22px 0 36px;font-size:12.5px;color:var(--muted)}
+footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+</style>
+</head>
+<body>
+<div class="topbar"><div class="wrap">
+  <a class="brand" href="/"><span class="mark"></span> NIBVOK</a>
+  <nav class="topnav" aria-label="Account">
+    <a href="/console/">Console</a>
+    <a href="/dashboard/workspace/">Workspace</a>
+    <a href="/dashboard/preferences/">AI Security settings</a>
+    <a href="/dashboard/signin/">Sign out</a>
+  </nav>
+</div></div>
+<main><div class="wrap">
+  <h1>My purchases</h1>
+  <p class="lede">Every entitlement on this account — what you bought, its status, and where to use it.</p>
+  <div id="msg" class="msg" hidden></div>
+  <div class="card">
+    <div id="loading">Loading purchases…</div>
+    <div id="empty" class="empty" hidden><strong>No purchases yet</strong><p>When you buy a product, it will appear here with its status and access.</p></div>
+    <div id="table-wrap" class="table-wrap" hidden>
+      <table>
+        <thead><tr><th>Product</th><th>Plan / status</th><th>Purchased</th><th>Access</th></tr></thead>
+        <tbody id="rows"></tbody>
+      </table>
+    </div>
+  </div>
+</div></main>
+<footer><div class="wrap"><span>NIBVOK · My purchases</span><span><a href="/pricing/">Pricing</a> · <a href="/contact/">Contact</a></span></div></footer>
+<script>
+(function(){
+  var API="/api/store/entitlements";
+  function headers(){var h={Accept:"application/json"};try{var t=localStorage.getItem("nibvok_session");if(t)h.Authorization="Bearer "+t;}catch(e){}return h;}
+  function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
+  function msg(kind,text){var m=document.getElementById("msg");m.hidden=false;m.className="msg "+kind;m.textContent=text;}
+  function rowsFor(j){
+    if (Array.isArray(j)) return j;
+    if (j && Array.isArray(j.entitlements)) return j.entitlements;
+    if (j && Array.isArray(j.items)) return j.items;
+    if (j && Array.isArray(j.data)) return j.data;
+    if (j && j.entitlement) return [j.entitlement];
+    return [];
+  }
+  function productName(r){
+    return r.name || r.product_name || r.product || r.title || r.entitlement_name || "NIBVOK product";
+  }
+  function productKey(r){
+    return r.key || r.product_key || r.price_key || r.product_id || r.id || "";
+  }
+  function productUrl(k){
+    if (!k) return "/products/";
+    var s=String(k);
+    if (/mcp/.test(s)) return "/pages/mcp-security-extension/";
+    if (/audit-toolkit|toolkit/.test(s)) return "/pages/audit-toolkit/";
+    if (/audit-chain|tamper/.test(s)) return "/pages/tamper-evident-audit-chain/";
+    if (/gateway/.test(s)) return "/pages/nibvok-gateway/";
+    if (/court/.test(s)) return "/pages/court-system/";
+    if (/r42/.test(s)) return "/pages/r42-sentence-framework/";
+    if (/lms|crash/.test(s)) return "/pages/crash-safe-lms-module/";
+    if (/pqc|governance/.test(s)) return "/pages/pqc-governance-stack/";
+    if (/proxy/.test(s)) return "/pages/ai-security-proxy/";
+    if (/audit-trail/.test(s)) return "/pages/audit-trail/";
+    return "/products/";
+  }
+  function render(rows){
+    document.getElementById("loading").hidden=true;
+    var body=document.getElementById("rows");
+    if (!rows.length) { document.getElementById("empty").hidden=false; document.getElementById("table-wrap").hidden=true; return; }
+    document.getElementById("empty").hidden=true;
+    document.getElementById("table-wrap").hidden=false;
+    body.innerHTML=rows.map(function(r){
+      var key=productKey(r);
+      var status=r.status || r.state || "active";
+      var purchased=r.purchased_at || r.created_at || r.activated_at || r.date || "—";
+      var url=productUrl(key);
+      var manual="";
+      if (/mcp/.test(key)) manual="/pages/mcp-security-extension/manual/";
+      else if (/audit-toolkit/.test(key)) manual="/pages/audit-toolkit/manual/";
+      else if (/audit-chain|tamper/.test(key)) manual="/pages/tamper-evident-audit-chain/manual/";
+      else if (/gateway/.test(key)) manual="/pages/nibvok-gateway/manual/";
+      else if (/court/.test(key)) manual="/pages/court-system/manual/";
+      else if (/r42/.test(key)) manual="/pages/r42-sentence-framework/manual/";
+      else if (/lms|crash/.test(key)) manual="/pages/crash-safe-lms-module/manual/";
+      else if (/pqc|governance/.test(key)) manual="/pages/pqc-governance-stack/manual/";
+      else if (/proxy/.test(key)) manual="/pages/ai-security-proxy/manual/";
+      else if (/audit-trail/.test(key)) manual="/pages/audit-trail/manual/";
+      return "<tr>"+
+        "<td><b>"+esc(productName(r))+"</b>"+(manual?'<br><a href="'+esc(manual)+'">Read manual</a>':'')+"</td>"+
+        "<td><span class='tag "+(/active|entitled|paid|complete|success/i.test(status)?"ok":"")+"'>"+esc(status)+"</span>"+(r.plan?'<br><span class="muted">'+esc(r.plan)+'</span>':'')+"</td>"+
+        "<td>"+esc(purchased)+"</td>"+
+        "<td><a href='"+esc(url)+"'>Open product</a>"+(url!=="/products/"?' · <a href="'+esc(url)+'">Product page</a>':'')+"</td>"+
+      "</tr>";
+    }).join("");
+  }
+  fetch(API,{headers:headers(),cache:"no-store"}).then(function(r){
+    if (r.status===401||r.status===403) throw {status:r.status};
+    if (!r.ok) throw new Error("HTTP "+r.status);
+    return r.json();
+  }).then(function(j){ render(rowsFor(j)); })
+  .catch(function(e){
+    document.getElementById("loading").hidden=true;
+    if (e && e.status===401||e && e.status===403) {
+      msg("err","Please sign in to see your purchases. <a href=\"/dashboard/signin/\">Sign in →</a>");
+    } else {
+      msg("err","The purchase feed is unavailable right now ("+(e&&e.message||"network")+"). Try again shortly.");
+    }
+  });
+})();
+</script>
+<script>
+(function(){
+  function paintText(node){
+    if(!node || node.nodeType !== 3) return;
+    var parent=node.parentNode;
+    if(!parent || /^(SCRIPT|STYLE|NOSCRIPT|TEXTAREA|INPUT)$/.test(parent.tagName)) return;
+    var text=node.nodeValue;
+    if(text.indexOf("NIBVOK") === -1) return;
+    var frag=document.createDocumentFragment();
+    var last=0, idx;
+    while((idx=text.indexOf("NIBVOK", last)) !== -1){
+      if(idx > last) frag.appendChild(document.createTextNode(text.slice(last, idx)));
+      var nib=document.createElement("span");
+      nib.className="brand-nib";
+      nib.textContent="NIB";
+      frag.appendChild(nib);
+      var sp=document.createElement("span");
+      sp.className="brand-vok";
+      sp.textContent="VOK";
+      frag.appendChild(sp);
+      last=idx+6;
+    }
+    frag.appendChild(document.createTextNode(text.slice(last)));
+    parent.replaceChild(frag, node);
+  }
+  function paint(root){
+    var walker=document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null);
+    var nodes=[], n;
+    while(n=walker.nextNode()) nodes.push(n);
+    nodes.forEach(paintText);
+  }
+  var style=document.createElement("style");
+  style.textContent=".brand-nib{color:#111 !important}.brand-vok{color:#1F49D6 !important}.site-foot .brand-nib{color:#EDE9DC !important}.site-foot .brand-vok{color:#8FA3E8 !important}";
+  document.head.appendChild(style);
+  if(document.body) paint(document.body);
+})();
+</script></body>
+</html>

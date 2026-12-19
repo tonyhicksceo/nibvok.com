@@ -15,6 +15,7 @@
   <url><loc>https://nibvok.com/news/</loc><lastmod>2026-12-17</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://nibvok.com/pricing/</loc><lastmod>2026-12-17</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://nibvok.com/products/</loc><lastmod>2026-12-17</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://nibvok.com/verify.html</loc><lastmod>2026-12-19</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
   <url><loc>https://nibvok.com/verify/</loc><lastmod>2026-12-17</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
   <url><loc>https://nibvok.com/ai-security-products.html</loc><lastmod>2026-12-17</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://nibvok.com/ai-security-products-v2.html</loc><lastmod>2026-12-17</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
@@ -104,4 +105,14 @@
   <url><loc>https://nibvok.com/products/product-13.html</loc><lastmod>2026-12-17</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
   <url><loc>https://nibvok.com/products/product-14.html</loc><lastmod>2026-12-17</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
   <url><loc>https://nibvok.com/products/product-15.html</loc><lastmod>2026-12-17</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://nibvok.com/pages/ai-security-proxy/manual/</loc><lastmod>2026-12-19</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://nibvok.com/pages/nibvok-gateway/manual/</loc><lastmod>2026-12-19</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://nibvok.com/pages/audit-trail/manual/</loc><lastmod>2026-12-19</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://nibvok.com/pages/court-system/manual/</loc><lastmod>2026-12-19</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://nibvok.com/pages/r42-sentence-framework/manual/</loc><lastmod>2026-12-19</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://nibvok.com/pages/audit-toolkit/manual/</loc><lastmod>2026-12-19</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://nibvok.com/pages/tamper-evident-audit-chain/manual/</loc><lastmod>2026-12-19</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://nibvok.com/pages/mcp-security-extension/manual/</loc><lastmod>2026-12-19</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://nibvok.com/pages/crash-safe-lms-module/manual/</loc><lastmod>2026-12-19</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://nibvok.com/pages/pqc-governance-stack/manual/</loc><lastmod>2026-12-19</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
 </urlset>

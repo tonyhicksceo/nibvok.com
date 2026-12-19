@@ -343,7 +343,7 @@ header.site-mega-open .site-mega{display:block}
         <li>Cross-agent correlation</li>
         <li>Email support</li>
       </ul>
-      <a class="btn btn-primary" href="../dashboard/signin/index.html">Start free trial</a>
+      <button class="btn btn-primary" type="button" id="start-trial" data-checkout="starter_49" onclick="buyNow(this)">Start free trial</button>
     </div>
     <div class="card">
       <p class="tier">Managed Governance</p>
@@ -406,6 +406,27 @@ header.site-mega-open .site-mega{display:block}
     </div>
   </div>
 </section><script>
+function buyNow(btn){
+  var key = btn.getAttribute("data-checkout");
+  if (!key) return;
+  var label = btn.textContent;
+  btn.disabled = true;
+  btn.textContent = "Opening checkout…";
+  fetch("/api/create-checkout", {
+    method: "POST",
+    headers: {"Content-Type": "application/json"},
+    body: JSON.stringify({price_key: key})
+  }).then(function(r){
+    return r.json();
+  }).then(function(d){
+    if (d && d.url) { window.location.href = d.url; return; }
+    throw new Error((d && d.error) || "No checkout URL");
+  }).catch(function(e){
+    btn.disabled = false;
+    btn.textContent = label;
+    alert("Checkout unavailable — please try again shortly.");
+  });
+}
 function setBill(mode){
   document.querySelectorAll('.price[data-m]').forEach(function(el){
     el.innerHTML = mode === 'y' ? el.getAttribute('data-y') : el.getAttribute('data-m');
