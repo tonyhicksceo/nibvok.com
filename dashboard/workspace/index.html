@@ -587,6 +587,35 @@
     }).join("");
   }).catch(function(){ /* static roster stays */ });
 
+  /* ---- Agent chips: switch the workspace to the clicked agent ---- */
+  var strip = document.querySelector(".agents-strip");
+  if (strip) {
+    var agentMeta = {
+      "Lex": {emoji:"⚖️", role:"Legal & Contracts", rules:"ABA · State Bar"},
+      "Tally": {emoji:"💰", role:"Books & Audit", rules:"SOX · GLBA · SEC"},
+      "Ryder": {emoji:"🚚", role:"Dispatch & Fleet", rules:"DOT · FMCSA"},
+      "Crystal": {emoji:"📊", role:"Analytics & Reports", rules:"SOC 2 · Board-ready"},
+      "James": {emoji:"📥", role:"Executive Assistant", rules:"Internal · inbox/calendar"}
+    };
+    strip.addEventListener("click", function(e){
+      var btn = e.target.closest(".agent-chip");
+      if (!btn) return;
+      strip.querySelectorAll(".agent-chip").forEach(function(b){ b.classList.toggle("active", b === btn); });
+      var name = btn.dataset.agent || "Agent";
+      var m = agentMeta[name] || {emoji: (btn.querySelector(".ic")||{textContent:"🤖"}).textContent, role: (btn.querySelector(".r")||{textContent:""}).textContent, rules:"Live ruleset"};
+      var h1 = document.querySelector(".chat-head h1");
+      if (h1) h1.textContent = m.emoji + " " + name + " · " + m.role;
+      var sub = document.querySelector(".chat-head .sub");
+      if (sub) sub.textContent = m.rules + " · every call classified · scored · logged";
+      var h2 = document.querySelector(".welcome-state h2");
+      if (h2) h2.textContent = "What should " + name + " work on?";
+      var p = document.querySelector(".welcome-state p:last-of-type");
+      if (p) p.textContent = "Delegate in plain language. " + name + " routes the request, applies the ruleset, and logs every allow, confirm, or deny.";
+      var ta = document.querySelector(".composer textarea");
+      if (ta) ta.placeholder = "Delegate to " + name + " — plain language works…";
+    });
+  }
+
   /* ---- Live chat: composer -> POST /api/chat/send ---- */
   function addMsg(cls, html){
     var st = document.querySelector(".stream");
