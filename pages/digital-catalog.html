@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en" data-nv-site="creator">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>NIBVOK Digital Catalog — PQC-Verified AI Plugins</title>
+    <meta name="description" content="A catalog of AI plugins signed with ML-DSA, verified by domain ownership, and hash-chained. Join the waitlist for early access." />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" /> <!-- claim-ok: CDN URL -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&family=Golos+Text:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="landing.css" />
+    <link rel="icon" href="../favicon.ico" sizes="any" />
+    <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+    <link rel="apple-touch-icon" href="../apple-touch-icon.png" />
+    <link rel="stylesheet" href="../css/nibvok-theme.css" />
+    <style>
+        .dc { padding: 132px 40px 70px; max-width: 900px; margin: 0 auto; }
+        .dc h1 { font-family: var(--nv-font-display); font-weight: 900; letter-spacing: -0.025em; line-height: 1.03; font-size: clamp(2.1rem, 5.2vw, 3.6rem); margin: 16px 0 14px; }
+        .dc h1 .highlight { color: var(--nv-accent); }
+        .dc .lede { font-size: var(--nv-body-lg); color: var(--nv-body); line-height: 1.55; max-width: 640px; margin-bottom: 30px; }
+        .dc-section { border: 1px solid var(--nv-line); border-radius: 16px; padding: 32px; margin-bottom: 30px; background: var(--nv-surface); }
+        .dc-section h2 { font-family: var(--nv-font-display); font-weight: 700; font-size: 1.4rem; margin: 0 0 14px; }
+        .dc-section p { color: var(--nv-body); line-height: 1.6; margin: 0 0 14px; }
+        .dc-section p:last-child { margin-bottom: 0; }
+        .dc .tag { display: inline-block; background: var(--nv-accent-soft); color: var(--nv-accent); padding: 4px 12px; border-radius: 20px; font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: .05em; margin-bottom: 12px; }
+        .dc-form { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 16px; }
+        .dc-form input[type="email"] { flex: 1; min-width: 220px; padding: 12px 16px; border: 1px solid var(--nv-line); border-radius: 8px; font-size: 14px; background: var(--nv-bg); color: var(--nv-heading); }
+        .dc-form button { padding: 12px 28px; border: none; border-radius: 8px; font-size: 14px; font-weight: 600; background: var(--nv-accent); color: #fff; cursor: pointer; }
+        .dc-form button:hover { opacity: 0.9; }
+        .dc .note { font-size: 13px; color: var(--nv-body); opacity: 0.7; margin-top: 8px; }
+        .book-list { columns: 2; column-gap: 30px; margin-top: 14px; }
+        .book-list li { break-inside: avoid; margin-bottom: 6px; font-size: 14px; line-height: 1.5; color: var(--nv-body); }
+        .book-list li strong { color: var(--nv-heading); }
+        @media (max-width: 600px) { .book-list { columns: 1; } }
+    </style>
+</head>
+<body>
+<nav class="nv-topbar"><div class="nv-topbar-inner"><a href="/" class="nv-logo">NIBVOK</a><div class="nv-nav-links"><a href="/pricing/">Pricing</a><a href="/about/">About</a><a href="/faq/">FAQ</a><a href="/pages/digital-catalog.html" class="nv-btn nv-btn-accent nv-btn-sm">Catalog</a></div></div></nav>
+
+<div class="dc">
+    <h1>Signed Plugins. <span class="highlight">Verified Publishers.</span> One Hash Chain.</h1>
+    <p class="lede">The NIBVOK Digital Catalog will list AI plugins whose provenance you can verify without trusting our server. Each listing carries an ML-DSA signature, the publisher's domain-verified identity, and a place in the hash chain. Listing submissions open when the signing pipeline ships — join the waitlist for early access.</p>
+
+    <div class="dc-section">
+        <div class="tag">What a badge means</div>
+        <p><strong>Signed.</strong> The listing's bytes were signed by the publisher and haven't changed since. You can verify that without an account, without us, and without trusting our server.</p>
+        <p><strong>Verified publisher.</strong> The publisher controls the domain they claim — checked via DNS TXT record. The signature traces to an organisation, not a throwaway account.</p>
+        <p><strong>Hash-chained.</strong> Versions are linked in sequence. A tampered row breaks the chain; a missing sequence number reveals a deletion.</p>
+    </div>
+
+    <div class="dc-section">
+        <div class="tag">What it does not mean</div>
+        <p>A valid signature means the bytes are what the publisher signed. It does not mean the plugin is safe, audited, or endorsed. We verify provenance, not behaviour. If a publisher signs something malicious, the signature still verifies — and that is the point: the record tells you who to hold responsible.</p>
+    </div>
+
+    <div class="dc-section">
+        <div class="tag">First content drop — security books catalog</div>
+        <h2>The Library That Earns the Waitlist</h2>
+        <p>Before the first listing ships, the catalog opens with the <a href="/pages/security-books-catalog.md">NIBVOK Security Books Catalog</a> — 50+ free books and references on cryptography, security engineering, post-quantum standards, AI safety, and patent law. Each entry carries a verified source URL. <a href="/pages/security-books-catalog.md">Browse the full catalog</a> while the signing pipeline is built.</p>
+    </div>
+
+    <div class="dc-section" style="text-align:center;">
+        <div class="tag">Waitlist</div>
+        <h2>Get Early Access</h2>
+        <p>Listings open when the signing pipeline ships. Join the waitlist and we'll notify you when the first signed plugins are available to verify.</p>
+        <form class="dc-form" id="waitlist-form" style="justify-content:center;">
+            <input type="email" id="wl-email" placeholder="you@example.com" required />
+            <button type="submit">Join Waitlist</button>
+        </form>
+        <div class="note" id="wl-status"></div>
+    </div>
+</div>
+
+<script>
+document.getElementById('waitlist-form').addEventListener('submit', async function(e) {
+    e.preventDefault();
+    const email = document.getElementById('wl-email').value;
+    const status = document.getElementById('wl-status');
+    status.textContent = 'Submitting…';
+    try {
+        const res = await fetch('/api/public/waitlist', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ email, slug: 'digital-catalog' })
+        });
+        if (res.ok) {
+            status.textContent = "You're on the list. We'll send a note when the first listings arrive.";
+            document.getElementById('wl-email').value = '';
+        } else {
+            const data = await res.json().catch(() => ({}));
+            status.textContent = data.detail || 'Something went wrong. Try again or email data@nibvok.com.';
+        }
+    } catch {
+        status.textContent = 'Could not reach the server. Email data@nibvok.com directly.';
+    }
+});
+</script>
+</body>
+</html>
