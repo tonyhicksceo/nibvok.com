@@ -345,6 +345,13 @@
     pro_199: "NIBVOK PRO"
   };
 
+  // Plans that front a product: the plan name stays in the headline, but the buyer
+  // also gets that product's manual + product page (e.g. starter_49 is the $29/mo
+  // plan sold by the AI Security Proxy product page — same Stripe key).
+  var PLAN_PRODUCT = {
+    starter_49: "ai_security_proxy"
+  };
+
   function showProductSection(item){
     var sec = document.getElementById("productSection");
     var head = document.getElementById("productSectionHead");
@@ -419,6 +426,7 @@
     var key = (priceKey || "").trim();
     var prod = PRODUCT_CATALOG[key] || null;
     var planName = PLAN_CATALOG[key] || null;
+    var planProd = (!prod && PLAN_PRODUCT[key]) ? (PRODUCT_CATALOG[PLAN_PRODUCT[key]] || null) : null;
     var label = prod ? prod.name : (planName ? planName + " plan" : "order");
 
     badge.className = "badge ok";
@@ -426,20 +434,22 @@
     heading.textContent = "Your " + label + " is active";
     lead.textContent = prod
       ? "You now have access to " + prod.name + ". Read the manual below."
-      : (planName ? "Your plan is active. Your order details are below."
-                  : "Your order details are below.");
+      : (planProd ? "Your plan is active. The product manual is below."
+                  : (planName ? "Your plan is active. Your order details are below."
+                              : "Your order details are below."));
     document.title = (prod ? prod.name : (planName || "Order")) + " — Order confirmed — NIBVOK";
     var st = document.getElementById("successTitle");
     var sl = document.getElementById("successLead");
     if(st) st.textContent = "✓ Your " + label + " is active";
     if(sl) sl.textContent = prod
       ? "You now have access to " + prod.name + ". Read the manual below."
-      : (planName ? "Your plan is active. Your order details are below."
-                  : "Your order details are below.");
+      : (planProd ? "Your plan is active. The product manual is below."
+                  : (planName ? "Your plan is active. Your order details are below."
+                              : "Your order details are below."));
     successBanner.classList.remove("hide");
 
-    if(prod){
-      showProductSection(prod);
+    if(prod || planProd){
+      showProductSection(prod || planProd);
       // The MCP-specific download/install/quickstart blocks only apply to the MCP package.
       if(key === "mcp_security"){
         downloadSection.classList.remove("hide");
