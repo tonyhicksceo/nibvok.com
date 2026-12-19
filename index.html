@@ -104,6 +104,14 @@
   /* ---------- Hero ---------- */
   .hero{padding:clamp(56px,9vh,96px) 0 40px;position:relative}
   .hero-grid{display:grid;grid-template-columns:minmax(0,10fr) minmax(0,9fr);gap:clamp(32px,5vw,72px);align-items:start}
+  .hero-layout{position:relative;max-width:1240px;margin:0 auto;display:grid;grid-template-columns:300px minmax(0,1fr);gap:48px;align-items:start}
+  .hero-layout .hero-grid{grid-template-columns:minmax(0,1fr)}
+  .hero-sidebar{position:sticky;top:24px;border:1px solid var(--line-2);border-top:3px solid var(--accent);background:#FFFDF8;padding:18px}
+  .hero-sidebar .sb-kick{font:700 10px/1.3 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--accent-ink);margin:0 0 8px}
+  .hero-sidebar h2{font-size:22px;line-height:1.15;letter-spacing:-.01em;margin:0 0 12px}
+  .hero-sidebar ol{list-style:none;margin:0;padding:0;counter-reset:sb}
+  .hero-sidebar li{counter-increment:sb;display:flex;gap:10px;padding:8px 0;border-top:1px solid var(--line);font-size:13.5px;line-height:1.35}
+  .hero-sidebar li::before{content:counter(sb);flex:0 0 20px;height:20px;border-radius:50%;background:var(--accent);color:#fff;display:grid;place-items:center;font:700 10px/1 var(--mono)}
   .hero h1{font-size:clamp(40px,5.6vw,68px);margin:18px 0 20px;letter-spacing:-.01em}
   .hero h1 em{font-style:italic;color:var(--accent-ink)}
   .hero .lede{font-size:clamp(19px,1.6vw,23px);color:#3C382E;max-width:34ch}
@@ -130,7 +138,7 @@
   .home-article .ha-sub{font-size:17px;line-height:1.35;color:#3C382E;margin:0 0 10px}
   .home-article .ha-byline{font:12px/1.4 var(--mono);color:var(--muted);margin:0 0 14px}
   .home-article p{font-size:14.5px;line-height:1.6;margin:0 0 12px}
-  .home-article ul,.home-article ol{margin:0 0 14px 20px;font-size:14.5px;line-height:1.55}
+  .home-article ul,.home-article ol{margin:0 0 14px 40px;font-size:14.5px;line-height:1.55}
   .home-article li{margin:0 0 7px}
   .home-article .ha-list{list-style:none;margin:0 0 14px;padding:0}
   .home-article .ha-list li{display:flex;justify-content:space-between;gap:12px;padding:5px 0;border-bottom:1px solid var(--line);font-size:13.5px}
@@ -148,7 +156,7 @@
   .home-article .ha-sub{font-size:24px;line-height:1.3}
   .home-article .ha-byline{font-size:14px}
   .home-article p{font-size:18px;line-height:1.75;max-width:95ch}
-  .home-article ul,.home-article ol{font-size:18px;line-height:1.7;max-width:95ch}
+  .home-article ul,.home-article ol{margin:0 0 14px 40px;font-size:18px;line-height:1.7;max-width:95ch}
   .home-article .ha-list li{font-size:17px}
   .home-article table{font-size:14px;min-width:900px}
   .home-article .ha-note{font-size:15px}
@@ -281,6 +289,8 @@
   .nav-toggle{display:none;font-family:var(--mono);font-size:13px;letter-spacing:.04em;border:1px solid var(--line-2);background:var(--card);color:var(--ink);padding:9px 13px;border-radius:3px;cursor:pointer}
   .nav-toggle:hover{background:var(--paper-2)}
   @media (max-width:900px){
+    .hero-layout{grid-template-columns:1fr}
+    .hero-sidebar{position:static}
     .hero-grid{grid-template-columns:1fr}
     .proof .wrap{grid-template-columns:1fr}
     .stats{text-align:left;display:flex;gap:22px}
@@ -528,7 +538,20 @@ header.site-mega-open .site-mega{display:block}
 
   <!-- HERO -->
   <div class="hero">
-    <div class="wrap hero-grid">
+    <div class="wrap hero-layout">
+      <aside class="hero-sidebar" aria-label="Top 6 AI security solutions">
+        <p class="sb-kick">AI security landscape · 2026</p>
+        <h2>Top 6 AI Security Solutions for 2026</h2>
+        <ol>
+          <li>Akamai Workforce Protector</li>
+          <li>Island</li>
+          <li>Palo Alto Networks (Prisma Access Browser)</li>
+          <li>Seraphic Security</li>
+          <li>SquareX</li>
+          <li>Menlo Security</li>
+        </ol>
+      </aside>
+      <div class="hero-grid">
       <div>
         <p class="kicker"><b>NIBVOK</b> · Open AI agent governance</p>
         <h1 class="hero-copy">ChatGPT and its buddies sell you the brain.<br><em>NIBVOK</em> governs what the brain is allowed to do.</h1>
@@ -558,8 +581,8 @@ header.site-mega-open .site-mega{display:block}
         <p class="hero-note">Free &amp; open source · deterministic verdicts · every decision sealed to a hash-chained ledger</p>
       </div>
 
-      
-    </div>
+          </div>
+      </div>
 
         <section class="home-article" aria-labelledby="ha-title">
           <p class="ha-kick">The article · Top 6</p>
@@ -653,7 +676,7 @@ header.site-mega-open .site-mega{display:block}
           <p class="measure">Most security dies when the math breaks. Quantum computers will break today's crypto. NIBVOK built seven layers — from NIST-standard post-quantum algorithms to credential isolation — so your infrastructure stays verifiable for 20+ years. Five provisional patent applications filed.</p>
         </div>
 <figure class="stack-figure">
-          <svg xmlns="http://www.w3.org/2000/svg" width="600" height="780" viewBox="0 0 600 780" role="img" aria-label="Colorful seven-layer AI protection stack, with each layer a different color: quantum-proof crypto, 20-year signatures, OpenSSL FIPS Provider boundary, tamper-proof audit chain, verdict-gated governance, sovereign data lock, and credential isolation.">
+          <svg xmlns="http://www.w3.org/2000/svg" width="600" height="780" viewBox="0 0 600 780" role="img" aria-label="Colorful seven-layer AI protection stack, with each layer a different color: quantum-proof crypto, 20-year signatures, FIPS-grade validation, tamper-proof audit chain, verdict-gated governance, sovereign data lock, and credential isolation.">
 
   <rect width="600" height="780" fill="#0F172A"/>
   <rect x="16" y="16" width="568" height="748" rx="14" fill="#111C2E" stroke="#24344D"/>
@@ -676,8 +699,8 @@ header.site-mega-open .site-mega{display:block}
     <rect x="24" y="268" width="552" height="72" rx="10" fill="#16A34A"/>
     <circle cx="56" cy="304" r="16" fill="#FFFFFF" opacity="0.22"/>
     <text x="56" y="310" fill="#FFFFFF" font-size="15" font-weight="700" text-anchor="middle">03</text>
-    <text x="84" y="300" fill="#FFFFFF" font-size="17" font-weight="700">OpenSSL FIPS Provider Boundary</text>
-    <text x="84" y="322" fill="#DCFCE7" font-size="11.5">OpenSSL FIPS Provider 3.5.9 (CMVP #5586)</text>
+    <text x="84" y="300" fill="#FFFFFF" font-size="17" font-weight="700">FIPS-Grade Validation</text>
+    <text x="84" y="322" fill="#DCFCE7" font-size="11.5">FIPS 140-3 provider</text>
 
     <rect x="24" y="350" width="552" height="72" rx="10" fill="#F59E0B"/>
     <circle cx="56" cy="386" r="16" fill="#1F2937" opacity="0.16"/>
@@ -714,8 +737,8 @@ header.site-mega-open .site-mega{display:block}
           <p>LMS/XMSS hash-based signatures — NSA-recommended for infrastructure. Data you sign today will still verify in 2046. No lattice math, no quantum risk.</p>
         </article>
         <article class="layer-card">
-          <div class="layer-top"><span class="layer-num">03</span><h3>OpenSSL FIPS Provider Boundary</h3></div>
-          <p>Cryptographic boundary via the OpenSSL FIPS Provider 3.5.9 (CMVP #5586). DOT, DOD, and federal primes require it. Ours is live.</p>
+          <div class="layer-top"><span class="layer-num">03</span><h3>FIPS-Grade Validation</h3></div>
+          <p>Government-grade cryptographic boundary via OpenSSL FIPS 140-3 provider. DOT, DOD, and federal primes require it. Ours is live.</p>
         </article>
         <article class="layer-card">
           <div class="layer-top"><span class="layer-num">04</span><h3>Tamper-Proof Audit Chain</h3></div>
@@ -906,7 +929,7 @@ header.site-mega-open .site-mega{display:block}
 <tr id="row-court"><td class="num">04</td><td><span class="pname">Court System</span><span class="pdesc">Automated rule enforcement with proportionate consequences and human-in-the-loop appeals.</span></td><td class="ptype">Core software</td><td class="price">$49</td><td class="act"><a href="/pages/court-system/index.html">View product →</a></td></tr>
 <tr id="row-r42"><td class="num">05</td><td><span class="pname">R42 Sentence Framework</span><span class="pdesc">Structured sentencing guidelines that map AI violations to proportionate responses.</span></td><td class="ptype">Core software</td><td class="price">$29</td><td class="act"><a href="/pages/r42-sentence-framework/index.html">View product →</a></td></tr>
 <tr id="row-toolkit"><td class="num">06</td><td><span class="pname">NIBVOK Audit Toolkit</span><span class="pdesc">Single-file Python audit engine (943 lines, one dependency, MIT-0).</span></td><td class="ptype">Audit &amp; post-quantum</td><td class="price">$29</td><td class="act"><a href="/pages/audit-toolkit/index.html">View product →</a></td></tr>
-<tr id="row-tamper"><td class="num">07</td><td><span class="pname">Tamper-Evident Audit Chain</span><span class="pdesc">ML-DSA-65 signed audit chain with the OpenSSL FIPS Provider 3.5.9 (CMVP #5586) and crash-safe state.</span></td><td class="ptype">Audit &amp; post-quantum</td><td class="price">$99 / $999/mo</td><td class="act"><a href="/pages/tamper-evident-audit-chain/index.html">View product →</a></td></tr>
+<tr id="row-tamper"><td class="num">07</td><td><span class="pname">Tamper-Evident Audit Chain</span><span class="pdesc">ML-DSA-65 signed audit chain with FIPS 140-3 provider and crash-safe state.</span></td><td class="ptype">Audit &amp; post-quantum</td><td class="price">$99 / $999/mo</td><td class="act"><a href="/pages/tamper-evident-audit-chain/index.html">View product →</a></td></tr>
 <tr id="row-mcp"><td class="num">08</td><td><span class="pname">MCP Security Extension</span><span class="pdesc">Standalone security layer for the Model Context Protocol (v1.0.0 on npm, 1,684-line classifier).</span></td><td class="ptype">Audit &amp; post-quantum</td><td class="price">Free / $299/mo</td><td class="act"><a href="/pages/mcp-security-extension/index.html">View product →</a></td></tr>
 <tr id="row-lms"><td class="num">09</td><td><span class="pname">Crash-Safe LMS Module</span><span class="pdesc">Crash-safe learning-management module with event-log continuation and idempotent replays.</span></td><td class="ptype">Audit &amp; post-quantum</td><td class="price">Contact for details</td><td class="act"><a href="/pages/crash-safe-lms-module/index.html">View product →</a></td></tr>
 <tr id="row-pqc"><td class="num">10</td><td><span class="pname">PQC Governance Stack</span><span class="pdesc">Cryptographic governance stack with post-quantum key rotation and audit persistence.</span></td><td class="ptype">Audit &amp; post-quantum</td><td class="price">$299/mo / $999+ Enterprise</td><td class="act"><a href="/pages/pqc-governance-stack/index.html">View product →</a></td></tr>
@@ -1157,7 +1180,7 @@ header.site-mega-open .site-mega{display:block}
     court:{name:"Court System",desc:"Automated rule enforcement with proportionate consequences and human-in-the-loop appeals.",price:49,priceLabel:"$49",key:null,pending:true,free:false,cta:"pending"},
     r42:{name:"R42 Sentence Framework",desc:"Structured sentencing guidelines that map AI violations to proportionate responses.",price:29,priceLabel:"$29",key:null,pending:true,free:false,cta:"pending"},
     toolkit:{name:"NIBVOK Audit Toolkit",desc:"Single-file Python audit engine (943 lines, one dependency, MIT-0).",price:29,priceLabel:"$29",key:null,pending:true,free:false,cta:"pending"},
-    tamper:{name:"Tamper-Evident Audit Chain",desc:"ML-DSA-65 signed audit chain with the OpenSSL FIPS Provider 3.5.9 (CMVP #5586) and crash-safe state.",price:99,priceLabel:"$99 / $999/mo",key:null,pending:true,free:false,cta:"contact"},
+    tamper:{name:"Tamper-Evident Audit Chain",desc:"ML-DSA-65 signed audit chain with FIPS 140-3 provider and crash-safe state.",price:99,priceLabel:"$99 / $999/mo",key:null,pending:true,free:false,cta:"contact"},
     mcp:{name:"MCP Security Extension",desc:"Standalone security layer for the Model Context Protocol (v1.0.0 on npm, 1,684-line classifier).",price:0,priceLabel:"Free / $299/mo",key:null,pending:false,free:true,cta:"none"},
     lms:{name:"Crash-Safe LMS Module",desc:"Crash-safe learning-management module with event-log continuation and idempotent replays.",price:0,priceLabel:"Contact for details",key:null,pending:false,free:false,cta:"contact"},
     pqc:{name:"PQC Governance Stack",desc:"Cryptographic governance stack with post-quantum key rotation and audit persistence.",price:299,priceLabel:"$299/mo / $999+ Enterprise",key:null,pending:false,free:false,cta:"contact"},
