@@ -252,8 +252,8 @@ PRODUCTS = [
         "slug": "cnsa-2-0-compliance-suite",
         "name": "CNSA 2.0 Compliance Suite",
         "kicker": "NIBVOK · Compliance",
-        "tagline": "SHA-384 migration, dual-path hash chain, 53/53 compliance tests passing.",
-        "description": "Full CNSA 2.0 compliance deployment: cryptographic inventory and gap analysis, SHA-384 migration path, dual-path hash chain architecture, FIPS 140-3 provider support (#5586), and 53/53 compliance test suite.",
+        "tagline": "SHA-384 migration, dual-path hash chain, 53-assertion test suite — aligned to the CNSA 2.0 timeline. Does not certify compliance.",
+        "description": "CNSA 2.0 readiness engagement: cryptographic inventory and gap analysis, SHA-384 dual-hash migration path, ML-DSA-65 via OpenSSL FIPS Provider 3.5.9 (CMVP #5586), 53-assertion test suite. Aligns components to the CNSA 2.0 timeline; does not certify compliance.",
         "audience": "Federal contractors, defense supply chain, regulated enterprises facing CNSA 2.0 deadlines.",
         "features": [
             "Cryptographic inventory and gap analysis",
@@ -276,14 +276,14 @@ PRODUCTS = [
         "slug": "ai-trading-audit-trail",
         "name": "AI Trading Audit Trail",
         "kicker": "NIBVOK · Trading compliance",
-        "tagline": "SEC 17a-4 / FINRA 3110 compliance with PQC-signed trade records.",
-        "description": "PQC-signed trade audit trail with hash chain integrity. SEC Rule 17a-4 and FINRA Rule 3110 compliance. ML-DSA-65 signed records with dual-path hash chain and sub-millisecond latency for algorithmic trading firms.",
+        "tagline": "SEC 17a-4 / FINRA 3110 record-keeping mapping with PQC-signed trade records.",
+        "description": "PQC-signed trade audit trail — ML-DSA-65 signed records on a dual-path hash chain. Design-partner programme; SEC 17a-4/FINRA 3110 record-keeping mapping and a sub-millisecond signing target are design goals, not a measured SLA.",
         "audience": "Hedge funds, prop trading firms, broker-dealers, market makers.",
         "features": [
-            "SEC 17a-4 / FINRA 3110 compliance",
+            "SEC 17a-4 / FINRA 3110 record-keeping mapping",
             "ML-DSA-65 signed trade records",
             "Dual-path hash chain for integrity",
-            "Sub-millisecond latency SLA",
+            "Sub-millisecond signing target (design goal, not a measured SLA)",
             "SIEM-compatible export",
             "Credential isolation",
         ],
@@ -301,7 +301,7 @@ PRODUCTS = [
         "name": "Medical Device SDK",
         "kicker": "NIBVOK · MedTech",
         "tagline": "PQC signing SDK for 15-20 year medical device lifecycles.",
-        "description": "PQC signing SDK for long-lived medical devices with 15-20 year service life. ML-DSA-65/87 for active device signing. FDA PATCH Act and §524B compliance with submission support. Archival LMS is a stub and is not part of this SDK.",
+        "description": "PQC signing SDK for long-lived medical devices (15–20 yr) — ML-DSA-65/87 for active signing, crash-safe LMS for archival. Design-partner programme. Mapped to the FDA PATCH Act/§524B submission you are preparing; submission template + compliance report provided — we do not certify your device. Archival LMS is a stub and is not part of this SDK.",
         "audience": "Medical device OEMs, FDA submission teams, MedTech firms.",
         "features": [
             "ML-DSA-65/87 for active device signing",
@@ -314,7 +314,7 @@ PRODUCTS = [
         "status": "Product defined / soon",
         "tiers": ["Per-Device", "FDA Submission Kit", "Enterprise (all contact)"],
         "tags": "FDA, PATCH Act, §524B, Medical",
-        "type": "SDK + FDA Compliance Kit",
+        "type": "SDK + FDA Submission Kit",
         "support": "Lab 19: $1–$10/device/year + $25K–$75K per FDA submission. LMS archival is a stub (not implemented) — this page does not overclaim crash-safe LMS here. Support: FDA-MEDICAL-DEVICE-CYBERSECURITY-SCOPE.md",
         "cta": {"kind": "contact", "label": "Contact →"},
         "related": ["crash-safe-lms-module", "pqc-governance-stack", "cnsa-2-0-compliance-suite"],
@@ -805,13 +805,13 @@ DECISION = {'ai-security-proxy': {'description': 'Runtime gateway intercepting e
                           'tiers': ['Free/OSS $0 (MIT-0)', 'Premium (Managed) $299/mo', 'Enterprise $999–$3,588/mo.'],
                           'cta': {'kind': 'checkout', 'label': 'Start Premium — $299/mo'},
                           'cta_secondary': {'label': 'Talk to us about Enterprise', 'href': '/contact/'}},
- 'cnsa-2-0-compliance-suite': {'description': 'Full CNSA 2.0 compliance deployment: cryptographic inventory and gap analysis, SHA-384 '
-                                              'migration path, dual-path hash chain architecture, FIPS 140-3 provider support (#5586), '
-                                              '53/53 compliance test suite.',
+ 'cnsa-2-0-compliance-suite': {'description': 'CNSA 2.0 readiness engagement: cryptographic inventory and gap analysis, SHA-384 '
+                                              'dual-hash migration path, ML-DSA-65 via OpenSSL FIPS Provider 3.5.9 (CMVP #5586), '
+                                              '53-assertion test suite. Aligns components to the CNSA 2.0 timeline; does not certify compliance.',
                                'audience': 'Federal contractors, defense supply chain, regulated enterprises facing CNSA 2.0 deadlines.',
                                'hero': "CNSA 2.0 isn't a checklist. It's a migration.",
-                               'sub': 'Inventory, SHA-384 migration, dual-path chain and a 53-test compliance suite — mapped to the 2030 '
-                                      'deadline.',
+                               'sub': 'Inventory, SHA-384 migration, dual-path chain and a 53-assertion test suite — aligned to the CNSA 2.0 '
+                                      'timeline. Does not certify compliance.',
                                'problem': 'Agencies and contractors are told to migrate to CNSA 2.0 by 2030 with no reliable picture of '
                                           'what they run. Advisory engagements produce a slide deck and a number; the engineering work '
                                           "still has to happen afterwards, usually by people who weren't in the room. That gap is where "
@@ -823,7 +823,7 @@ DECISION = {'ai-security-proxy': {'description': 'Runtime gateway intercepting e
                                'how': ['Scoped engagement: cryptographic inventory and gap analysis.',
                                        'Roadmap and SHA-384 migration path (dual-path hash chain during migration, OpenSSL FIPS provider '
                                        '#5586).',
-                                       'Implementation support: FIPS 140-3 validation support, 53/53 passing compliance test suite.',
+                                       'Implementation support: FIPS 140-3 provider support (#5586), 53-assertion test suite.',
                                        'Deliverables: inventory register, gap analysis, roadmap, compliance reports.'],
                                'specs': ['engagement scoped discovery → inventory → roadmap → implementation support',
                                          'hashing SHA-384 (dual-path during migration)',
@@ -835,8 +835,7 @@ DECISION = {'ai-security-proxy': {'description': 'Runtime gateway intercepting e
                                          'included: assessment, kit, implementation support, test harness.'],
                                'differentiators': ['assessment and the implementation kit ↔ NCC Group-style assessments ($50K–$150K) end '
                                                    'at the report',
-                                                   "53/53 passing compliance tests, shown ↔ consultancies typically don't publish a test "
-                                                   'result',
+                                                   '53-assertion test suite, shown ↔ consultancies typically don\'t publish a test result',
                                                    'dual-path chain for migration, not just target state ↔ most roadmaps assume a cutover',
                                                    'fixed-scope engagement ↔ Big Four programmes are open-ended.'],
                                'features': ['cryptographic inventory and gap analysis',
@@ -851,9 +850,9 @@ DECISION = {'ai-security-proxy': {'description': 'Runtime gateway intercepting e
                                'price': 'Contact',
                                'tiers': ['Contact — custom engagement.'],
                                'cta': {'kind': 'contact', 'label': 'Request a scoping call'}},
- 'ai-trading-audit-trail': {'description': 'PQC-signed trade audit trail with hash chain integrity. SEC Rule 17a-4 and FINRA Rule 3110 '
-                                           'compliance. ML-DSA-65 signed records, dual-path hash chain, sub-millisecond latency for '
-                                           'algorithmic trading firms.',
+ 'ai-trading-audit-trail': {'description': 'PQC-signed trade audit trail — ML-DSA-65 signed records on a dual-path hash chain. '
+                                           'Design-partner programme; SEC 17a-4/FINRA 3110 record-keeping mapping and a '
+                                           'sub-millisecond signing target are design goals, not a measured SLA.',
                             'audience': 'Hedge funds, prop trading firms, broker-dealers, market makers.',
                             'hero': "Prove the trade record wasn't touched.",
                             'sub': 'ML-DSA-signed trade events on a hash chain built for SEC 17a-4 and FINRA 3110 — at trading latency.',
@@ -875,10 +874,10 @@ DECISION = {'ai-security-proxy': {'description': 'Runtime gateway intercepting e
                                                 'do',
                                                 'credential isolation from the trading system ↔ DBAs can alter most audit stores',
                                                 'design-partner pricing ↔ Eventus-class platforms run $150K–$500K/yr.'],
-                            'features': ['SEC 17a-4 / FINRA 3110 compliance',
+                            'features': ['SEC 17a-4 / FINRA 3110 record-keeping mapping',
                                          'ML-DSA-65 signed trade records',
                                          'dual-path hash chain',
-                                         'sub-millisecond latency SLA',
+                                         'sub-millisecond signing target (design goal, not a measured SLA)',
                                          'SIEM-compatible export',
                                          'credential isolation.'],
                             'tags': 'trading audit trail, SEC 17a-4, FINRA 3110, algorithmic trading compliance, ML-D',
@@ -901,7 +900,7 @@ TYPE = {
     "pqc-governance-stack": "SaaS Premium",
     "cnsa-2-0-compliance-suite": "Software + Compliance Kit",
     "ai-trading-audit-trail": "SaaS + Compliance",
-    "medical-device-sdk": "SDK + FDA Compliance Kit",
+    "medical-device-sdk": "SDK + FDA Submission Kit",
     "roadside-marker-system": "Hardware + SaaS (Joint Venture)",
     "sovereign-data-lock": "SaaS Add-on",
 }
@@ -939,7 +938,7 @@ DECISION_EXTRA = {
             "Explicit stub disclosure ↔ products that claim crash-safe LMS before it exists",
         ],
         "tags": "FDA, PATCH Act, §524B, Medical",
-        "type": "SDK + FDA Compliance Kit",
+        "type": "SDK + FDA Submission Kit",
         "status": "Product defined / soon",
         "price": "Contact for details",
         "cta": {"kind": "contact", "label": "Request a scoping call"},
