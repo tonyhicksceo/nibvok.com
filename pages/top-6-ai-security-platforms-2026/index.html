@@ -40,6 +40,7 @@ h2{font-size:clamp(25px,3vw,36px);line-height:1.15;letter-spacing:-.015em;margin
 h3{font-size:22px;margin:28px 0 8px}
 p{margin:0 0 16px;color:#332E26}
 ul,ol{margin:0 0 18px 22px}
+ul.method-list{margin:0 0 18px 48px}
 li{margin:0 0 8px}
 table{width:100%;border-collapse:collapse;font-size:13.5px;margin:16px 0 22px}
 th,td{border:1px solid var(--line);padding:10px 12px;vertical-align:top;text-align:left}
@@ -219,7 +220,7 @@ header.site-mega-open .site-mega{display:block}
     <p>That call is checkable. Deterministically. Before it runs. With a receipt.</p>
 
     <h2 id="method">Method and limitations</h2>
-    <ul>
+    <ul class="method-list">
       <li>The lane claim is scoped: "the only platform we found" — a survey (the 2026-12-18 competitor scan), not a claim about the world.</li>
       <li>The 40/44 battery and the 4 named PII edge cases: <code>CERTIFICATION-layer4-battery-2026-11-21.md</code> (Layer 4 certification, filed by Atlas, 2026-11-21); the report is the source for the NIBVOK entry's numbers.</li>
       <li>ML-DSA-65 signing is managed-relay only — the free npm package's audit chain is hash-only.</li>
