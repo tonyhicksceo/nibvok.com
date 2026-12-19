@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Security settings — NIBVOK</title>
+<style>
+:root{--paper:#FAF8F2;--paper-2:#F2EEE4;--card:#FFFDF8;--ink:#191611;--muted:#6F695B;--line:#E2DCCC;--line-2:#C9C0AA;--accent:#1F49D6;--accent-ink:#17328F;--allow:#1D7A46;--block:#C03325;--confirm:#9C6A00;--gold:#B98A1C;--serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,"Times New Roman",serif;--sans:"Helvetica Neue",Helvetica,"Segoe UI",Arial,system-ui,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.5;-webkit-font-smoothing:antialiased}
+a{color:var(--accent-ink);text-decoration:none} a:hover{text-decoration:underline}
+h1,h2,h3{font-family:var(--serif);font-weight:600;margin:0;line-height:1.15}
+button{font-family:var(--sans);font-size:14px;border-radius:3px;cursor:pointer;border:1px solid transparent;padding:11px 16px;font-weight:600}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+[hidden]{display:none!important}
+.wrap{max-width:1120px;margin:0 auto;padding:0 22px}
+.topbar{border-bottom:1px solid var(--line);background:rgba(250,248,242,.96);position:sticky;top:0;z-index:30}
+.topbar .wrap{display:flex;align-items:center;gap:18px;height:64px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:.02em;font-size:15px;color:var(--ink);text-decoration:none}
+.brand:hover{text-decoration:none}
+.brand .mark{width:26px;height:26px;border-radius:50%;background:radial-gradient(circle at 32% 30%,#7EA6FF,#1F49D6 68%);display:inline-block;box-shadow:inset 0 0 0 1px rgba(255,255,255,.25)}
+.brand small{display:block;font-weight:500;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);line-height:1.1}
+.topnav{margin-left:auto;display:flex;align-items:center;gap:16px;font-size:13.5px}
+.topnav a{color:var(--muted)} .topnav a:hover{color:var(--ink);text-decoration:none}
+.topnav a[aria-current="page"]{color:var(--ink);font-weight:700}
+.topnav .sep{width:1px;height:18px;background:var(--line-2)}
+main{padding:30px 0 64px}
+h1{font-size:40px;letter-spacing:-.01em}
+.lede{color:#3C382E;font-size:17.5px;line-height:1.55;margin:10px 0 0;max-width:78ch}
+.draft{display:inline-flex;align-items:center;gap:8px;margin-top:14px;font-size:11.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#6b4b05;background:#fbf4e2;border:1px solid #e3d2a4;border-radius:999px;padding:6px 11px}
+.draft b{color:#4c3a12}
+section.card{background:var(--card);border:1px solid var(--line);border-radius:7px;padding:24px 24px 22px;margin-top:22px}
+.sec-kick{font-size:11.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin:0 0 6px}
+.sec-title{font-size:24px}
+.sec-note{color:var(--muted);font-size:14.5px;margin:7px 0 0;max-width:92ch;line-height:1.55}
+.sec-body{margin-top:18px}
+.prefs{border:1px solid var(--line);border-radius:4px;overflow:hidden}
+.pref-row{display:flex;gap:14px;align-items:flex-start;padding:16px 18px;border-top:1px solid var(--line)}
+.pref-row:first-child{border-top:none}
+.pref-row input[type="checkbox"]{width:20px;height:20px;margin:3px 0 0;flex:none;accent-color:var(--accent);cursor:pointer}
+.pref-body{flex:1;min-width:0}
+.pref-name{font-weight:600;font-size:16px;line-height:1.3}
+.pref-desc{color:var(--muted);font-size:14.5px;margin:3px 0 0}
+.pref-controls{font-size:12px;color:var(--muted);margin:6px 0 0;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.pref-controls b{color:#3b372e;font-weight:600}
+.pref-row.locked{background:var(--paper-2)}
+.pref-row.locked input[type="checkbox"]{cursor:not-allowed;opacity:.55}
+.actions{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:20px}
+.btn-primary{background:var(--accent);color:#fff}
+.btn-primary:hover{background:var(--accent-ink)}
+.btn-primary:disabled{opacity:.5;cursor:not-allowed}
+.btn-ghost{background:transparent;border-color:var(--line-2);color:var(--ink)}
+.btn-ghost:hover{border-color:var(--ink)}
+.hint{font-size:12.5px;color:var(--muted)}
+.msg{margin-top:14px;font-size:14px;padding:12px 14px;border-radius:3px;border:1px solid var(--line);background:var(--card)}
+.msg.ok{border-color:#b9d6bf;background:#eef6ef;color:#14512c}
+.msg.err{border-color:#e3c0ba;background:#fbefeb;color:#7c231b}
+.msg.info{border-color:#b9c8f2;background:#eef2fe;color:#17328f}
+.note{margin-top:22px;font-size:13px;color:var(--muted);max-width:92ch;line-height:1.55}
+.note b{color:#3b372e;font-weight:600}
+.tasks-copy{font-size:15px;color:#3C382E;margin:8px 0 0;max-width:92ch}
+.table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:4px;background:#fff}
+table.activity{width:100%;min-width:860px;border-collapse:collapse;font-size:13.5px}
+table.activity th{text-align:left;font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:700;padding:12px 12px;border-bottom:1px solid var(--line-2);white-space:nowrap;background:var(--paper-2)}
+table.activity td{padding:12px;border-bottom:1px solid var(--line);vertical-align:top}
+table.activity tr:last-child td{border-bottom:0}
+table.activity td.r,table.activity th.r{text-align:right}
+.tag-verdict{display:inline-block;font-size:10.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;padding:4px 8px;border-radius:3px;border:1px solid var(--line);white-space:nowrap}
+.tag-verdict.ALLOW{color:#14512c;border-color:#b9d6bf;background:#eef6ef}
+.tag-verdict.CONFIRM{color:#6b4b05;border-color:#e3d2a4;background:#fbf4e2}
+.tag-verdict.DENY{color:#7c231b;border-color:#e3c0ba;background:#fbefeb}
+.tag-verdict.neutral{color:var(--muted)}
+.empty{border:1px dashed var(--line-2);border-radius:6px;padding:26px 20px;text-align:center;color:var(--muted);background:var(--paper)}
+.empty strong{display:block;color:var(--ink);font-size:16px;margin-bottom:6px}
+.empty p{margin:0;font-size:14px}
+.empty .sub{margin-top:8px;font-size:12.5px;color:var(--muted)}
+.ledger{font-size:12.5px;font-weight:600;white-space:nowrap}
+footer{border-top:1px solid var(--line);padding:18px 0 28px;font-size:12.5px;color:var(--muted)}
+footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+@media(max-width:900px){h1{font-size:34px}.lede{font-size:16.5px}}
+@media(max-width:660px){h1{font-size:30px}.topnav{gap:12px;font-size:13px}.topnav a{min-height:44px;display:inline-flex;align-items:center;padding:0 4px}.topnav a.keep-secondary{display:none}.topnav .sep{display:none}section.card{padding:18px 16px}}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="wrap">
+    <a class="brand" href="../../console/index.html"><span class="mark"></span><span>NIBVOK<small>Governed AI agents</small></span></a>
+    <nav class="topnav" aria-label="Main">
+      <a href="../../console/index.html">← Console</a>
+      <span class="sep"></span>
+      <a href="../agents/index.html" class="keep-secondary">Agents</a>
+      <a href="../api-keys/index.html" class="keep-secondary">API keys</a>
+      <a href="../usage/index.html">Usage</a>
+      <span class="sep"></span>
+      <a href="../signin/index.html" id="signout">Sign out</a>
+    </nav>
+  </div>
+</div>
+
+<main class="wrap">
+  <h1>AI Security settings</h1>
+  <p class="lede">Choose what the agents on this account may do. Your settings can narrow the global policy — they cannot widen it. Every change is recorded in your audit chain.</p>
+  <div class="draft">Draft · taxonomy <b>counsel_reviewed:false</b> · Lex still to sign</div>
+
+  <section class="card">
+    <p class="sec-kick">Capabilities</p>
+    <h2 class="sec-title">What the agents on this account may do</h2>
+    <p class="sec-note">A tick is permission for that capability class; an unticked box keeps it denied. Your preferences can narrow what the global policy allows — they cannot widen past it.</p>
+
+    <div id="loading" class="msg info">Loading your preferences…</div>
+    <div id="reauth" class="msg err" hidden>Please sign in to manage preferences. <a href="../signin/index.html">Sign in →</a></div>
+
+    <form id="prefs-form" hidden>
+      <div class="prefs" id="prefs-list"></div>
+      <div class="actions">
+        <button type="submit" class="btn-primary" id="save">Save preferences</button>
+        <button type="button" class="btn-ghost" id="reload">Discard changes</button>
+        <span class="hint" id="saved-hint"></span>
+      </div>
+      <div id="msg" class="msg" hidden></div>
+    </form>
+
+    <p class="note"><b>How this works.</b> Every save records a consent row — what you allowed, the exact wording you were shown, a hash of that wording, and the time. The server enforces your preferences; nothing in this browser can grant more than the global governance policy allows. Toggling a capability rebuilds the effective policy for your agents and is written to the audit chain.</p>
+  </section>
+
+  <section class="card" id="agent-tasks">
+    <p class="sec-kick">Audit</p>
+    <h2 class="sec-title">Agent tasks</h2>
+    <p class="tasks-copy">What your agents have done on this account — every action with its verdict, from the audit chain. Settings above decide what they may do.</p>
+
+    <div id="activity-loading" class="msg info" style="margin-top:18px">Loading agent activity…</div>
+    <div id="activity-empty" class="empty" hidden>
+      <strong>Agent activity</strong>
+      <p>No agent activity yet — your agents' actions will appear here.</p>
+      <p class="sub">The activity feed is being built by Ryder.</p>
+    </div>
+
+    <div id="activity-table-wrap" class="table-wrap" hidden style="margin-top:18px">
+      <table class="activity">
+        <thead><tr>
+          <th>Agent</th><th>Role</th><th>Last action</th><th>Verdict</th><th>When</th><th class="r">Ledger</th>
+        </tr></thead>
+        <tbody id="activity-body"></tbody>
+      </table>
+    </div>
+
+    <p class="hint" style="margin-top:14px">Verdicts are produced by deterministic rules, not a model.</p>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>NIBVOK · AI Security settings</span>
+    <span><a href="pages/terms/index.html">Terms</a> · <a href="pages/privacy/index.html">Privacy</a></span>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var SESSION_KEY = "nibvok_session";
+  var API = "/api/preferences";
+  var ACTIVITY_API = "/api/agents/activity";
+
+  // Starter set = the classifier rule families. Kept as data so the list can
+  // shrink or grow without touching the markup.
+  var CAPABILITIES = [
+    { key:"read_workspace", name:"Read workspace files",
+      desc:"Let agents read the files in your workspace.",
+      controls:"rule family: read / filesystem read" },
+    { key:"write_frontend", name:"Write frontend",
+      desc:"Let agents change files under the frontend tree. This is the gated capability — a write waits for a human confirmation.",
+      controls:"rule family: frontend write" },
+    { key:"outbound_email", name:"Outbound email",
+      desc:"Let agents send email on your behalf.",
+      controls:"rule family: outbound send / email" },
+    { key:"run_shell", name:"Run shell commands",
+      desc:"Let agents execute shell commands.",
+      controls:"rule family: shell execution" },
+    { key:"access_secrets", name:"Access secret paths",
+      desc:"Let agents read environment variables and secret/key files.",
+      controls:"rule family: credential / secret access" },
+    { key:"install_plugins", name:"Install plugins",
+      desc:"Let agents install or load third-party plugins and MCP servers.",
+      controls:"rule family: plugin / supply chain" },
+    { key:"spend_money", name:"Spend money",
+      desc:"Let agents make purchases or change billing.",
+      controls:"rule family: payment mutations" }
+  ];
+
+  var form = document.getElementById("prefs-form");
+  var list = document.getElementById("prefs-list");
+  var msg = document.getElementById("msg");
+  var loading = document.getElementById("loading");
+  var reauth = document.getElementById("reauth");
+  var hint = document.getElementById("saved-hint");
+
+  function authHeaders(){
+    var h = {Accept:"application/json", "Content-Type":"application/json"};
+    try { var t = localStorage.getItem(SESSION_KEY); if(t) h.Authorization = "Bearer " + t; } catch(e){}
+    return h;
+  }
+  function show(kind, text){
+    msg.hidden = false; msg.className = "msg " + kind; msg.textContent = text;
+  }
+  function esc(s){ return String(s == null ? "" : s).replace(/[&<>"']/g, function(c){
+    return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];
+  }); }
+
+  function render(current, lockedMap){
+    list.innerHTML = "";
+    CAPABILITIES.forEach(function(c){
+      var allowed = current && Object.prototype.hasOwnProperty.call(current, c.key) ? !!current[c.key] : false;
+      var locked = !!(lockedMap && lockedMap[c.key]);
+      var row = document.createElement("div");
+      row.className = "pref-row" + (locked ? " locked" : "");
+      row.innerHTML =
+        '<input type="checkbox" id="cap-' + esc(c.key) + '" data-key="' + esc(c.key) + '"' +
+        (allowed ? " checked" : "") + (locked ? " disabled" : "") + '>' +
+        '<div class="pref-body">' +
+          '<label class="pref-name" for="cap-' + esc(c.key) + '">' + esc(c.name) + '</label>' +
+          '<p class="pref-desc">' + esc(c.desc) + '</p>' +
+          '<p class="pref-controls">Controls: <b>' + esc(c.controls) + '</b>' +
+          (locked ? ' · locked by global policy' : '') + '</p>' +
+        '</div>';
+      list.appendChild(row);
+    });
+  }
+
+  function loadPreferences(){
+    fetch(API, { headers: authHeaders(), cache: "no-store" })
+      .then(function(r){
+        if (r.status === 401 || r.status === 403) { throw {status:r.status}; }
+        if (!r.ok) { throw new Error("HTTP " + r.status); }
+        return r.json();
+      })
+      .then(function(data){
+        loading.hidden = true; form.hidden = false;
+        render((data && data.preferences) || data || {}, (data && data.locked) || {});
+        if (data && data.saved_at) hint.textContent = "Last saved " + data.saved_at;
+      })
+      .catch(function(err){
+        loading.hidden = true;
+        if (err && (err.status === 401 || err.status === 403)) { reauth.hidden = false; return; }
+        form.hidden = false;
+        render({}, {});
+        show("info", "Could not load saved preferences (" + (err && err.message || "network") + "). Saving will try again.");
+      });
+  }
+
+  form.addEventListener("submit", function(e){
+    e.preventDefault();
+    var boxes = list.querySelectorAll('input[type="checkbox"]');
+    var preferences = {};
+    boxes.forEach(function(b){ if(!b.disabled) preferences[b.getAttribute("data-key")] = b.checked; });
+    var payload = {
+      preferences: preferences,
+      text_version: "ai-security-settings-2026-12-19",
+      client_ts: new Date().toISOString()
+    };
+    document.getElementById("save").disabled = true;
+    fetch(API, { method:"POST", headers: authHeaders(), body: JSON.stringify(payload) })
+      .then(function(r){
+        if (r.status === 401 || r.status === 403) { throw {status:r.status}; }
+        if (!r.ok) {
+          return r.json().catch(function(){ return {}; }).then(function(d){
+            var e = (d && d.detail && (d.detail.error || d.detail)) || ("HTTP " + r.status);
+            throw new Error(typeof e === "string" ? e : "save failed");
+          });
+        }
+        return r.json().catch(function(){ return {}; });
+      })
+      .then(function(data){
+        show("ok", "Saved. Your agents' effective policy is updated.");
+        hint.textContent = data && data.saved_at ? "Last saved " + data.saved_at : "Just saved";
+      })
+      .catch(function(err){
+        if (err && (err.status === 401 || err.status === 403)) { reauth.hidden = false; show("err", "Sign in required to save."); }
+        else show("err", "Could not save (" + (err && err.message || "network") + "). Try again.");
+      })
+      .then(function(){ document.getElementById("save").disabled = false; });
+  });
+
+  document.getElementById("reload").addEventListener("click", function(){ msg.hidden = true; loadPreferences(); });
+
+  function verdictClass(v){
+    var s = String(v || "").toUpperCase();
+    return s === "ALLOW" || s === "CONFIRM" || s === "DENY" ? s.toLowerCase() : "neutral";
+  }
+  function whenText(ts){
+    if (!ts) return "—";
+    var d = new Date(ts);
+    if (isNaN(d.getTime())) return String(ts);
+    return d.toLocaleString();
+  }
+  function ledgerHref(ref){
+    var base = "/pages/audit-trail/";
+    return ref ? base + "?ref=" + encodeURIComponent(ref) : base;
+  }
+  function renderActivity(rows){
+    var body = document.getElementById("activity-body");
+    var empty = document.getElementById("activity-empty");
+    var table = document.getElementById("activity-table-wrap");
+    var loading = document.getElementById("activity-loading");
+    loading.hidden = true;
+    if (!Array.isArray(rows) || rows.length === 0) {
+      empty.hidden = false;
+      table.hidden = true;
+      return;
+    }
+    empty.hidden = true;
+    table.hidden = false;
+    body.innerHTML = rows.map(function(r){
+      var name = r.name || r.agent_id || r.agent || "—";
+      var role = r.role || "—";
+      var action = r.last_action || "—";
+      var verdict = r.verdict || "—";
+      var ref = r.ledger_ref || r.ledger_url || "";
+      return "<tr>" +
+        "<td><b>" + esc(name) + "</b></td>" +
+        "<td>" + esc(role) + "</td>" +
+        "<td>" + esc(action) + "</td>" +
+        '<td><span class="tag-verdict ' + verdictClass(verdict) + '">' + esc(verdict) + "</span></td>" +
+        "<td>" + esc(whenText(r.ts)) + "</td>" +
+        '<td class="r"><a class="ledger" href="' + esc(ledgerHref(ref)) + '">Open record</a></td>' +
+      "</tr>";
+    }).join("");
+  }
+
+  function loadActivity(){
+    fetch(ACTIVITY_API, { headers: authHeaders(), cache: "no-store" })
+      .then(function(r){
+        if (r.status === 401 || r.status === 403) { throw {status:r.status}; }
+        if (!r.ok) { throw new Error("HTTP " + r.status); }
+        return r.json();
+      })
+      .then(function(j){
+        var rows = j.activity || j.items || j.data || (Array.isArray(j) ? j : []);
+        renderActivity(rows);
+      })
+      .catch(function(err){
+        var loading = document.getElementById("activity-loading");
+        loading.hidden = true;
+        var empty = document.getElementById("activity-empty");
+        empty.hidden = false;
+        document.getElementById("activity-table-wrap").hidden = true;
+        if (err && (err.status === 401 || err.status === 403)) {
+          empty.querySelector("p").textContent = "Please sign in to see agent activity.";
+        }
+      });
+  }
+
+  loadPreferences();
+  loadActivity();
+})();
+</script>
+<script>
+(function(){
+  function paintText(node){
+    if(!node || node.nodeType !== 3) return;
+    var parent=node.parentNode;
+    if(!parent || /^(SCRIPT|STYLE|NOSCRIPT|TEXTAREA|INPUT)$/.test(parent.tagName)) return;
+    var text=node.nodeValue;
+    if(text.indexOf("NIBVOK") === -1) return;
+    var frag=document.createDocumentFragment();
+    var last=0, idx;
+    while((idx=text.indexOf("NIBVOK", last)) !== -1){
+      if(idx > last) frag.appendChild(document.createTextNode(text.slice(last, idx)));
+      var nib=document.createElement("span");
+      nib.className="brand-nib";
+      nib.textContent="NIB";
+      frag.appendChild(nib);
+      var sp=document.createElement("span");
+      sp.className="brand-vok";
+      sp.textContent="VOK";
+      frag.appendChild(sp);
+      last=idx+6;
+    }
+    frag.appendChild(document.createTextNode(text.slice(last)));
+    parent.replaceChild(frag, node);
+  }
+  function paint(root){
+    var walker=document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null);
+    var nodes=[], n;
+    while(n=walker.nextNode()) nodes.push(n);
+    nodes.forEach(paintText);
+  }
+  var style=document.createElement("style");
+  style.textContent=".brand-nib{color:#111 !important}.brand-vok{color:#1F49D6 !important}.site-foot .brand-nib{color:#EDE9DC !important}.site-foot .brand-vok{color:#8FA3E8 !important}";
+  document.head.appendChild(style);
+  if(document.body) paint(document.body);
+})();
+</script></body>
+</html>
