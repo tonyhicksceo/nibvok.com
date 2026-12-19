@@ -218,6 +218,12 @@ header.site-mega-open .site-mega{display:block}
   .site-mega{position:static;border:0;box-shadow:none}
   .site-mega-inner{grid-template-columns:1fr;gap:18px;padding:16px 0 20px}
 }
+.freegate{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px}
+.freegate input[type=email]{flex:1 1 220px;min-width:180px;padding:9px 12px;border:1px solid var(--line-2,#C9C0AA);border-radius:4px;font:inherit;background:#FFFDF8;color:inherit}
+.freegate .fg-consent{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--muted,#6F695B)}
+.freegate .fg-hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.freegate .btn{margin:0}
+.freegate .fg-msg{flex-basis:100%;margin:2px 0 0;font-size:13px;color:#8A2B20;min-height:1em}
 </style></head>
 <body>
 <header>
@@ -314,11 +320,11 @@ header.site-mega-open .site-mega{display:block}
 </div>
 <section style="padding-top:24px"><div class="wrap">
   <div class="list-card">
-    <div class="dl"><div><b>🔋 Agent Battery Health Meter</b><span class="free">Free · limited time</span></div><p class="desc">See which of your agents are healthy, idle, or broken — at a glance. Dashboard with live battery bars for every agent.</p><a class="btn btn-primary" href="dashboard/signin-v3.html">Get access →</a></div>
-    <div class="dl"><div><b>NIBVOK MCP Security Server v2</b></div><p class="desc">Stops bad AI actions before they happen. Install: <code>npm install -g nibvok-mcp-security</code>.</p><span class="size">npm</span><a class="btn btn-ghost" href="https://www.npmjs.com/package/nibvok-mcp-security" target="_blank" rel="noopener">Download →</a></div>
-    <div class="dl"><div><b>NIBVOK Audit Toolkit</b></div><p class="desc">Checks your whole site for broken links and bad code.</p><a class="btn btn-ghost" href="https://nibvok.com/audit-toolkit-download/audit-toolkit.zip">Download →</a></div>
-    <div class="dl"><div><b>Audit Report (PDF)</b></div><p class="desc">What our security test found.</p><span class="size">26 KB</span><a class="btn btn-ghost" href="https://nibvok.com/audit-toolkit-download/audit-report.pdf">Download →</a></div>
-    <div class="dl"><div><b>GUMBALL Audit Toolkit v1.0</b></div><p class="desc">Run your own security tests.</p><span class="size">31 KB</span><a class="btn btn-ghost" href="https://nibvok.com/packages/gumball-audit-toolkit-v1.0.0.tar.gz">Download →</a></div>
+    <div class="dl"><div><b>🔋 Agent Battery Health Meter</b><span class="free">Free · limited time</span></div><p class="desc">See which of your agents are healthy, idle, or broken — at a glance. Dashboard with live battery bars for every agent.</p><form class="freegate" data-slug="agent-battery-health-meter"><input type="email" name="email" placeholder="you@example.com" aria-label="Email for download" required><label class="fg-consent"><input type="checkbox" name="consent" required> Email me this download</label><input type="text" name="website" class="fg-hp" tabindex="-1" autocomplete="off" aria-hidden="true"><button type="submit" class="btn btn-primary">Send download →</button><p class="fg-msg" role="status"></p></form></div>
+    <div class="dl"><div><b>NIBVOK MCP Security Server v2</b></div><p class="desc">Stops bad AI actions before they happen. Install: <code>npm install -g nibvok-mcp-security</code>.</p><form class="freegate" data-slug="nibvok-mcp-security"><input type="email" name="email" placeholder="you@example.com" aria-label="Email for download" required><label class="fg-consent"><input type="checkbox" name="consent" required> Email me this download</label><input type="text" name="website" class="fg-hp" tabindex="-1" autocomplete="off" aria-hidden="true"><button type="submit" class="btn btn-primary">Send download →</button><p class="fg-msg" role="status"></p></form></div>
+    <div class="dl"><div><b>NIBVOK Audit Toolkit</b></div><p class="desc">Checks your whole site for broken links and bad code.</p><form class="freegate" data-slug="audit-toolkit-download"><input type="email" name="email" placeholder="you@example.com" aria-label="Email for download" required><label class="fg-consent"><input type="checkbox" name="consent" required> Email me this download</label><input type="text" name="website" class="fg-hp" tabindex="-1" autocomplete="off" aria-hidden="true"><button type="submit" class="btn btn-primary">Send download →</button><p class="fg-msg" role="status"></p></form></div>
+    <div class="dl"><div><b>Audit Report (PDF)</b></div><p class="desc">What our security test found.</p><span class="size">26 KB</span><form class="freegate" data-slug="audit-report"><input type="email" name="email" placeholder="you@example.com" aria-label="Email for download" required><label class="fg-consent"><input type="checkbox" name="consent" required> Email me this download</label><input type="text" name="website" class="fg-hp" tabindex="-1" autocomplete="off" aria-hidden="true"><button type="submit" class="btn btn-primary">Send download →</button><p class="fg-msg" role="status"></p></form></div>
+    <div class="dl"><div><b>GUMBALL Audit Toolkit v1.0</b></div><p class="desc">Run your own security tests.</p><span class="size">31 KB</span><form class="freegate" data-slug="gumball-audit-toolkit"><input type="email" name="email" placeholder="you@example.com" aria-label="Email for download" required><label class="fg-consent"><input type="checkbox" name="consent" required> Email me this download</label><input type="text" name="website" class="fg-hp" tabindex="-1" autocomplete="off" aria-hidden="true"><button type="submit" class="btn btn-primary">Send download →</button><p class="fg-msg" role="status"></p></form></div>
   </div>
 </div></section>
 <section style="padding-top:40px"><div class="wrap">
@@ -336,6 +342,11 @@ header.site-mega-open .site-mega{display:block}
     <div class="dl"><div><b>08 · MCP Security Extension</b></div><p class="desc">CLI MCP proxy with classifier rules, policy functions, and hash-chained audit.</p><a class="btn btn-ghost" href="/pages/mcp-security-extension/manual/">Read manual →</a><a class="btn btn-ghost" href="/downloads/manuals/mcp-security-extension.pdf">Download PDF</a></div>
     <div class="dl"><div><b>09 · Crash-Safe LMS Module</b></div><p class="desc">RFC 8554 LMS/NTS signing with crash-safe reserve/sign/commit.</p><a class="btn btn-ghost" href="/pages/crash-safe-lms-module/manual/">Read manual →</a><a class="btn btn-ghost" href="/downloads/manuals/crash-safe-lms-module.pdf">Download PDF</a></div>
     <div class="dl"><div><b>10 · PQC Governance Stack</b></div><p class="desc">ML-KEM, ML-DSA, SLH-DSA, hybrid key exchange, PQC audit trail.</p><a class="btn btn-ghost" href="/pages/pqc-governance-stack/manual/">Read manual →</a><a class="btn btn-ghost" href="/downloads/manuals/pqc-governance-stack.pdf">Download PDF</a></div>
+    <div class="dl"><div><b>11 · CNSA 2.0 Compliance Suite</b></div><p class="desc">CNSA 2.0 readiness engagement: inventory, SHA-384 migration path, 53-assertion test suite.</p><a class="btn btn-ghost" href="/pages/cnsa-2-0-compliance-suite/manual/">Read manual →</a><a class="btn btn-ghost" href="/downloads/manuals/cnsa-2-0-compliance-suite.pdf">Download PDF</a></div>
+    <div class="dl"><div><b>12 · AI Trading Audit Trail</b></div><p class="desc">PQC-signed trade audit trail: ML-DSA-65 records on a dual-path hash chain, record-keeping mapping.</p><a class="btn btn-ghost" href="/pages/ai-trading-audit-trail/manual/">Read manual →</a><a class="btn btn-ghost" href="/downloads/manuals/ai-trading-audit-trail.pdf">Download PDF</a></div>
+    <div class="dl"><div><b>13 · Medical Device SDK</b></div><p class="desc">PQC signing SDK for long-lived medical devices: ML-DSA-65/87 active signing, crash-safe LMS archival.</p><a class="btn btn-ghost" href="/pages/medical-device-sdk/manual/">Read manual →</a><a class="btn btn-ghost" href="/downloads/manuals/medical-device-sdk.pdf">Download PDF</a></div>
+    <div class="dl"><div><b>14 · NPI Roadside Marker System</b></div><p class="desc">50-sensor roadside marker fleet with 14,152 signed/verified readings and PQC audit chain.</p><a class="btn btn-ghost" href="/pages/roadside-marker-system/manual/">Read manual →</a><a class="btn btn-ghost" href="/downloads/manuals/roadside-marker-system.pdf">Download PDF</a></div>
+    <div class="dl"><div><b>15 · Sovereign Data Lock</b></div><p class="desc">Binds data to a geographic jurisdiction at the cryptographic level — in-region keys, local audit chain.</p><a class="btn btn-ghost" href="/pages/sovereign-data-lock/manual/">Read manual →</a><a class="btn btn-ghost" href="/downloads/manuals/sovereign-data-lock.pdf">Download PDF</a></div>
   </div>
 </div></section>
 <section class="cta-band">
@@ -418,5 +429,34 @@ header.site-mega-open .site-mega{display:block}
   document.head.appendChild(style);
   if(document.body) paint(document.body);
 })();
-</script></body>
+</script>
+<script>
+(function(){
+  function looksLikeEmail(v){v=(v||'').trim();if(!v||v.indexOf(' ')>=0||v.split('@').length!==2)return false;var p=v.split('@');return !!p[0]&&p[1].indexOf('.')>=0&&p[1][0]!=='.'&&p[1].slice(-1)!=='.';}
+  document.querySelectorAll('form.freegate').forEach(function(f){
+    f.addEventListener('submit', function(ev){
+      ev.preventDefault();
+      var email=f.querySelector('input[type=email]').value.trim();
+      var consent=f.querySelector('input[name=consent]').checked;
+      var website=f.querySelector('input[name=website]').value;
+      var msg=f.querySelector('.fg-msg'); var btn=f.querySelector('button[type=submit]');
+      function say(t){ if(msg) msg.textContent=t; }
+      say('');
+      if(!looksLikeEmail(email)){ say('Enter a valid email address.'); return; }
+      if(consent!==true){ say('Please tick the box so we can email the download.'); return; }
+      btn.disabled=true; var orig=btn.textContent; btn.textContent='Preparing…';
+      fetch('/api/public/free-download',{method:'POST',headers:{'Content-Type':'application/json'},
+        body:JSON.stringify({email:email,magnet_slug:f.getAttribute('data-slug'),consent:true,website:website})})
+      .then(function(r){return r.json().then(function(j){return {ok:r.ok,j:j};});})
+      .then(function(res){
+        if(res.ok && res.j && res.j.download_url){ say('Your download is starting…'); window.location.href=res.j.download_url; return; }
+        say((res.j && res.j.detail) ? res.j.detail : 'That download could not be prepared.');
+      })
+      .catch(function(){ say('Could not reach the server. Please try again.'); })
+      .finally(function(){ btn.disabled=false; btn.textContent=orig; });
+    });
+  });
+})();
+</script>
+</body>
 </html>
