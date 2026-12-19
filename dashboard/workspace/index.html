@@ -254,6 +254,18 @@
   .mail-empty{padding:10px;font-size:11.5px;color:var(--muted)}
 
   /* ===== Dashboard polish ===== */
+
+  .dash-entry{display:flex;justify-content:space-between;gap:18px;align-items:center;width:100%;max-width:760px;margin:0 auto;background:linear-gradient(135deg,#111827,#1F2937 55%,#111827);border:1px solid #E5E7EB;border-radius:12px;padding:16px 18px;text-decoration:none;color:var(--ink)}
+  .dash-entry:hover{border-color:#9CA3AF}
+  .dash-entry .kick{margin:0 0 4px;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:#6B7280;font-weight:800}
+  .dash-entry h2{margin:0;font-size:19px;line-height:1.2;letter-spacing:-.01em}
+  .dash-entry p{margin:5px 0 0;font-size:12.5px;color:var(--muted);line-height:1.5}
+  .dash-entry .go{display:inline-block;margin-top:7px;font-size:12.5px;font-weight:800;color:#111827}
+  .dash-entry .stats{display:flex;gap:18px;flex:none}
+  .dash-entry .stat{min-width:74px}
+  .dash-entry .stat b{display:block;font-size:22px;line-height:1.1}
+  .dash-entry .stat span{font-size:10.5px;color:var(--muted);line-height:1.35}
+  @media(max-width:640px){.dash-entry{flex-direction:column;align-items:flex-start}.dash-entry .stats{width:100%}.dash-entry .stat{flex:1}}
   .welcome-state{max-width:760px;margin:auto auto 0;text-align:center;padding:40px 20px}
   .welcome-state .kicker{margin-bottom:10px}
   .welcome-state h2{font-size:clamp(26px,3vw,38px);line-height:1.15;margin:0 0 10px;color:var(--ink)}
@@ -306,6 +318,9 @@
       <a class="side-link" href="../../pages/manual/index.html">Policies</a>
       <a class="side-link" href="../referrals/index.html">Referrals</a>
     </nav>
+    <nav class="side-sec" aria-label="Dashboards"><p class="kicker side-kick">Dashboards</p>
+      <a class="side-link" href="/dashboard/prompt-security/">Prompt Security</a>
+    </nav>
     <nav class="side-sec" aria-label="Cloud"><p class="kicker side-kick">Cloud</p>
       <a class="side-link" href="../agents/index.html">Create Agent</a>
       <a class="side-link" href="../agents/index.html">Manage Agents</a>
@@ -347,6 +362,20 @@
 
     <div class="stream">
       <div class="session-pill">TODAY · GOVERNED SESSION · LEDGER LIVE</div>
+
+      <a class="dash-entry" href="/dashboard/prompt-security/">
+        <div>
+          <p class="kick">New · staging build</p>
+          <h2>Prompt Security — GenAI usage</h2>
+          <p>Violations prevented, prompt volume, shadow AI apps, and agent verdicts in one view.</p>
+          <span class="go">Open dashboard →</span>
+        </div>
+        <div class="stats">
+          <div class="stat"><b>465</b><span>violations prevented</span></div>
+          <div class="stat"><b>2,026</b><span>prompts</span></div>
+          <div class="stat"><b>88</b><span>shadow apps</span></div>
+        </div>
+      </a>
 
       <div class="welcome-state">
         <p class="kicker">Good afternoon · you@company.com</p>
