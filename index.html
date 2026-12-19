@@ -78,6 +78,11 @@
   .nav-item:hover .chev{transform:rotate(180deg)}
   .mega{position:absolute;top:100%;left:0;display:none;grid-template-columns:1fr;width:300px;background:var(--card);border:1px solid var(--line);border-top:none;border-radius:0 0 4px 4px;box-shadow:0 24px 56px -18px rgba(25,22,17,.32);z-index:60;text-align:left}
   .nav-item:hover .mega,.nav-item:focus-within .mega{display:grid}
+  .mega-industries{grid-template-columns:repeat(2,minmax(0,1fr));width:560px;padding:12px;gap:2px 18px}
+  .mega-industries a{display:block;padding:9px 10px;border-radius:3px;text-decoration:none}
+  .mega-industries a:hover{background:var(--paper-2)}
+  .mega-industries b{display:block;font-size:14px;line-height:1.25}
+  .mega-industries span{display:block;font-size:12.5px;color:var(--muted);margin-top:2px}
   .mega-col{padding:16px 18px 18px}
   .mega h5{font-family:var(--mono);font-size:11px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--accent-ink);margin:0 0 4px;padding-bottom:10px;border-bottom:1px solid var(--line)}
   .mega ul{list-style:none;display:grid;gap:2px;margin:12px 0 0}
@@ -418,6 +423,22 @@ header.site-mega-open .site-mega{display:block}
     <a class="brand" href="/">NIB<span>VOK</span></a>
         <nav class="nav-links" aria-label="Main">
       <div class="nav-item"><button type="button" class="trigger" id="products-trigger" aria-expanded="false" aria-controls="products-mega">Products <span class="chev" aria-hidden="true">▾</span></button></div>
+      <div class="nav-item"><button type="button" class="trigger" id="industries-trigger" aria-expanded="false" aria-controls="industries-mega">AI Industries <span class="chev" aria-hidden="true">▾</span></button></div>
+        <div class="mega mega-industries" id="industries-mega" role="region" aria-label="AI industries">
+          <a href="/industries/healthcare/"><b>Healthcare</b><span>HIPAA / clinical data</span></a>
+          <a href="/industries/finance/"><b>Finance</b><span>SOX / GLBA / SEC</span></a>
+          <a href="/industries/legal/"><b>Legal</b><span>ABA / state bar</span></a>
+          <a href="/industries/logistics/"><b>Logistics</b><span>DOT / FMCSA</span></a>
+          <a href="/industries/transportation/"><b>Transportation</b><span>Transit / operations</span></a>
+          <a href="/industries/airlines/"><b>Airlines</b><span>Passenger / operational data</span></a>
+          <a href="/industries/construction/"><b>Construction</b><span>Safety / contract data</span></a>
+          <a href="/industries/ecommerce/"><b>E-commerce</b><span>Payments / PII</span></a>
+          <a href="/industries/education/"><b>Education</b><span>FERPA / student data</span></a>
+          <a href="/industries/government/"><b>Government</b><span>Federal / procurement</span></a>
+          <a href="/industries/hr/"><b>HR</b><span>Confidentiality / employee data</span></a>
+          <a href="/industries/real-estate/"><b>Real Estate</b><span>Leasing / property data</span></a>
+          <a href="/industries/private/"><b>Private / Enterprise</b><span>SMB &amp; enterprise deployments</span></a>
+        </div>
       
       <a href="/agents/index.html#roster">Trained AI Agents</a>
       <a href="pages/crash-safe.html">Crash-Safe</a>
@@ -943,7 +964,7 @@ header.site-mega-open .site-mega{display:block}
     <p class="kicker foot-kick"><b>NIBVOK collective</b> — the brain is not the boundary</p>
     <div class="foot-grid">
       <div class="foot-brand">
-        <a class="brand" href="index.html">NIB<span>VOK</span></a>
+        <a class="brand" href="/">NIB<span>VOK</span></a>
         <p class="brandline">The open execution boundary for governed AI agents.</p>
         <span class="foot-cert">✔ NIBVOK-CERTIFIED · 40/44</span>
       </div>
@@ -1021,6 +1042,13 @@ var header=document.querySelector("header"),trigger=document.getElementById("pro
   document.addEventListener("click",function(e){
     if(e.target.closest("#products-mega") && e.target.closest("a,button")) closeMega();
   });
+  var itr=document.getElementById("industries-trigger"),im=document.getElementById("industries-mega");
+  if(itr&&im){
+    function setIndustries(v){itr.setAttribute("aria-expanded",String(v));im.style.display=v?"grid":"none";}
+    itr.addEventListener("click",function(e){e.stopPropagation();closeMega();setIndustries(itr.getAttribute("aria-expanded")!=="true");});
+    document.addEventListener("click",function(e){if(!itr.contains(e.target))setIndustries(false);});
+    document.addEventListener("keydown",function(e){if(e.key==="Escape")setIndustries(false);});
+  }
   var navToggle=document.querySelector(".nav-toggle"),navMenu=document.querySelector(".nav-links");
   if(navToggle&&navMenu)navToggle.addEventListener("click",function(){var open=navMenu.classList.toggle("open");navToggle.setAttribute("aria-expanded",open);navToggle.textContent=open?"✕ Close":"☰ Menu";});
 })();
