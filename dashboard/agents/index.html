@@ -269,7 +269,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 <footer>
   <div class="wrap">
     <span>NIBVOK · Manage agents · demo data is stored in this browser.</span>
-    <span><a href="pages/terms/index.html">Terms</a> · <a href="pages/privacy/index.html">Privacy</a></span>
+    <span><a href="/pages/terms/index.html">Terms</a> · <a href="/pages/privacy/index.html">Privacy</a></span>
   </div>
 </footer>
 
@@ -814,7 +814,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
         '<p>Provision an agent from the console to start governing traffic with rulesets, confirm lanes, and audit-ready verdicts.</p>' +
         '<div class="empty-actions">' +
           '<button type="button" class="btn-primary" id="empty-provision">Provision an agent</button>' +
-          '<a class="btn-ghost" href="../console/index.html">Open console provisioning</a>' +
+          '<a class="btn-ghost" href="/console/index.html">Open console provisioning</a>' +
         '</div>' +
         '<p class="empty-note">The link uses <code>../console/index.html</code>, which maps to the console provisioning flow in the built site. In this flat preview it opens the console page. The inline button toasts the provisioning handoff.</p>' +
       '</div>';
@@ -1264,7 +1264,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
     e.preventDefault();
     try { localStorage.removeItem(SESSION_KEY); } catch(err){}
     toast("Session cleared — sign in again");
-    setTimeout(function(){ window.location.href = "signin-v3.html"; }, 700);
+    setTimeout(function(){ window.location.href = "/dashboard/signin/index.html"; }, 700);
   });
 
   document.addEventListener("keydown", function(e){
