@@ -259,7 +259,7 @@
   <!-- Navigation actions -->
   <div class="actions">
     <a class="btn btn-primary" href="/console/">Go to console dashboard</a>
-    <a class="btn btn-secondary" href="https://github.com/nibvok-llc/nibvok-mcp-security/blob/main/README.md" target="_blank" rel="noopener">Read the docs</a>
+    <a class="btn btn-secondary" id="docsBtn" href="https://github.com/nibvok-llc/nibvok-mcp-security/blob/main/README.md" target="_blank" rel="noopener">Read the docs</a>
     <a class="btn btn-ghost" href="/pages/ai-store.html">Back to store</a>
   </div>
 
@@ -356,6 +356,13 @@
     ml.href = "/pages/" + item.slug + "/manual/";
     mp.href = "/downloads/manuals/" + item.slug + ".pdf";
     pp.href = "/pages/" + item.slug + "/";
+    var db = document.getElementById("docsBtn");
+    if(db && item.slug !== "mcp-security-extension"){
+      db.href = "/pages/" + item.slug + "/manual/";
+      db.textContent = "Read the manual";
+      db.removeAttribute("target");
+      db.removeAttribute("rel");
+    }
     sec.classList.remove("hide");
   }
 
