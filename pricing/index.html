@@ -21,7 +21,7 @@
   .btn-ghost{background:transparent;color:var(--accent-ink)}
   .btn-ghost:hover{background:#fff;transform:translateY(-1px)}
   header{position:sticky;top:0;z-index:50;background:rgba(250,248,242,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
-  .nav{display:flex;align-items:center;gap:14px;height:68px;white-space:nowrap}
+  .nav{display:flex;align-items:center;gap:14px;height:68px;white-space:nowrap;position:relative}
   .nav-demo{background:none;border:0;padding:0 0;font-family:var(--sans,Arial,Helvetica,sans-serif);font-size:13px;color:var(--ink);min-height:44px;display:inline-flex;align-items:center;text-decoration:none}
   .nav-demo:hover{color:var(--accent-ink);text-decoration:underline}
   .brand{font-size:20px;font-weight:700;letter-spacing:.06em;text-decoration:none}
@@ -44,7 +44,10 @@
   .nav-signin{font-family:var(--mono);font-size:14px;color:#575146;text-decoration:none;margin-left:auto}
   .nav-signin::after{content:" →"}
   .nav-signin:hover{color:var(--ink)}
-  .page-head{padding:clamp(40px,7vh,72px) 0 8px}
+  .nav-toggle{display:none;align-items:center;gap:7px;font-family:var(--mono);font-size:13px;border:1px solid var(--line-2);background:var(--card);color:var(--ink);padding:9px 13px;border-radius:3px;cursor:pointer}
+  .nav-toggle:hover{background:var(--paper-2)}
+  .mobile-menu{display:none}
+  .page-head{padding:clamp(40px,7vh,72px) 0 8px;background:radial-gradient(1100px 380px at 82% -20%,rgba(31,73,214,.12),transparent 62%);border-bottom:1px solid var(--line)}
   .page-head h1{font-size:clamp(30px,4.2vw,50px);margin:14px 0 16px;max-width:26ch}
   .page-head .lede{font-size:clamp(18px,1.6vw,22px);color:#3C382E;max-width:58ch}
   .meta-line{margin-top:16px;font-family:var(--mono);font-size:13px;color:var(--accent-ink);letter-spacing:.04em}
@@ -73,6 +76,19 @@
   .cmp td{padding:12px 14px;border-bottom:1px solid var(--line);vertical-align:baseline}
   .cmp td:first-child{font-weight:600}
   .cmp .yes{color:var(--allow)} .cmp .no{color:var(--muted)}
+  .table-scroll{overflow-x:auto;margin:18px 0}
+  table.cmp{min-width:760px}
+  .catalog td:nth-child(2){white-space:nowrap;font-family:var(--mono);font-size:14px}
+  .catalog .status{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+  .catalog-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+  .catalog-card{background:var(--card);border:1px solid var(--line);border-radius:5px;padding:18px 20px;display:flex;flex-direction:column;gap:7px}
+  .catalog-card h3{font-size:17px;line-height:1.3}
+  .catalog-card h3 a{color:var(--ink);text-decoration:none}
+  .catalog-card h3 a:hover{color:var(--accent-ink);text-decoration:underline}
+  .catalog-card .price{font-family:var(--mono);font-size:15px;color:var(--accent-ink)}
+  .catalog-card .tiers{font-size:13.5px;color:var(--muted);margin:0}
+  .catalog-card .status{font-size:10px;margin:0}
+  .catalog-note{font-size:14px;color:var(--muted);margin-top:16px;max-width:78ch}
   .list-card{display:grid;gap:16px}
   .dl{display:flex;gap:20px;align-items:baseline;background:var(--card);border:1px solid var(--line);border-radius:4px;padding:20px 24px;flex-wrap:wrap}
   .dl .free{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--allow);border:1px solid var(--allow);border-radius:3px;padding:3px 9px;margin-left:8px}
@@ -145,10 +161,25 @@
   .copyright{margin-top:40px;padding-top:20px;border-top:1px solid var(--line);font-family:var(--mono);font-size:12px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
   @media (prefers-reduced-motion: reduce){*{transition:none!important}}
   @media (max-width:900px){
-    .nav-links{display:none}
-    .cards3,.cards4,.grid2{grid-template-columns:1fr}
+    .nav{gap:10px}
+    .nav-links,.nav-demo,.nav-cta{display:none}
+    .nav-signin{margin-left:0}
+    .nav-toggle{display:inline-flex;margin-left:auto}
+    .mobile-menu{display:none;position:absolute;top:100%;left:0;right:0;background:var(--card);border-bottom:1px solid var(--line);padding:8px 20px 18px;box-shadow:0 24px 40px -24px rgba(25,22,17,.4)}
+    .mobile-menu.open{display:block}
+    .mobile-menu a{display:block;padding:13px 0;border-bottom:1px solid var(--line);font-family:var(--mono);font-size:15px;color:#2E2A21;text-decoration:none}
+    .mobile-menu a:last-child{border-bottom:0}
+    .mobile-menu .muted{color:var(--muted)}
+    .cards3,.cards4,.grid2,.catalog-grid{grid-template-columns:1fr}
     .stat-row{grid-template-columns:repeat(2,1fr)}
     .foot-grid{grid-template-columns:1fr 1fr}
+    .card{padding:22px}
+    .page-head h1{max-width:18ch}
+  }
+  @media (max-width:520px){
+    .stat-row{grid-template-columns:1fr}
+    .foot-grid{grid-template-columns:1fr}
+    .catalog-card{padding:16px 18px}
   }
 </style>
 <style>
@@ -187,12 +218,15 @@ header .nav-toggle{display:none!important}
 .site-toggle{display:none;font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;font-size:13px;border:1px solid #D8D0BF;background:#FFFDF8;color:#191611;padding:9px 12px;border-radius:3px;cursor:pointer}
 .site-nav-links.open{display:flex;flex-wrap:wrap}
 @media (max-width:900px){
-  .site-nav{height:auto;flex-wrap:wrap;gap:12px;padding:12px 0}
-  .site-nav-links{order:3;flex-basis:100%;gap:16px;flex-wrap:wrap;margin-left:0}
+  .site-nav{height:auto;flex-wrap:wrap;gap:10px;padding:10px 0}
+  .site-nav-links{display:none;order:3;flex-basis:100%;gap:10px 18px;margin-left:0;flex-wrap:wrap;padding:12px 0 0;border-top:1px solid #E5E0D5}
+  .site-nav-links.open{display:flex}
+  .site-nav-links .nav-item{width:100%}
+  .site-nav-links .mega-industries{position:static;display:none;width:auto;grid-template-columns:1fr}
   .site-toggle{display:inline-flex;margin-left:auto}
-  .site-nav-actions{margin-left:0}
-  .site-phone span{display:none}
-  .site-phone{gap:0;padding:8px;border:1px solid #D8D0BF;border-radius:3px}
+  .site-nav-actions{margin-left:0;gap:12px}
+  .site-phone,.site-demo{display:none}
+  .site-signin{font-size:13px}
 }
 header{position:relative}
 .site-products{background:none;border:0;padding:0;font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;font-size:14px;color:#575146;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
@@ -232,6 +266,7 @@ header.site-mega-open .site-mega{display:block}
       <button type="button" class="site-products" id="products-trigger" aria-expanded="false" aria-controls="products-mega">Products <span class="caret" aria-hidden="true">▾</span></button>
       <a href="/agents/">Trained AI Agents</a>
       <a href="/pages/crash-safe.html">Crash-Safe</a>
+      <a href="/pricing/">Pricing</a>
       <div class="nav-item">
         <button type="button" class="trigger" id="industries-trigger" aria-expanded="false" aria-controls="industries-mega">AI Industries <span class="chev" aria-hidden="true">▾</span></button>
         <div class="mega mega-industries" id="industries-mega" role="region" aria-label="AI industries">
@@ -253,7 +288,7 @@ header.site-mega-open .site-mega{display:block}
     </nav>
     <div class="site-nav-actions">
       <a class="site-phone" href="tel:+18144845904"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.5.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.6 21 3 13.4 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.2.2 2.4.6 3.5.1.4 0 .8-.2 1l-2.3 2.2z"/></svg><span>(814) 484-5904</span></a>
-      <button class="site-toggle" type="button" aria-label="Menu" aria-expanded="false">☰ Menu</button>
+      <button class="site-toggle" type="button" aria-label="Menu" aria-expanded="false">☰</button>
       <a class="site-signin" href="/dashboard/">Sign In <span aria-hidden="true">→</span></a>
       <a class="site-demo" href="/pages/pqc-demo/">Enterprise demo</a>
     </div>
@@ -292,7 +327,14 @@ header.site-mega-open .site-mega{display:block}
     if(t&&n)t.addEventListener("click",function(){
       var o=n.classList.toggle("open");
       t.setAttribute("aria-expanded",o);
-      t.textContent=o?"✕ Close":"☰ Menu";
+      t.textContent=o?"✕":"☰";
+    });
+    if(t&&n)n.addEventListener("click",function(e){
+      if(e.target.closest("a")){
+        n.classList.remove("open");
+        t.setAttribute("aria-expanded","false");
+        t.textContent="☰";
+      }
     });
     var pt=document.getElementById("products-trigger"),pm=document.getElementById("products-mega"),hdr=document.querySelector("header");
     function openProducts(){if(!pt||!pm||!hdr)return;hdr.classList.add("site-mega-open");pt.setAttribute("aria-expanded","true");}
@@ -320,6 +362,11 @@ header.site-mega-open .site-mega{display:block}
   <p class="meta-line">$0 (1 agent) → $29.99 (unlimited) → $299 (unlimited) → custom · flat per organization · cancel any time</p>
 </div>
 <section style="padding-top:24px"><div class="wrap">
+  <div class="sec-head" style="max-width:70ch;margin-bottom:22px">
+    <p class="kicker"><b>Gateway plans</b></p>
+    <h2>Four ways to run the boundary.</h2>
+    <p>The gateway is free forever. Paid tiers add managed enforcement, industry rulesets, retention and support — flat per organization, with unlimited agents on paid tiers.</p>
+  </div>
   <div style="display:flex;justify-content:center;margin-bottom:26px">
     <div class="bill-toggle"><button id="billM" class="on" onclick="setBill('m')">Monthly</button><button id="billY" onclick="setBill('y')">Yearly</button></div>
   </div>
@@ -381,6 +428,100 @@ header.site-mega-open .site-mega{display:block}
   </div>
 </div></section>
 <section><div class="wrap">
+  <div class="sec-head">
+    <p class="kicker"><b>Product catalog</b></p>
+    <h2>14 products beyond the gateway.</h2>
+    <p>Catalog prices and published engagement ranges. “Contact” means scoped per deployment; the range shown is the lab estimate, not a quote.</p>
+  </div>
+  <div class="catalog-grid">
+    <article class="catalog-card">
+      <h3><a href="/pages/ai-security-proxy/">AI Security Proxy</a></h3>
+      <p class="price">$29/mo</p>
+      <p class="tiers">$99/mo Pro · $299/mo Enterprise</p>
+      <p class="status">Live</p>
+    </article>
+    <article class="catalog-card">
+      <h3><a href="/pages/audit-trail/">Audit Trail</a></h3>
+      <p class="price">$49 one-time</p>
+      <p class="tiers">$99/mo managed</p>
+      <p class="status">Live</p>
+    </article>
+    <article class="catalog-card">
+      <h3><a href="/pages/court-system/">Court System</a></h3>
+      <p class="price">$49 one-time</p>
+      <p class="tiers">Automated enforcement and appeals</p>
+      <p class="status">Live</p>
+    </article>
+    <article class="catalog-card">
+      <h3><a href="/pages/r42-sentence-framework/">R42 Sentence Framework</a></h3>
+      <p class="price">$29 one-time</p>
+      <p class="tiers">Violation-to-response mapping</p>
+      <p class="status">Live</p>
+    </article>
+    <article class="catalog-card">
+      <h3><a href="/pages/audit-toolkit/">NIBVOK Audit Toolkit</a></h3>
+      <p class="price">$29 one-time</p>
+      <p class="tiers">943-line single-file audit engine</p>
+      <p class="status">Live</p>
+    </article>
+    <article class="catalog-card">
+      <h3><a href="/pages/tamper-evident-audit-chain/">Tamper-Evident Audit Chain</a></h3>
+      <p class="price">$99 standalone</p>
+      <p class="tiers">$999/mo managed · $5K–$15K/mo Enterprise</p>
+      <p class="status">Live</p>
+    </article>
+    <article class="catalog-card">
+      <h3><a href="/pages/mcp-security-extension/">MCP Security Extension</a></h3>
+      <p class="price">Free / $299/mo</p>
+      <p class="tiers">Free MIT-0 CLI · $299/mo managed gateway</p>
+      <p class="status">Live v1.0.6</p>
+    </article>
+    <article class="catalog-card">
+      <h3><a href="/pages/crash-safe-lms-module/">Crash-Safe LMS Module</a></h3>
+      <p class="price">Contact</p>
+      <p class="tiers">Community Free (MIT-0) · commercial/OEM custom</p>
+      <p class="status">Built &amp; tested</p>
+    </article>
+    <article class="catalog-card">
+      <h3><a href="/pages/pqc-governance-stack/">PQC Governance Stack</a></h3>
+      <p class="price">$299/mo Premium</p>
+      <p class="tiers">$999–$3,588/mo Enterprise</p>
+      <p class="status">Built</p>
+    </article>
+    <article class="catalog-card">
+      <h3><a href="/pages/cnsa-2-0-compliance-suite/">CNSA 2.0 Compliance Suite</a></h3>
+      <p class="price">Contact</p>
+      <p class="tiers">Assessment · full deployment · managed annual</p>
+      <p class="status">Built (53/53)</p>
+    </article>
+    <article class="catalog-card">
+      <h3><a href="/pages/ai-trading-audit-trail/">AI Trading Audit Trail</a></h3>
+      <p class="price">Contact</p>
+      <p class="tiers">$50K–$200K/year per firm</p>
+      <p class="status">Defined / soon</p>
+    </article>
+    <article class="catalog-card">
+      <h3><a href="/pages/medical-device-sdk/">Medical Device SDK</a></h3>
+      <p class="price">Contact</p>
+      <p class="tiers">$1–$10/device/year + $25K–$75K per FDA submission</p>
+      <p class="status">Defined / soon</p>
+    </article>
+    <article class="catalog-card">
+      <h3><a href="/pages/roadside-marker-system/">Roadside Marker System</a></h3>
+      <p class="price">$1–$5/marker/yr</p>
+      <p class="tiers">$50–$200/marker hardware · $10K–$100K/yr DOT data</p>
+      <p class="status">Live production</p>
+    </article>
+    <article class="catalog-card">
+      <h3><a href="/pages/sovereign-data-lock/">Sovereign Data Lock</a></h3>
+      <p class="price">Contact</p>
+      <p class="tiers">$10K–$50K/year per customer</p>
+      <p class="status">Defined / soon</p>
+    </article>
+  </div>
+  <p class="catalog-note">Prices in USD. “Live” means the product is published or in production; “Built” means built and tested; “Defined / soon” means scoped but not yet generally available. Contact items are quoted after a scoping call.</p>
+</div></section>
+<section><div class="wrap">
   <div class="sec-head"><p class="kicker"><b>Compare</b></p><h2>What's in each tier</h2></div>
   <table class="cmp">
     <thead><tr><th style="width:26%">Included</th><th>Runtime $0</th><th>Collaboration $29.99</th><th>Managed $299</th><th>Enterprise</th></tr></thead>
@@ -388,7 +529,7 @@ header.site-mega-open .site-mega{display:block}
       <tr><td>Deterministic classifier</td><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td></tr>
       <tr><td>SHA-256 audit chain</td><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td></tr>
       <tr><td>Managed enforcement</td><td class="no">—</td><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td></tr>
-      <tr><td>Environments</td><td>3</td><td>Unlimited</td><td>Unlimited</td><td>Unlimited</td></tr>
+      <tr><td>Environments</td><td>1</td><td>Unlimited</td><td>Unlimited</td><td>Unlimited</td></tr>
       <tr><td>Agents included</td><td><b>1</b></td><td>Unlimited</td><td>Unlimited</td><td>Unlimited</td></tr>
       <tr><td>Industry rulesets (13)</td><td class="no">—</td><td class="no">—</td><td class="yes">✓</td><td class="yes">✓</td></tr>
       <tr><td>3-lane confirm + AUTO-DENY</td><td class="no">—</td><td class="no">—</td><td class="yes">✓</td><td class="yes">✓</td></tr>
@@ -433,6 +574,22 @@ function buyNow(btn){
     alert("Checkout unavailable — please try again shortly.");
   });
 }
+(function(){
+  var nt=document.getElementById('navToggle'), mm=document.getElementById('mobileMenu');
+  if (!nt || !mm) return;
+  nt.addEventListener('click', function(){
+    var open = mm.classList.toggle('open');
+    nt.setAttribute('aria-expanded', open ? 'true' : 'false');
+    nt.textContent = open ? '✕ Close' : '☰ Menu';
+  });
+  mm.addEventListener('click', function(e){
+    if (e.target.tagName === 'A') {
+      mm.classList.remove('open');
+      nt.setAttribute('aria-expanded','false');
+      nt.textContent='☰ Menu';
+    }
+  });
+})();
 function setBill(mode){
   document.querySelectorAll('.price[data-m]').forEach(function(el){
     el.innerHTML = mode === 'y' ? el.getAttribute('data-y') : el.getAttribute('data-m');

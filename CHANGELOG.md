@@ -23,7 +23,7 @@
 - Fixed the page nav to link /agents/index.html#roster; added /pages/security-governance/agents/ as a redirect.
 
 ## 2026-12-17 — Agents checkout button
-- Added a hero "Start Collaboration — $29.99/mo" button calling /api/create-checkout with collaboration_2999.
+- Added a hero "Start Collaboration — $29.99/mo" button calling /api/create-checkout with collab_2999.
 
 ## 2026-12-17 — Sign-in/sign-up parity
 - Signup now redirects to the same dashboard workspace as sign-in instead of the basic console shell.

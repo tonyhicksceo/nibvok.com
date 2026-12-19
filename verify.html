@@ -72,12 +72,15 @@ header .nav-toggle{display:none!important}
 .site-toggle{display:none;font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;font-size:13px;border:1px solid #D8D0BF;background:#FFFDF8;color:#191611;padding:9px 12px;border-radius:3px;cursor:pointer}
 .site-nav-links.open{display:flex;flex-wrap:wrap}
 @media (max-width:900px){
-  .site-nav{height:auto;flex-wrap:wrap;gap:12px;padding:12px 0}
-  .site-nav-links{order:3;flex-basis:100%;gap:16px;flex-wrap:wrap;margin-left:0}
+  .site-nav{height:auto;flex-wrap:wrap;gap:10px;padding:10px 0}
+  .site-nav-links{display:none;order:3;flex-basis:100%;gap:10px 18px;margin-left:0;flex-wrap:wrap;padding:12px 0 0;border-top:1px solid #E5E0D5}
+  .site-nav-links.open{display:flex}
+  .site-nav-links .nav-item{width:100%}
+  .site-nav-links .mega-industries{position:static;display:none;width:auto;grid-template-columns:1fr}
   .site-toggle{display:inline-flex;margin-left:auto}
-  .site-nav-actions{margin-left:0}
-  .site-phone span{display:none}
-  .site-phone{gap:0;padding:8px;border:1px solid #D8D0BF;border-radius:3px}
+  .site-nav-actions{margin-left:0;gap:12px}
+  .site-phone,.site-demo{display:none}
+  .site-signin{font-size:13px}
 }
 header{position:relative}
 .site-products{background:none;border:0;padding:0;font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;font-size:14px;color:#575146;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
