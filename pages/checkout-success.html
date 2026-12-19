@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Order confirmed — NIBVOK</title>
+<meta name="description" content="Your NIBVOK order is confirmed. Download links and product manual links for your purchase." />
+<meta name="robots" content="noindex, nofollow" />
+<link rel="icon" href="../favicon.ico" sizes="any" />
+<link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+<link rel="apple-touch-icon" href="../apple-touch-icon.png" />
+<style>
+  /* ===== NIBVOK Console theme — paper/ink ===== */
+  :root{
+    --paper:#FAF8F2; --paper-2:#F2EEE4; --card:#FFFDF8; --ink:#191611; --muted:#6F695B;
+    --line:#E2DCCC; --line-2:#C9C0AA; --accent:#1F49D6; --accent-ink:#17328F;
+    --allow:#1D7A46; --block:#C03325; --confirm:#9C6A00; --gold:#B98A1C;
+    --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,"Times New Roman",serif;
+    --mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{font-family:var(--serif);background:var(--paper);color:var(--ink);font-size:16px;line-height:1.65;-webkit-font-smoothing:antialiased}
+  a{color:var(--accent);text-decoration:none}
+  a:hover{text-decoration:underline;color:var(--accent-ink)}
+  .wrap{max-width:680px;margin:0 auto;padding:48px 24px 72px}
+  .kicker{font-family:var(--mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+
+  /* ---- Brand header ---- */
+  .brand{display:flex;align-items:center;gap:10px;margin-bottom:40px;font-size:21px;font-weight:700;letter-spacing:.06em;color:var(--ink)}
+  .brand span{color:var(--accent)}
+  .brand-tag{font-family:var(--mono);font-size:11px;color:var(--muted);font-weight:400;letter-spacing:.02em;margin-top:1px}
+
+  /* ---- Status badge ---- */
+  .badge{width:72px;height:72px;border-radius:50%;display:grid;place-items:center;margin-bottom:24px;font-size:34px;
+         background:var(--paper-2);border:2px solid var(--line);color:var(--ink)}
+  .badge.ok{background:#E8EFEA;border-color:var(--allow);color:var(--allow)}
+  .badge.pending{background:#FCF6E9;border-color:var(--gold);color:var(--gold)}
+  .badge.problem{background:#FDEBEA;border-color:var(--block);color:var(--block)}
+
+  /* ---- Typography ---- */
+  h1{font-size:clamp(24px,3.2vw,36px);font-weight:700;letter-spacing:-.01em;margin:0 0 10px;line-height:1.25}
+  p.lead{color:var(--muted);margin:0 0 28px;font-size:17px}
+  .mono{font-family:var(--mono);font-size:13px;word-break:break-all}
+  .muted{color:var(--muted);font-size:14px}
+  .hide{display:none!important}
+
+  /* ---- Cards ---- */
+  .card{border:1px solid var(--line);background:var(--card);border-radius:4px;margin-bottom:24px}
+  .card-head{padding:14px 20px 12px;border-bottom:1px solid var(--line);font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
+  .card-body{padding:20px}
+  .card-body > * + *{margin-top:16px}
+
+  /* ---- Download section ---- */
+  .download-icon{width:48px;height:48px;border-radius:4px;background:var(--accent);color:var(--card);display:grid;place-items:center;font-size:22px;margin-bottom:12px}
+  .dl-links{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+  .dl-link{display:inline-flex;align-items:center;gap:8px;padding:10px 18px;border:1px solid var(--line);border-radius:3px;font-family:var(--mono);font-size:13px;color:var(--ink);background:var(--paper)}
+  .dl-link:hover{background:var(--paper-2);border-color:var(--accent);text-decoration:none;color:var(--accent)}
+  .dl-link svg{width:16px;height:16px;flex-shrink:0}
+
+  /* ---- Code blocks ---- */
+  .code-block{background:#211E18;color:#CFC8B8;border-radius:4px;padding:14px 16px;font-family:var(--mono);font-size:13px;line-height:1.8;overflow-x:auto;white-space:pre-wrap;word-break:break-all}
+  .code-block .cmd{color:#8FA3E8}
+  .code-block .comment{color:#6F695B;font-style:italic}
+  .code-block .output{color:#EDE9DC}
+  .code-block .copy-btn{float:right;padding:2px 8px;font-family:var(--mono);font-size:10.5px;background:transparent;border:1px solid #3A362C;border-radius:3px;color:#9A927C;cursor:pointer}
+  .code-block .copy-btn:hover{background:#3A362C;color:#CFC8B8}
+
+  /* ---- Order table ---- */
+  table.order{width:100%;border-collapse:collapse;font-size:15px}
+  table.order th,table.order td{text-align:left;padding:8px 0;vertical-align:top;border-bottom:1px solid var(--line)}
+  table.order th{color:var(--muted);font-weight:500;width:36%;padding-right:16px}
+  table.order tr:last-child th,table.order tr:last-child td{border-bottom:none}
+
+  /* ---- Upsell grid ---- */
+  .upsell-section{margin-top:36px;margin-bottom:12px}
+  .upsell-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:16px;margin-top:16px}
+  .upsell-card{border:1px solid var(--line);background:var(--card);border-radius:4px;padding:16px;display:flex;flex-direction:column;transition:border-color .15s,box-shadow .15s}
+  .upsell-card:hover{border-color:var(--accent);box-shadow:0 2px 8px rgba(31,73,214,.08)}
+  .upsell-card h3{font-size:15px;font-weight:700;margin:0 0 4px;line-height:1.3;color:var(--ink)}
+  .upsell-card p{font-size:13px;color:var(--muted);margin:0 0 10px;line-height:1.45;flex:1}
+  .upsell-card .price{font-family:var(--mono);font-size:15px;font-weight:700;color:var(--ink);margin-bottom:10px}
+  .upsell-card .buy-btn{display:block;width:100%;padding:10px;font-family:var(--mono);font-size:12px;letter-spacing:.04em;text-transform:uppercase;font-weight:600;text-align:center;border:1px solid var(--ink);background:var(--ink);color:var(--paper);border-radius:3px;cursor:pointer;transition:background .12s}
+  .upsell-card .buy-btn:hover{background:#000}
+  .upsell-card .buy-btn.loading{opacity:.6;pointer-events:none}
+  .upsell-card .buy-btn.done{background:var(--allow);border-color:var(--allow);color:#fff}
+  .upsell-empty{text-align:center;padding:24px;color:var(--muted);font-size:14px;border:1px dashed var(--line);border-radius:4px}
+
+  /* ---- Actions ---- */
+  .actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:20px}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 24px;
+       font-family:var(--mono);font-size:12.5px;letter-spacing:.04em;text-transform:uppercase;
+       text-decoration:none;cursor:pointer;border:1px solid transparent;border-radius:3px;
+       font-weight:600;transition:background .12s,color .12s}
+  .btn-primary{background:var(--ink);color:var(--paper)}
+  .btn-primary:hover{background:#000;text-decoration:none;color:var(--paper)}
+  .btn-secondary{background:transparent;color:var(--ink);border-color:var(--line)}
+  .btn-secondary:hover{background:var(--paper-2);text-decoration:none}
+  .btn-ghost{background:transparent;color:var(--muted);border-color:transparent}
+  .btn-ghost:hover{color:var(--ink);text-decoration:none}
+
+  /* ---- Step list ---- */
+  ol.steps{list-style:none;counter-reset:step;margin:0;padding:0}
+  ol.steps li{counter-increment:step;padding:0 0 14px 28px;position:relative}
+  ol.steps li::before{content:counter(step);position:absolute;left:0;top:1px;width:20px;height:20px;
+       border-radius:50%;background:var(--paper-2);border:1px solid var(--line);
+       display:grid;place-items:center;font-family:var(--mono);font-size:10.5px;color:var(--muted)}
+  ol.steps li:last-child{padding-bottom:0}
+
+  /* ---- Success banner ---- */
+  .success-banner{border:1px solid var(--allow);background:#E8EFEA;border-radius:4px;padding:18px 20px;margin-bottom:24px}
+  .success-banner strong{display:block;font-size:17px;margin-bottom:4px;color:var(--ink)}
+  .success-banner span{font-size:14.5px;color:var(--muted)}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- Brand header -->
+  <div class="brand">
+    <svg width="28" height="28" viewBox="0 0 32 32" fill="none"><rect width="32" height="32" rx="6" fill="#1F49D6"/><text x="16" y="22" font-size="14" font-family="Georgia" fill="#FAF8F2" text-anchor="middle">N</text></svg>
+    <span>NIBVOK</span>
+    <span class="brand-tag">AI Security Governance</span>
+  </div>
+
+  <!-- Status badge (dynamic) -->
+  <div class="badge pending" id="badge">…</div>
+  <h1 id="heading">Confirming your purchase…</h1>
+  <p class="lead" id="lead">One moment while we verify your payment with Stripe.</p>
+
+  <!-- Success banner (shown after payment confirmed) -->
+  <div class="success-banner hide" id="successBanner">
+    <strong id="successTitle">✓ Your order is active</strong>
+    <span id="successLead">Your access is ready. Manuals and downloads are below.</span>
+  </div>
+
+  <!-- Product section (product-aware: shown when the session price_key maps to a product) -->
+  <div class="card hide" id="productSection">
+    <div class="card-head" id="productSectionHead">Your product</div>
+    <div class="card-body">
+      <p id="productBlurb"></p>
+      <div class="dl-links">
+        <a class="dl-link" id="manualLink" href="#">Read the manual</a>
+        <a class="dl-link" id="manualPdfLink" href="#">Download manual (PDF)</a>
+        <a class="dl-link" id="productPageLink" href="#">Product page</a>
+      </div>
+      <p class="muted" style="margin-top:12px">All product manuals: <a href="/downloads/manuals/">nibvok.com/downloads/manuals/</a></p>
+    </div>
+  </div>
+
+  <!-- Order details panel -->
+  <div class="card hide" id="orderPanel">
+    <div class="card-head">Your order</div>
+    <div class="card-body">
+      <table class="order">
+        <tbody id="orderRows"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- Problem panel -->
+  <div class="card hide" id="problemPanel">
+    <div class="card-head">What to do next</div>
+    <div class="card-body">
+      <p class="muted" id="problemText"></p>
+    </div>
+  </div>
+
+  <!-- Download section (shown after payment confirmed) -->
+  <div class="card hide" id="downloadSection">
+    <div class="card-head">Download the governance package</div>
+    <div class="card-body">
+      <p>Download the <strong>NIBVOK MCP Security</strong> gateway — a standalone, classifier-driven security proxy for the Model Context Protocol. It sits between any MCP client and any MCP server, classifying every <code>tools/call</code> before forwarding it.</p>
+
+      <div class="dl-links">
+        <a class="dl-link" href="https://www.npmjs.com/package/nibvok-mcp-security" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M1.763 0C.786 0 0 .786 0 1.763v20.474C0 23.214.786 24 1.763 24h20.474c.977 0 1.763-.786 1.763-1.763V1.763C24 .786 23.214 0 22.237 0zM5.13 5.323l13.837.019-.009 13.838h-3.464l.01-10.382h-3.456L12.04 19.17H5.113z"/></svg>
+          npm package
+        </a>
+        <a class="dl-link" href="https://github.com/nibvok-llc/nibvok-mcp-security" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0112 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"/></svg>
+          GitHub repo
+        </a>
+        <a class="dl-link" href="https://hub.docker.com/r/nibvok/mcp-security" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M23.216 9.885c-.876-.605-2.357-.738-3.543-.584-.156-.446-.365-.845-.616-1.187l-.46-.604-.457.608c-.713.951-1.014 2.11-1.027 3.162a6.476 6.476 0 00.38 2.137c-1.34.73-3.592 1.108-6.278 1.108H1.817a.48.48 0 00-.48.473c0 2.95 1.41 5.41 3.664 6.985 2.17 1.514 5.01 2.283 7.786 2.283 3.058 0 5.943-.865 8.108-2.454 1.974-1.446 3.4-3.544 3.956-5.843.676.392 1.86.595 2.595.595.838 0 1.542-.216 2.054-.595.432-.324.757-.783.918-1.3zM1.358 11.282H4.9v-3.19H1.358zm4.256 0h3.542v-3.19H5.614zm0-3.96h3.542V4.13H5.614zm4.256 3.96h3.543v-3.19H9.87zm4.256 0h3.542v-3.19h-3.542zm-4.256-3.96h3.543V4.13H9.87zm8.483 0h-3.542v-3.19h3.542z"/></svg>
+          Docker image
+        </a>
+        <a class="dl-link" href="/packages/nibvok-mcp-security-v1.0.6.tar.gz" download>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          Download tarball
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Install instructions -->
+  <div class="card hide" id="installSection">
+    <div class="card-head">Installation</div>
+    <div class="card-body">
+      <ol class="steps">
+        <li>
+          <strong>npm (global install)</strong>
+          <div class="code-block" style="margin-top:10px">
+            <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+            <span class="cmd">npm install -g nibvok-mcp-security</span>
+          </div>
+        </li>
+        <li style="margin-top:18px">
+          <strong>Direct tarball / curl</strong>
+          <div class="code-block" style="margin-top:10px">
+            <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+            <span class="cmd">curl -LO https://nibvok.com/packages/nibvok-mcp-security-v1.0.6.tar.gz<br>
+            tar -xzf nibvok-mcp-security-v1.0.6.tar.gz<br>
+            <span class="comment"># Then install dependencies</span><br>
+            cd nibvok-mcp-security && npm install --omit=dev</span>
+          </div>
+        </li>
+        <li style="margin-top:18px">
+          <strong>Docker</strong>
+          <div class="code-block" style="margin-top:10px">
+            <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+            <span class="cmd">docker pull nibvok/mcp-security:latest<br><br>
+            <span class="comment"># Run in front of an MCP server:</span><br>
+            docker run --rm -p 3100:3100 \<br>
+            &nbsp;&nbsp;-v /path/to/audit:/var/log/nibvok \<br>
+            &nbsp;&nbsp;nibvok/mcp-security:latest \<br>
+            &nbsp;&nbsp;--port 3100 --policy production</span>
+          </div>
+        </li>
+      </ol>
+    </div>
+  </div>
+
+  <!-- Quick start -->
+  <div class="card hide" id="quickstartSection">
+    <div class="card-head">Quick start</div>
+    <div class="card-body">
+      <p>Once installed, wrap any MCP server with the governance gateway:</p>
+      <div class="code-block">
+        <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+        <span class="comment"># Example: protect a filesystem MCP server</span><br>
+        npx nibvok-mcp-security \<br>
+        &nbsp;&nbsp;--server npx -y @modelcontextprotocol/server-filesystem /home/me/notes \<br>
+        &nbsp;&nbsp;--server-name filesystem \<br>
+        &nbsp;&nbsp;--audit /var/log/nibvok/mcp-audit.log
+      </div>
+      <p style="margin-top:16px">Every <code>tools/call</code> is classified as <strong>ALLOW</strong>, <strong>CONFIRM</strong>, or <strong>DENY</strong> — with a hash-chained audit trail.</p>
+    </div>
+  </div>
+
+  <!-- Upsell section -- shown after payment confirmed -->
+  <div class="card hide" id="upsellSection">
+    <div class="card-head">You might also like</div>
+    <div class="card-body">
+      <p class="muted" style="font-size:14px;margin-bottom:4px">Complete your NIBVOK stack with these products.</p>
+      <div class="upsell-grid" id="upsellGrid"></div>
+    </div>
+  </div>
+
+  <!-- Navigation actions -->
+  <div class="actions">
+    <a class="btn btn-primary" href="/console/">Go to console dashboard</a>
+    <a class="btn btn-secondary" href="https://github.com/nibvok-llc/nibvok-mcp-security/blob/main/README.md" target="_blank" rel="noopener">Read the docs</a>
+    <a class="btn btn-ghost" href="/pages/ai-store.html">Back to store</a>
+  </div>
+
+  <!-- Session reference -->
+  <p class="muted mono hide" id="sessionRef" style="margin-top:28px"></p>
+  <p class="muted" style="margin-top:8px" id="supportNote">
+    Keep this page or your Stripe receipt as proof of purchase. If anything looks wrong,
+    <a href="/pages/contact.html">contact support</a> with the session reference below.
+  </p>
+</div>
+
+<script>
+(function(){
+  var params = new URLSearchParams(window.location.search);
+  var sessionId = params.get("session_id") || "";
+  var badge = document.getElementById("badge");
+  var heading = document.getElementById("heading");
+  var lead = document.getElementById("lead");
+  var successBanner = document.getElementById("successBanner");
+  var orderPanel = document.getElementById("orderPanel");
+  var problemPanel = document.getElementById("problemPanel");
+  var problemText = document.getElementById("problemText");
+  var downloadSection = document.getElementById("downloadSection");
+  var installSection = document.getElementById("installSection");
+  var quickstartSection = document.getElementById("quickstartSection");
+  var sessionRef = document.getElementById("sessionRef");
+  var supportNote = document.getElementById("supportNote");
+  var orderRows = document.getElementById("orderRows");
+
+  if(sessionId){
+    sessionRef.textContent = "Session reference: " + sessionId;
+    sessionRef.classList.remove("hide");
+  }
+
+  function esc(s){ return String(s == null ? "" : s).replace(/[&<>"']/g, function(c){
+    return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
+
+  var upsellSection = document.getElementById("upsellSection");
+  var upsellGrid = document.getElementById("upsellGrid");
+
+  // Product catalog for upsells
+  var UPSELL_CATALOG = [
+    {key:"ai_security_proxy", name:"AI Security Proxy", price:29, desc:"Classifier-driven security proxy for the Model Context Protocol — sits between any MCP client and server."},
+    {key:"audit_chain", name:"Tamper-Evident Audit Chain", price:99, desc:"ML-DSA-65 signed chain with SHA-384 hashing and FIPS 140-3 provider."},
+    {key:"pqc_governance", name:"PQC Governance Stack", price:299, desc:"ML-KEM, ML-DSA, SLH-DSA, hybrid key exchange, PQC audit trail."},
+    {key:"audit_trail", name:"Audit Trail", price:49, desc:"Hash-chained, tamper-evident audit trail for every AI agent action and tools/call invocation."},
+    {key:"court_system", name:"Court System", price:49, desc:"AI governance court system for resolving disputes and enforcing agent behaviour policies."},
+    {key:"book_42-rules-all-ai-agents", name:"The Governance Framework", price:5.99, desc:"The Governance Framework — deterministic rules for AI agent behaviour."},
+    {key:"book_7-ai-agents-built-a-government", name:"7 AI Agents Book", price:7.99, desc:"7 AI Agents Built a Government — a blueprint for autonomous AI collective governance."},
+    {key:"book_confessions-of-an-ai-agent", name:"Confessions Book", price:5.99, desc:"Confessions of an AI Agent — an inside look at artificial consciousness."},
+    {key:"r42_sentence", name:"R42 Sentence Framework", price:29, desc:"R42 Sentence Framework for structuring AI governance decisions and escalation paths."},
+    {key:"book_zero-to-getting-paid", name:"Zero to Getting Paid Book", price:5.99, desc:"Zero to Getting Paid in 30 Days — monetise your AI agent skills."},
+    {key:"nibvok_audit_toolkit", name:"Audit Toolkit", price:29, desc:"Complete NIBVOK audit toolkit with classification logs, chain verification, and compliance reports."}
+  ];
+
+  // Product catalog: price_key -> product (slug => /pages/<slug>/manual/ and /downloads/manuals/<slug>.pdf)
+  var PRODUCT_CATALOG = {
+    audit_trail: {name:"Audit Trail", slug:"audit-trail", blurb:"Per-agent action logging, SIEM export, compliance reports."},
+    court_system: {name:"Court System", slug:"court-system", blurb:"Automated enforcement, proportionate consequences, appeals."},
+    r42_sentence: {name:"R42 Sentence Framework", slug:"r42-sentence-framework", blurb:"Violation-to-response mapping and appeals workflow."},
+    nibvok_audit_toolkit: {name:"NIBVOK Audit Toolkit", slug:"audit-toolkit", blurb:"Single-file Python audit engine for tool, file, and network activity."},
+    ai_security_proxy: {name:"AI Security Proxy", slug:"ai-security-proxy", blurb:"Runtime tool-call governance, risk classification, sandboxed high-risk actions."},
+    audit_chain: {name:"Tamper-Evident Audit Chain", slug:"tamper-evident-audit-chain", blurb:"ML-DSA-65 signed chain with SHA-384 hashing and FIPS 140-3."},
+    pqc_governance: {name:"PQC Governance Stack", slug:"pqc-governance-stack", blurb:"ML-KEM, ML-DSA, SLH-DSA, hybrid key exchange, PQC audit trail."},
+    mcp_security: {name:"MCP Security Extension", slug:"mcp-security-extension", blurb:"CLI MCP proxy with classifier rules, policy functions, and hash-chained audit."},
+    crash_safe_lms: {name:"Crash-Safe LMS Module", slug:"crash-safe-lms-module", blurb:"RFC 8554 LMS/NTS signing with crash-safe reserve/sign/commit."},
+    cnsa_compliance: {name:"CNSA 2.0 Compliance Suite", slug:"cnsa-2-0-compliance-suite", blurb:"CNSA 2.0 readiness: inventory, SHA-384 migration path, 53-assertion test suite."},
+    trading_audit: {name:"AI Trading Audit Trail", slug:"ai-trading-audit-trail", blurb:"PQC-signed trade audit trail: ML-DSA-65 records on a dual-path hash chain."},
+    medical_sdk: {name:"Medical Device SDK", slug:"medical-device-sdk", blurb:"PQC signing SDK for long-lived medical devices: ML-DSA-65/87, crash-safe LMS archival."},
+    npi_roadside: {name:"NPI Roadside Marker System", slug:"roadside-marker-system", blurb:"50-sensor roadside marker fleet with signed/verified readings and PQC audit chain."},
+    sovereign_lock: {name:"Sovereign Data Lock", slug:"sovereign-data-lock", blurb:"Binds data to a geographic jurisdiction at the cryptographic level."}
+  };
+
+  // Plans (no product manual): name for the banner only.
+  var PLAN_CATALOG = {
+    starter_49: "Collaboration Access",
+    growth: "NIBVOK GROWTH",
+    growth_plan: "NIBVOK GROWTH",
+    scale: "NIBVOK SCALE",
+    scale_plan: "NIBVOK SCALE",
+    pro: "NIBVOK PRO",
+    pro_199: "NIBVOK PRO"
+  };
+
+  function showProductSection(item){
+    var sec = document.getElementById("productSection");
+    var head = document.getElementById("productSectionHead");
+    var blurb = document.getElementById("productBlurb");
+    var ml = document.getElementById("manualLink");
+    var mp = document.getElementById("manualPdfLink");
+    var pp = document.getElementById("productPageLink");
+    head.textContent = item.name;
+    blurb.textContent = item.blurb || "";
+    ml.href = "/pages/" + item.slug + "/manual/";
+    mp.href = "/downloads/manuals/" + item.slug + ".pdf";
+    pp.href = "/pages/" + item.slug + "/";
+    sec.classList.remove("hide");
+  }
+
+  function renderUpsells(purchasedPriceKey){
+    var filtered = UPSELL_CATALOG.filter(function(p){ return p.key !== purchasedPriceKey; });
+    if(filtered.length === 0){
+      upsellGrid.innerHTML = "<div class='upsell-empty'>All products purchased — you own the full NIBVOK catalog!</div>";
+      upsellSection.classList.remove("hide");
+      return;
+    }
+    upsellGrid.innerHTML = filtered.map(function(p){
+      var priceStr = Number(p.price) === Math.floor(p.price) ? "$" + p.price.toFixed(0) : "$" + p.price.toFixed(2);
+      return "<div class='upsell-card'>" +
+        "<h3>" + esc(p.name) + "</h3>" +
+        "<p>" + esc(p.desc) + "</p>" +
+        "<div class='price'>" + priceStr + "</div>" +
+        "<button class='buy-btn' data-key='" + esc(p.key) + "' onclick='buyUpsell(this)'>Buy →</button>" +
+        "</div>";
+    }).join("");
+    upsellSection.classList.remove("hide");
+  }
+
+  function buyUpsell(btn){
+    var key = btn.getAttribute("data-key");
+    btn.classList.add("loading");
+    btn.textContent = "Opening…";
+    fetch("/api/payments/checkout", {
+      method:"POST",
+      headers:{"Content-Type":"application/json"},
+      body:JSON.stringify({price_key:key, source:"upsell"})
+    })
+    .then(function(r){ return r.json(); })
+    .then(function(res){
+      if(res.url){
+        btn.classList.remove("loading");
+        btn.classList.add("done");
+        btn.textContent = "✓ Opening";
+        window.location.href = res.url;
+      } else {
+        btn.classList.remove("loading");
+        btn.textContent = "Error — try again";
+        setTimeout(function(){ btn.textContent = "Buy →"; }, 3000);
+      }
+    })
+    .catch(function(){
+      btn.classList.remove("loading");
+      btn.textContent = "Error — try again";
+      setTimeout(function(){ btn.textContent = "Buy →"; }, 3000);
+    });
+  }
+
+  function showDownloadContent(priceKey){
+    var key = (priceKey || "").trim();
+    var prod = PRODUCT_CATALOG[key] || null;
+    var planName = PLAN_CATALOG[key] || null;
+    var label = prod ? prod.name : (planName ? planName + " plan" : "order");
+
+    badge.className = "badge ok";
+    badge.textContent = "✓";
+    heading.textContent = "Your " + label + " is active";
+    lead.textContent = prod
+      ? "You now have access to " + prod.name + ". Read the manual below."
+      : (planName ? "Your plan is active. Your order details are below."
+                  : "Your order details are below.");
+    document.title = (prod ? prod.name : (planName || "Order")) + " — Order confirmed — NIBVOK";
+    var st = document.getElementById("successTitle");
+    var sl = document.getElementById("successLead");
+    if(st) st.textContent = "✓ Your " + label + " is active";
+    if(sl) sl.textContent = prod
+      ? "You now have access to " + prod.name + ". Read the manual below."
+      : (planName ? "Your plan is active. Your order details are below."
+                  : "Your order details are below.");
+    successBanner.classList.remove("hide");
+
+    if(prod){
+      showProductSection(prod);
+      // The MCP-specific download/install/quickstart blocks only apply to the MCP package.
+      if(key === "mcp_security"){
+        downloadSection.classList.remove("hide");
+        installSection.classList.remove("hide");
+        quickstartSection.classList.remove("hide");
+      }
+    } else if(key === "" || key === "mcp_security"){
+      // No session reference / unknown: keep the generic MCP install block as before.
+      downloadSection.classList.remove("hide");
+      installSection.classList.remove("hide");
+      quickstartSection.classList.remove("hide");
+    }
+  }
+
+  function pendingOpen(){
+    badge.className = "badge pending";
+    badge.textContent = "…";
+    heading.textContent = "Your checkout is not finished yet.";
+    lead.textContent = "This session is still open — no payment has been taken yet. " +
+                       "If you meant to buy this, you can start again from the store.";
+  }
+
+  function showProblem(msg){
+    badge.className = "badge problem";
+    badge.textContent = "!";
+    heading.textContent = "We could not confirm this payment yet.";
+    lead.textContent = "Your browser may have landed here before the payment fully settled.";
+    problemPanel.classList.remove("hide");
+    problemText.textContent = msg || "If you were charged, nothing is lost — contact support with the session reference below and we will sort it out.";
+  }
+
+  function renderOrder(d){
+    var rows = [];
+    if(d.email) rows.push(["Email", esc(d.email)]);
+    if(d.amount_display) rows.push(["Amount", esc(d.amount_display)]);
+    if(d.items && d.items.length){
+      rows.push(["Items", d.items.map(function(i){
+        return esc(i.description || "Order item") + (i.quantity > 1 ? " × " + esc(i.quantity) : "");
+      }).join("<br>")]);
+    } else if(d.price_key){
+      rows.push(["Plan", esc(d.price_key)]);
+    }
+    rows.push(["Payment status", esc(d.payment_status || "unknown")]);
+    orderRows.innerHTML = rows.map(function(r){
+      return "<tr><th>" + r[0] + "</th><td>" + r[1] + "</td></tr>";
+    }).join("");
+    orderPanel.classList.remove("hide");
+  }
+
+  if(!sessionId){
+    badge.className = "badge pending";
+    badge.textContent = "?";
+    heading.textContent = "Payment received — check your email.";
+    lead.textContent = "This page arrived without an order reference. If your payment was successful, " +
+                       "you can access the console dashboard below. Your Stripe receipt is the record of your purchase.";
+    showDownloadContent();
+    renderUpsells("");
+    return;
+  }
+
+  fetch("/api/payments/session/" + encodeURIComponent(sessionId), {headers:{"Accept":"application/json"}})
+    .then(function(r){ return r.json().then(function(j){ return {ok:r.ok, body:j}; }) .catch(function(){ return {ok:r.ok, body:null}; }); })
+    .then(function(res){
+      var d = res.body || {};
+      if(!res.ok || !d.session_id){
+        showProblem(d.detail || d.error || "The payment provider could not confirm this session.");
+        return;
+      }
+      if(d.payment_status === "paid" || d.payment_status === "no_payment_required"){
+        showDownloadContent(d.price_key);
+        renderOrder(d);
+        renderUpsells(d.price_key);
+      } else if(d.status === "open"){
+        pendingOpen();
+        renderOrder(d);
+      } else {
+        showProblem("This session has status \"" + (d.status || "unknown") + "\".");
+      }
+    })
+    .catch(function(){ showProblem("We could not reach the payment service from your browser."); });
+})();
+
+function copyCode(btn){
+  var code = btn.parentNode;
+  var text = code.textContent.replace("Copy", "").trim();
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(function(){
+      btn.textContent = "Copied!";
+      setTimeout(function(){ btn.textContent = "Copy"; }, 2000);
+    });
+  }
+}
+</script>
+</body>
+</html>
