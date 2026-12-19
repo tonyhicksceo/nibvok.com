@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Manual — NPI Roadside Marker System | NIBVOK</title>
+<style>
+:root{--paper:#FAF8F2;--card:#FFFDF8;--ink:#191611;--muted:#6F695B;--line:#E2DCCC;--line-2:#C9C0AA;--accent:#1F49D6;--accent-ink:#17328F;--serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;--sans:"Helvetica Neue",Helvetica,"Segoe UI",Arial,system-ui,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--serif);font-size:18px;line-height:1.65}
+a{color:var(--accent-ink)}
+.wrap{max-width:900px;margin:0 auto;padding:0 22px 64px}
+.topbar{border-bottom:1px solid var(--line);background:rgba(250,248,242,.96);position:sticky;top:0;z-index:10}
+.topbar .wrap{display:flex;align-items:center;gap:12px;height:62px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:17px;color:var(--ink);text-decoration:none}
+.brand .mark{width:24px;height:24px;border-radius:50%;background:radial-gradient(circle at 32% 30%,#7EA6FF,#1F49D6 68%);display:inline-block}
+main{padding-top:36px}
+.kicker{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin:0 0 10px}
+h1{font-size:clamp(30px,4vw,44px);line-height:1.1;margin:0 0 14px}
+h2{font-size:24px;margin:34px 0 10px;padding-top:18px;border-top:1px solid var(--line)}
+h3{font-size:19px;margin:22px 0 8px}
+p{margin:0 0 14px;color:#3C382E}
+.muted,.small{color:var(--muted);font-size:14px}
+.meta{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0 22px}
+.tag{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:11px;letter-spacing:.08em;text-transform:uppercase;border:1px solid var(--line-2);border-radius:999px;padding:6px 10px;color:var(--muted)}
+.tag.live{border-color:#B9D6BF;color:#14512C;background:#EEF6EF}
+ul,ol{margin:0 0 16px 20px;color:#3C382E}
+li{margin:4px 0}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.86em;background:var(--paper);border:1px solid var(--line);border-radius:3px;padding:1px 5px}
+.note{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:4px;padding:16px 18px;margin:18px 0;color:#3C382E;font-size:15px}
+.dark{background:var(--ink);color:#EDE9DC;border-radius:6px;padding:24px;margin:22px 0}
+.dark p,.dark li{color:#C9C2B0}
+.dark b{color:#EDE9DC}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin:22px 0 8px}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:11px 16px;border-radius:3px;font-weight:600;text-decoration:none;font-family:var(--sans);font-size:14px}
+.btn-primary{background:var(--accent);color:#fff}
+.btn-ghost{border:1px solid var(--line-2);color:var(--ink)}
+footer{margin-top:48px;border-top:1px solid var(--line);padding:22px 0 0;font-size:13px;color:var(--muted)}
+</style><style>
+header{background:#FCFBF8!important;border-bottom:1px solid #E5E0D5!important}
+.trust-strip{background:#191611;color:#F3EFE6;padding:14px 16px;text-align:center;font-size:18px;line-height:1.45}
+.trust-strip p{margin:0}
+.trust-strip span{color:#8FB3FF;font-weight:700}
+header .wrap.nav{height:74px!important;gap:22px!important}
+header .brand{font-size:21px!important;letter-spacing:.07em!important}
+header .brand span{color:#1F49D6!important}
+header .nav-links{gap:30px!important;margin-left:12px!important}
+header .nav-links a,header .nav-links .trigger{font-family:"Helvetica Neue",Helvetica,"Segoe UI",Arial,system-ui,sans-serif!important;font-size:14px!important;letter-spacing:.01em!important;color:#575146!important}
+header .nav-links a:hover{color:#191611!important;text-decoration:underline!important}
+header .nav-actions{gap:22px!important}
+header .nav-signin,header .nav-demo{font-family:"Helvetica Neue",Helvetica,"Segoe UI",Arial,system-ui,sans-serif!important;font-size:13.5px!important;color:#191611!important}
+header .nav-demo{color:#575146!important;text-decoration:none!important}
+header .nav-demo:hover{color:#575146!important;text-decoration:none!important}
+header .nav-signin::after{content:none!important}
+header .nav-cta,header .btn{display:none!important}
+header .nav-toggle{display:none!important}
+.site-nav{display:flex;align-items:center;gap:22px;height:74px;white-space:nowrap}
+.site-brand{font-size:21px;font-weight:700;letter-spacing:.07em;text-decoration:none;flex:none}
+.site-brand-nib{color:#191611}
+.site-brand-vok{color:#1F49D6}
+.site-nav-links{display:flex;gap:30px;margin-left:12px}
+.site-nav-links a{font-family:"Helvetica Neue",Helvetica,"Segoe UI",Arial,system-ui,sans-serif;font-size:14px;letter-spacing:.01em;text-decoration:none;color:#575146}
+.site-nav-links a:hover{color:#191611;text-decoration:underline;text-underline-offset:4px}
+.site-nav-links .caret{font-size:10px;opacity:.7}
+.site-nav-actions{margin-left:auto;display:flex;align-items:center;gap:22px}
+.site-signin,.site-demo{font-family:"Helvetica Neue",Helvetica,"Segoe UI",Arial,system-ui,sans-serif;font-size:13.5px;color:#191611;min-height:44px;display:inline-flex;align-items:center;text-decoration:none}
+.site-demo{color:#575146}
+.site-signin:hover,.site-demo:hover{color:#1F49D6;text-decoration:none}
+.site-toggle{display:none;font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;font-size:13px;border:1px solid #D8D0BF;background:#FFFDF8;color:#191611;padding:9px 12px;border-radius:3px;cursor:pointer}
+.site-nav-links.open{display:flex;flex-wrap:wrap}
+@media (max-width:900px){
+  .site-nav{height:auto;flex-wrap:wrap;gap:12px;padding:12px 0}
+  .site-nav-links{order:3;flex-basis:100%;gap:16px;flex-wrap:wrap;margin-left:0}
+  .site-toggle{display:inline-flex;margin-left:auto}
+  .site-nav-actions{margin-left:0}
+}
+header{position:relative}
+.site-products{background:none;border:0;padding:0;font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;font-size:14px;color:#575146;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.site-products:hover{color:#191611}
+.site-products .caret{font-size:10px;opacity:.7}
+.site-mega{display:none;position:absolute;left:0;right:0;top:100%;background:#fff;border-top:1px solid #E5E0D5;box-shadow:0 24px 60px rgba(25,22,17,.16);z-index:80}
+header.site-mega-open .site-mega{display:block}
+.site-mega-inner{padding:24px 0 28px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px}
+.site-mega-col h3{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#6F6A5E;margin:0 0 10px}
+.site-mega-col a{display:block;padding:6px 0;color:#3E3A31;text-decoration:none;font-size:14px}
+.site-mega-col a:hover{color:#1F49D6}
+.site-mega-all{grid-column:1/-1;margin-top:6px;font-weight:600;color:#1F49D6;text-decoration:none}
+.nav-item{position:relative}
+.nav-item .trigger{font-family:var(--sans);font-size:14px;color:#575146;background:none;border:0;padding:0;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.nav-item .trigger:hover{color:#191611}
+.nav-item .chev{transition:transform .15s ease;color:#575146;font-size:10px}
+.nav-item:hover .chev,.nav-item:focus-within .chev{transform:rotate(180deg)}
+.nav-item:hover .mega-industries,.nav-item:focus-within .mega-industries{display:grid}
+.mega-industries{position:absolute;top:100%;left:0;display:none;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px 18px;width:560px;background:#fff;border:1px solid #E5E0D5;border-top:none;border-radius:0 0 4px 4px;box-shadow:0 24px 60px rgba(25,22,17,.16);padding:16px;z-index:90}
+.mega-industries a{display:block;padding:8px 10px;border-radius:3px;text-decoration:none;color:#191611}
+.mega-industries a:hover{background:#F2EEE4}
+.mega-industries b{display:block;font-size:14px;line-height:1.25}
+.mega-industries span{display:block;font-size:12px;color:#6F695B;margin-top:2px}
+@media(max-width:900px){
+  .mega-industries{position:static;display:grid;width:auto;grid-template-columns:1fr}
+}
+@media(max-width:900px){
+  .site-mega{position:static;border:0;box-shadow:none}
+  .site-mega-inner{grid-template-columns:1fr;gap:18px;padding:16px 0 20px}
+}
+</style></head>
+<body>
+<div class="topbar"><div class="wrap"><a class="brand" href="/"><span class="mark"></span> NIBVOK</a></div></div>
+<main class="wrap">
+  <p class="kicker">NIBVOK · Product manual · 14</p>
+  <h1>NPI Roadside Marker System</h1>
+  <p class="muted">50-sensor roadside marker fleet with 14,152 signed/verified readings. Live production deployment with PQC audit chain, credential isolation (marker holds no key), and sovereign data lock.</p>
+  <div class="meta">
+    <span class="tag">Hardware + SaaS (Joint Venture)</span>
+    <span class="tag">From $1/marker/yr</span>
+    <span class="tag live">Manual</span>
+  </div>
+
+  <h2>What it does</h2>
+  <p>50-sensor roadside marker fleet with 14,152 signed/verified readings. Live production deployment with PQC audit chain, credential isolation (marker holds no key), and sovereign data lock.</p>
+
+  <h2>Key capabilities</h2>
+  <ul><li>14,152 signed/verified production readings</li><li>50-sensor live fleet deployment</li><li>ML-DSA-65 signing per reading</li><li>Credential isolation — marker holds no key</li><li>Sovereign data lock for jurisdiction control</li><li>State DOT data subscription model</li></ul>
+
+  <h2>Before you start</h2>
+  <p>a DOT / infrastructure programme or pilot budget; pavement sensor location(s).</p>
+
+  <h2>Steps</h2>
+  <ol><li>On the product page, choose <b>Request the pilot pack</b> (or see the live reading count → status page).</li><li><b>The marker collects sensor readings</b> — it holds no signing key, so a stolen unit yields data only.</li><li>Readings travel to the <b>cloud layer</b>, where each is <b>signed with ML-DSA-65</b> and appended to a hash chain.</li><li>The subscribing DOT reads <b>signed readings</b> — credential isolation + sovereign data lock for jurisdiction control.</li><li>Pricing: hardware <b>$50–$200/marker</b> · governance <b>$1–$5/marker/yr</b> · DOT data subscription <b>$10K–$100K/yr</b>; 50 markers live, 14,152 signed readings. Deployment is a joint venture with NPI; state procurement via NPI.</li></ol>
+
+  <h2>Verify it worked</h2>
+  <p>the DOT data access shows signed readings (API and export for DOT subscribers); the live reading count matches the status page.</p>
+
+  <h2>Troubleshooting</h2>
+  <p>no data yet → the deployment is procured via NPI; ask for the pilot pack.</p>
+
+  <h2>What it does NOT do</h2>
+  <p>it does not let the marker sign (no key in the marker); the hardware/roadway install is the customer's/NPI's scope.</p>
+
+  <div class="dark">
+    <b>Governance note.</b> The product enforces a deterministic policy and records every decision in a hash-chained ledger. Verdicts are ALLOW, CONFIRM, or DENY from the rules — not a model’s opinion. Keep the audit chain intact; do not edit it.
+  </div>
+
+  <div class="cta">
+    <a class="btn btn-primary" href="/products/product-14.html">Back to NPI Roadside Marker System</a>
+    <a class="btn btn-ghost" href="/downloads/manuals/roadside-marker-system.pdf">Download manual (PDF)</a>
+  </div>
+
+  <footer><span>NIBVOK · Product manual · NPI Roadside Marker System</span><span>Questions? <a href="/contact/">Contact us</a> · Software support: <a href="mailto:data@nibvok.com">data@nibvok.com</a></span></footer>
+</main><script>
+(function(){
+  function paintText(node){
+    if(!node || node.nodeType !== 3) return;
+    var parent=node.parentNode;
+    if(!parent || /^(SCRIPT|STYLE|NOSCRIPT|TEXTAREA|INPUT)$/.test(parent.tagName)) return;
+    var text=node.nodeValue;
+    if(text.indexOf("NIBVOK") === -1) return;
+    var frag=document.createDocumentFragment();
+    var last=0, idx;
+    while((idx=text.indexOf("NIBVOK", last)) !== -1){
+      if(idx > last) frag.appendChild(document.createTextNode(text.slice(last, idx)));
+      var nib=document.createElement("span");
+      nib.className="brand-nib";
+      nib.textContent="NIB";
+      frag.appendChild(nib);
+      var sp=document.createElement("span");
+      sp.className="brand-vok";
+      sp.textContent="VOK";
+      frag.appendChild(sp);
+      last=idx+6;
+    }
+    frag.appendChild(document.createTextNode(text.slice(last)));
+    parent.replaceChild(frag, node);
+  }
+  function paint(root){
+    var walker=document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null);
+    var nodes=[], n;
+    while(n=walker.nextNode()) nodes.push(n);
+    nodes.forEach(paintText);
+  }
+  var style=document.createElement("style");
+  style.textContent=".brand-nib{color:#111 !important}.brand-vok{color:#1F49D6 !important}.site-foot .brand-nib{color:#EDE9DC !important}.site-foot .brand-vok{color:#8FA3E8 !important}";
+  document.head.appendChild(style);
+  if(document.body) paint(document.body);
+})();
+</script></body></html>

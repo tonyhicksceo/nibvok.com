@@ -1,0 +1,268 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 5 0 R /F2 6 0 R >> >> /Contents 4 0 R >>
+endobj
+4 0 obj
+<< /Length 5443 >>
+stream
+BT /F1 12 Tf 14.4 TL ET
+q
+1 0 0 1 56.4 722.6 cm
+q
+0.121569 0.286275 0.839216 rg
+BT 1 0 0 1 0 3.5 Tm /F2 9.5 Tf 13 TL (NIBVOK · Product manual · 11) Tj ET
+Q
+Q
+q
+1 0 0 1 56.4 691.6 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 4 Tm /F2 20 Tf 24 TL (CNSA 2.0 Compliance Suite) Tj ET
+Q
+Q
+q
+1 0 0 1 56.4 644.6 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 16.5 Tm /F1 9.5 Tf 13 TL (CNSA 2.0 readiness engagement: cryptographic inventory and gap analysis, SHA-384 dual-hash) Tj T* (migration path, ML-DSA-65 via OpenSSL FIPS Provider 3.5.9 \(CMVP #5586\), 53-assertion test) Tj T* (suite. Aligns components to the CNSA 2.0 timeline; does not certify compliance.) Tj ET
+Q
+Q
+q
+1 0 0 1 56.4 589.6 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 4 Tm /F2 13 Tf 17 TL (What it does) Tj ET
+Q
+Q
+q
+1 0 0 1 56.4 570.6 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 3.5 Tm /F1 9.5 Tf 13 TL (CNSA 2.0 readiness engagement: cryptographic inventory and gap analysis, SHA-384 dual-hash) Tj T* (migration path, ML-DSA-65 via OpenSSL FIPS Provider 3.5.9 \(CMVP #5586\), 53-assertion test) Tj T* (suite. Aligns components to the CNSA 2.0 timeline; does not certify compliance.) Tj ET
+Q
+Q
+q
+1 0 0 1 56.4 526.6 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 4 Tm /F2 13 Tf 17 TL (Key capabilities) Tj ET
+Q
+Q
+q
+1 0 0 1 56.4 507.6 cm
+BT /F1 12 Tf 14.4 TL ET
+0 0 0 rg
+BT 1 0 0 1 -8 1 Tm (\177) Tj T* ET
+Q
+q
+1 0 0 1 66.4 507.6 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 3.5 Tm /F1 9.5 Tf 13 TL (Cryptographic inventory and gap analysis) Tj ET
+Q
+Q
+q
+1 0 0 1 56.4 487.6 cm
+BT /F1 12 Tf 14.4 TL ET
+0 0 0 rg
+BT 1 0 0 1 -8 1 Tm (\177) Tj T* ET
+Q
+q
+1 0 0 1 66.4 487.6 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 3.5 Tm /F1 9.5 Tf 13 TL (SHA-384 migration path) Tj ET
+Q
+Q
+q
+1 0 0 1 56.4 467.6 cm
+BT /F1 12 Tf 14.4 TL ET
+0 0 0 rg
+BT 1 0 0 1 -8 1 Tm (\177) Tj T* ET
+Q
+q
+1 0 0 1 66.4 467.6 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 3.5 Tm /F1 9.5 Tf 13 TL (Dual-path hash chain architecture) Tj ET
+Q
+Q
+q
+1 0 0 1 56.4 447.6 cm
+BT /F1 12 Tf 14.4 TL ET
+0 0 0 rg
+BT 1 0 0 1 -8 1 Tm (\177) Tj T* ET
+Q
+q
+1 0 0 1 66.4 447.6 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 3.5 Tm /F1 9.5 Tf 13 TL (via the OpenSSL FIPS Provider 3.5.9 \(CMVP #5586\)) Tj ET
+Q
+Q
+q
+1 0 0 1 56.4 427.6 cm
+BT /F1 12 Tf 14.4 TL ET
+0 0 0 rg
+BT 1 0 0 1 -8 1 Tm (\177) Tj T* ET
+Q
+q
+1 0 0 1 66.4 427.6 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 3.5 Tm /F1 9.5 Tf 13 TL (53-assertion test suite) Tj ET
+Q
+Q
+q
+1 0 0 1 56.4 407.6 cm
+BT /F1 12 Tf 14.4 TL ET
+0 0 0 rg
+BT 1 0 0 1 -8 1 Tm (\177) Tj T* ET
+Q
+q
+1 0 0 1 66.4 407.6 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 3.5 Tm /F1 9.5 Tf 13 TL (Migration roadmap and compliance report) Tj ET
+Q
+Q
+q
+1 0 0 1 56.4 387.6 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 4 Tm /F2 13 Tf 17 TL (Before you start) Tj ET
+Q
+Q
+q
+1 0 0 1 56.4 368.6 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 3.5 Tm /F1 9.5 Tf 13 TL (a CNSA 2.0 obligation or deadline \(e.g. NSA PP-26-4956\) to scope against; access to your) Tj T* (cryptographic inventory / systems list.) Tj ET
+Q
+Q
+q
+1 0 0 1 56.4 337.6 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 4 Tm /F2 13 Tf 17 TL (Steps) Tj ET
+Q
+Q
+q
+1 0 0 1 56.4 318.6 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 3.5 Tm /F1 9.5 Tf 13 TL (* On the product page, choose Request a scoping call and tell us the system\(s\) and deadline.) Tj ET
+Q
+Q
+q
+1 0 0 1 56.4 300.6 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 3.5 Tm /F1 9.5 Tf 13 TL (* Scoped discovery ? cryptographic inventory + gap analysis — you get the inventory register) Tj T* (and the gap analysis.) Tj ET
+Q
+Q
+q
+1 0 0 1 56.4 269.6 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 3.5 Tm /F1 9.5 Tf 13 TL (* Roadmap + SHA-384 migration path — dual-path hash chain during the migration \(OpenSSL FIPS) Tj T* (Provider 3.5.9 \(CMVP #5586\)\).) Tj ET
+Q
+Q
+q
+1 0 0 1 56.4 238.60000000000002 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 3.5 Tm /F1 9.5 Tf 13 TL (* Implementation support — via the OpenSSL FIPS Provider 3.5.9 \(CMVP #5586\) and the) Tj T* (53-assertion test suite.) Tj ET
+Q
+Q
+q
+1 0 0 1 56.4 207.60000000000002 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 3.5 Tm /F1 9.5 Tf 13 TL (* Deliverables — inventory register, gap analysis, roadmap, test report, compliance report;) Tj T* (deployment on-prem, hybrid or managed, scoped to the engagement.) Tj ET
+Q
+Q
+q
+1 0 0 1 56.4 176.60000000000002 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 4 Tm /F2 13 Tf 17 TL (Verify it worked) Tj ET
+Q
+Q
+q
+1 0 0 1 56.4 157.60000000000002 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 3.5 Tm /F1 9.5 Tf 13 TL (you hold the five deliverables \(inventory register, gap analysis, roadmap, compliance report,) Tj T* (test report\) and the 53-assertion test suite passes.) Tj ET
+Q
+Q
+q
+1 0 0 1 56.4 126.60000000000002 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 4 Tm /F2 13 Tf 17 TL (Troubleshooting) Tj ET
+Q
+Q
+q
+1 0 0 1 56.4 107.60000000000002 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 3.5 Tm /F1 9.5 Tf 13 TL (no timeline yet ? the engagement is custom-scoped; ask for the scoping call.) Tj ET
+Q
+Q
+q
+1 0 0 1 56.4 89.60000000000002 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 4 Tm /F2 13 Tf 17 TL (What it does NOT do) Tj ET
+Q
+Q
+q
+1 0 0 1 56.4 70.60000000000002 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 3.5 Tm /F1 9.5 Tf 13 TL (it is a custom engagement, not a self-serve download; pricing is on request. It does not) Tj T* (certify you — FIPS 140-3 validation support is support, not a certificate.) Tj ET
+Q
+Q
+q
+1 0 0 1 56.4 39.60000000000002 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 4 Tm /F2 13 Tf 17 TL (Governance note) Tj ET
+Q
+Q
+q
+1 0 0 1 56.4 20.600000000000023 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 3.5 Tm /F1 9.5 Tf 13 TL (Governance note. The product enforces a deterministic policy and records every decision in a) Tj T* (hash-chained ledger. Verdicts are ALLOW, CONFIRM, or DENY from the rules — not a model’s) Tj T* (opinion. Keep the audit chain intact; do not edit it.) Tj ET
+Q
+Q
+endstream
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
+endobj
+6 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>
+endobj
+xref
+0 7
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000251 00000 n 
+0000005746 00000 n 
+0000005843 00000 n 
+trailer
+<< /Size 7 /Root 1 0 R >>
+startxref
+5945
+%%EOF

@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Federal AI Compliance — NIBVOK</title>
+<meta name="description" content="NIBVOK Federal AI Compliance — maps the governance stack to NIST AI RMF, CNSA 2.0, NIST SP 800-208 and FedRAMP controls.">
+<style>
+  :root{--paper:#FAF8F2;--card:#FFFDF8;--ink:#191611;--muted:#6F695B;--line:#E2DCCC;--accent:#1F49D6;--accent-ink:#17328F;--allow:#1D7A46;--block:#C03325;--confirm:#9C6A00;--serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;--mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace}
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{font-family:var(--serif);background:var(--paper);color:var(--ink);font-size:16px;line-height:1.6}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+  header{border-bottom:1px solid var(--line);padding:16px 0}
+  .brand{font-size:20px;font-weight:700;letter-spacing:.06em;text-decoration:none;color:var(--ink)}
+  .brand span{color:var(--accent)}
+  h1{font-size:34px;margin:28px 0 8px}
+  .lede{color:#3C382E;max-width:70ch}
+  .kicker{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:20px 0}
+  .tile{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:16px}
+  .tile .n{font-size:28px;font-weight:700}
+  .tile .l{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+  table{width:100%;border-collapse:collapse;margin:14px 0;font-size:14.5px}
+  th,td{padding:8px 10px;border:1px solid var(--line);text-align:left;vertical-align:top}
+  th{background:#F2EEE4;font-weight:600}
+  .met{color:var(--allow);font-weight:600}
+  .partial{color:var(--confirm);font-weight:600}
+  .notmet{color:var(--block);font-weight:600}
+  .pill{display:inline-block;font-family:var(--mono);font-size:10px;border:1px solid currentColor;border-radius:3px;padding:1px 6px}
+  h2{font-size:22px;margin:26px 0 8px}
+  .note{background:#F2EEE4;border-left:3px solid var(--accent);padding:10px 14px;margin:10px 0;font-size:14px}
+  footer{margin-top:40px;padding:20px 0;border-top:1px solid var(--line);color:var(--muted);font-size:13px}
+  @media(max-width:760px){.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><a class="brand" href="/">NIB<span>VOK</span></a></div></header>
+<div class="wrap">
+  <p class="kicker">Federal AI Compliance · NIBVOK</p>
+  <h1>Federal AI Compliance Dashboard</h1>
+  <p class="lede">Maps the NIBVOK governance stack to the federal controls this platform answers —
+     NIST AI RMF, CNSA 2.0, NIST SP 800-208, and FedRAMP. Every row cites the requirement; every status
+     is MET, PARTIAL, or NOT MET — stated honestly.</p>
+
+  <div class="grid" id="summary">
+    <div class="tile"><div class="n met" id="c-met">—</div><div class="l">Controls MET</div></div>
+    <div class="tile"><div class="n partial" id="c-partial">—</div><div class="l">PARTIAL</div></div>
+    <div class="tile"><div class="n notmet" id="c-notmet">—</div><div class="l">NOT MET</div></div>
+  </div>
+
+  <h2>NIST AI RMF 1.0</h2>
+  <table>
+    <thead><tr><th>Requirement</th><th>NIBVOK artifact</th><th>Status</th></tr></thead>
+    <tbody>
+      <tr><td>GOVERN 1.1 — policies documented</td><td>59 standing rules (see the security-governance page)</td><td class="met">MET</td></tr>
+      <tr><td>GOVERN 2.2 — accountability</td><td>hash-chained verdict record (ALLOW/CONFIRM/DENY)</td><td class="met">MET</td></tr>
+      <tr><td>GOVERN 4.1 — transparency</td><td>verdict <code>reason</code> per decision</td><td class="met">MET</td></tr>
+      <tr><td>GOVERN 6.1 — third-party risk</td><td>MCP tool-call interception, tool allowlist</td><td class="partial">PARTIAL</td></tr>
+      <tr><td>MAP 2.3 — capability &amp; limits documented</td><td>Whitepaper v4.0 §5.4 (states the boundary)</td><td class="met">MET</td></tr>
+      <tr><td>MEASURE 2.5 — performance monitoring</td><td>dual SHA-256/SHA-384 ledger, verifier</td><td class="met">MET</td></tr>
+      <tr><td>MEASURE 2.6 — robustness / adversarial</td><td>134-rule deterministic classifier, Red Team, Sentinel</td><td class="partial">PARTIAL — no bias module</td></tr>
+      <tr><td>MANAGE 1.3 — incident response</td><td>FIX-LEDGER, escalation ladder, Agent Court</td><td class="partial">PARTIAL</td></tr>
+      <tr><td>MANAGE 2.2 — modification controls</td><td>Sentinel gate (R-60), release gate (R-30)</td><td class="met">MET</td></tr>
+    </tbody>
+  </table>
+
+  <h2>CNSA 2.0</h2>
+  <table>
+    <thead><tr><th>Requirement</th><th>NIBVOK artifact</th><th>Status</th></tr></thead>
+    <tbody>
+      <tr><td>SHA-384/512 hashing</td><td>dual-hash audit chain: SHA-256 + SHA-384 per entry</td><td class="met">MET</td></tr>
+      <tr><td>ML-DSA (FIPS 204)</td><td>ML-DSA-65/87 via OpenSSL FIPS 3.5.9 (#5586)</td><td class="met">MET</td></tr>
+      <tr><td>ML-KEM (FIPS 203)</td><td>available in FIPS provider</td><td class="partial">PARTIAL — not wired</td></tr>
+      <tr><td>SLH-DSA (FIPS 205)</td><td>available in FIPS provider</td><td class="partial">PARTIAL</td></tr>
+      <tr><td>LMS/XMSS for firmware (SP 800-208)</td><td>crash-safe LMS module, 875-test harness, Patents 4+5</td><td class="met">MET</td></tr>
+    </tbody>
+  </table>
+
+  <h2>NIST SP 800-208</h2>
+  <table>
+    <thead><tr><th>Requirement</th><th>NIBVOK artifact</th><th>Status</th></tr></thead>
+    <tbody>
+      <tr><td>reserve-before-sign; persist leaf index first</td><td>reserve→sign→commit→recover, no index reuse</td><td class="met">MET</td></tr>
+      <tr><td>never roll back the counter</td><td>advance-on-recovery (RECOVERY_RETIRED), fail-closed</td><td class="met">MET</td></tr>
+      <tr><td>counter/journal durability</td><td>journal + torn-slot handling, 875-test harness @ defd1161</td><td class="met">MET (mock NVM; hardware UNVERIFIED)</td></tr>
+      <tr><td>sectorized state (draft-ietf-pquip-hbs-state)</td><td>Patent 5 (64/218,831)</td><td class="met">FILED</td></tr>
+    </tbody>
+  </table>
+
+  <h2>FedRAMP (SP 800-53 families touched)</h2>
+  <table>
+    <thead><tr><th>Control family</th><th>NIBVOK artifact</th><th>Status</th></tr></thead>
+    <tbody>
+      <tr><td>AU — Audit and accountability</td><td>hash-chained ledger, verifier, dual hash</td><td class="met">MET</td></tr>
+      <tr><td>AC — Access control</td><td>classifier, read allowlist, write enforcement</td><td class="met">MET</td></tr>
+      <tr><td>SI — System integrity</td><td>134-rule classifier, tamper-evident chain</td><td class="met">MET</td></tr>
+      <tr><td>SC — Comms protection</td><td>PQC signing, credential isolation, sovereign lock</td><td class="met">MET</td></tr>
+      <tr><td>CM — Configuration mgmt</td><td>RULINGS + Sentinel gate (internal process)</td><td class="partial">PARTIAL</td></tr>
+      <tr><td>FedRAMP authorization itself</td><td>not obtained — research: $200K–$600K Agency Auth</td><td class="notmet">NOT MET</td></tr>
+    </tbody>
+  </table>
+
+  <div class="note" id="live"><b>Live gateway status:</b> <span id="gw">checking…</span></div>
+
+  <h2>What this platform can honestly claim today</h2>
+  <ul style="margin-left:20px">
+    <li>"Maps the NIBVOK governance stack to NIST AI RMF, CNSA 2.0 and NIST SP 800-208 controls, citing the source requirement per row and a MET / PARTIAL / NOT MET status."</li>
+    <li>"Dual-hashed audit chain (SHA-256 + SHA-384); ML-DSA-65/87 via the OpenSSL FIPS Provider 3.5.9 (CMVP #5586)."</li>
+    <li>"Crash-safe LMS/XMSS satisfies SP 800-208 reserve-before-sign with advance-not-rollback recovery — 875-test harness, Red Team PASS."</li>
+  </ul>
+  <p class="kicker" style="margin-top:12px">NOT claimable: FedRAMP authorized · "CNSA 2.0 compliant" (configurable, not certified) · "AI bias tested"</p>
+</div>
+<footer><div class="wrap">NIBVOK · Federal AI Compliance platform prototype · Lab 18 · 2026-12-17</div></footer>
+<script>
+(async function(){
+  try {
+    const r = await fetch("/api/premium/v1/health", {signal: AbortSignal.timeout(4000)});
+    const d = await r.json();
+    document.getElementById("gw").textContent = (d.status === "ok" ? "✅ gateway up" : "⚠️ " + (d.status||"?")) + " · audit entries: " + (d.audit_entries ?? "?");
+  } catch (e) {
+    document.getElementById("gw").textContent = "gateway health not reachable from this page (static prototype)";
+  }
+  const counts = {met:0, partial:0, notmet:0};
+  document.querySelectorAll("td.met").forEach(()=>counts.met++);
+  document.querySelectorAll("td.partial").forEach(()=>counts.partial++);
+  document.querySelectorAll("td.notmet").forEach(()=>counts.notmet++);
+  document.getElementById("c-met").textContent = counts.met;
+  document.getElementById("c-partial").textContent = counts.partial;
+  document.getElementById("c-notmet").textContent = counts.notmet;
+})();
+</script>
+</body>
+</html>

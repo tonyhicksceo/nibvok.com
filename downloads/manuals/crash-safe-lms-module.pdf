@@ -1,74 +1,185 @@
 %PDF-1.4
-%“Œ‹ž ReportLab Generated PDF document (opensource)
 1 0 obj
-<<
-/F1 2 0 R /F2 3 0 R
->>
+<< /Type /Catalog /Pages 2 0 R >>
 endobj
 2 0 obj
-<<
-/BaseFont /Helvetica /Encoding /WinAnsiEncoding /Name /F1 /Subtype /Type1 /Type /Font
->>
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
 endobj
 3 0 obj
-<<
-/BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding /Name /F2 /Subtype /Type1 /Type /Font
->>
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 5 0 R /F2 6 0 R >> >> /Contents 4 0 R >>
 endobj
 4 0 obj
-<<
-/Contents 8 0 R /MediaBox [ 0 0 612 792 ] /Parent 7 0 R /Resources <<
-/Font 1 0 R /ProcSet [ /PDF /Text /ImageB /ImageC /ImageI ]
->> /Rotate 0 /Trans <<
-
->> 
-  /Type /Page
->>
+<< /Length 3419 >>
+stream
+BT /F1 12 Tf 14.4 TL ET
+q
+1 0 0 1 56.4 722.6 cm
+q
+0.121569 0.286275 0.839216 rg
+BT 1 0 0 1 0 3.5 Tm /F2 9.5 Tf 13 TL (NIBVOK · Product manual · 09) Tj ET
+Q
+Q
+q
+1 0 0 1 56.4 691.6 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 4 Tm /F2 20 Tf 24 TL (Crash-Safe LMS Module) Tj ET
+Q
+Q
+q
+1 0 0 1 56.4 644.6 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 16.5 Tm /F1 9.5 Tf 13 TL (RFC 8554 hash-based signing engine with a patent-pending crash-safe reserve-sign-commit) Tj T* (protocol. Pure Python reference implementation plus C99 production state management for) Tj T* (wolfSSL/wolfBoot integration. For OEMs, medical devices, and ICS.) Tj ET
+Q
+Q
+q
+1 0 0 1 56.4 589.6 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 4 Tm /F2 13 Tf 17 TL (What it does) Tj ET
+Q
+Q
+q
+1 0 0 1 56.4 570.6 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 3.5 Tm /F1 9.5 Tf 13 TL (RFC 8554 hash-based signing engine with a patent-pending crash-safe reserve-sign-commit) Tj T* (protocol. Pure Python reference implementation plus C99 production state management for) Tj T* (wolfSSL/wolfBoot integration. For OEMs, medical devices, and ICS.) Tj ET
+Q
+Q
+q
+1 0 0 1 56.4 526.6 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 4 Tm /F2 13 Tf 17 TL (Key capabilities) Tj ET
+Q
+Q
+q
+1 0 0 1 56.4 507.6 cm
+BT /F1 12 Tf 14.4 TL ET
+0 0 0 rg
+BT 1 0 0 1 -8 1 Tm (\177) Tj T* ET
+Q
+q
+1 0 0 1 66.4 507.6 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 3.5 Tm /F1 9.5 Tf 13 TL (RFC 8554 LMS/NTS hash-based signing) Tj ET
+Q
+Q
+q
+1 0 0 1 56.4 487.6 cm
+BT /F1 12 Tf 14.4 TL ET
+0 0 0 rg
+BT 1 0 0 1 -8 1 Tm (\177) Tj T* ET
+Q
+q
+1 0 0 1 66.4 487.6 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 3.5 Tm /F1 9.5 Tf 13 TL (Crash-safe reservation-commit protocol) Tj ET
+Q
+Q
+q
+1 0 0 1 56.4 467.6 cm
+BT /F1 12 Tf 14.4 TL ET
+0 0 0 rg
+BT 1 0 0 1 -8 1 Tm (\177) Tj T* ET
+Q
+q
+1 0 0 1 66.4 467.6 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 3.5 Tm /F1 9.5 Tf 13 TL (C99 crash-safe state module for wolfSSL) Tj ET
+Q
+Q
+q
+1 0 0 1 56.4 447.6 cm
+BT /F1 12 Tf 14.4 TL ET
+0 0 0 rg
+BT 1 0 0 1 -8 1 Tm (\177) Tj T* ET
+Q
+q
+1 0 0 1 66.4 447.6 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 3.5 Tm /F1 9.5 Tf 13 TL (Python reference implementation + test vectors) Tj ET
+Q
+Q
+q
+1 0 0 1 56.4 427.6 cm
+BT /F1 12 Tf 14.4 TL ET
+0 0 0 rg
+BT 1 0 0 1 -8 1 Tm (\177) Tj T* ET
+Q
+q
+1 0 0 1 66.4 427.6 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 3.5 Tm /F1 9.5 Tf 13 TL (FIPS 140-3 validation-path support) Tj ET
+Q
+Q
+q
+1 0 0 1 56.4 407.6 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 4 Tm /F2 13 Tf 17 TL (Install and run) Tj ET
+Q
+Q
+q
+1 0 0 1 56.4 388.6 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 3.5 Tm /F1 9.5 Tf 13 TL (License the embedded module for your target. Integrate the C99 state module into your boot path) Tj T* (and use the Python reference implementation for test vectors and conformance checks.) Tj ET
+Q
+Q
+q
+1 0 0 1 56.4 357.6 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 4 Tm /F2 13 Tf 17 TL (Use it safely) Tj ET
+Q
+Q
+q
+1 0 0 1 56.4 338.6 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 3.5 Tm /F1 9.5 Tf 13 TL (Test reserve/sign/commit under simulated power loss before production. Keep the reserve leaf) Tj T* (retired on restart; never reuse a leaf after a crash. Validate the chain with the independent) Tj T* (verifier.) Tj ET
+Q
+Q
+q
+1 0 0 1 56.4 294.6 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 4 Tm /F2 13 Tf 17 TL (Governance note) Tj ET
+Q
+Q
+q
+1 0 0 1 56.4 275.6 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 3.5 Tm /F1 9.5 Tf 13 TL (Governance note. The product enforces a deterministic policy and records every decision in a) Tj T* (hash-chained ledger. Verdicts are ALLOW, CONFIRM, or DENY from the rules — not a model’s) Tj T* (opinion. Keep the audit chain intact; do not edit it.) Tj ET
+Q
+Q
+endstream
 endobj
 5 0 obj
-<<
-/PageMode /UseNone /Pages 7 0 R /Type /Catalog
->>
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
 endobj
 6 0 obj
-<<
-/Author (\(anonymous\)) /CreationDate (D:20261219011723+00'00') /Creator (\(unspecified\)) /Keywords () /ModDate (D:20261219011723+00'00') /Producer (ReportLab PDF Library - \(opensource\)) 
-  /Subject (\(unspecified\)) /Title (\(anonymous\)) /Trapped /False
->>
-endobj
-7 0 obj
-<<
-/Count 1 /Kids [ 4 0 R ] /Type /Pages
->>
-endobj
-8 0 obj
-<<
-/Filter [ /ASCII85Decode /FlateDecode ] /Length 1170
->>
-stream
-Gau0BgMZ%0&:Ml+b[]AHMKQDTVoBYl7\!-'g+3Tt$S@?T[M#R&PQUr6LQn>j7N<-I!WfSq%VOpo\^?0U4hc7Z28Dorf+T8(!:hH2OV^;IKA6=`T*p,r)(2eY#(`,f!F#6q^lOZf]O6s,BaiiHbQ:!0[CRJlri?%FM]o8qHN9K49BnmFr:49BoDEh<5Ct/7-RHsE0MjRQZDq+JAj8T\(Z[eb5Q7>=aHn1DpV%'lqQ]-qD`8M:Z[p$TLU$#4[%!D$3EAhW#BR=AR,-*ISt)`uDfp"IHGY@aqUgKEgS=M(d!qUF@2-`oXK;j<VQg9K=+Z>FTNH2bnA<Eg(c9I00S9QuBf?F_ZaN%Je>P8bYic4EXD;^H;:<NP<ZXB2$K5]7el'.I)LB:DN8bH106!n0M$c\&_!@l7R]J3\V1>FX22nlc.^NQgCRXtD`eU[d,V5dD(Ki?Qo@^PM]og_C(C!s`C%5Rt&s'Nrq?gsgH,6Mo)ae8P`!nA]G*sae3hC[]iV)=3)/dVOnXMY3mr/X<CY45?gi1ab)i:ns1NKK:hD7;3d>MgJrp\D/NW/sb-Z?AaJe7Wf$`3+\6U#uICO1N-T*d,4(YJLBRpGG%-Z]g,pf"H:B4I\D3iLV8"h>[q=?Sh*_G:=OSdV]:/9%nMquR)1JINAaWkPM)58BrC0#l$*BhiOS#9dnc`QJaZDOX*Fo.d%SPb-@+VLl+LWa&1rXm!#%pN/e)IKJ2]3j6m9ArV?6!m?`Fa['ZZAZNU#[6ioiFP##(ELYKs;OMjFljbT5#bZ1FG5es4rGP3Ql)A1[*p/D[;Fj+>1j2F(=C^m1mMQ[8ckGg@M>p&j;T#bn>&?L4&8"'ms"s,RKt!Q*f=#U)mi#I^8lX<^laA!L95*AoI90<^=<J3+#G]q(42f-9]2JkJZ6ao9Y3;sf8rA]c^Oj61WWVO'9NW[fQA/);Y![L(ga.1]Z=;(gkjBPdPEU4aqI.E.l/PEsW[A3`En7Vs?'9ZqU+N1W*ZJO4Fs,A>N7)R$#c<LcPXpb_>]=P)5p<1OZ0a"Q$`Q`K:iK,@d)62Ek@UrnMHI'd>S/LUN/I$aL9d.tp=jEWq#0KCs7,-eAGYuu$7OB<gckWB9-rmVOAnc>Y.[,9EKb:?/Ze.tcla9JabKbPFIRB=1@EN7j:Ot&nLp='(17~>endstream
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>
 endobj
 xref
-0 9
+0 7
 0000000000 65535 f 
-0000000061 00000 n 
-0000000102 00000 n 
-0000000209 00000 n 
-0000000321 00000 n 
-0000000514 00000 n 
-0000000582 00000 n 
-0000000862 00000 n 
-0000000921 00000 n 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000251 00000 n 
+0000003722 00000 n 
+0000003819 00000 n 
 trailer
-<<
-/ID 
-[<bb053289a262d43cd0522f023c5ed231><bb053289a262d43cd0522f023c5ed231>]
-% ReportLab generated PDF document -- digest (opensource)
-
-/Info 6 0 R
-/Root 5 0 R
-/Size 9
->>
+<< /Size 7 /Root 1 0 R >>
 startxref
-2182
+3921
 %%EOF

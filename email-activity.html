@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Email Activity — NIBVOK</title>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: #faf6ee; color: #333; padding: 24px; }
+h1 { font-size: 22px; color: #1a3a5c; margin-bottom: 8px; }
+.subtitle { color: #666; font-size: 14px; margin-bottom: 24px; }
+.grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+@media (max-width: 800px) { .grid { grid-template-columns: 1fr; } }
+.card { background: #fff; border-radius: 8px; padding: 16px; box-shadow: 0 1px 4px rgba(0,0,0,0.08); }
+.card h2 { font-size: 16px; color: #1a3a5c; margin-bottom: 12px; padding-bottom: 8px; border-bottom: 1px solid #eee; }
+.card h2 span { color: #888; font-size: 13px; font-weight: normal; }
+.entry { padding: 8px 0; border-bottom: 1px solid #f5f5f5; font-size: 13px; }
+.entry:last-child { border-bottom: none; }
+.entry .from { color: #1a3a5c; font-weight: 600; }
+.entry .to { color: #555; }
+.entry .subj { color: #888; }
+.entry .ts { color: #aaa; font-size: 12px; float: right; }
+.entry .status { display: inline-block; font-size: 11px; padding: 1px 6px; border-radius: 3px; margin-left: 6px; }
+.status-sent { background: #e6f4ea; color: #137333; }
+.status-failed { background: #fce8e6; color: #c5221f; }
+.status-unread { background: #e8f0fe; color: #1a73e8; }
+.empty { color: #aaa; text-align: center; padding: 24px; font-size: 14px; }
+.refresh { float: right; font-size: 13px; color: #1a73e8; cursor: pointer; }
+.refresh:hover { text-decoration: underline; }
+</style>
+</head>
+<body>
+<h1>📧 Email Activity</h1>
+<p class="subtitle">Sent emails (via Brevo relay) + inbound replies (via Cloudflare) · <span class="refresh" onclick="refresh()">↻ refresh</span></p>
+<div class="grid" id="grid">
+  <div class="card" id="sent-card"><h2>📤 Sent <span id="sent-count"></span></h2><div id="sent-list"><div class="empty">Loading...</div></div></div>
+  <div class="card" id="inbound-card"><h2>📥 Inbound <span id="inbound-count"></span></h2><div id="inbound-list"><div class="empty">Loading...</div></div></div>
+</div>
+<script>
+async function refresh() {
+  // Sent
+  const s = await fetch('/api/email/outbound').then(r=>r.json()).catch(()=>({emails:[]}));
+  const sl = document.getElementById('sent-list');
+  document.getElementById('sent-count').textContent = `(${s.count})`;
+  sl.innerHTML = s.emails.length
+    ? s.emails.map(e => `<div class="entry"><span class="ts">${e.ts.slice(5,16)}</span><span class="status ${e.status === 'sent' ? 'status-sent' : 'status-failed'}">${e.status}</span><br><span class="from">${e.from}</span> → <span class="to">${e.to}</span> <span class="subj">(${e.size}B)</span></div>`).join('')
+    : '<div class="empty">No sent emails yet.</div>';
+
+  // Inbound — James's queue
+  const i = await fetch('/api/inbound-email/queue/james').then(r=>r.json()).catch(()=>({emails:[]}));
+  const il = document.getElementById('inbound-list');
+  document.getElementById('inbound-count').textContent = `(${i.count})`;
+  il.innerHTML = i.emails.length
+    ? i.emails.map(e => `<div class="entry"><span class="ts">${(e.received_at||'').slice(5,16)}</span><span class="status status-unread">${e.status||'new'}</span><br><span class="from">${e.sender_email}</span><br><span class="subj">${e.subject||'(no subject)'}</span></div>`).join('')
+    : '<div class="empty">No inbound emails yet. They go to James.</div>';
+}
+refresh();
+</script>
+</body>
+</html>

@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>NIBVOK – Pricing Dashboard</title>
+  <meta name="description" content="Choose your NIBVOK plan. Start free and scale with tokens, platforms, and features that grow with you." />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="landing.css" />
+    <link rel="stylesheet" href="store.css" />
+    <link rel="icon" href="../favicon.ico" sizes="any" />
+    <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+    <link rel="apple-touch-icon" href="../apple-touch-icon.png" />
+<link rel="stylesheet" href="../css/nibvok-theme.css" />
+  <link rel="canonical" href="https://nibvok.com/pages/pricing-dashboard.html" />
+<link rel="stylesheet" href="../css/nibvok-topbar.css" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="NIBVOK" />
+    <meta property="og:title" content="NIBVOK – Pricing Dashboard" />
+    <meta property="og:description" content="Choose your NIBVOK plan. Start free and scale with tokens, platforms, and features that grow with you." />
+    <meta property="og:url" content="https://nibvok.com/pages/pricing-dashboard.html" />
+    <meta property="og:image" content="https://nibvok.com/assets/brand/og-card.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="NIBVOK" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="NIBVOK – Pricing Dashboard" />
+    <meta name="twitter:description" content="Choose your NIBVOK plan. Start free and scale with tokens, platforms, and features that grow with you." />
+    <meta name="twitter:image" content="https://nibvok.com/assets/brand/og-card.png" />
+    <link rel="manifest" href="../site.webmanifest" />
+</head>
+<body>
+<div class="container">
+
+        <!-- HEADER -->
+        <div class="header">
+            <div class="logo"><span class="ox">NIB</span><span class="eightyeight">VOK</span></div>
+            <h1>Pricing & Plans</h1>
+            <p>Choose the plan that fits your creator journey. Start free, scale as you grow.</p>
+        </div>
+
+        <!-- PRICING GRID -->
+        <div class="pricing-grid" id="pricingGrid">
+            <!-- FREE -->
+            <div class="pricing-card">
+                <div class="plan-name">FREE</div>
+                <div class="plan-price">$0 <span>/mo</span></div>
+                <div class="plan-description">Perfect for getting started</div>
+                <ul class="features">
+                    <li><i class="fas fa-check"></i> <a href="10-pager.html" style="color:inherit;text-decoration:underline;text-underline-offset:3px;">10-Page Starter Kit</a></li>
+                    <li><i class="fas fa-check"></i> Business Launch Package</li>
+                    <li><i class="fas fa-check"></i> Free Creator Tools</li>
+                </ul>
+                <button class="btn-plan free" disabled>Current Plan</button>
+            </div>
+
+            <!-- GROWTH -->
+            <div class="pricing-card popular">
+                <div class="badge">🔥 Most Popular</div>
+                <div class="plan-name">GROWTH</div>
+                <div class="plan-price">$49 <span>/mo</span></div>
+                <div class="plan-tokens"><i class="fas fa-coins"></i> 200 Tokens</div>
+                <div class="plan-description">AI-powered content creation</div>
+                <ul class="features">
+                    <li><i class="fas fa-check"></i> Everything in FREE</li>
+                    <li><i class="fas fa-check"></i> AI Content Studio</li>
+                    <li><i class="fas fa-check"></i> Auto-Repurpose (1 → 5+)</li>
+                    <li><i class="fas fa-check"></i> Smart Scheduling</li>
+                    <li><i class="fas fa-check"></i> 3 Platforms</li>
+                    <li><i class="fas fa-check"></i> 20% Referral Commission</li>
+                </ul>
+                <button class="btn-plan" data-nibvok-product="growth">Start Free Trial</button>
+            </div>
+
+            <!-- SCALE -->
+            <div class="pricing-card">
+                <div class="plan-name">SCALE</div>
+                <div class="plan-price">$97 <span>/mo</span></div>
+                <div class="plan-tokens"><i class="fas fa-coins"></i> 500 Tokens</div>
+                <div class="plan-description">Full business automation</div>
+                <ul class="features">
+                    <li><i class="fas fa-check"></i> Everything in GROWTH</li>
+                    <li><i class="fas fa-check"></i> Accounting Suite</li>
+                    <li><i class="fas fa-check"></i> Estimating Engine</li>
+                    <li><i class="fas fa-check"></i> Proposal Builder</li>
+                    <li><i class="fas fa-check"></i> 5 Platforms</li>
+                    <li><i class="fas fa-check"></i> 25% Referral Commission</li>
+                </ul>
+                <button class="btn-plan" data-nibvok-product="scale">Start Free Trial</button>
+            </div>
+
+            <!-- PRO -->
+            <div class="pricing-card" style="border-color:var(--warning);border-width:2px;">
+                <div class="badge" style="background:var(--warning);">💎 Power User</div>
+                <div class="plan-name">PRO</div>
+                <div class="plan-price">$199 <span>/mo</span></div>
+                <div class="plan-tokens"><i class="fas fa-coins"></i> 1,500 Tokens</div>
+                <div class="plan-description">Advanced automation for power users</div>
+                <ul class="features">
+                    <li><i class="fas fa-check"></i> Everything in SCALE</li>
+                    <li><i class="fas fa-check"></i> Unlimited Posts</li>
+                    <li><i class="fas fa-check"></i> All Platforms (incl. X)</li>
+                    <li><i class="fas fa-check"></i> Priority Support</li>
+                    <li><i class="fas fa-check"></i> Advanced Analytics</li>
+                </ul>
+                <button class="btn-plan" data-nibvok-product="pro">Start Free Trial</button>
+            </div>
+        </div>
+
+        <!-- DOWNLOADABLE AI PRODUCTS LIBRARY -->
+        <div class="library-section">
+            <h2><i class="fas fa-box-open"></i> AI Product Library</h2>
+            <p class="section-sub">Buy once, download any time. Every purchase gives you a permanent download link.</p>
+            <div class="library-grid" id="libraryGrid">
+                <p class="loading-note">Loading products…</p>
+            </div>
+        </div>
+
+        <!-- TOKEN PACKS -->
+        <div class="token-section">
+            <h2><i class="fas fa-coins"></i> Token Packs</h2>
+            <p class="section-sub">Top up whenever you need more AI credits. Tokens never expire.</p>
+            <div class="token-grid" id="tokenGrid">
+                <p class="loading-note">Loading token packs…</p>
+            </div>
+        </div>
+
+        <!-- ADD-ONS -->
+        <div class="addons-section">
+            <h2><i class="fas fa-puzzle-piece"></i> Add-On Modules</h2>
+            <p class="section-sub">Extend your plan with the modules your business actually needs.</p>
+            <div class="addon-grid" id="addonGrid">
+                <p class="loading-note">Loading add-ons…</p>
+            </div>
+        </div>
+
+        <!-- REFERRAL SECTION.
+             Every figure here must match app/referral/commission.py PLAN_RATES:
+             20% GROWTH, 25% SCALE/PRO, 30% AGENCY, recurring per paid month;
+             book/token packs 20% one-off. PRO was previously shown as $39.80,
+             which was the old flat 20% - it is $49.75 at the 25% tier. The
+             "$47,760/year" income claim and the free-PRO reward were removed:
+             no income may be promised, and nothing grants that reward. -->
+        <div class="referral-section">
+            <h2><i class="fas fa-users"></i> Referral System</h2>
+            <p style="color:var(--gray); margin-bottom:12px;">Earn recurring commission on every paying creator you refer. Available on any paid plan.</p>
+            <div class="commission-grid" id="commissionGrid">
+                <div class="commission-card">
+                    <div class="amount">$9.80</div>
+                    <div class="label">GROWTH Referral · 20% · per month</div>
+                </div>
+                <div class="commission-card">
+                    <div class="amount">$24.25</div>
+                    <div class="label">SCALE Referral · 25% · per month</div>
+                </div>
+                <div class="commission-card">
+                    <div class="amount">$49.75</div>
+                    <div class="label">PRO Referral · 25% · per month</div>
+                </div>
+                <div class="commission-card">
+                    <div class="amount">$1.20</div>
+                    <div class="label">Book Referral · 20% · one-off</div>
+                </div>
+            </div>
+            <div class="upgrade-path">
+                <div class="step"><span class="num">1</span> Share your link with creators who would use NIBVOK</div>
+                <div class="step"><span class="num">2</span> They subscribe → you earn <span class="highlight">every month they stay</span></div>
+                <div class="step"><span class="num">3</span> Five GROWTH referrals = <span class="highlight">$49.00/mo</span></div>
+                <div class="step"><span class="num">4</span> They upgrade → <span class="highlight">your rate rises with their plan</span></div>
+            </div>
+            <p style="color:var(--gray); font-size:13px; margin-top:12px;">
+                Commission is recurring while your referral stays subscribed, and is credited only on payments that
+                clear. No earnings are guaranteed. See the <a href="terms.html">Terms</a> for the program rules.
+            </p>
+        </div>
+
+    </div>
+
+    <script src="../js/payments.js"></script>
+    <script src="store.js"></script>
+<script src="../js/nibvok-topbar.js" defer></script>
+</body>
+</html>

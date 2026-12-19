@@ -1,0 +1,916 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NIBVOK – CRM</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/admin.css" />
+  <link rel="icon" href="../favicon.ico" sizes="any" />
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+  <link rel="apple-touch-icon" href="../apple-touch-icon.png" />
+  <link rel="stylesheet" href="../css/nibvok-theme.css" />
+  <style>
+    /* ── CRM-specific overrides ── */
+    .crm-toolbar {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      align-items: center;
+      margin-bottom: 20px;
+    }
+    .crm-toolbar .search-box {
+      flex: 1;
+      min-width: 200px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--white);
+      border: 1px solid var(--gray-light);
+      border-radius: var(--radius-sm);
+      padding: 8px 14px;
+    }
+    .crm-toolbar .search-box input {
+      border: none;
+      outline: none;
+      flex: 1;
+      font-size: 14px;
+      background: transparent;
+      color: var(--dark);
+    }
+    .crm-toolbar .search-box i { color: var(--gray); }
+    .crm-toolbar .filter-group {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+    }
+    .crm-toolbar select {
+      padding: 8px 12px;
+      border: 1px solid var(--gray-light);
+      border-radius: var(--radius-sm);
+      font-size: 13px;
+      background: var(--white);
+      color: var(--dark);
+      cursor: pointer;
+    }
+    .crm-toolbar .btn-primary {
+      padding: 8px 18px;
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      border-radius: var(--radius-sm);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: var(--transition);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .crm-toolbar .btn-primary:hover { background: var(--primary-dark); }
+    .crm-toolbar .btn-outline {
+      padding: 8px 14px;
+      border: 1px solid var(--gray-light);
+      background: var(--white);
+      border-radius: var(--radius-sm);
+      font-size: 13px;
+      cursor: pointer;
+      transition: var(--transition);
+      color: var(--gray);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .crm-toolbar .btn-outline:hover { border-color: var(--primary); color: var(--primary); }
+    .crm-toolbar .btn-outline.danger:hover { border-color: var(--danger); color: var(--danger); }
+
+    /* Stats bar */
+    .crm-stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+    .crm-stat {
+      background: var(--white);
+      border: 1px solid var(--gray-light);
+      border-radius: var(--radius-sm);
+      padding: 14px 16px;
+      text-align: center;
+      transition: var(--transition);
+      cursor: pointer;
+    }
+    .crm-stat:hover { box-shadow: var(--shadow); }
+    .crm-stat.active { border-color: var(--primary); box-shadow: 0 0 0 2px var(--nv-accent-soft); }
+    .crm-stat .num { font-size: 22px; font-weight: 800; }
+    .crm-stat .label { font-size: 12px; color: var(--gray); margin-top: 2px; }
+    .crm-stat .num.prospect { color: var(--nv-info-dark); }
+    .crm-stat .num.contacted { color: var(--nv-warning-dark); }
+    .crm-stat .num.meeting-scheduled { color: var(--primary); }
+    .crm-stat .num.negotiation { color: var(--nv-gold); }
+    .crm-stat .num.active-client { color: var(--nv-success-dark); }
+    .crm-stat .num.lost { color: var(--nv-danger-dark); }
+    .crm-stat .num.dormant { color: var(--nv-body-2); }
+
+    /* Table enhancements */
+    .crm-table-wrap { overflow-x: auto; }
+    .crm-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    .crm-table thead th {
+      position: sticky; top: 0; background: var(--white);
+      text-align: left; padding: 10px 12px;
+      border-bottom: 2px solid var(--gray-light);
+      font-weight: 600; color: var(--gray); font-size: 11px; text-transform: uppercase;
+      letter-spacing: 0.5px; white-space: nowrap;
+    }
+    .crm-table tbody tr {
+      transition: var(--transition);
+      cursor: pointer;
+    }
+    .crm-table tbody tr:hover td { background: var(--primary-bg); }
+    .crm-table td {
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--gray-light);
+      vertical-align: middle;
+    }
+    .crm-table .cn { font-family: var(--nv-font-mono); font-size: 11px; color: var(--gray); white-space: nowrap; }
+    .crm-table .company-name { font-weight: 600; }
+    .crm-table .contact-info { font-size: 12px; color: var(--gray); }
+    .crm-table .contact-info a { color: var(--primary); text-decoration: none; }
+    .crm-table .contact-info a:hover { text-decoration: underline; }
+
+    /* Status badges */
+    .badge {
+      display: inline-flex; align-items: center; gap: 4px;
+      padding: 3px 10px; border-radius: 20px; font-size: 11px; font-weight: 700;
+      white-space: nowrap;
+    }
+    .badge.prospect { background: var(--nv-info-soft); color: var(--nv-info-dark); }
+    .badge.contacted { background: var(--nv-warning-soft); color: var(--nv-warning-dark); }
+    .badge.meeting-scheduled { background: #E8EEFF; color: #1E3A8A; }
+    .badge.negotiation { background: #FEF3C7; color: #92400E; }
+    .badge.active-client { background: var(--nv-success-soft); color: var(--nv-success-dark); }
+    .badge.lost { background: var(--nv-danger-soft); color: var(--nv-danger-dark); }
+    .badge.dormant { background: #F3F4F6; color: #6B7280; }
+    .badge.nda-download { background: #EDE9FE; color: #6D28D9; }
+    .badge.bid-monitor { background: #DBEAFE; color: #1E40AF; }
+    .badge.letter-outreach { background: #FCE7F3; color: #9D174D; }
+    .badge.partnership-research { background: #D1FAE5; color: #065F46; }
+    .badge.inbound { background: #FEF3C7; color: #92400E; }
+    .badge.prospect-research { background: #E0E7FF; color: #3730A3; }
+
+    /* Detail modal */
+    .modal-overlay {
+      display: none; position: fixed; inset: 0;
+      background: rgba(0,0,0,0.5); z-index: 1000;
+      justify-content: center; align-items: flex-start;
+      padding: 40px 16px; overflow-y: auto;
+    }
+    .modal-overlay.open { display: flex; }
+    .modal-content {
+      background: var(--white); border-radius: var(--radius);
+      width: min(700px, 100%); max-height: 85vh; overflow-y: auto;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.2);
+      animation: modalIn 0.2s ease;
+    }
+    @keyframes modalIn { from { opacity: 0; transform: translateY(-10px); } to { opacity: 1; transform: translateY(0); } }
+    .modal-header {
+      display: flex; justify-content: space-between; align-items: flex-start;
+      padding: 24px 28px 16px; border-bottom: 1px solid var(--gray-light);
+      position: sticky; top: 0; background: var(--white); z-index: 1;
+    }
+    .modal-header h2 { font-size: 20px; font-weight: 700; margin: 0; }
+    .modal-header .cn-label { font-size: 12px; color: var(--gray); font-family: var(--nv-font-mono); }
+    .modal-close {
+      border: none; background: none; font-size: 24px; cursor: pointer;
+      color: var(--gray); padding: 4px; line-height: 1;
+    }
+    .modal-close:hover { color: var(--dark); }
+    .modal-body { padding: 20px 28px 24px; }
+    .detail-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px 24px;
+      margin-bottom: 20px;
+    }
+    .detail-field {}
+    .detail-field .field-label { font-size: 11px; font-weight: 600; color: var(--gray); text-transform: uppercase; letter-spacing: 0.5px; }
+    .detail-field .field-value { font-size: 14px; margin-top: 2px; }
+    .detail-field .field-value.full { grid-column: 1 / -1; }
+
+    .interactions-section h3 {
+      font-size: 14px; font-weight: 700; margin: 0 0 12px;
+      display: flex; align-items: center; gap: 8px;
+    }
+    .interaction-item {
+      padding: 10px 14px;
+      border-left: 3px solid var(--primary);
+      background: var(--gray-bg);
+      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+      margin-bottom: 8px;
+    }
+    .interaction-item .int-date { font-size: 11px; color: var(--gray); font-family: var(--nv-font-mono); }
+    .interaction-item .int-type {
+      display: inline-block; padding: 1px 8px; border-radius: 8px;
+      font-size: 10px; font-weight: 700; margin-left: 6px;
+    }
+    .interaction-item .int-type.email { background: #DBEAFE; color: #1E40AF; }
+    .interaction-item .int-type.call { background: #FEF3C7; color: #92400E; }
+    .interaction-item .int-type.meeting { background: #D1FAE5; color: #065F46; }
+    .interaction-item .int-type.nda-signup { background: #EDE9FE; color: #6D28D9; }
+    .interaction-item .int-type.letter-sent { background: #FCE7F3; color: #9D174D; }
+    .interaction-item .int-type.bid-alert { background: #DBEAFE; color: #1E40AF; }
+    .interaction-item .int-type.note { background: #F3F4F6; color: #6B7280; }
+    .interaction-item .int-summary { font-size: 13px; margin-top: 4px; }
+    .interaction-item .int-agent { font-size: 11px; color: var(--gray); margin-top: 4px; }
+
+    /* Status update inline */
+    .status-select {
+      padding: 3px 8px; border: 1px solid var(--gray-light);
+      border-radius: 12px; font-size: 11px; font-weight: 600;
+      background: var(--white); cursor: pointer;
+    }
+
+    /* Add interaction form */
+    .add-interaction {
+      margin-top: 16px; padding: 16px;
+      background: var(--gray-bg); border-radius: var(--radius-sm);
+    }
+    .add-interaction textarea {
+      width: 100%; border: 1px solid var(--gray-light);
+      border-radius: var(--radius-sm); padding: 10px;
+      font-size: 13px; font-family: inherit; resize: vertical;
+      min-height: 60px; background: var(--white); color: var(--dark);
+    }
+    .add-interaction .form-row {
+      display: flex; gap: 10px; align-items: center;
+      margin-top: 8px; flex-wrap: wrap;
+    }
+    .add-interaction select, .add-interaction input {
+      padding: 7px 10px; border: 1px solid var(--gray-light);
+      border-radius: var(--radius-sm); font-size: 13px;
+      background: var(--white); color: var(--dark);
+    }
+
+    /* NDA Log Panel */
+    .nda-panel {
+      margin-top: 16px;
+    }
+    .nda-panel .nda-entry {
+      display: flex; gap: 12px; align-items: center;
+      padding: 8px 12px; border-bottom: 1px solid var(--gray-light);
+      font-size: 13px;
+    }
+    .nda-panel .nda-entry .nda-email { color: var(--primary); font-weight: 500; }
+    .nda-panel .nda-entry .nda-ts { font-size: 11px; color: var(--gray); font-family: var(--nv-font-mono); }
+    .nda-panel .nda-entry .nda-company { color: var(--dark); }
+
+    /* Empty state */
+    .empty-state {
+      text-align: center; padding: 60px 20px; color: var(--gray);
+    }
+    .empty-state i { font-size: 48px; margin-bottom: 16px; opacity: 0.3; }
+    .empty-state h3 { font-size: 18px; color: var(--dark); margin-bottom: 8px; }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .detail-grid { grid-template-columns: 1fr; }
+      .crm-toolbar { flex-direction: column; }
+      .crm-toolbar .search-box { width: 100%; }
+      .crm-toolbar .filter-group { width: 100%; }
+      .crm-stats { grid-template-columns: repeat(3, 1fr); }
+    }
+    @media (max-width: 480px) {
+      .crm-stats { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed; bottom: 30px; left: 50%; transform: translateX(-50%);
+      background: var(--dark); color: var(--white); padding: 12px 24px;
+      border-radius: 10px; font-size: 14px; font-weight: 500;
+      box-shadow: 0 8px 30px rgba(0,0,0,0.2); z-index: 9999;
+      opacity: 0; transition: opacity 0.3s ease; pointer-events: none;
+    }
+    .toast.show { opacity: 1; }
+  </style>
+  <script>
+    document.documentElement.classList.toggle('dark', window.matchMedia('(prefers-color-scheme: dark)').matches);
+  </script>
+</head>
+<body>
+
+  <!-- ===== SIDEBAR ===== -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-brand">
+      <span class="ox">NIB</span><span class="eightyeight">VOK</span>
+      <span class="badge">ADMIN</span>
+    </div>
+    <ul class="sidebar-nav">
+      <li data-page="dashboard"><i class="fas fa-th-large"></i> Dashboard <span class="count">12</span></li>
+      <li data-page="users"><i class="fas fa-users"></i> Users <span class="count">1,247</span></li>
+      <li data-page="creators"><i class="fas fa-user-astronaut"></i> Creators <span class="count">892</span></li>
+      <li data-page="business"><i class="fas fa-briefcase"></i> Business Accounts <span class="count">355</span></li>
+      <li class="divider"></li>
+      <li data-page="products"><i class="fas fa-box"></i> Products <span class="count">12</span></li>
+      <li data-page="subscriptions"><i class="fas fa-credit-card"></i> Subscriptions <span class="count">423</span></li>
+      <li data-page="tokens"><i class="fas fa-coins"></i> Tokens <span class="count">2.4K</span></li>
+      <li data-page="ai-usage"><i class="fas fa-robot"></i> AI Usage <span class="count">1.2K</span></li>
+      <li class="divider"></li>
+      <li data-page="social"><i class="fas fa-share-alt"></i> Social Connections <span class="count">156</span></li>
+      <li data-page="leads"><i class="fas fa-search"></i> Leads <span class="count">3.2K</span></li>
+      <li data-page="crm" class="active"><i class="fas fa-address-book"></i> CRM <span class="count active" id="clientCount">—</span></li>
+      <li class="divider"></li>
+      <li data-page="payments"><i class="fas fa-dollar-sign"></i> Payments <span class="count">$47K</span></li>
+      <li data-page="analytics"><i class="fas fa-chart-line"></i> Analytics</li>
+      <li data-page="settings"><i class="fas fa-cog"></i> Settings</li>
+    </ul>
+    <div class="sidebar-footer">
+      <div class="user-card">
+        <div class="avatar">C</div>
+        <div><span class="name">Crystal</span><span class="role">Operations</span></div>
+      </div>
+      <button class="logout-btn" id="logoutBtn"><i class="fas fa-sign-out-alt"></i> Logout</button>
+    </div>
+  </aside>
+
+  <!-- ===== MAIN ===== -->
+  <main class="main-content">
+
+    <!-- Top Header -->
+    <div class="top-header">
+      <div class="breadcrumb">
+        <i class="fas fa-home"></i> <span>/</span> <span class="active">CRM</span>
+      </div>
+      <div class="header-actions">
+        <button id="menuToggle"><i class="fas fa-bars"></i></button>
+        <button onclick="window.location.reload()"><i class="fas fa-sync-alt"></i> Refresh</button>
+      </div>
+    </div>
+
+    <!-- CRM Stats -->
+    <div class="crm-stats" id="crmStats"></div>
+
+    <!-- Toolbar -->
+    <div class="crm-toolbar">
+      <div class="search-box">
+        <i class="fas fa-search"></i>
+        <input type="text" id="searchInput" placeholder="Search by company, contact, email, control number…" oninput="filterClients()" />
+      </div>
+      <div class="filter-group">
+        <select id="statusFilter" onchange="filterClients()">
+          <option value="">All Statuses</option>
+          <option value="prospect">Prospect</option>
+          <option value="contacted">Contacted</option>
+          <option value="meeting-scheduled">Meeting Scheduled</option>
+          <option value="negotiation">Negotiation</option>
+          <option value="active-client">Active Client</option>
+          <option value="lost">Lost</option>
+          <option value="dormant">Dormant</option>
+        </select>
+        <select id="sourceFilter" onchange="filterClients()">
+          <option value="">All Sources</option>
+          <option value="bid-monitor">Bid Monitor</option>
+          <option value="letter-outreach">Letter Outreach</option>
+          <option value="nda-download">NDA Download</option>
+          <option value="partnership-research">Partnership Research</option>
+          <option value="prospect-research">Prospect Research</option>
+          <option value="inbound">Inbound</option>
+        </select>
+      </div>
+      <button class="btn-outline" onclick="showNDALog()"><i class="fas fa-file-signature"></i> NDA Log</button>
+      <button class="btn-primary" onclick="showAddClient()"><i class="fas fa-plus"></i> Add Client</button>
+    </div>
+
+    <!-- Client Table -->
+    <div class="section" style="padding:0; overflow:hidden;">
+      <div class="crm-table-wrap">
+        <table class="crm-table" id="clientTable">
+          <thead>
+            <tr>
+              <th>Control #</th>
+              <th>Company</th>
+              <th>Contact</th>
+              <th>Email</th>
+              <th>Source</th>
+              <th>Status</th>
+              <th>Last Contact</th>
+              <th style="width:40px;"></th>
+            </tr>
+          </thead>
+          <tbody id="clientTableBody">
+            <tr><td colspan="8"><div class="empty-state"><i class="fas fa-spinner fa-spin"></i><h3>Loading clients…</h3></div></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- ===== DETAIL MODAL ===== -->
+  <div class="modal-overlay" id="detailModal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <div>
+          <h2 id="modalTitle">Client</h2>
+          <span class="cn-label" id="modalCN">NIB-CLIENT-XXXX</span>
+        </div>
+        <button class="modal-close" onclick="closeModal()">&times;</button>
+      </div>
+      <div class="modal-body" id="modalBody"></div>
+    </div>
+  </div>
+
+  <!-- ===== ADD CLIENT MODAL ===== -->
+  <div class="modal-overlay" id="addClientModal">
+    <div class="modal-content" style="max-width:500px;">
+      <div class="modal-header">
+        <h2>Add New Client</h2>
+        <button class="modal-close" onclick="document.getElementById('addClientModal').classList.remove('open')">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div style="display:grid; gap:12px;">
+          <div><label style="font-size:12px;font-weight:600;color:var(--gray);display:block;margin-bottom:3px;">Company Name *</label><input id="newCompany" style="width:100%;padding:8px 10px;border:1px solid var(--gray-light);border-radius:var(--radius-sm);font-size:13px;background:var(--white);color:var(--dark);" placeholder="Acme Corp" /></div>
+          <div><label style="font-size:12px;font-weight:600;color:var(--gray);display:block;margin-bottom:3px;">Website</label><input id="newWebsite" style="width:100%;padding:8px 10px;border:1px solid var(--gray-light);border-radius:var(--radius-sm);font-size:13px;background:var(--white);color:var(--dark);" placeholder="https://example.com" /></div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+            <div><label style="font-size:12px;font-weight:600;color:var(--gray);display:block;margin-bottom:3px;">Contact Name</label><input id="newContact" style="width:100%;padding:8px 10px;border:1px solid var(--gray-light);border-radius:var(--radius-sm);font-size:13px;background:var(--white);color:var(--dark);" placeholder="Jane Doe" /></div>
+            <div><label style="font-size:12px;font-weight:600;color:var(--gray);display:block;margin-bottom:3px;">Contact Title</label><input id="newTitle" style="width:100%;padding:8px 10px;border:1px solid var(--gray-light);border-radius:var(--radius-sm);font-size:13px;background:var(--white);color:var(--dark);" placeholder="CEO" /></div>
+          </div>
+          <div><label style="font-size:12px;font-weight:600;color:var(--gray);display:block;margin-bottom:3px;">Email</label><input id="newEmail" type="email" style="width:100%;padding:8px 10px;border:1px solid var(--gray-light);border-radius:var(--radius-sm);font-size:13px;background:var(--white);color:var(--dark);" placeholder="jane@acme.com" /></div>
+          <div><label style="font-size:12px;font-weight:600;color:var(--gray);display:block;margin-bottom:3px;">Phone</label><input id="newPhone" style="width:100%;padding:8px 10px;border:1px solid var(--gray-light);border-radius:var(--radius-sm);font-size:13px;background:var(--white);color:var(--dark);" placeholder="+1 (555) 123-4567" /></div>
+          <div><label style="font-size:12px;font-weight:600;color:var(--gray);display:block;margin-bottom:3px;">Industry</label><input id="newIndustry" style="width:100%;padding:8px 10px;border:1px solid var(--gray-light);border-radius:var(--radius-sm);font-size:13px;background:var(--white);color:var(--dark);" placeholder="PQC / Cybersecurity" /></div>
+          <div><label style="font-size:12px;font-weight:600;color:var(--gray);display:block;margin-bottom:3px;">Source</label>
+            <select id="newSource" style="width:100%;padding:8px 10px;border:1px solid var(--gray-light);border-radius:var(--radius-sm);font-size:13px;background:var(--white);color:var(--dark);">
+              <option value="inbound">Inbound</option>
+              <option value="bid-monitor">Bid Monitor</option>
+              <option value="letter-outreach">Letter Outreach</option>
+              <option value="nda-download">NDA Download</option>
+              <option value="partnership-research">Partnership Research</option>
+              <option value="prospect-research">Prospect Research</option>
+            </select>
+          </div>
+          <div><label style="font-size:12px;font-weight:600;color:var(--gray);display:block;margin-bottom:3px;">Notes</label><textarea id="newNotes" style="width:100%;padding:8px 10px;border:1px solid var(--gray-light);border-radius:var(--radius-sm);font-size:13px;background:var(--white);color:var(--dark);resize:vertical;min-height:50px;" placeholder="Any initial notes…"></textarea></div>
+          <button class="btn-primary" onclick="submitNewClient()" style="width:100%;justify-content:center;padding:10px;">Create Client</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== NDA LOG MODAL ===== -->
+  <div class="modal-overlay" id="ndaLogModal">
+    <div class="modal-content" style="max-width:550px;">
+      <div class="modal-header">
+        <h2><i class="fas fa-file-signature"></i> NDA Acceptance Log</h2>
+        <button class="modal-close" onclick="document.getElementById('ndaLogModal').classList.remove('open')">&times;</button>
+      </div>
+      <div class="modal-body">
+        <p style="font-size:13px;color:var(--gray);margin-bottom:12px;">Whitepaper downloads gated by NDA. Auto-import creates client records.</p>
+        <div id="ndaLogContent"><p style="color:var(--gray);"><i class="fas fa-spinner fa-spin"></i> Loading…</p></div>
+        <button class="btn-primary" onclick="importNDALog()" style="width:100%;justify-content:center;margin-top:12px;"><i class="fas fa-cloud-upload-alt"></i> Import as Clients</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast" id="toast"></div>
+
+  <script>
+    // ─── State ─────────────────────────────────────────────────────
+    let clients = [];
+    let filteredClients = [];
+
+    // ─── Load clients from JSON ────────────────────────────────────
+    async function loadClients() {
+      try {
+        // Try API first
+        const resp = await fetch('/api/admin/crm/clients');
+        if (resp.ok) {
+          const data = await resp.json();
+          clients = data.clients || [];
+        } else {
+          throw new Error('API unavailable');
+        }
+      } catch (e) {
+        // Fallback: load JSON directly
+        try {
+          const resp = await fetch('../../../empire/gtm/CLIENT-DATABASE.json');
+          if (!resp.ok) throw new Error('JSON not found');
+          const data = await resp.json();
+          clients = data.clients || [];
+        } catch (e2) {
+          showToast('Could not load client database', 'error');
+          return;
+        }
+      }
+      render();
+    }
+
+    // ─── Render ────────────────────────────────────────────────────
+    function render() {
+      renderStats();
+      filterClients();
+      document.getElementById('clientCount').textContent = clients.length;
+    }
+
+    function renderStats() {
+      const stats = {};
+      clients.forEach(c => {
+        const s = c.status || 'prospect';
+        stats[s] = (stats[s] || 0) + 1;
+      });
+      const total = clients.length;
+
+      const statuses = [
+        { key: 'prospect', label: 'Prospect', color: 'prospect' },
+        { key: 'contacted', label: 'Contacted', color: 'contacted' },
+        { key: 'meeting-scheduled', label: 'Meeting', color: 'meeting-scheduled' },
+        { key: 'negotiation', label: 'Negotiation', color: 'negotiation' },
+        { key: 'active-client', label: 'Active', color: 'active-client' },
+        { key: 'lost', label: 'Lost', color: 'lost' },
+        { key: 'dormant', label: 'Dormant', color: 'dormant' },
+      ];
+
+      let html = `<div class="crm-stat" onclick="clearFilters()"><div class="num" style="color:var(--dark);">${total}</div><div class="label">Total Clients</div></div>`;
+      statuses.forEach(s => {
+        const count = stats[s.key] || 0;
+        html += `<div class="crm-stat" onclick="filterByStatus('${s.key}')"><div class="num ${s.color}">${count}</div><div class="label">${s.label}</div></div>`;
+      });
+
+      document.getElementById('crmStats').innerHTML = html;
+    }
+
+    function filterClients() {
+      const q = document.getElementById('searchInput').value.toLowerCase();
+      const status = document.getElementById('statusFilter').value;
+      const source = document.getElementById('sourceFilter').value;
+
+      filteredClients = clients.filter(c => {
+        if (status && c.status !== status) return false;
+        if (source && c.source !== source) return false;
+        if (q) {
+          const match = (c.company_name || '').toLowerCase().includes(q)
+            || (c.contact_name || '').toLowerCase().includes(q)
+            || (c.email || '').toLowerCase().includes(q)
+            || (c.control_number || '').toLowerCase().includes(q)
+            || (c.notes || '').toLowerCase().includes(q)
+            || (c.industry || '').toLowerCase().includes(q);
+          if (!match) return false;
+        }
+        return true;
+      });
+
+      renderTable();
+    }
+
+    function filterByStatus(status) {
+      document.getElementById('statusFilter').value = status;
+      filterClients();
+    }
+
+    function clearFilters() {
+      document.getElementById('statusFilter').value = '';
+      document.getElementById('sourceFilter').value = '';
+      document.getElementById('searchInput').value = '';
+      filterClients();
+    }
+
+    function renderTable() {
+      const tbody = document.getElementById('clientTableBody');
+      if (filteredClients.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="8"><div class="empty-state"><i class="fas fa-inbox"></i><h3>No clients found</h3><p style="font-size:13px;color:var(--gray);">Try adjusting your filters or add a new client.</p></div></td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = filteredClients.map(c => {
+        const lcd = c.last_contact_date || c.first_contact_date || '—';
+        return `<tr onclick="showDetail('${c.control_number}')">
+          <td><span class="cn">${c.control_number}</span></td>
+          <td><span class="company-name">${esc(c.company_name)}</span></td>
+          <td><div class="contact-info">${esc(c.contact_name || '—')}${c.contact_title ? '<br><span style="font-size:11px;">' + esc(c.contact_title) + '</span>' : ''}</div></td>
+          <td><div class="contact-info">${c.email ? '<a href="mailto:' + esc(c.email) + '">' + esc(c.email) + '</a>' : '—'}</div></td>
+          <td><span class="badge ${c.source || 'inbound'}">${c.source || 'inbound'}</span></td>
+          <td><span class="badge ${c.status || 'prospect'}">${formatStatus(c.status || 'prospect')}</span></td>
+          <td style="font-size:12px;color:var(--gray);">${lcd}</td>
+          <td><i class="fas fa-chevron-right" style="color:var(--gray);font-size:12px;"></i></td>
+        </tr>`;
+      }).join('');
+    }
+
+    // ─── Detail Modal ──────────────────────────────────────────────
+    function showDetail(cn) {
+      const c = clients.find(x => x.control_number === cn);
+      if (!c) return;
+
+      document.getElementById('modalTitle').textContent = c.company_name || 'Client';
+      document.getElementById('modalCN').textContent = c.control_number;
+
+      const lcd = c.last_contact_date || c.first_contact_date || '—';
+
+      let interactionsHtml = '';
+      if (c.interactions && c.interactions.length > 0) {
+        interactionsHtml = c.interactions.map(i => {
+          const itype = i.type || 'note';
+          return `<div class="interaction-item">
+            <div><span class="int-date">${i.date || ''}</span> <span class="int-type ${itype}">${itype}</span></div>
+            <div class="int-summary">${esc(i.summary || '')}</div>
+            <div class="int-agent">— ${esc(i.agent || '')}</div>
+          </div>`;
+        }).join('');
+      } else {
+        interactionsHtml = '<p style="font-size:13px;color:var(--gray);">No interactions logged yet.</p>';
+      }
+
+      document.getElementById('modalBody').innerHTML = `
+        <div class="detail-grid">
+          <div class="detail-field">
+            <div class="field-label">Status</div>
+            <div class="field-value">
+              <select class="status-select badge ${c.status}" onchange="updateStatus('${c.control_number}', this.value)" style="background:var(--white);padding:4px 12px;border-radius:20px;">
+                <option value="prospect" ${c.status === 'prospect' ? 'selected' : ''}>Prospect</option>
+                <option value="contacted" ${c.status === 'contacted' ? 'selected' : ''}>Contacted</option>
+                <option value="meeting-scheduled" ${c.status === 'meeting-scheduled' ? 'selected' : ''}>Meeting Scheduled</option>
+                <option value="negotiation" ${c.status === 'negotiation' ? 'selected' : ''}>Negotiation</option>
+                <option value="active-client" ${c.status === 'active-client' ? 'selected' : ''}>Active Client</option>
+                <option value="lost" ${c.status === 'lost' ? 'selected' : ''}>Lost</option>
+                <option value="dormant" ${c.status === 'dormant' ? 'selected' : ''}>Dormant</option>
+              </select>
+            </div>
+          </div>
+          <div class="detail-field">
+            <div class="field-label">Source</div>
+            <div class="field-value"><span class="badge ${c.source || 'inbound'}">${c.source || 'inbound'}</span></div>
+          </div>
+          <div class="detail-field">
+            <div class="field-label">Website</div>
+            <div class="field-value">${c.website ? '<a href="' + esc(c.website) + '" target="_blank">' + esc(c.website) + '</a>' : '—'}</div>
+          </div>
+          <div class="detail-field">
+            <div class="field-label">Industry</div>
+            <div class="field-value">${esc(c.industry || '—')}</div>
+          </div>
+          <div class="detail-field">
+            <div class="field-label">Contact</div>
+            <div class="field-value">${esc(c.contact_name || '—')}${c.contact_title ? '<br><span style="font-size:12px;color:var(--gray);">' + esc(c.contact_title) + '</span>' : ''}</div>
+          </div>
+          <div class="detail-field">
+            <div class="field-label">Email</div>
+            <div class="field-value">${c.email ? '<a href="mailto:' + esc(c.email) + '">' + esc(c.email) + '</a>' : '—'}</div>
+          </div>
+          <div class="detail-field">
+            <div class="field-label">Phone</div>
+            <div class="field-value">${esc(c.phone || '—')}</div>
+          </div>
+          <div class="detail-field">
+            <div class="field-label">Last Contact</div>
+            <div class="field-value">${lcd}</div>
+          </div>
+          <div class="detail-field">
+            <div class="field-label">Assigned Agent</div>
+            <div class="field-value">${esc(c.assigned_agent || '—')}</div>
+          </div>
+          <div class="detail-field">
+            <div class="field-label">First Contact</div>
+            <div class="field-value">${c.first_contact_date || '—'}</div>
+          </div>
+        </div>
+
+        ${c.notes ? '<div style="margin-bottom:16px;"><div class="field-label" style="font-size:11px;font-weight:600;color:var(--gray);text-transform:uppercase;letter-spacing:0.5px;margin-bottom:4px;">Notes</div><p style="font-size:13px;line-height:1.5;">' + esc(c.notes) + '</p></div>' : ''}
+
+        <div class="interactions-section">
+          <h3><i class="fas fa-history"></i> Interaction Log (${c.interactions ? c.interactions.length : 0})</h3>
+          ${interactionsHtml}
+        </div>
+
+        <div class="add-interaction">
+          <h4 style="font-size:13px;font-weight:600;margin:0 0 8px;">Log New Interaction</h4>
+          <textarea id="newIntSummary" placeholder="What happened?"></textarea>
+          <div class="form-row">
+            <select id="newIntType">
+              <option value="note">Note</option>
+              <option value="email">Email</option>
+              <option value="call">Call</option>
+              <option value="meeting">Meeting</option>
+              <option value="letter-sent">Letter Sent</option>
+            </select>
+            <input type="date" id="newIntDate" value="${new Date().toISOString().split('T')[0]}" />
+            <button class="btn-primary" onclick="addInteraction('${c.control_number}')" style="margin-left:auto;"><i class="fas fa-plus"></i> Log</button>
+          </div>
+        </div>
+      `;
+
+      document.getElementById('detailModal').classList.add('open');
+    }
+
+    function closeModal() {
+      document.getElementById('detailModal').classList.remove('open');
+    }
+
+    // ─── API Calls ─────────────────────────────────────────────────
+    async function updateStatus(cn, status) {
+      try {
+        const resp = await fetch(`/api/admin/crm/clients/${cn}/status?status=${status}`, { method: 'PATCH' });
+        if (!resp.ok) throw new Error('Update failed');
+        const updated = await resp.json();
+        const idx = clients.findIndex(c => c.control_number === cn);
+        if (idx >= 0) clients[idx] = updated;
+        render();
+        showToast(`Status updated to ${formatStatus(status)}`, 'success');
+      } catch (e) {
+        // Fallback: update locally
+        const idx = clients.findIndex(c => c.control_number === cn);
+        if (idx >= 0) clients[idx].status = status;
+        render();
+        showToast(`Status updated locally to ${formatStatus(status)}`, 'success');
+      }
+    }
+
+    async function addInteraction(cn) {
+      const summary = document.getElementById('newIntSummary').value.trim();
+      if (!summary) { showToast('Please enter a summary', 'error'); return; }
+      const type = document.getElementById('newIntType').value;
+      const date = document.getElementById('newIntDate').value;
+
+      try {
+        const resp = await fetch(`/api/admin/crm/clients/${cn}/interactions`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ date, type, summary, agent: 'Crystal' })
+        });
+        if (!resp.ok) throw new Error('API error');
+        const interaction = await resp.json();
+        const idx = clients.findIndex(c => c.control_number === cn);
+        if (idx >= 0) {
+          clients[idx].interactions = clients[idx].interactions || [];
+          clients[idx].interactions.push(interaction);
+        }
+        showToast('Interaction logged', 'success');
+        showDetail(cn); // Refresh modal
+      } catch (e) {
+        showToast('Could not save interaction', 'error');
+      }
+    }
+
+    function showAddClient() {
+      document.getElementById('addClientModal').classList.add('open');
+    }
+
+    async function submitNewClient() {
+      const company = document.getElementById('newCompany').value.trim();
+      if (!company) { showToast('Company name is required', 'error'); return; }
+
+      const payload = {
+        company_name: company,
+        website: document.getElementById('newWebsite').value.trim(),
+        contact_name: document.getElementById('newContact').value.trim(),
+        contact_title: document.getElementById('newTitle').value.trim(),
+        email: document.getElementById('newEmail').value.trim(),
+        phone: document.getElementById('newPhone').value.trim(),
+        industry: document.getElementById('newIndustry').value.trim(),
+        source: document.getElementById('newSource').value,
+        notes: document.getElementById('newNotes').value.trim(),
+      };
+
+      try {
+        const resp = await fetch('/api/admin/crm/clients', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+        if (!resp.ok) throw new Error('API error');
+        const client = await resp.json();
+        clients.push(client);
+        render();
+        document.getElementById('addClientModal').classList.remove('open');
+        showToast(`Created ${client.control_number}`, 'success');
+      } catch (e) {
+        showToast('Could not create client. Is the API running?', 'error');
+      }
+    }
+
+    // ─── NDA Log ───────────────────────────────────────────────────
+    async function showNDALog() {
+      document.getElementById('ndaLogModal').classList.add('open');
+      document.getElementById('ndaLogContent').innerHTML = '<p style="color:var(--gray);"><i class="fas fa-spinner fa-spin"></i> Loading…</p>';
+
+      try {
+        const resp = await fetch('/api/admin/crm/nda-log');
+        if (!resp.ok) throw new Error('API error');
+        const data = await resp.json();
+        const entries = data.entries || [];
+
+        if (entries.length === 0) {
+          document.getElementById('ndaLogContent').innerHTML = '<div class="empty-state"><i class="fas fa-file-signature"></i><h3>No NDA signups yet</h3><p style="font-size:13px;color:var(--gray);">NDA signups will appear here when people download the whitepaper.</p></div>';
+          return;
+        }
+
+        document.getElementById('ndaLogContent').innerHTML = entries.map(e =>
+          `<div class="nda-entry">
+            <span class="nda-ts">${esc(e.timestamp || '')}</span>
+            <span class="nda-email">${esc(e.email || '')}</span>
+            <span class="nda-company">${esc(e.company || '')}</span>
+          </div>`
+        ).join('') + `<p style="font-size:12px;color:var(--gray);margin-top:8px;">${entries.length} total NDA signups</p>`;
+      } catch (e) {
+        document.getElementById('ndaLogContent').innerHTML = '<p style="color:var(--danger);">Could not load NDA log. Is the API server running?</p>';
+      }
+    }
+
+    async function importNDALog() {
+      try {
+        const resp = await fetch('/api/admin/crm/nda-log/import', { method: 'POST' });
+        if (!resp.ok) throw new Error('API error');
+        const data = await resp.json();
+        showToast(`Imported ${data.imported} new client(s) from NDA log`, 'success');
+        await loadClients(); // Reload
+        document.getElementById('ndaLogModal').classList.remove('open');
+      } catch (e) {
+        showToast('Could not import NDA log', 'error');
+      }
+    }
+
+    // ─── Helpers ───────────────────────────────────────────────────
+    function esc(s) {
+      if (!s) return '';
+      const div = document.createElement('div');
+      div.textContent = s;
+      return div.innerHTML;
+    }
+
+    function formatStatus(s) {
+      const map = {
+        'prospect': 'Prospect',
+        'contacted': 'Contacted',
+        'meeting-scheduled': 'Meeting Scheduled',
+        'negotiation': 'Negotiation',
+        'active-client': 'Active Client',
+        'lost': 'Lost',
+        'dormant': 'Dormant'
+      };
+      return map[s] || s;
+    }
+
+    function showToast(msg, type) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.style.borderLeft = '4px solid ' + (type === 'error' ? 'var(--nv-danger)' : type === 'success' ? 'var(--nv-success)' : 'var(--nv-accent)');
+      t.classList.add('show');
+      setTimeout(() => t.classList.remove('show'), 3000);
+    }
+
+    // ─── Init ──────────────────────────────────────────────────────
+    loadClients();
+
+    // Close modals on overlay click
+    document.querySelectorAll('.modal-overlay').forEach(el => {
+      el.addEventListener('click', function(e) {
+        if (e.target === this) this.classList.remove('open');
+      });
+    });
+
+    // Keyboard shortcuts
+    document.addEventListener('keydown', function(e) {
+      if (e.key === 'Escape') {
+        document.querySelectorAll('.modal-overlay.open').forEach(m => m.classList.remove('open'));
+      }
+    });
+
+    // Sidebar navigation
+    document.querySelectorAll('.sidebar-nav li').forEach(item => {
+      item.addEventListener('click', function() {
+        const page = this.dataset.page;
+        if (!page || page === 'crm') return;
+        const pages = {
+          'dashboard': 'index.html',
+          'users': 'users.html',
+          'creators': 'creators.html',
+          'business': 'business.html',
+          'products': 'products.html',
+          'subscriptions': 'subscriptions.html',
+          'tokens': 'tokens.html',
+          'ai-usage': 'ai-usage.html',
+          'social': 'social.html',
+          'leads': 'leads.html',
+          'crm': 'crm.html',
+          'payments': 'payments.html',
+          'analytics': 'analytics.html',
+          'settings': 'settings.html',
+        };
+        const href = pages[page];
+        if (href) window.location.href = href;
+      });
+    });
+
+    // Mobile menu toggle
+    document.getElementById('menuToggle').addEventListener('click', function() {
+      document.getElementById('sidebar').classList.toggle('open');
+    });
+
+    // Logout
+    document.getElementById('logoutBtn').addEventListener('click', function() {
+      if (confirm('Are you sure you want to logout?')) {
+        window.location.href = '/login.html';
+      }
+    });
+  </script>
+</body>
+</html>

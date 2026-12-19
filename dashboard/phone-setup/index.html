@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Phone setup — NIBVOK</title>
+<style>
+:root{
+  --paper:#FAF8F2; --paper-2:#F2EEE4; --card:#FFFDF8; --ink:#191611; --muted:#6F695B;
+  --line:#E2DCCC; --line-2:#C9C0AA; --accent:#1F49D6; --accent-ink:#17328F;
+  --allow:#1D7A46; --block:#C03325;
+  --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,"Times New Roman",serif;
+  --sans:"Helvetica Neue",Helvetica,"Segoe UI",Arial,system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:15px;line-height:1.5}
+.wrap{max-width:720px;margin:0 auto;padding:0 22px}
+header{border-bottom:1px solid var(--line);background:rgba(250,248,242,.94);position:sticky;top:0}
+header .wrap{display:flex;align-items:center;height:60px;gap:14px}
+.brand{font-weight:700;letter-spacing:.02em;font-size:15px;color:var(--ink);text-decoration:none}
+.brand span{color:var(--accent)}
+h1{font-family:var(--serif);font-weight:600;font-size:30px;line-height:1.15;margin:30px 0 6px}
+.lede{color:var(--muted);margin:0 0 22px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:22px 24px;margin-bottom:18px}
+.card h2{font-family:var(--serif);font-weight:600;font-size:18px;margin:0 0 4px}
+.hint{font-size:13px;color:var(--muted);margin:2px 0 12px}
+label{display:block;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:0 0 6px}
+input[type=text],input[type=password],input[type=email]{width:100%;font-family:var(--sans);font-size:15px;padding:11px 12px;border:1px solid var(--line-2);border-radius:4px;background:var(--paper);color:var(--ink)}
+input:focus{outline:2px solid var(--accent);outline-offset:-1px;border-color:var(--accent)}
+.field{margin-bottom:14px}
+button{font-family:var(--sans);font-size:14px;font-weight:600;border-radius:4px;padding:11px 18px;border:1px solid var(--accent);background:var(--accent);color:#fff;cursor:pointer}
+button:disabled{opacity:.55;cursor:not-allowed}
+.msg{margin-top:12px;font-size:14px;min-height:20px}
+.msg.ok{color:var(--allow)}
+.msg.err{color:var(--block)}
+.status{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--muted);margin-top:6px}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px;background:var(--line-2)}
+.dot.on{background:var(--allow)}
+.dot.off{background:var(--block)}
+a{color:var(--accent-ink)}
+.fine{font-size:12.5px;color:var(--muted);margin-top:22px}
+</style>
+</head>
+<body>
+<header><div class="wrap"><a class="brand" href="/">NIBVOK<span>.</span></a></div></header>
+<main class="wrap">
+  <h1>Phone setup</h1>
+  <p class="lede">Paste the Cartesia key and voice. Values are stored on the server and never shown again.</p>
+
+  <div class="card">
+    <h2>Readiness</h2>
+    <div class="status" id="status">Loading…</div>
+  </div>
+
+  <div class="card">
+    <h2>Cartesia key</h2>
+    <p class="hint">From the Cartesia dashboard → API keys. Starts with <code>sk_</code>.</p>
+    <div class="field">
+      <label for="cartesiaKey">Cartesia API key</label>
+      <input id="cartesiaKey" type="password" autocomplete="off" spellcheck="false" placeholder="sk_car_...">
+    </div>
+    <div class="field">
+      <label for="voiceId">Voice ID</label>
+      <input id="voiceId" type="text" autocomplete="off" spellcheck="false" placeholder="voice id from the Cartesia Playground">
+    </div>
+    <div class="field">
+      <label for="webhookToken">Webhook token</label>
+      <input id="webhookToken" type="text" autocomplete="off" spellcheck="false" placeholder="openssl rand -hex 24">
+    </div>
+    <div class="field">
+      <label for="transfer">Transfer number (optional)</label>
+      <input id="transfer" type="text" autocomplete="off" placeholder="+1... — leave empty to take a message instead">
+    </div>
+    <div class="field">
+      <label for="notify">Notify email</label>
+      <input id="notify" type="email" autocomplete="off" placeholder="data@nibvok.com">
+    </div>
+    <div class="field">
+      <label for="setupToken">Setup token</label>
+      <input id="setupToken" type="password" autocomplete="off" placeholder="PHONE_SETUP_TOKEN from .env">
+    </div>
+    <button id="save" type="button">Save keys</button>
+    <div class="msg" id="msg" role="status" aria-live="polite"></div>
+  </div>
+
+  <p class="fine">The values are written to the app <code>.env</code> (mode 600). The status above is booleans only — the key is never returned to this page.</p>
+</main>
+<script>
+(function(){
+  var $=function(id){return document.getElementById(id)};
+  function paint(s){
+    var el=$("status"); el.innerHTML="";
+    [["cartesia_key_set","Cartesia key"],["voice_set","Voice"],["webhook_token_set","Webhook token"],["transfer_number_set","Transfer number"]].forEach(function(p){
+      var d=document.createElement("span");
+      d.innerHTML='<span class="dot '+(s[p[0]]?"on":"off")+'"></span>'+p[1]+": "+(s[p[0]]?"set":"not set");
+      el.appendChild(d);
+    });
+  }
+  function load(){ fetch("/api/phone-setup/status",{cache:"no-store"}).then(function(r){return r.json()}).then(paint).catch(function(){ $("status").textContent="Status unavailable"; }); }
+  $("save").addEventListener("click",function(){
+    var btn=$("save"), msg=$("msg");
+    btn.disabled=true; msg.className="msg"; msg.textContent="Saving…";
+    var body={
+      cartesia_api_key:$("cartesiaKey").value.trim(),
+      cartesia_voice_id:$("voiceId").value.trim(),
+      phone_webhook_token:$("webhookToken").value.trim(),
+      phone_transfer_number:$("transfer").value.trim(),
+      phone_notify_email:$("notify").value.trim()
+    };
+    fetch("/api/phone-setup/save",{method:"POST",headers:{"Content-Type":"application/json","X-Setup-Token":$("setupToken").value.trim()},body:JSON.stringify(body)})
+      .then(function(r){ return r.json().then(function(j){ return {ok:r.ok, body:j}; }); })
+      .then(function(res){
+        btn.disabled=false;
+        if(res.ok && res.body.ok){ msg.className="msg ok"; msg.textContent="Saved: "+res.body.saved.join(", "); $("cartesiaKey").value=""; $("setupToken").value=""; load(); }
+        else { msg.className="msg err"; msg.textContent=(res.body && (res.body.detail||res.body.reason))||"Could not save"; }
+      })
+      .catch(function(){ btn.disabled=false; msg.className="msg err"; msg.textContent="Network error"; });
+  });
+  load();
+})();
+</script>
+</body>
+</html>

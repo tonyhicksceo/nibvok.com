@@ -449,8 +449,8 @@ const TOOLS = [
     type:"Software (PQC-signed)", price:"$99", priceLabel:"$99",
     badge:"live", badgeClass:"badge-live",
     tags:["PQC","ML-DSA-65","Hash Chain","FIPS"],
-    desc:"ML-DSA-65 signed audit chain with SHA-384 hashing and FIPS 140-3 provider. Every record cryptographically signed and linked — any alteration breaks the chain. Already live on port 8084 with 22+8+92+289 tests passing.",
-    features:["ML-DSA-65 digital signatures on every record","SHA-384 dual-path hash chain","FIPS 140-3 provider (#5586)","/v1/audit/verify endpoint","Crash-safe state management (patent pending)","Fail-closed boot on integrity failure"],
+    desc:"ML-DSA-65 signed audit chain with SHA-384 hashing via the OpenSSL FIPS Provider 3.5.9 (CMVP #5586). Every record cryptographically signed and linked — any alteration breaks the chain. Live on port 8084. Test suites ship with the package — run `node test-*.mjs` to see the current pass counts.",
+    features:["ML-DSA-65 digital signatures on every record","SHA-384 dual-path hash chain","FIPS path: via the OpenSSL FIPS Provider 3.5.9 (CMVP #5586)","/v1/audit/verify endpoint","Crash-safe state management (patent pending)","Fail-closed boot on integrity failure"],
     margin:"97–99%", comparable:"Splunk $150/mo (no PQC)",
     tier:[{name:"Standalone",price:"$99"},{name:"Managed (SaaS)",price:"$999/mo"},{name:"Enterprise",price:"$5K–$15K/mo"}],
     key:"audit_chain", free:false, soon:false
@@ -475,7 +475,7 @@ const EMBEDDED = [
     badge:"new", badgeClass:"badge-new",
     tags:["RFC 8554","LMS","patent pending","Embedded"],
     desc:"RFC 8554 hash-based signing engine with a patent pending crash-safe reserve-sign-commit protocol. Pure Python reference implementation plus C99 production state management for wolfSSL/wolfBoot integration. For OEMs, medical devices, and ICS.",
-    features:["RFC 8554 LMS/NTS hash-based signing","patent pending reservation-commit protocol (64/218,434)","Crash-safe — no state loss on power failure","C99 crash-safe state module for wolfSSL","Python reference implementation + test vectors","FIPS 140-3 validation support"],
+    features:["RFC 8554 LMS/NTS hash-based signing","patent pending reservation-commit protocol (64/218,434)","Crash-safe — no state loss on power failure","C99 crash-safe state module for wolfSSL","Python reference implementation + test vectors","FIPS 140-3 validation-path support"],
     margin:"80–95%", comparable:"wolfSSL $5K–$25K/yr (no crash-safe LMS)",
     tier:[{name:"Contact for pricing",price:"Enterprise licensing"}],
     key:"crash_safe_lms", free:false, soon:false
@@ -496,8 +496,8 @@ const EMBEDDED = [
     type:"Software + Readiness Kit", price:"Contact for details", priceLabel:"Contact for details",
     badge:"new", badgeClass:"badge-new",
     tags:["CNSA 2.0","SHA-384","FIPS","NSA PP-26-4956"],
-    desc:"CNSA 2.0 readiness engagement: SHA-384 migration, dual-path hash chain, FIPS 140-3 provider support (#5586), and 53-assertion test suite. Aligns components to the CNSA 2.0 timeline; does not certify compliance.",
-    features:["Cryptographic inventory and gap analysis","SHA-384 migration path","Dual-path hash chain architecture","FIPS 140-3 provider support (#5586)","53-assertion test suite","Migration roadmap and compliance report"],
+    desc:"CNSA 2.0 readiness engagement: SHA-384 migration, dual-path hash chain via the OpenSSL FIPS Provider 3.5.9 (CMVP #5586), and 53-assertion test suite. Aligns components to the CNSA 2.0 timeline; does not certify compliance.",
+    features:["Cryptographic inventory and gap analysis","SHA-384 migration path","Dual-path hash chain architecture","via the OpenSSL FIPS Provider 3.5.9 (CMVP #5586)","53-assertion test suite","Migration roadmap and compliance report"],
     margin:"67–93%", comparable:"NCC Group CNSA assessment $50K–$150K",
     tier:[{name:"Contact for pricing",price:"Custom engagement"}],
     key:"cnsa_compliance", free:false, soon:false

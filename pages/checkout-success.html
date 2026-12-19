@@ -304,7 +304,7 @@
   // Product catalog for upsells
   var UPSELL_CATALOG = [
     {key:"ai_security_proxy", name:"AI Security Proxy", price:29, desc:"Classifier-driven security proxy for the Model Context Protocol — sits between any MCP client and server."},
-    {key:"audit_chain", name:"Tamper-Evident Audit Chain", price:99, desc:"ML-DSA-65 signed chain with SHA-384 hashing and FIPS 140-3 provider."},
+    {key:"audit_chain", name:"Tamper-Evident Audit Chain", price:99, desc:"ML-DSA-65 signed chain with SHA-384 hashing via the OpenSSL FIPS Provider 3.5.9 (CMVP #5586)."},
     {key:"pqc_governance", name:"PQC Governance Stack", price:299, desc:"ML-KEM, ML-DSA, SLH-DSA, hybrid key exchange, PQC audit trail."},
     {key:"audit_trail", name:"Audit Trail", price:49, desc:"Hash-chained, tamper-evident audit trail for every AI agent action and tools/call invocation."},
     {key:"court_system", name:"Court System", price:49, desc:"AI governance court system for resolving disputes and enforcing agent behaviour policies."},
@@ -323,7 +323,7 @@
     r42_sentence: {name:"R42 Sentence Framework", slug:"r42-sentence-framework", blurb:"Violation-to-response mapping and appeals workflow."},
     nibvok_audit_toolkit: {name:"NIBVOK Audit Toolkit", slug:"audit-toolkit", blurb:"Single-file Python audit engine for tool, file, and network activity."},
     ai_security_proxy: {name:"AI Security Proxy", slug:"ai-security-proxy", blurb:"Runtime tool-call governance, risk classification, sandboxed high-risk actions."},
-    audit_chain: {name:"Tamper-Evident Audit Chain", slug:"tamper-evident-audit-chain", blurb:"ML-DSA-65 signed chain with SHA-384 hashing and FIPS 140-3."},
+    audit_chain: {name:"Tamper-Evident Audit Chain", slug:"tamper-evident-audit-chain", blurb:"ML-DSA-65 signed chain with SHA-384 hashing via the OpenSSL FIPS Provider 3.5.9 (CMVP #5586)."},
     pqc_governance: {name:"PQC Governance Stack", slug:"pqc-governance-stack", blurb:"ML-KEM, ML-DSA, SLH-DSA, hybrid key exchange, PQC audit trail."},
     mcp_security: {name:"MCP Security Extension", slug:"mcp-security-extension", blurb:"CLI MCP proxy with classifier rules, policy functions, and hash-chained audit."},
     crash_safe_lms: {name:"Crash-Safe LMS Module", slug:"crash-safe-lms-module", blurb:"RFC 8554 LMS/NTS signing with crash-safe reserve/sign/commit."},

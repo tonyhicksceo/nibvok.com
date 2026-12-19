@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Activate — NIBVOK Premium</title>
+<style>
+  :root{--paper:#FAF8F2;--paper-2:#F2EEE4;--card:#FFFDF8;--ink:#191611;--muted:#6F695B;--line:#E2DCCC;--accent:#1F49D6;--accent-ink:#17328F;--allow:#1D7A46}
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{background:var(--paper);color:var(--ink);font-family:"Iowan Old Style",Palatino,Georgia,serif;font-size:18px;line-height:1.65}
+  .wrap{max-width:640px;margin:0 auto;padding:0 20px}
+  h1{font-size:30px;font-weight:600;margin:14px 0 16px}
+  .kicker{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-family:monospace}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:28px}
+  label{display:block;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:7px;font-family:monospace}
+  input{width:100%;background:var(--card);border:1px solid #C9C0AA;border-radius:4px;color:var(--ink);font-size:16px;padding:13px 15px;font-family:inherit}
+  input:focus{outline:2px solid var(--accent);border-color:var(--accent)}
+  .field{margin-bottom:18px}
+  .btn{display:inline-block;font-size:14px;padding:14px 24px;border-radius:3px;border:1px solid var(--accent);text-decoration:none;cursor:pointer;font-family:monospace}
+  .btn-primary{background:var(--accent);color:#fff;border-color:var(--accent)}
+  .btn-primary:hover{background:var(--accent-ink)}
+  .msg{padding:14px;border-radius:4px;margin:16px 0;display:none}
+  .msg-ok{background:#E8F5E3;border:1px solid var(--allow);display:block}
+  .msg-err{background:#FDE8E0;border:1px solid #C03325;display:block}
+  .loading{opacity:.6;pointer-events:none}
+</style>
+</head>
+<body>
+<div class="wrap" style="padding:48px 0">
+  <p class="kicker">NIBVOK · Premium</p>
+  <h1>Activate your Premium subscription</h1>
+  <p style="color:#3C382E;margin-bottom:24px;max-width:48ch">
+    We're our own first client. This creates a premium subscription in the managed gateway 
+    and takes you to the Pro dashboard.
+  </p>
+  <div class="card">
+    <form id="activateForm">
+      <div class="field">
+        <label for="team">Team name</label>
+        <input id="team" type="text" value="owner" placeholder="e.g. owner">
+      </div>
+      <div class="field">
+        <label for="email">Email</label>
+        <input id="email" type="email" value="tony@nibvok.com" placeholder="you@company.com">
+      </div>
+      <div id="statusMsg" class="msg"></div>
+      <button type="submit" id="submitBtn" class="btn btn-primary" style="width:100%">Activate Premium →</button>
+    </form>
+  </div>
+  <p style="margin-top:20px;font-size:14px;color:var(--muted)">
+    Already activated? <a href="../dashboard/index.html" style="color:var(--accent-ink)">Go to dashboard →</a>
+  </p>
+</div>
+<script>
+const GW = '/api';
+
+document.getElementById('activateForm').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const team = document.getElementById('team').value.trim() || 'owner';
+  const email = document.getElementById('email').value.trim();
+  const status = document.getElementById('statusMsg');
+  const btn = document.getElementById('submitBtn');
+
+  status.className = 'msg';
+  status.textContent = '';
+  btn.className += ' loading';
+  btn.disabled = true;
+
+  try {
+    // 1. Check subscription status first
+    const checkRes = await fetch(`${GW}/v1/subscription?team=${encodeURIComponent(team)}`);
+    if (!checkRes.ok) throw new Error('Gateway unreachable');
+
+    // 2. Create/upgrade to premium via direct DB (or use the classify endpoint to initialize)
+    // The managed gateway auto-creates on first classify. We'll use a classify call to init.
+    const initRes = await fetch(`${GW}/v1/classify`, {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({
+        team_id: team,
+        tool: 'init',
+        args: { command: 'activate-premium' }
+      })
+    });
+    if (!initRes.ok) throw new Error('Init failed');
+
+    // 3. Upgrade subscription tier via the internal upgrade endpoint
+    const upgradeRes = await fetch(`${GW}/v1/subscription/upgrade`, {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({ team_id: team, tier: 'premium' })
+    });
+
+    const upg = upgradeRes.ok ? await upgradeRes.json() : { success: false };
+
+    if (upg.success) {
+      status.className = 'msg msg-ok';
+      status.textContent = `✅ Premium activated for team "${team}". Redirecting to dashboard...`;
+      setTimeout(() => {
+        window.location.href = '../dashboard/index.html?team=' + encodeURIComponent(team);
+      }, 1200);
+    } else {
+      // Fallback: try direct DB upgrade via fetch
+      const directRes = await fetch(`${GW}/v1/subscription/upgrade-direct`, {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({ team_id: team, tier: 'premium' })
+      });
+      if (directRes.ok) {
+        status.className = 'msg msg-ok';
+        status.textContent = `✅ Premium activated for team "${team}". Redirecting...`;
+        setTimeout(() => {
+          window.location.href = '../dashboard/index.html?team=' + encodeURIComponent(team);
+        }, 1200);
+      } else {
+        throw new Error('Could not upgrade subscription');
+      }
+    }
+  } catch (err) {
+    status.className = 'msg msg-err';
+    status.textContent = `❌ ${err.message}. The gateway may need a team_id. Try team "nibvok" or "default".`;
+    btn.className = btn.className.replace(' loading', '');
+    btn.disabled = false;
+  }
+});
+</script>
+</body>
+</html>

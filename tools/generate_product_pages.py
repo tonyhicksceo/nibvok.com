@@ -157,13 +157,13 @@ PRODUCTS = [
         "slug": "tamper-evident-audit-chain",
         "name": "Tamper-Evident Audit Chain",
         "kicker": "NIBVOK · Integrity",
-        "tagline": "ML-DSA-65 signed audit chain with FIPS 140-3 provider.",
-        "description": "Every record cryptographically signed and linked — any alteration breaks the chain. Already live with 22+8+92+289 tests passing. Includes crash-safe state management and fail-closed boot on integrity failure.",
+        "tagline": "ML-DSA-65 signed audit chain via the OpenSSL FIPS Provider 3.5.9 (CMVP #5586).",
+        "description": "Every record cryptographically signed and linked — any alteration breaks the chain. Test suites ship with the package — run `node test-*.mjs` to see the current pass counts. Includes crash-safe state management and fail-closed boot on integrity failure.",
         "audience": "Regulated enterprises, federal contractors, compliance officers.",
         "features": [
             "ML-DSA-65 digital signatures on every record",
             "SHA-384 dual-path hash chain",
-            "FIPS 140-3 provider (#5586)",
+            "OpenSSL FIPS Provider 3.5.9 (CMVP #5586)",
             "/v1/audit/verify endpoint",
             "Crash-safe state management",
             "Fail-closed boot on integrity failure",
@@ -173,7 +173,7 @@ PRODUCTS = [
         "tiers": ["$99 standalone", "$999/mo managed", "$5K–$15K/mo Enterprise"],
         "tags": "PQC, ML-DSA-65, Hash Chain, FIPS",
         "type": "Software (PQC-signed)",
-        "support": "Live on port 8084; 22+8+92+289 tests passing.",
+        "support": "Live on port 8084. Test suites ship with the package — run `node test-*.mjs` to see the current pass counts.",
         "checkout": "audit_chain",
         "cta": {"kind": "checkout", "label": "Buy — $99"},
         "related": ["audit-trail", "pqc-governance-stack", "sovereign-data-lock"],
@@ -215,7 +215,7 @@ PRODUCTS = [
             "Crash-safe — no state loss on power failure",
             "C99 crash-safe state module for wolfSSL",
             "Python reference implementation + test vectors",
-            "FIPS 140-3 validation support",
+            "FIPS 140-3 validation-path support",
         ],
         "price": "Contact for details",
         "status": "Built & tested",
@@ -259,7 +259,7 @@ PRODUCTS = [
             "Cryptographic inventory and gap analysis",
             "SHA-384 migration path",
             "Dual-path hash chain architecture",
-            "FIPS 140-3 provider support (#5586)",
+            "OpenSSL FIPS Provider 3.5.9 (CMVP #5586)",
             "53-assertion test suite",
             "Migration roadmap and compliance report",
         ],
@@ -615,12 +615,12 @@ DECISION = {'ai-security-proxy': {'description': 'Runtime gateway intercepting e
                    'tiers': ['One-time $29.'],
                    'cta': {'kind': 'checkout', 'label': 'Buy the toolkit — $29'},
                    'cta_secondary': {'label': 'Read the source first', 'href': 'https://github.com/tonyhicksceo/nibvok.com'}},
- 'tamper-evident-audit-chain': {'description': 'Every record cryptographically signed and linked — any alteration breaks the chain. Live '
-                                               'with 22+8+92+289 tests passing. Crash-safe state management, fail-closed boot on integrity '
-                                               'failure.',
+ 'tamper-evident-audit-chain': {'description': 'Every record cryptographically signed and linked — any alteration breaks the chain. Test suites '
+                                               'ship with the package — run `node test-*.mjs` to see the current pass counts. Crash-safe state '
+                                               'management, fail-closed boot on integrity failure.',
                                 'audience': 'Regulated enterprises, federal contractors, compliance officers.',
                                 'hero': 'Edit one record. Break the whole chain.',
-                                'sub': 'ML-DSA-65 signed, SHA-384 chained audit records behind a FIPS 140-3 provider — verification is a '
+                                'sub': 'ML-DSA-65 signed, SHA-384 chained audit records behind the OpenSSL FIPS Provider 3.5.9 (CMVP #5586) — verification is a '
                                        'GET request.',
                                 'problem': 'Audit logs live in databases admins can edit — fine until the log is the evidence. "The record '
                                            'says so" is worth nothing if the record could have been changed. Classical signatures don\'t '
@@ -630,28 +630,28 @@ DECISION = {'ai-security-proxy': {'description': 'Runtime gateway intercepting e
                                 'secondary': 'auditors and incident-response firms needing third-party-verifiable evidence.',
                                 'trigger': "a requirement to prove log integrity, or a retention period longer than current cryptography's "
                                            'expected life.',
-                                'how': ['Append each record through the API — signed ML-DSA-65 (FIPS 204), SHA-384 hashed under OpenSSL '
-                                        'FIPS provider #5586.',
+                                'how': ['Append each record through the API — signed ML-DSA-65 (FIPS 204), SHA-384 hashed via the OpenSSL '
+                                        'FIPS Provider 3.5.9 (CMVP #5586).',
                                         'Each record links to the previous hash — altering or deleting one breaks the chain.',
                                         'Query, verify or export any time; verifier included.',
                                         'Crash-safe atomic commit, fail-closed on integrity error; live on port 8084.'],
                                 'specs': ['live deployment port 8084',
                                           'signing ML-DSA-65 (FIPS 204), SHA-384',
-                                          'provider OpenSSL FIPS provider #5586',
+                                          'provider OpenSSL FIPS Provider 3.5.9 (CMVP #5586)',
                                           'API append/query/verify/export',
                                           'crash-safe atomic commit, fail-closed',
-                                          'tests 22 signer + 8 chain + 92 verifier + 289 API assertions',
+                                          'tests: test suites ship with the package — run `node test-*.mjs` for current pass counts',
                                           'tiers $99 standalone / $999/mo managed / $5K–$15K/mo enterprise',
                                           'included (standalone): service, verifier CLI, API docs, deployment guide, 12 months updates.'],
                                 'differentiators': ["post-quantum signatures on every record ↔ Splunk/ELK store logs, don't sign them",
                                                     'public verification endpoint ↔ "tamper-evident" usually means a vendor dashboard you '
                                                     'trust',
-                                                    'FIPS 140-3 provider path ↔ most audit tools have no FIPS story',
+                                                    'OpenSSL FIPS Provider 3.5.9 path ↔ most audit tools have no FIPS story',
                                                     '$99 standalone ↔ enterprise log integrity priced in thousands/month',
                                                     'fail-closed boot ↔ integrity failures often logged and ignored.'],
                                 'features': ['ML-DSA-65 signatures on every record',
                                              'SHA-384 dual-path hash chain',
-                                             'FIPS 140-3 provider (#5586)',
+                                             'OpenSSL FIPS Provider 3.5.9 (CMVP #5586)',
                                              '/v1/audit/verify endpoint',
                                              'crash-safe state management',
                                              'fail-closed boot.'],
@@ -752,7 +752,7 @@ DECISION = {'ai-security-proxy': {'description': 'Runtime gateway intercepting e
                                         'no state loss on power failure',
                                         'C99 crash-safe state module for wolfSSL',
                                         'Python reference + test vectors',
-                                        'FIPS 140-3 validation support.'],
+                                        'FIPS 140-3 validation-path support.'],
                            'tags': 'crash-safe LMS, RFC 8554, hash-based signatures, post-quantum embedded, wolfBoot, stateful signatures, '
                                    'CNSA 2.0, embedded cryptography.',
                            'status': 'Built, not sold live yet',
@@ -821,13 +821,13 @@ DECISION = {'ai-security-proxy': {'description': 'Runtime gateway intercepting e
                                             'government.',
                                'trigger': 'NSA PP-26-4956, an ATO or assessment finding, or a 2030 deadline that suddenly looks close.',
                                'how': ['Scoped engagement: cryptographic inventory and gap analysis.',
-                                       'Roadmap and SHA-384 migration path (dual-path hash chain during migration, OpenSSL FIPS provider '
-                                       '#5586).',
-                                       'Implementation support: FIPS 140-3 provider support (#5586), 53-assertion test suite.',
+                                       'Roadmap and SHA-384 migration path (dual-path hash chain during migration; OpenSSL FIPS Provider '
+                                       '3.5.9, CMVP #5586).',
+                                       'Implementation support: OpenSSL FIPS Provider 3.5.9 (CMVP #5586), 53-assertion test suite.',
                                        'Deliverables: inventory register, gap analysis, roadmap, compliance reports.'],
                                'specs': ['engagement scoped discovery → inventory → roadmap → implementation support',
                                          'hashing SHA-384 (dual-path during migration)',
-                                         'provider OpenSSL FIPS provider #5586',
+                                         'provider OpenSSL FIPS Provider 3.5.9 (CMVP #5586)',
                                          'test suite 53 assertions, all passing',
                                          'deliverables inventory register, gap analysis, roadmap, test report, compliance report',
                                          'deployment on-prem, hybrid or managed',
@@ -841,7 +841,7 @@ DECISION = {'ai-security-proxy': {'description': 'Runtime gateway intercepting e
                                'features': ['cryptographic inventory and gap analysis',
                                             'SHA-384 migration path',
                                             'dual-path hash chain architecture',
-                                            'FIPS 140-3 provider support (#5586)',
+                                            'OpenSSL FIPS Provider 3.5.9 (CMVP #5586)',
                                             '53-assertion test suite',
                                             'migration roadmap and compliance report.'],
                                'tags': 'CNSA 2.0, post-quantum governance, SHA-384 migration, cryptographic inventory, FIPS 140-3, NSA '

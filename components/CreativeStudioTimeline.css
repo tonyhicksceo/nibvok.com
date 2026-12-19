@@ -1,0 +1,37 @@
+/* Timeline Base */
+.vis-timeline {
+  border: none;
+  background: var(--nv-ink-2);
+  font-family: sans-serif;
+}
+.vis-panel.vis-center {
+  background: var(--nv-ink-2);
+}
+
+/* Custom Clip Styles */
+.vis-item.vis-range {
+  border: none;
+  border-radius: 6px;
+  color: white;
+  font-weight: 500;
+  font-size: 12px;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.3);
+}
+
+/* Colors matching your screenshot */
+.vis-item.clip-video { background-color: var(--primary-light); border-color: var(--primary-light); }
+.vis-item.clip-audio { background-color: var(--nv-success); border-color: var(--nv-success); }
+.vis-item.clip-voice { background-color: var(--nv-warning); border-color: var(--nv-warning); }
+.vis-item.clip-text  { background-color: var(--nv-danger); border-color: var(--nv-danger); }
+
+/* Custom Playhead Overlay */
+.playhead {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background-color: white;
+  z-index: 999;
+  pointer-events: none;
+  box-shadow: 0 0 4px rgba(0,0,0,0.5);
+}

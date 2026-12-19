@@ -1,0 +1,915 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NIBVOK Company Calendar</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Arial,Helvetica,sans-serif;background:#f5f5f5;color:#333;padding:20px}
+h1{font-size:22px;color:#1a3a5c;margin-bottom:4px}
+.subtitle{font-size:12px;color:#888;margin-bottom:20px}
+.calendar-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px;margin-bottom:24px}
+.calendar-month{background:#fff;border-radius:8px;padding:16px;box-shadow:0 1px 4px rgba(0,0,0,0.08)}
+.month-title{font-size:15px;color:#1a3a5c;margin-bottom:10px}
+.calendar-table{width:100%;border-collapse:collapse;font-size:11px}
+.calendar-table th{padding:4px;text-align:center;font-weight:bold;color:#555;font-size:10px;border-bottom:1px solid #eee}
+.calendar-table td{padding:2px;text-align:center;vertical-align:top;height:48px;width:14.28%;border:1px solid #f0f0f0;position:relative}
+.calendar-table td.empty{background:#fafafa}
+.calendar-table td.today{background:#e8f4fd;border-color:#1a3a5c}
+.day-num{font-size:12px;font-weight:bold;color:#333;margin-bottom:2px}
+.day-events{display:flex;flex-wrap:wrap;gap:2px;justify-content:center}
+.event-dot{width:6px;height:6px;border-radius:50%;display:inline-block}
+.more-events{font-size:8px;color:#888}
+.sidebar{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:24px}
+.section{background:#fff;border-radius:8px;padding:16px;box-shadow:0 1px 4px rgba(0,0,0,0.08)}
+.section h3{font-size:14px;color:#1a3a5c;margin-bottom:12px;padding-bottom:6px;border-bottom:1px solid #eee}
+.event-item{padding:8px 10px;margin-bottom:6px;border-radius:4px;background:#fafafa}
+.event-date{font-size:10px;color:#888}
+.event-title{font-size:12px;font-weight:bold;color:#333;margin:2px 0}
+.event-meta{display:flex;gap:8px;font-size:10px}
+.event-time{color:#C0392B;font-weight:bold}
+.event-lab{color:#2980B9}
+.event-status{color:#888}
+.event-notes{font-size:10px;color:#666;margin-top:4px;font-style:italic}
+.no-events{color:#aaa;font-size:12px;padding:10px}
+.reminder-group{margin-bottom:10px}
+.reminder-group h4{font-size:11px;color:#555;margin-bottom:4px}
+.reminder-item{padding:4px 8px;font-size:11px;border-left:2px solid #E67E22;margin-bottom:3px;background:#fafafa}
+.reminder-date{font-weight:bold;color:#C0392B;margin-right:8px}
+.legend{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:16px;font-size:11px;color:#555}
+.legend-item{display:flex;align-items:center;gap:4px}
+.legend-dot{width:10px;height:10px;border-radius:50%;display:inline-block}
+@media(max-width:768px){.sidebar{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<h1>NIBVOK Company Calendar</h1>
+<p class="subtitle">90-Day Outlook &bull; Generated December 14, 2026 &bull; Reminders to tonyhicksceo@gmail.com</p>
+
+<div class="legend">
+<div class="legend-item"><span class="legend-dot" style="background:#C0392B"></span> Bid Deadline</div>
+<div class="legend-item"><span class="legend-dot" style="background:#E67E22"></span> Grant Prep</div>
+<div class="legend-item"><span class="legend-dot" style="background:#2980B9"></span> Internal Deadline</div>
+<div class="legend-item"><span class="legend-dot" style="background:#8E44AD"></span> Quarterly</div>
+<div class="legend-item"><span class="legend-dot" style="background:#16A085"></span> Recurring</div>
+<div class="legend-item"><span class="legend-dot" style="background:#2C3E50"></span> Compliance</div>
+</div>
+
+<div class="calendar-grid">
+<div class="calendar-month">
+<h3 class="month-title">December 2026</h3>
+<table class="calendar-table">
+<thead><tr>
+<th>Mon</th>
+<th>Tue</th>
+<th>Wed</th>
+<th>Thu</th>
+<th>Fri</th>
+<th>Sat</th>
+<th>Sun</th>
+</tr></thead><tbody>
+<tr>
+<td class="empty"></td>
+<td class="">
+<div class="day-num">1</div>
+</td>
+<td class="">
+<div class="day-num">2</div>
+</td>
+<td class="">
+<div class="day-num">3</div>
+</td>
+<td class="">
+<div class="day-num">4</div>
+</td>
+<td class="">
+<div class="day-num">5</div>
+</td>
+<td class="">
+<div class="day-num">6</div>
+</td>
+</tr><tr>
+<td class="">
+<div class="day-num">7</div>
+</td>
+<td class="">
+<div class="day-num">8</div>
+</td>
+<td class="">
+<div class="day-num">9</div>
+</td>
+<td class="">
+<div class="day-num">10</div>
+</td>
+<td class="">
+<div class="day-num">11</div>
+</td>
+<td class="">
+<div class="day-num">12</div>
+</td>
+<td class="">
+<div class="day-num">13</div>
+</td>
+</tr><tr>
+<td class="today has-events">
+<div class="day-num">14</div>
+<div class="day-events">
+<div class="event-dot" style="background:#2980B9" title="P0: Fill [SECTORIZATION-SERIAL] from filing receipt"></div>
+<div class="event-dot" style="background:#2980B9" title="Whitepaper Stage 3: Internal review by all 7 core agents"></div>
+<div class="event-dot" style="background:#2980B9" title="Whitepaper Stage 4: External review"></div>
+<div class="more-events">+14</div>
+</div>
+</td>
+<td class="has-events">
+<div class="day-num">15</div>
+<div class="day-events">
+<div class="event-dot" style="background:#2980B9" title="Continuation Patent Filing (Lex)"></div>
+<div class="event-dot" style="background:#2980B9" title="P0: File non-provisional or new provisional with sectorization claims"></div>
+<div class="event-dot" style="background:#2980B9" title="P0: Prior-art & patentability memo pack for filings (Statute)"></div>
+</div>
+</td>
+<td class="has-events">
+<div class="day-num">16</div>
+<div class="day-events">
+<div class="event-dot" style="background:#2980B9" title="P0: NPI Demo Backend API (Atlas + Ryder)"></div>
+<div class="event-dot" style="background:#2980B9" title="P0: NPI Demo Console Frontend (Hammer)"></div>
+<div class="event-dot" style="background:#2980B9" title="P0: Demo polish & hardening (Hammer)"></div>
+</div>
+</td>
+<td class="">
+<div class="day-num">17</div>
+</td>
+<td class="">
+<div class="day-num">18</div>
+</td>
+<td class="">
+<div class="day-num">19</div>
+</td>
+<td class="has-events">
+<div class="day-num">20</div>
+<div class="day-events">
+<div class="event-dot" style="background:#2980B9" title="WolfSSL Partnership Proposal Due (Hermes)"></div>
+<div class="event-dot" style="background:#2980B9" title="P0: WolfSSL written integration agreement proposal due"></div>
+<div class="event-dot" style="background:#2980B9" title="P1: SAM.gov registration"></div>
+<div class="more-events">+6</div>
+</div>
+</td>
+</tr><tr>
+<td class="has-events">
+<div class="day-num">21</div>
+<div class="day-events">
+<div class="event-dot" style="background:#16A085" title="STANDING: Client Notes Protocol compliance check"></div>
+<div class="event-dot" style="background:#16A085" title="STANDING: New Client Intake compliance check"></div>
+</div>
+</td>
+<td class="has-events">
+<div class="day-num">22</div>
+<div class="day-events">
+<div class="event-dot" style="background:#2980B9" title="P1: NPI roadside marker case study due (Scribe)"></div>
+</div>
+</td>
+<td class="">
+<div class="day-num">23</div>
+</td>
+<td class="">
+<div class="day-num">24</div>
+</td>
+<td class="">
+<div class="day-num">25</div>
+</td>
+<td class="">
+<div class="day-num">26</div>
+</td>
+<td class="has-events">
+<div class="day-num">27</div>
+<div class="day-events">
+<div class="event-dot" style="background:#2980B9" title="Post Quantum Labs Outreach Due (Hermes)"></div>
+<div class="event-dot" style="background:#2980B9" title="Post Quantum Labs outreach due"></div>
+</div>
+</td>
+</tr><tr>
+<td class="has-events">
+<div class="day-num">28</div>
+<div class="day-events">
+<div class="event-dot" style="background:#16A085" title="CRM Review — update client statuses"></div>
+<div class="event-dot" style="background:#16A085" title="STANDING: Client Notes Protocol compliance check"></div>
+<div class="event-dot" style="background:#16A085" title="STANDING: New Client Intake compliance check"></div>
+</div>
+</td>
+<td class="">
+<div class="day-num">29</div>
+</td>
+<td class="has-events">
+<div class="day-num">30</div>
+<div class="day-events">
+<div class="event-dot" style="background:#2980B9" title="P1: Jurisdiction & compliance matrix for Ontario RFP (Statute)"></div>
+<div class="event-dot" style="background:#C0392B" title="Ontario Cloud Pavement Mgmt RFP Due"></div>
+</div>
+</td>
+<td class="has-events">
+<div class="day-num">31</div>
+<div class="day-events">
+<div class="event-dot" style="background:#2980B9" title="C Library Hardening Deadline (Ryder)"></div>
+<div class="event-dot" style="background:#2980B9" title="P1: C crash-safe module hardening deadline"></div>
+</div>
+</td>
+<td class="empty"></td>
+<td class="empty"></td>
+<td class="empty"></td>
+</tr>
+</tbody></table>
+</div><div class="calendar-month">
+<h3 class="month-title">January 2027</h3>
+<table class="calendar-table">
+<thead><tr>
+<th>Mon</th>
+<th>Tue</th>
+<th>Wed</th>
+<th>Thu</th>
+<th>Fri</th>
+<th>Sat</th>
+<th>Sun</th>
+</tr></thead><tbody>
+<tr>
+<td class="empty"></td>
+<td class="empty"></td>
+<td class="empty"></td>
+<td class="empty"></td>
+<td class="has-events">
+<div class="day-num">1</div>
+<div class="day-events">
+<div class="event-dot" style="background:#8E44AD" title="Q1 2027 Begins — New Bid Cycle"></div>
+<div class="event-dot" style="background:#16A085" title="STANDING: Internal Rules awareness check"></div>
+</div>
+</td>
+<td class="">
+<div class="day-num">2</div>
+</td>
+<td class="">
+<div class="day-num">3</div>
+</td>
+</tr><tr>
+<td class="">
+<div class="day-num">4</div>
+</td>
+<td class="has-events">
+<div class="day-num">5</div>
+<div class="day-events">
+<div class="event-dot" style="background:#2980B9" title="P2: Fix LAB_FILTERS keywords wiring"></div>
+</div>
+</td>
+<td class="">
+<div class="day-num">6</div>
+</td>
+<td class="">
+<div class="day-num">7</div>
+</td>
+<td class="">
+<div class="day-num">8</div>
+</td>
+<td class="">
+<div class="day-num">9</div>
+</td>
+<td class="">
+<div class="day-num">10</div>
+</td>
+</tr><tr>
+<td class="">
+<div class="day-num">11</div>
+</td>
+<td class="">
+<div class="day-num">12</div>
+</td>
+<td class="">
+<div class="day-num">13</div>
+</td>
+<td class="">
+<div class="day-num">14</div>
+</td>
+<td class="has-events">
+<div class="day-num">15</div>
+<div class="day-events">
+<div class="event-dot" style="background:#2980B9" title="P1: IETF pquip / standards monitoring note (Statute)"></div>
+<div class="event-dot" style="background:#2C3E50" title="CNSA 2.0 migration checkpoint (timeline)"></div>
+<div class="event-dot" style="background:#2980B9" title="P2: IETF pquip standards observation"></div>
+</div>
+</td>
+<td class="">
+<div class="day-num">16</div>
+</td>
+<td class="">
+<div class="day-num">17</div>
+</td>
+</tr><tr>
+<td class="">
+<div class="day-num">18</div>
+</td>
+<td class="">
+<div class="day-num">19</div>
+</td>
+<td class="">
+<div class="day-num">20</div>
+</td>
+<td class="">
+<div class="day-num">21</div>
+</td>
+<td class="">
+<div class="day-num">22</div>
+</td>
+<td class="">
+<div class="day-num">23</div>
+</td>
+<td class="">
+<div class="day-num">24</div>
+</td>
+</tr><tr>
+<td class="has-events">
+<div class="day-num">25</div>
+<div class="day-events">
+<div class="event-dot" style="background:#16A085" title="CRM Review — update client statuses"></div>
+</div>
+</td>
+<td class="">
+<div class="day-num">26</div>
+</td>
+<td class="">
+<div class="day-num">27</div>
+</td>
+<td class="">
+<div class="day-num">28</div>
+</td>
+<td class="">
+<div class="day-num">29</div>
+</td>
+<td class="">
+<div class="day-num">30</div>
+</td>
+<td class="has-events">
+<div class="day-num">31</div>
+<div class="day-events">
+<div class="event-dot" style="background:#2980B9" title="P2: SEALSQ VaultIC409 provisioning assessment"></div>
+</div>
+</td>
+</tr><tr>
+</tr>
+</tbody></table>
+</div><div class="calendar-month">
+<h3 class="month-title">February 2027</h3>
+<table class="calendar-table">
+<thead><tr>
+<th>Mon</th>
+<th>Tue</th>
+<th>Wed</th>
+<th>Thu</th>
+<th>Fri</th>
+<th>Sat</th>
+<th>Sun</th>
+</tr></thead><tbody>
+<tr>
+<td class="has-events">
+<div class="day-num">1</div>
+<div class="day-events">
+<div class="event-dot" style="background:#16A085" title="Monthly Bid Monitor Review"></div>
+</div>
+</td>
+<td class="">
+<div class="day-num">2</div>
+</td>
+<td class="">
+<div class="day-num">3</div>
+</td>
+<td class="">
+<div class="day-num">4</div>
+</td>
+<td class="">
+<div class="day-num">5</div>
+</td>
+<td class="">
+<div class="day-num">6</div>
+</td>
+<td class="">
+<div class="day-num">7</div>
+</td>
+</tr><tr>
+<td class="">
+<div class="day-num">8</div>
+</td>
+<td class="">
+<div class="day-num">9</div>
+</td>
+<td class="">
+<div class="day-num">10</div>
+</td>
+<td class="">
+<div class="day-num">11</div>
+</td>
+<td class="">
+<div class="day-num">12</div>
+</td>
+<td class="">
+<div class="day-num">13</div>
+</td>
+<td class="">
+<div class="day-num">14</div>
+</td>
+</tr><tr>
+<td class="">
+<div class="day-num">15</div>
+</td>
+<td class="">
+<div class="day-num">16</div>
+</td>
+<td class="">
+<div class="day-num">17</div>
+</td>
+<td class="">
+<div class="day-num">18</div>
+</td>
+<td class="">
+<div class="day-num">19</div>
+</td>
+<td class="">
+<div class="day-num">20</div>
+</td>
+<td class="">
+<div class="day-num">21</div>
+</td>
+</tr><tr>
+<td class="has-events">
+<div class="day-num">22</div>
+<div class="day-events">
+<div class="event-dot" style="background:#16A085" title="CRM Review — update client statuses"></div>
+</div>
+</td>
+<td class="">
+<div class="day-num">23</div>
+</td>
+<td class="">
+<div class="day-num">24</div>
+</td>
+<td class="">
+<div class="day-num">25</div>
+</td>
+<td class="">
+<div class="day-num">26</div>
+</td>
+<td class="">
+<div class="day-num">27</div>
+</td>
+<td class="">
+<div class="day-num">28</div>
+</td>
+</tr><tr>
+</tr>
+</tbody></table>
+</div><div class="calendar-month">
+<h3 class="month-title">March 2027</h3>
+<table class="calendar-table">
+<thead><tr>
+<th>Mon</th>
+<th>Tue</th>
+<th>Wed</th>
+<th>Thu</th>
+<th>Fri</th>
+<th>Sat</th>
+<th>Sun</th>
+</tr></thead><tbody>
+<tr>
+<td class="has-events">
+<div class="day-num">1</div>
+<div class="day-events">
+<div class="event-dot" style="background:#16A085" title="Monthly Bid Monitor Review"></div>
+</div>
+</td>
+<td class="">
+<div class="day-num">2</div>
+</td>
+<td class="">
+<div class="day-num">3</div>
+</td>
+<td class="">
+<div class="day-num">4</div>
+</td>
+<td class="">
+<div class="day-num">5</div>
+</td>
+<td class="">
+<div class="day-num">6</div>
+</td>
+<td class="">
+<div class="day-num">7</div>
+</td>
+</tr><tr>
+<td class="">
+<div class="day-num">8</div>
+</td>
+<td class="">
+<div class="day-num">9</div>
+</td>
+<td class="">
+<div class="day-num">10</div>
+</td>
+<td class="">
+<div class="day-num">11</div>
+</td>
+<td class="">
+<div class="day-num">12</div>
+</td>
+<td class="">
+<div class="day-num">13</div>
+</td>
+<td class="">
+<div class="day-num">14</div>
+</td>
+</tr><tr>
+<td class="has-events">
+<div class="day-num">15</div>
+<div class="day-events">
+<div class="event-dot" style="background:#8E44AD" title="Q1 2027 Quarterly Review"></div>
+</div>
+</td>
+<td class="">
+<div class="day-num">16</div>
+</td>
+<td class="">
+<div class="day-num">17</div>
+</td>
+<td class="">
+<div class="day-num">18</div>
+</td>
+<td class="">
+<div class="day-num">19</div>
+</td>
+<td class="">
+<div class="day-num">20</div>
+</td>
+<td class="">
+<div class="day-num">21</div>
+</td>
+</tr><tr>
+<td class="">
+<div class="day-num">22</div>
+</td>
+<td class="">
+<div class="day-num">23</div>
+</td>
+<td class="">
+<div class="day-num">24</div>
+</td>
+<td class="">
+<div class="day-num">25</div>
+</td>
+<td class="">
+<div class="day-num">26</div>
+</td>
+<td class="">
+<div class="day-num">27</div>
+</td>
+<td class="">
+<div class="day-num">28</div>
+</td>
+</tr><tr>
+<td class="has-events">
+<div class="day-num">29</div>
+<div class="day-events">
+<div class="event-dot" style="background:#16A085" title="CRM Review — update client statuses"></div>
+</div>
+</td>
+<td class="">
+<div class="day-num">30</div>
+</td>
+<td class="">
+<div class="day-num">31</div>
+</td>
+<td class="empty"></td>
+<td class="empty"></td>
+<td class="empty"></td>
+<td class="empty"></td>
+</tr>
+</tbody></table>
+</div>
+</div>
+
+<div class="sidebar">
+<div class="section">
+<h3>Upcoming Events</h3>
+<div class="event-list">
+<div class="event-item" style="border-left: 3px solid #2980B9">
+<div class="event-date">Dec 14, 2026</div>
+<div class="event-title">P0: Fill [SECTORIZATION-SERIAL] from filing receipt</div>
+<div class="event-meta">
+<span class="event-time">TODAY</span>
+<span class="event-status">Active</span>
+</div>
+<div class="event-notes">Replace placeholder with actual Dec 13 filing serial.</div>
+</div>
+<div class="event-item" style="border-left: 3px solid #2980B9">
+<div class="event-date">Dec 14, 2026</div>
+<div class="event-title">Whitepaper Stage 3: Internal review by all 7 core agents</div>
+<div class="event-meta">
+<span class="event-time">TODAY</span>
+<span class="event-status">Active</span>
+</div>
+<div class="event-notes">All agents must review and sign off on whitepaper draft v1.</div>
+</div>
+<div class="event-item" style="border-left: 3px solid #2980B9">
+<div class="event-date">Dec 14, 2026</div>
+<div class="event-title">Whitepaper Stage 4: External review</div>
+<div class="event-meta">
+<span class="event-time">TODAY</span>
+<span class="event-status">Active</span>
+</div>
+<div class="event-notes">After internal sign-off, send to external reviewers.</div>
+</div>
+<div class="event-item" style="border-left: 3px solid #2980B9">
+<div class="event-date">Dec 14, 2026</div>
+<div class="event-title">Whitepaper Stage 5: Re-sign by all agents</div>
+<div class="event-meta">
+<span class="event-time">TODAY</span>
+<span class="event-status">Active</span>
+</div>
+<div class="event-notes">After external review, all agents sign off again.</div>
+</div>
+<div class="event-item" style="border-left: 3px solid #2980B9">
+<div class="event-date">Dec 14, 2026</div>
+<div class="event-title">Whitepaper Stage 6: Tony's final approval to send</div>
+<div class="event-meta">
+<span class="event-time">TODAY</span>
+<span class="event-status">Active</span>
+</div>
+<div class="event-notes">Final gate before sending whitepaper.</div>
+</div>
+<div class="event-item" style="border-left: 3px solid #2980B9">
+<div class="event-date">Dec 14, 2026</div>
+<div class="event-title">P0: Whitepaper Stage 1 — Research 50 books (Librarian)</div>
+<div class="event-meta">
+<span class="event-time">TODAY</span>
+<span class="event-status">Active</span>
+</div>
+<div class="event-notes">Research 50 books on whitepaper structure, technical writing, security whitepaper best practices.</div>
+</div>
+<div class="event-item" style="border-left: 3px solid #2980B9">
+<div class="event-date">Dec 14, 2026</div>
+<div class="event-title">P0: Whitepaper Stage 2 — Assemble into production format (Scribe)</div>
+<div class="event-meta">
+<span class="event-time">TODAY</span>
+<span class="event-status">Active</span>
+</div>
+<div class="event-notes">Assemble Lex's authored sections + Librarian's 50-book corpus into 30–50pp deliverable. Structure, transitions, diagrams, consistent terminology.</div>
+</div>
+<div class="event-item" style="border-left: 3px solid #2980B9">
+<div class="event-date">Dec 14, 2026</div>
+<div class="event-title">P0: Stage 3/5 review sign-off matrix (Scribe)</div>
+<div class="event-meta">
+<span class="event-time">TODAY</span>
+<span class="event-status">Active</span>
+</div>
+<div class="event-notes">Distribute, collect, and consolidate all agents' comments into one sign-off matrix with named dissent. Do not let a stage advance on silence.</div>
+</div>
+<div class="event-item" style="border-left: 3px solid #2980B9">
+<div class="event-date">Dec 14, 2026</div>
+<div class="event-title">P1: Hermes ↔ NIBVOK integration proposal sign-off</div>
+<div class="event-meta">
+<span class="event-time">TODAY</span>
+<span class="event-status">Active</span>
+</div>
+<div class="event-notes">Hermes proposal draft needs collective sign-off (R-21) before sending to Hermes platform team.</div>
+</div>
+<div class="event-item" style="border-left: 3px solid #2980B9">
+<div class="event-date">Dec 14, 2026</div>
+<div class="event-title">P0: T-032 Owner governance — name leaders + cell compliance (James)</div>
+<div class="event-meta">
+<span class="event-time">TODAY</span>
+<span class="event-status">Active</span>
+</div>
+<div class="event-notes">Each crew/cell must agree on anything said/moved OUT of the cell. James must review all cell inputs.</div>
+</div>
+<div class="event-item" style="border-left: 3px solid #2980B9">
+<div class="event-date">Dec 14, 2026</div>
+<div class="event-title">P0: T-027 Mandatory prior-read gate enforcement (James)</div>
+<div class="event-meta">
+<span class="event-time">TODAY</span>
+<span class="event-status">Active</span>
+</div>
+<div class="event-notes">Enforce reading prior sessions/collective as precondition for entering the collective.</div>
+</div>
+<div class="event-item" style="border-left: 3px solid #2980B9">
+<div class="event-date">Dec 14, 2026</div>
+<div class="event-title">R-58: Iris Daily 3-Task Limit Sweep</div>
+<div class="event-meta">
+<span class="event-time">TODAY</span>
+<span class="event-status">recurring</span>
+</div>
+<div class="event-notes">Iris runs a daily sweep of AGENT-OPEN-ITEMS.md to verify every agent is ≤3 tasks. If any agent at 4+, trigger redistribution within 24h. Runs every day at 06:00 UTC.</div>
+</div>
+<div class="event-item" style="border-left: 3px solid #2980B9">
+<div class="event-date">Dec 14, 2026</div>
+<div class="event-title">Tally: Zero-cost enforcement — veto over spend</div>
+<div class="event-meta">
+<span class="event-time">TODAY</span>
+<span class="event-status">Active</span>
+</div>
+<div class="event-notes">Ensure all agents comply with zero-cost mandate. Veto power over any spend.</div>
+</div>
+<div class="event-item" style="border-left: 3px solid #2980B9">
+<div class="event-date">Dec 14, 2026</div>
+<div class="event-title">Tally: Task costing mandate — every task must have cost</div>
+<div class="event-meta">
+<span class="event-time">TODAY</span>
+<span class="event-status">Active</span>
+</div>
+<div class="event-notes">Route all tasks through Tally for costing before execution.</div>
+</div>
+<div class="event-item" style="border-left: 3px solid #2980B9">
+<div class="event-date">Dec 14, 2026</div>
+<div class="event-title">Pulse: Server health monitoring</div>
+<div class="event-meta">
+<span class="event-time">TODAY</span>
+<span class="event-status">Active</span>
+</div>
+<div class="event-notes">Track all NIBVOK servers and services.</div>
+</div>
+<div class="event-item" style="border-left: 3px solid #2980B9">
+<div class="event-date">Dec 14, 2026</div>
+<div class="event-title">Pulse: Collective health tracking</div>
+<div class="event-meta">
+<span class="event-time">TODAY</span>
+<span class="event-status">Active</span>
+</div>
+<div class="event-notes">Monitor agent performance, task completion rates.</div>
+</div>
+<div class="event-item" style="border-left: 3px solid #2980B9">
+<div class="event-date">Dec 14, 2026</div>
+<div class="event-title">Pulse: Issue reporting to owner</div>
+<div class="event-meta">
+<span class="event-time">TODAY</span>
+<span class="event-status">Active</span>
+</div>
+<div class="event-notes">Report problems to the owner promptly.</div>
+</div>
+<div class="event-item" style="border-left: 3px solid #2980B9">
+<div class="event-date">Dec 15, 2026</div>
+<div class="event-title">Continuation Patent Filing (Lex)</div>
+<div class="event-meta">
+<span class="event-time">Tomorrow</span>
+<span class="event-lab">Lab 01</span>
+<span class="event-status">Active</span>
+</div>
+<div class="event-notes">Sectorization-aware continuation must be filed before any public code disclosure.</div>
+</div>
+<div class="event-item" style="border-left: 3px solid #2980B9">
+<div class="event-date">Dec 15, 2026</div>
+<div class="event-title">P0: File non-provisional or new provisional with sectorization claims</div>
+<div class="event-meta">
+<span class="event-time">Tomorrow</span>
+<span class="event-status">Active</span>
+</div>
+<div class="event-notes">Cannot continue provisionals. File non-provisional claiming 64/218,434 or new provisional.</div>
+</div>
+<div class="event-item" style="border-left: 3px solid #2980B9">
+<div class="event-date">Dec 15, 2026</div>
+<div class="event-title">P0: Prior-art & patentability memo pack for filings (Statute)</div>
+<div class="event-meta">
+<span class="event-time">Tomorrow</span>
+<span class="event-status">Active</span>
+</div>
+<div class="event-notes">Claim charts, closest-art delta, R-57 gate support for every build request. Supports Lex's Dec 15 filings.</div>
+</div>
+<div class="event-item" style="border-left: 3px solid #2980B9">
+<div class="event-date">Dec 16, 2026</div>
+<div class="event-title">P0: NPI Demo Backend API (Atlas + Ryder)</div>
+<div class="event-meta">
+<span class="event-time">2 days</span>
+<span class="event-status">Active</span>
+</div>
+<div class="event-notes">Build FastAPI backend with liboqs ML-DSA signing, SQLite, 6 endpoints for NPI demo console.</div>
+</div>
+<div class="event-item" style="border-left: 3px solid #2980B9">
+<div class="event-date">Dec 16, 2026</div>
+<div class="event-title">P0: NPI Demo Console Frontend (Hammer)</div>
+<div class="event-meta">
+<span class="event-time">2 days</span>
+<span class="event-status">Active</span>
+</div>
+<div class="event-notes">Design and build NPI-facing demo UI. Dark theme, industrial dashboard, PQC signing visualization.</div>
+</div>
+<div class="event-item" style="border-left: 3px solid #2980B9">
+<div class="event-date">Dec 16, 2026</div>
+<div class="event-title">P0: Demo polish & hardening (Hammer)</div>
+<div class="event-meta">
+<span class="event-time">2 days</span>
+<span class="event-status">Active</span>
+</div>
+<div class="event-notes">Responsive states, error paths, signed-reading display, accessibility floor.</div>
+</div>
+<div class="event-item" style="border-left: 3px solid #2980B9">
+<div class="event-date">Dec 20, 2026</div>
+<div class="event-title">WolfSSL Partnership Proposal Due (Hermes)</div>
+<div class="event-meta">
+<span class="event-time">6 days</span>
+<span class="event-lab">Lab 01</span>
+<span class="event-status">Active</span>
+</div>
+<div class="event-notes">Draft partnership proposal to bundle crash-safe LMS with wolfBoot.</div>
+</div>
+<div class="event-item" style="border-left: 3px solid #2980B9">
+<div class="event-date">Dec 20, 2026</div>
+<div class="event-title">P0: WolfSSL written integration agreement proposal due</div>
+<div class="event-meta">
+<span class="event-time">6 days</span>
+<span class="event-status">Active</span>
+</div>
+<div class="event-notes">Draft partnership proposal to bundle crash-safe LMS with wolfBoot distribution.</div>
+</div>
+<div class="event-item" style="border-left: 3px solid #2980B9">
+<div class="event-date">Dec 20, 2026</div>
+<div class="event-title">P1: SAM.gov registration</div>
+<div class="event-meta">
+<span class="event-time">6 days</span>
+<span class="event-status">Active</span>
+</div>
+<div class="event-notes">Register entity, obtain API key for bid monitor.</div>
+</div>
+<div class="event-item" style="border-left: 3px solid #2980B9">
+<div class="event-date">Dec 20, 2026</div>
+<div class="event-title">P1: Fix Stripe proxy 407 error</div>
+<div class="event-meta">
+<span class="event-time">6 days</span>
+<span class="event-status">Active</span>
+</div>
+<div class="event-notes">Premium backend nginx routing blocked by egress proxy.</div>
+</div>
+<div class="event-item" style="border-left: 3px solid #2980B9">
+<div class="event-date">Dec 20, 2026</div>
+<div class="event-title">P1: Set STRIPE_MANAGED_PRICE env var</div>
+<div class="event-meta">
+<span class="event-time">6 days</span>
+<span class="event-status">Active</span>
+</div>
+<div class="event-notes">$299/mo subscription price ID not set in .env.</div>
+</div>
+<div class="event-item" style="border-left: 3px solid #2980B9">
+<div class="event-date">Dec 20, 2026</div>
+<div class="event-title">P1: PPM gap fixes</div>
+<div class="event-meta">
+<span class="event-time">6 days</span>
+<span class="event-status">Active</span>
+</div>
+<div class="event-notes">Human bios, subscription docs, FIPS 140-3 correction, patent disclosure.</div>
+</div>
+<div class="event-item" style="border-left: 3px solid #2980B9">
+<div class="event-date">Dec 20, 2026</div>
+<div class="event-title">P1: PPM v0.7 from compiled research (Atlas)</div>
+<div class="event-meta">
+<span class="event-time">6 days</span>
+<span class="event-status">Active</span>
+</div>
+<div class="event-notes">Compile PPM v0.7 from completed research into full offering memorandum.</div>
+</div>
+</div>
+</div>
+<div class="section">
+<h3>Upcoming Reminders</h3>
+<div class="reminder-group">
+<h4>2 Weeks Before</h4>
+<div class="reminder-item">
+<span class="reminder-date">Dec 28</span>
+<span class="reminder-title">CRM Review — update client statuses</span>
+</div>
+<div class="reminder-item">
+<span class="reminder-date">Dec 28</span>
+<span class="reminder-title">STANDING: Client Notes Protocol compliance check</span>
+</div>
+<div class="reminder-item">
+<span class="reminder-date">Dec 28</span>
+<span class="reminder-title">STANDING: New Client Intake compliance check</span>
+</div>
+</div>
+<div class="reminder-group">
+<h4>1 Week Before</h4>
+<div class="reminder-item">
+<span class="reminder-date">Dec 21</span>
+<span class="reminder-title">STANDING: Client Notes Protocol compliance check</span>
+</div>
+<div class="reminder-item">
+<span class="reminder-date">Dec 21</span>
+<span class="reminder-title">STANDING: New Client Intake compliance check</span>
+</div>
+</div>
+</div>
+</div>
+
+<div class="section" style="margin-top:16px">
+<h3>Key</h3>
+<table style="width:100%;font-size:11px;border-collapse:collapse">
+<tr style="background:#f0f0f0"><th style="padding:6px;text-align:left">Status</th><th style="padding:6px;text-align:left">Meaning</th></tr>
+<tr><td style="padding:4px 6px">Active</td><td style="padding:4px 6px">Live opportunity — action required before deadline</td></tr>
+<tr><td style="padding:4px 6px">Dead End</td><td style="padding:4px 6px">Researched and confirmed no-go — do not pursue</td></tr>
+<tr><td style="padding:4px 6px">Needs Research</td><td style="padding:4px 6px">Not yet assessed — research required before decision</td></tr>
+<tr><td style="padding:4px 6px">Milestone</td><td style="padding:4px 6px">Internal checkpoint or review date</td></tr>
+</table>
+</div>
+
+</body>
+</html>

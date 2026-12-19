@@ -1,0 +1,268 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 5 0 R /F2 6 0 R >> >> /Contents 4 0 R >>
+endobj
+4 0 obj
+<< /Length 5167 >>
+stream
+BT /F1 12 Tf 14.4 TL ET
+q
+1 0 0 1 56.4 722.6 cm
+q
+0.121569 0.286275 0.839216 rg
+BT 1 0 0 1 0 3.5 Tm /F2 9.5 Tf 13 TL (NIBVOK · Product manual · 12) Tj ET
+Q
+Q
+q
+1 0 0 1 56.4 691.6 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 4 Tm /F2 20 Tf 24 TL (AI Trading Audit Trail) Tj ET
+Q
+Q
+q
+1 0 0 1 56.4 644.6 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 16.5 Tm /F1 9.5 Tf 13 TL (PQC-signed trade audit trail — ML-DSA-65 signed records on a dual-path hash chain.) Tj T* (Design-partner programme; SEC 17a-4/FINRA 3110 record-keeping mapping and a sub-millisecond) Tj T* (signing target are design goals, not a measured SLA.) Tj ET
+Q
+Q
+q
+1 0 0 1 56.4 589.6 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 4 Tm /F2 13 Tf 17 TL (What it does) Tj ET
+Q
+Q
+q
+1 0 0 1 56.4 570.6 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 3.5 Tm /F1 9.5 Tf 13 TL (PQC-signed trade audit trail — ML-DSA-65 signed records on a dual-path hash chain.) Tj T* (Design-partner programme; SEC 17a-4/FINRA 3110 record-keeping mapping and a sub-millisecond) Tj T* (signing target are design goals, not a measured SLA.) Tj ET
+Q
+Q
+q
+1 0 0 1 56.4 526.6 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 4 Tm /F2 13 Tf 17 TL (Key capabilities) Tj ET
+Q
+Q
+q
+1 0 0 1 56.4 507.6 cm
+BT /F1 12 Tf 14.4 TL ET
+0 0 0 rg
+BT 1 0 0 1 -8 1 Tm (\177) Tj T* ET
+Q
+q
+1 0 0 1 66.4 507.6 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 3.5 Tm /F1 9.5 Tf 13 TL (SEC 17a-4 / FINRA 3110 record-keeping mapping) Tj ET
+Q
+Q
+q
+1 0 0 1 56.4 487.6 cm
+BT /F1 12 Tf 14.4 TL ET
+0 0 0 rg
+BT 1 0 0 1 -8 1 Tm (\177) Tj T* ET
+Q
+q
+1 0 0 1 66.4 487.6 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 3.5 Tm /F1 9.5 Tf 13 TL (ML-DSA-65 signed trade records) Tj ET
+Q
+Q
+q
+1 0 0 1 56.4 467.6 cm
+BT /F1 12 Tf 14.4 TL ET
+0 0 0 rg
+BT 1 0 0 1 -8 1 Tm (\177) Tj T* ET
+Q
+q
+1 0 0 1 66.4 467.6 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 3.5 Tm /F1 9.5 Tf 13 TL (Dual-path hash chain for integrity) Tj ET
+Q
+Q
+q
+1 0 0 1 56.4 447.6 cm
+BT /F1 12 Tf 14.4 TL ET
+0 0 0 rg
+BT 1 0 0 1 -8 1 Tm (\177) Tj T* ET
+Q
+q
+1 0 0 1 66.4 447.6 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 3.5 Tm /F1 9.5 Tf 13 TL (Sub-millisecond signing target \(design goal, not a measured SLA\)) Tj ET
+Q
+Q
+q
+1 0 0 1 56.4 427.6 cm
+BT /F1 12 Tf 14.4 TL ET
+0 0 0 rg
+BT 1 0 0 1 -8 1 Tm (\177) Tj T* ET
+Q
+q
+1 0 0 1 66.4 427.6 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 3.5 Tm /F1 9.5 Tf 13 TL (SIEM-compatible export) Tj ET
+Q
+Q
+q
+1 0 0 1 56.4 407.6 cm
+BT /F1 12 Tf 14.4 TL ET
+0 0 0 rg
+BT 1 0 0 1 -8 1 Tm (\177) Tj T* ET
+Q
+q
+1 0 0 1 66.4 407.6 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 3.5 Tm /F1 9.5 Tf 13 TL (Credential isolation) Tj ET
+Q
+Q
+q
+1 0 0 1 56.4 387.6 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 4 Tm /F2 13 Tf 17 TL (Before you start) Tj ET
+Q
+Q
+q
+1 0 0 1 56.4 368.6 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 3.5 Tm /F1 9.5 Tf 13 TL (a trading system to integrate with \(FIX and/or REST\) and a record-integrity or 17a-4 / 3110) Tj T* (requirement.) Tj ET
+Q
+Q
+q
+1 0 0 1 56.4 337.6 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 4 Tm /F2 13 Tf 17 TL (Steps) Tj ET
+Q
+Q
+q
+1 0 0 1 56.4 318.6 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 3.5 Tm /F1 9.5 Tf 13 TL (* On the product page, choose Join the design partner programme.) Tj ET
+Q
+Q
+q
+1 0 0 1 56.4 300.6 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 3.5 Tm /F1 9.5 Tf 13 TL (* Specify the integration with us — FIX and REST \(specified with design partners\).) Tj ET
+Q
+Q
+q
+1 0 0 1 56.4 282.6 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 3.5 Tm /F1 9.5 Tf 13 TL (* Every trade decision is signed with ML-DSA-65 and appended to the dual-path hash chain.) Tj ET
+Q
+Q
+q
+1 0 0 1 56.4 264.6 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 3.5 Tm /F1 9.5 Tf 13 TL (* Records follow a mapping to SEC 17a-4 and FINRA 3110 record-keeping — deletions or edits) Tj T* (become detectable.) Tj ET
+Q
+Q
+q
+1 0 0 1 56.4 233.60000000000002 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 3.5 Tm /F1 9.5 Tf 13 TL (* Export to your SIEM; the signature stays valid across the retention window \(post-quantum\).) Tj ET
+Q
+Q
+q
+1 0 0 1 56.4 215.60000000000002 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 4 Tm /F2 13 Tf 17 TL (Verify it worked) Tj ET
+Q
+Q
+q
+1 0 0 1 56.4 196.60000000000002 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 3.5 Tm /F1 9.5 Tf 13 TL (a trade record verifies against the chain; an edited record fails verification; the export) Tj T* (reaches your SIEM.) Tj ET
+Q
+Q
+q
+1 0 0 1 56.4 165.60000000000002 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 4 Tm /F2 13 Tf 17 TL (Troubleshooting) Tj ET
+Q
+Q
+q
+1 0 0 1 56.4 146.60000000000002 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 3.5 Tm /F1 9.5 Tf 13 TL (integration not yet specified ? it is a design-partner programme; the FIX/REST integration is) Tj T* (agreed with you during onboarding.) Tj ET
+Q
+Q
+q
+1 0 0 1 56.4 115.60000000000002 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 4 Tm /F2 13 Tf 17 TL (What it does NOT do) Tj ET
+Q
+Q
+q
+1 0 0 1 56.4 96.60000000000002 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 3.5 Tm /F1 9.5 Tf 13 TL (it is not available for self-serve signup — it is in design, design-partner programme, pricing) Tj T* (on request. It is an audit trail, not a trading system.) Tj ET
+Q
+Q
+q
+1 0 0 1 56.4 65.60000000000002 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 4 Tm /F2 13 Tf 17 TL (Governance note) Tj ET
+Q
+Q
+q
+1 0 0 1 56.4 46.60000000000002 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 3.5 Tm /F1 9.5 Tf 13 TL (Governance note. The product enforces a deterministic policy and records every decision in a) Tj T* (hash-chained ledger. Verdicts are ALLOW, CONFIRM, or DENY from the rules — not a model’s) Tj T* (opinion. Keep the audit chain intact; do not edit it.) Tj ET
+Q
+Q
+endstream
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
+endobj
+6 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>
+endobj
+xref
+0 7
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000251 00000 n 
+0000005470 00000 n 
+0000005567 00000 n 
+trailer
+<< /Size 7 /Root 1 0 R >>
+startxref
+5669
+%%EOF

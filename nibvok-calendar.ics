@@ -1,0 +1,505 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//NIBVOK//Company Calendar//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:NIBVOK Company Calendar
+X-WR-TIMEZONE:UTC
+BEGIN:VEVENT
+UID:nibvok-open-001@nibvok.com
+DTSTART:20261214T090000Z
+DTEND:20261214T100000Z
+SUMMARY:P0: Fill [SECTORIZATION-SERIAL] from filing receipt
+DESCRIPTION:Category: internal-deadline\nOwner: Tony\nReplace placeholder with actual Dec 13 filing serial.
+END:VEVENT
+BEGIN:VEVENT
+UID:nibvok-open-004@nibvok.com
+DTSTART:20261214T090000Z
+DTEND:20261214T100000Z
+SUMMARY:Whitepaper Stage 3: Internal review by all 7 core agents
+DESCRIPTION:Category: internal-deadline\nOwner: All Agents\nAll agents must review and sign off on whitepaper draft v1.
+END:VEVENT
+BEGIN:VEVENT
+UID:nibvok-open-005@nibvok.com
+DTSTART:20261214T090000Z
+DTEND:20261214T100000Z
+SUMMARY:Whitepaper Stage 4: External review
+DESCRIPTION:Category: internal-deadline\nOwner: James\nAfter internal sign-off\, send to external reviewers.
+END:VEVENT
+BEGIN:VEVENT
+UID:nibvok-open-006@nibvok.com
+DTSTART:20261214T090000Z
+DTEND:20261214T100000Z
+SUMMARY:Whitepaper Stage 5: Re-sign by all agents
+DESCRIPTION:Category: internal-deadline\nOwner: All Agents\nAfter external review\, all agents sign off again.
+END:VEVENT
+BEGIN:VEVENT
+UID:nibvok-open-007@nibvok.com
+DTSTART:20261214T090000Z
+DTEND:20261214T100000Z
+SUMMARY:Whitepaper Stage 6: Tony's final approval to send
+DESCRIPTION:Category: internal-deadline\nOwner: Tony\nFinal gate before sending whitepaper.
+END:VEVENT
+BEGIN:VEVENT
+UID:nibvok-open-018@nibvok.com
+DTSTART:20261214T090000Z
+DTEND:20261214T100000Z
+SUMMARY:P0: Whitepaper Stage 1 — Research 50 books (Librarian)
+DESCRIPTION:Category: internal-deadline\nOwner: Librarian\nResearch 50 books on whitepaper structure\, technical writing\, security whitepaper best practices.
+END:VEVENT
+BEGIN:VEVENT
+UID:nibvok-open-019@nibvok.com
+DTSTART:20261214T090000Z
+DTEND:20261214T100000Z
+SUMMARY:P0: Whitepaper Stage 2 — Assemble into production format (Scribe)
+DESCRIPTION:Category: internal-deadline\nOwner: Scribe\nAssemble Lex's authored sections + Librarian's 50-book corpus into 30–50pp deliverable. Structure\, transitions\, diagrams\, consistent terminology.
+END:VEVENT
+BEGIN:VEVENT
+UID:nibvok-scribe-002@nibvok.com
+DTSTART:20261214T090000Z
+DTEND:20261214T100000Z
+SUMMARY:P0: Stage 3/5 review sign-off matrix (Scribe)
+DESCRIPTION:Category: internal-deadline\nOwner: Scribe\nDistribute\, collect\, and consolidate all agents' comments into one sign-off matrix with named dissent. Do not let a stage advance on silence.
+END:VEVENT
+BEGIN:VEVENT
+UID:nibvok-open-020@nibvok.com
+DTSTART:20261214T090000Z
+DTEND:20261214T100000Z
+SUMMARY:P1: Hermes ↔ NIBVOK integration proposal sign-off
+DESCRIPTION:Category: internal-deadline\nOwner: Iris\nHermes proposal draft needs collective sign-off (R-21) before sending to Hermes platform team.
+END:VEVENT
+BEGIN:VEVENT
+UID:nibvok-open-021@nibvok.com
+DTSTART:20261214T090000Z
+DTEND:20261214T100000Z
+SUMMARY:P0: T-032 Owner governance — name leaders + cell compliance (James)
+DESCRIPTION:Category: internal-deadline\nOwner: James\nEach crew/cell must agree on anything said/moved OUT of the cell. James must review all cell inputs.
+END:VEVENT
+BEGIN:VEVENT
+UID:nibvok-open-022@nibvok.com
+DTSTART:20261214T090000Z
+DTEND:20261214T100000Z
+SUMMARY:P0: T-027 Mandatory prior-read gate enforcement (James)
+DESCRIPTION:Category: internal-deadline\nOwner: James\nEnforce reading prior sessions/collective as precondition for entering the collective.
+END:VEVENT
+BEGIN:VEVENT
+UID:nibvok-r58-sweep@nibvok.com
+DTSTART:20261214T090000Z
+DTEND:20261214T100000Z
+SUMMARY:R-58: Iris Daily 3-Task Limit Sweep
+DESCRIPTION:Category: internal-deadline\nOwner: Iris\nIris runs a daily sweep of AGENT-OPEN-ITEMS.md to verify every agent is ≤3 tasks. If any agent at 4+\, trigger redistribution within 24h. Runs every day at 06:00 UTC.
+END:VEVENT
+BEGIN:VEVENT
+UID:nibvok-tally-001@nibvok.com
+DTSTART:20261214T090000Z
+DTEND:20261214T100000Z
+SUMMARY:Tally: Zero-cost enforcement — veto over spend
+DESCRIPTION:Category: internal-deadline\nOwner: Tally\nEnsure all agents comply with zero-cost mandate. Veto power over any spend.
+END:VEVENT
+BEGIN:VEVENT
+UID:nibvok-tally-002@nibvok.com
+DTSTART:20261214T090000Z
+DTEND:20261214T100000Z
+SUMMARY:Tally: Task costing mandate — every task must have cost
+DESCRIPTION:Category: internal-deadline\nOwner: Tally\nRoute all tasks through Tally for costing before execution.
+END:VEVENT
+BEGIN:VEVENT
+UID:nibvok-pulse-001@nibvok.com
+DTSTART:20261214T090000Z
+DTEND:20261214T100000Z
+SUMMARY:Pulse: Server health monitoring
+DESCRIPTION:Category: internal-deadline\nOwner: Pulse\nTrack all NIBVOK servers and services.
+END:VEVENT
+BEGIN:VEVENT
+UID:nibvok-pulse-002@nibvok.com
+DTSTART:20261214T090000Z
+DTEND:20261214T100000Z
+SUMMARY:Pulse: Collective health tracking
+DESCRIPTION:Category: internal-deadline\nOwner: Pulse\nMonitor agent performance\, task completion rates.
+END:VEVENT
+BEGIN:VEVENT
+UID:nibvok-pulse-003@nibvok.com
+DTSTART:20261214T090000Z
+DTEND:20261214T100000Z
+SUMMARY:Pulse: Issue reporting to owner
+DESCRIPTION:Category: internal-deadline\nOwner: Pulse\nReport problems to the owner promptly.
+END:VEVENT
+BEGIN:VEVENT
+UID:nibvok-event-007@nibvok.com
+DTSTART:20261215T090000Z
+DTEND:20261215T100000Z
+SUMMARY:Continuation Patent Filing (Lex)
+DESCRIPTION:Category: internal-deadline\nSectorization-aware continuation must be filed before any public code disclosure.
+END:VEVENT
+BEGIN:VEVENT
+UID:nibvok-open-002@nibvok.com
+DTSTART:20261215T090000Z
+DTEND:20261215T100000Z
+SUMMARY:P0: File non-provisional or new provisional with sectorization claims
+DESCRIPTION:Category: internal-deadline\nOwner: Lex\nCannot continue provisionals. File non-provisional claiming 64/218\,434 or new provisional.
+END:VEVENT
+BEGIN:VEVENT
+UID:nibvok-statute-001@nibvok.com
+DTSTART:20261215T090000Z
+DTEND:20261215T100000Z
+SUMMARY:P0: Prior-art & patentability memo pack for filings (Statute)
+DESCRIPTION:Category: internal-deadline\nOwner: Statute\nClaim charts\, closest-art delta\, R-57 gate support for every build request. Supports Lex's Dec 15 filings.
+END:VEVENT
+BEGIN:VEVENT
+UID:nibvok-open-023@nibvok.com
+DTSTART:20261216T090000Z
+DTEND:20261216T100000Z
+SUMMARY:P0: NPI Demo Backend API (Atlas + Ryder)
+DESCRIPTION:Category: internal-deadline\nOwner: Atlas/Ryder\nBuild FastAPI backend with liboqs ML-DSA signing\, SQLite\, 6 endpoints for NPI demo console.
+END:VEVENT
+BEGIN:VEVENT
+UID:nibvok-open-024@nibvok.com
+DTSTART:20261216T090000Z
+DTEND:20261216T100000Z
+SUMMARY:P0: NPI Demo Console Frontend (Hammer)
+DESCRIPTION:Category: internal-deadline\nOwner: Hammer\nDesign and build NPI-facing demo UI. Dark theme\, industrial dashboard\, PQC signing visualization.
+END:VEVENT
+BEGIN:VEVENT
+UID:nibvok-hammer-002@nibvok.com
+DTSTART:20261216T090000Z
+DTEND:20261216T100000Z
+SUMMARY:P0: Demo polish & hardening (Hammer)
+DESCRIPTION:Category: internal-deadline\nOwner: Hammer\nResponsive states\, error paths\, signed-reading display\, accessibility floor.
+END:VEVENT
+BEGIN:VEVENT
+UID:nibvok-event-005@nibvok.com
+DTSTART:20261220T090000Z
+DTEND:20261220T100000Z
+SUMMARY:WolfSSL Partnership Proposal Due (Hermes)
+DESCRIPTION:Category: internal-deadline\nDraft partnership proposal to bundle crash-safe LMS with wolfBoot.
+END:VEVENT
+BEGIN:VEVENT
+UID:nibvok-open-003@nibvok.com
+DTSTART:20261220T090000Z
+DTEND:20261220T100000Z
+SUMMARY:P0: WolfSSL written integration agreement proposal due
+DESCRIPTION:Category: internal-deadline\nOwner: Hermes\nDraft partnership proposal to bundle crash-safe LMS with wolfBoot distribution.
+END:VEVENT
+BEGIN:VEVENT
+UID:nibvok-open-010@nibvok.com
+DTSTART:20261220T090000Z
+DTEND:20261220T100000Z
+SUMMARY:P1: SAM.gov registration
+DESCRIPTION:Category: internal-deadline\nOwner: Tony\nRegister entity\, obtain API key for bid monitor.
+END:VEVENT
+BEGIN:VEVENT
+UID:nibvok-open-011@nibvok.com
+DTSTART:20261220T090000Z
+DTEND:20261220T100000Z
+SUMMARY:P1: Fix Stripe proxy 407 error
+DESCRIPTION:Category: internal-deadline\nOwner: Ryder\nPremium backend nginx routing blocked by egress proxy.
+END:VEVENT
+BEGIN:VEVENT
+UID:nibvok-open-012@nibvok.com
+DTSTART:20261220T090000Z
+DTEND:20261220T100000Z
+SUMMARY:P1: Set STRIPE_MANAGED_PRICE env var
+DESCRIPTION:Category: internal-deadline\nOwner: Ryder\n$299/mo subscription price ID not set in .env.
+END:VEVENT
+BEGIN:VEVENT
+UID:nibvok-open-013@nibvok.com
+DTSTART:20261220T090000Z
+DTEND:20261220T100000Z
+SUMMARY:P1: PPM gap fixes
+DESCRIPTION:Category: internal-deadline\nOwner: Atlas/Lex\nHuman bios\, subscription docs\, FIPS 140-3 correction\, patent disclosure.
+END:VEVENT
+BEGIN:VEVENT
+UID:nibvok-open-025@nibvok.com
+DTSTART:20261220T090000Z
+DTEND:20261220T100000Z
+SUMMARY:P1: PPM v0.7 from compiled research (Atlas)
+DESCRIPTION:Category: internal-deadline\nOwner: Atlas\nCompile PPM v0.7 from completed research into full offering memorandum.
+END:VEVENT
+BEGIN:VEVENT
+UID:nibvok-hammer-003@nibvok.com
+DTSTART:20261220T090000Z
+DTEND:20261220T100000Z
+SUMMARY:P1: Storefront / site front-end fixes (Hammer)
+DESCRIPTION:Category: internal-deadline\nOwner: Hammer\nStorefront and site front-end fixes queued behind Ryder's infra work.
+END:VEVENT
+BEGIN:VEVENT
+UID:nibvok-tally-003@nibvok.com
+DTSTART:20261220T090000Z
+DTEND:20261220T100000Z
+SUMMARY:Tally: PQC certification valuation
+DESCRIPTION:Category: internal-deadline\nOwner: Tally\nValue assessment of FIPS 203/204/205 certifications.
+END:VEVENT
+BEGIN:VEVENT
+UID:nibvok-open-008@nibvok.com
+DTSTART:20261222T090000Z
+DTEND:20261222T100000Z
+SUMMARY:P1: NPI roadside marker case study due (Scribe)
+DESCRIPTION:Category: internal-deadline\nOwner: Scribe\nDraft case study documenting NPI demo deployment with signed readings. Assigned to Scribe.
+END:VEVENT
+BEGIN:VEVENT
+UID:nibvok-event-006@nibvok.com
+DTSTART:20261227T090000Z
+DTEND:20261227T100000Z
+SUMMARY:Post Quantum Labs Outreach Due (Hermes)
+DESCRIPTION:Category: internal-deadline\nInitial outreach for crash-safe LMS module for UAS communication.
+END:VEVENT
+BEGIN:VEVENT
+UID:nibvok-open-017@nibvok.com
+DTSTART:20261227T090000Z
+DTEND:20261227T100000Z
+SUMMARY:Post Quantum Labs outreach due
+DESCRIPTION:Category: internal-deadline\nOwner: Hermes\nInitial outreach for crash-safe LMS module for UAS communication.
+END:VEVENT
+BEGIN:VEVENT
+UID:nibvok-statute-003@nibvok.com
+DTSTART:20261230T090000Z
+DTEND:20261230T100000Z
+SUMMARY:P1: Jurisdiction & compliance matrix for Ontario RFP (Statute)
+DESCRIPTION:Category: internal-deadline\nOwner: Statute\nTurns Lex's ad-hoc compliance checks into a reusable artifact. Feeds L6/L7 for the Ontario RFP response.
+END:VEVENT
+BEGIN:VEVENT
+UID:nibvok-event-003@nibvok.com
+DTSTART:20261230T090000Z
+DTEND:20261230T100000Z
+SUMMARY:Ontario Cloud Pavement Mgmt RFP Due
+DESCRIPTION:Category: bid-deadline\nNot yet researched. Needs go/no-go assessment. Wave 2 Tender role will own this.
+END:VEVENT
+BEGIN:VEVENT
+UID:nibvok-event-004@nibvok.com
+DTSTART:20261231T090000Z
+DTEND:20261231T100000Z
+SUMMARY:C Library Hardening Deadline (Ryder)
+DESCRIPTION:Category: internal-deadline\nLab 01: C crash-safe LMS module must be hardened for production.
+END:VEVENT
+BEGIN:VEVENT
+UID:nibvok-open-009@nibvok.com
+DTSTART:20261231T090000Z
+DTEND:20261231T100000Z
+SUMMARY:P1: C crash-safe module hardening deadline
+DESCRIPTION:Category: internal-deadline\nOwner: Ryder/Atlas\nEdge cases\, wolfBoot integration\, crash recovery testing. Blocked on patent filing.
+END:VEVENT
+BEGIN:VEVENT
+UID:nibvok-event-008@nibvok.com
+DTSTART:20270101T090000Z
+DTEND:20270101T100000Z
+SUMMARY:Q1 2027 Begins — New Bid Cycle
+DESCRIPTION:Category: quarterly\nNew fiscal quarter. Review all active opportunities.
+END:VEVENT
+BEGIN:VEVENT
+UID:nibvok-open-014@nibvok.com
+DTSTART:20270105T090000Z
+DTEND:20270105T100000Z
+SUMMARY:P2: Fix LAB_FILTERS keywords wiring
+DESCRIPTION:Category: internal-deadline\nOwner: Ryder\nKeywords defined but not wired into bid monitor scan functions.
+END:VEVENT
+BEGIN:VEVENT
+UID:nibvok-statute-002@nibvok.com
+DTSTART:20270115T090000Z
+DTEND:20270115T100000Z
+SUMMARY:P1: IETF pquip / standards monitoring note (Statute)
+DESCRIPTION:Category: internal-deadline\nOwner: Statute\nMonthly written convergence note tied to claim scope. Absorbs L11 from Librarian.
+END:VEVENT
+BEGIN:VEVENT
+UID:nibvok-event-009@nibvok.com
+DTSTART:20270115T090000Z
+DTEND:20270115T100000Z
+SUMMARY:CNSA 2.0 migration checkpoint (timeline)
+DESCRIPTION:Category: compliance\nReview CNSA 2.0 progress. SHA-384 migration status.
+END:VEVENT
+BEGIN:VEVENT
+UID:nibvok-open-015@nibvok.com
+DTSTART:20270115T090000Z
+DTEND:20270115T100000Z
+SUMMARY:P2: IETF pquip standards observation
+DESCRIPTION:Category: internal-deadline\nOwner: Statute\nMonitor IETF pquip working group for sectorization convergence. Now owned by Statute.
+END:VEVENT
+BEGIN:VEVENT
+UID:nibvok-open-016@nibvok.com
+DTSTART:20270131T090000Z
+DTEND:20270131T100000Z
+SUMMARY:P2: SEALSQ VaultIC409 provisioning assessment
+DESCRIPTION:Category: internal-deadline\nOwner: Ryder\nAssess VaultIC409 for crash-safe LMS provisioning.
+END:VEVENT
+BEGIN:VEVENT
+UID:nibvok-event-010@nibvok.com
+DTSTART:20270201T090000Z
+DTEND:20270201T100000Z
+SUMMARY:Monthly Bid Monitor Review
+DESCRIPTION:Category: recurring\nReview all matched opportunities\, update go/no-go decisions.
+END:VEVENT
+BEGIN:VEVENT
+UID:nibvok-event-011@nibvok.com
+DTSTART:20270301T090000Z
+DTEND:20270301T100000Z
+SUMMARY:Monthly Bid Monitor Review
+DESCRIPTION:Category: recurring\nReview all matched opportunities\, update go/no-go decisions.
+END:VEVENT
+BEGIN:VEVENT
+UID:nibvok-event-012@nibvok.com
+DTSTART:20270315T090000Z
+DTEND:20270315T100000Z
+SUMMARY:Q1 2027 Quarterly Review
+DESCRIPTION:Category: quarterly\nFull business review: pipeline\, revenue\, opportunities\, agent performance.
+END:VEVENT
+BEGIN:VEVENT
+UID:nibvok-event-013@nibvok.com
+DTSTART:20270401T090000Z
+DTEND:20270401T100000Z
+SUMMARY:Monthly Bid Monitor Review
+DESCRIPTION:Category: recurring\nReview all matched opportunities\, update go/no-go decisions.
+END:VEVENT
+BEGIN:VEVENT
+UID:nibvok-event-014@nibvok.com
+DTSTART:20270501T090000Z
+DTEND:20270501T100000Z
+SUMMARY:Monthly Bid Monitor Review
+DESCRIPTION:Category: recurring\nReview all matched opportunities\, update go/no-go decisions.
+END:VEVENT
+BEGIN:VEVENT
+UID:nibvok-event-015@nibvok.com
+DTSTART:20270601T090000Z
+DTEND:20270601T100000Z
+SUMMARY:Monthly Bid Monitor Review
+DESCRIPTION:Category: recurring\nReview all matched opportunities\, update go/no-go decisions.
+END:VEVENT
+BEGIN:VEVENT
+UID:nibvok-event-016@nibvok.com
+DTSTART:20270615T090000Z
+DTEND:20270615T100000Z
+SUMMARY:Q2 2027 Quarterly Review
+DESCRIPTION:Category: quarterly\nFull business review. NSF 26-512 prep should begin.
+END:VEVENT
+BEGIN:VEVENT
+UID:nibvok-event-017@nibvok.com
+DTSTART:20270701T090000Z
+DTEND:20270701T100000Z
+SUMMARY:Monthly Bid Monitor Review
+DESCRIPTION:Category: recurring\nReview all matched opportunities.
+END:VEVENT
+BEGIN:VEVENT
+UID:nibvok-event-018@nibvok.com
+DTSTART:20270801T090000Z
+DTEND:20270801T100000Z
+SUMMARY:Monthly Bid Monitor Review
+DESCRIPTION:Category: recurring\nReview all matched opportunities.
+END:VEVENT
+BEGIN:VEVENT
+UID:nibvok-event-019@nibvok.com
+DTSTART:20270901T090000Z
+DTEND:20270901T100000Z
+SUMMARY:Monthly Bid Monitor Review
+DESCRIPTION:Category: recurring\nReview all matched opportunities.
+END:VEVENT
+BEGIN:VEVENT
+UID:nibvok-event-020@nibvok.com
+DTSTART:20270915T090000Z
+DTEND:20270915T100000Z
+SUMMARY:Q3 2027 Quarterly Review
+DESCRIPTION:Category: quarterly\nFull business review. NSF 26-512 preparation critical.
+END:VEVENT
+BEGIN:VEVENT
+UID:nibvok-event-021@nibvok.com
+DTSTART:20271001T090000Z
+DTEND:20271001T100000Z
+SUMMARY:Monthly Bid Monitor Review
+DESCRIPTION:Category: recurring\nReview all matched opportunities.
+END:VEVENT
+BEGIN:VEVENT
+UID:nibvok-event-022@nibvok.com
+DTSTART:20271015T090000Z
+DTEND:20271015T100000Z
+SUMMARY:NSF 26-512 AI Datasets Grant Prep Start
+DESCRIPTION:Category: grant-prep\nBegin preparing NSF 26-512 subaward application. Need university partner. Est. value: $200K-$500K.
+END:VEVENT
+BEGIN:VEVENT
+UID:nibvok-event-023@nibvok.com
+DTSTART:20271101T090000Z
+DTEND:20271101T100000Z
+SUMMARY:Monthly Bid Monitor Review
+DESCRIPTION:Category: recurring\nReview all matched opportunities.
+END:VEVENT
+BEGIN:VEVENT
+UID:nibvok-event-024@nibvok.com
+DTSTART:20271115T090000Z
+DTEND:20271115T100000Z
+SUMMARY:NSF 26-512 AI Datasets Grant Due (~Nov 2027)
+DESCRIPTION:Category: bid-deadline\nBest opportunity. $200K-$500K subaward via university prime. Full eligibility. No platform build.
+END:VEVENT
+BEGIN:VEVENT
+UID:nibvok-event-025@nibvok.com
+DTSTART:20271201T090000Z
+DTEND:20271201T100000Z
+SUMMARY:Monthly Bid Monitor Review
+DESCRIPTION:Category: recurring\nReview all matched opportunities.
+END:VEVENT
+BEGIN:VEVENT
+UID:nibvok-event-026@nibvok.com
+DTSTART:20271215T090000Z
+DTEND:20271215T100000Z
+SUMMARY:Q4 2027 Quarterly Review
+DESCRIPTION:Category: quarterly\nFull business review. Year-end planning.
+END:VEVENT
+BEGIN:VEVENT
+UID:nibvok-crm-review-2026-12@nibvok.com
+DTSTART:20261228T090000Z
+DTEND:20261228T100000Z
+SUMMARY:CRM Review — update client statuses
+DESCRIPTION:Category: recurring\nOwner: Crystal\nMonthly CRM review. Update client statuses\, review interactions\, identify next actions. Assigned: Crystal
+END:VEVENT
+BEGIN:VEVENT
+UID:nibvok-crm-review-2027-01@nibvok.com
+DTSTART:20270125T090000Z
+DTEND:20270125T100000Z
+SUMMARY:CRM Review — update client statuses
+DESCRIPTION:Category: recurring\nOwner: Crystal\nMonthly CRM review. Update client statuses\, review interactions\, identify next actions. Assigned: Crystal
+END:VEVENT
+BEGIN:VEVENT
+UID:nibvok-crm-review-2027-02@nibvok.com
+DTSTART:20270222T090000Z
+DTEND:20270222T100000Z
+SUMMARY:CRM Review — update client statuses
+DESCRIPTION:Category: recurring\nOwner: Crystal\nMonthly CRM review. Update client statuses\, review interactions\, identify next actions. Assigned: Crystal
+END:VEVENT
+BEGIN:VEVENT
+UID:nibvok-crm-review-2027-03@nibvok.com
+DTSTART:20270329T090000Z
+DTEND:20270329T100000Z
+SUMMARY:CRM Review — update client statuses
+DESCRIPTION:Category: recurring\nOwner: Crystal\nMonthly CRM review. Update client statuses\, review interactions\, identify next actions. Assigned: Crystal
+END:VEVENT
+BEGIN:VEVENT
+UID:nibvok-standing-client-notes-2026-12-21@nibvok.com
+DTSTART:20261221T090000Z
+DTEND:20261221T100000Z
+SUMMARY:STANDING: Client Notes Protocol compliance check
+DESCRIPTION:Category: recurring\nOwner: Iris\nWeekly check: Verify all client interactions logged within 1hr with control numbers. Check agent disclosure compliance. Violations = INF-TYPE-03. Per: INTERNAL-RULES.md Rules 1\, 3\, 4
+END:VEVENT
+BEGIN:VEVENT
+UID:nibvok-standing-client-notes-2026-12-28@nibvok.com
+DTSTART:20261228T090000Z
+DTEND:20261228T100000Z
+SUMMARY:STANDING: Client Notes Protocol compliance check
+DESCRIPTION:Category: recurring\nOwner: Iris\nWeekly check: Verify all client interactions logged within 1hr with control numbers. Check agent disclosure compliance. Violations = INF-TYPE-03. Per: INTERNAL-RULES.md Rules 1\, 3\, 4
+END:VEVENT
+BEGIN:VEVENT
+UID:nibvok-standing-client-intake-2026-12-21@nibvok.com
+DTSTART:20261221T090000Z
+DTEND:20261221T100000Z
+SUMMARY:STANDING: New Client Intake compliance check
+DESCRIPTION:Category: recurring\nOwner: Iris\nWeekly check: Any new prospects identified? Records created? Iris assigned control # within 1hr? Crystal assigned owner? Hermes sent outreach within 48hr? Per: INTERNAL-RULES.md Rule 6
+END:VEVENT
+BEGIN:VEVENT
+UID:nibvok-standing-client-intake-2026-12-28@nibvok.com
+DTSTART:20261228T090000Z
+DTEND:20261228T100000Z
+SUMMARY:STANDING: New Client Intake compliance check
+DESCRIPTION:Category: recurring\nOwner: Iris\nWeekly check: Any new prospects identified? Records created? Iris assigned control # within 1hr? Crystal assigned owner? Hermes sent outreach within 48hr? Per: INTERNAL-RULES.md Rule 6
+END:VEVENT
+BEGIN:VEVENT
+UID:nibvok-standing-rules-awareness-2027-01-01@nibvok.com
+DTSTART:20270101T090000Z
+DTEND:20270101T100000Z
+SUMMARY:STANDING: Internal Rules awareness check
+DESCRIPTION:Category: recurring\nOwner: Iris\nMonthly reminder: All 12 agents must re-familiarize with INTERNAL-RULES.md (CLASSIFIED) and EXTERNAL-RULES.md (client-facing). Internal = agents only. External = shareable on request.
+END:VEVENT
+END:VCALENDAR

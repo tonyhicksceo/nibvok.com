@@ -301,7 +301,6 @@ def md_to_html(path, title):
         "https://nibvok.com/pages/disclaimer.html": "disclaimer-v1.html",
         "https://nibvok.com/whitepaper-gate/": "homepage-v13.html",
         "https://nibvok.com/whitepaper-gate/index.html": "homepage-v13.html",
-        "https://nibvok.com/pages/legal-forms.html": "contact-v1.html",
         "https://nibvok.com/pages/articles.html": "about-v1.html",
         "https://nibvok.com/site-defender": "downloads-v1.html",
         "https://nibvok.com/pages/gumball-audit-case-study.html": "downloads-v1.html",

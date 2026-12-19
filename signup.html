@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sign up – NIBVOK</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="css/auth.css" />
+    <link rel="icon" href="favicon.ico" sizes="any" />
+    <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+    <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+<link rel="stylesheet" href="css/nibvok-theme.css" />
+<link rel="stylesheet" href="css/nibvok-topbar.css" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="NIBVOK" />
+    <meta property="og:title" content="Sign up – NIBVOK" />
+    <meta property="og:description" content="Create, grow, and monetize your content with NIBVOK. AI video, token packs and 89 digital products for creators." />
+    <meta property="og:url" content="https://nibvok.com/signup.html" />
+    <meta property="og:image" content="https://nibvok.com/assets/brand/og-card.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="NIBVOK" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Sign up – NIBVOK" />
+    <meta name="twitter:description" content="Create, grow, and monetize your content with NIBVOK. AI video, token packs and 89 digital products for creators." />
+    <meta name="twitter:image" content="https://nibvok.com/assets/brand/og-card.png" />
+    <link rel="manifest" href="site.webmanifest" />
+</head>
+<body>
+    <main class="auth-card">
+        <div class="auth-brand"><span class="ox">NIB</span>VOK</div>
+        <h1>Create your account</h1>
+        <p class="lede">Start free. We’ll email you a verification link.</p>
+
+        <form id="signupForm">
+            <label for="firstName">First name</label>
+            <input id="firstName" name="first_name" type="text" required autocomplete="given-name" />
+
+            <label for="lastName">Last name</label>
+            <input id="lastName" name="last_name" type="text" required autocomplete="family-name" />
+
+            <label for="username">Username (optional)</label>
+            <input id="username" name="username" type="text" minlength="3" maxlength="20" autocomplete="username" />
+
+            <label for="email">Email</label>
+            <input id="email" name="email" type="email" required autocomplete="email" />
+
+            <label for="password">Password</label>
+            <input id="password" name="password" type="password" required minlength="8" autocomplete="new-password" />
+            <p class="lede hint">8+ characters, with upper, lower, and a number.</p>
+
+            <label for="confirmPassword">Confirm password</label>
+            <input id="confirmPassword" name="confirm_password" type="password" required minlength="8" autocomplete="new-password" />
+
+            <label for="referralCode">Referral code (optional)</label>
+            <input id="referralCode" name="referral_code" type="text" />
+
+            <label class="terms">
+                <input id="acceptTerms" name="accept_terms" type="checkbox" />
+                I accept the <a href="pages/terms.html" target="_blank" rel="noopener">Terms of Service</a>
+                and the <a href="pages/privacy.html" target="_blank" rel="noopener">Privacy Policy</a>
+            </label>
+
+            <label class="terms">
+                <input id="acceptContentLicense" name="accept_content_license" type="checkbox" />
+                I have read and accept the
+                <a href="pages/content-license.html" target="_blank" rel="noopener">Content Ownership and
+                License Disclosure</a>
+            </label>
+
+            <button type="submit" id="signupBtn"><i class="fas fa-rocket"></i> Create Account</button>
+        </form>
+
+        <div id="successCard" class="success-card" hidden>
+            <h2>Check your email</h2>
+            <p>We sent a verification link to <strong id="successEmail"></strong>.</p>
+            <p id="deliveryWarning" class="auth-msg error" hidden>
+                ⚠️ We could not actually send that email — email delivery is not configured
+                on this server yet. Please contact support rather than waiting for it.
+            </p>
+            <button type="button" id="resendBtn" onclick="resendVerification()">
+                <i class="fas fa-envelope"></i> Resend Email
+            </button>
+            <p id="resendMessage" class="auth-msg success" hidden>Verification email sent again.</p>
+            <p class="auth-alt"><a href="login.html">Already verified? Sign in</a></p>
+        </div>
+
+        <p id="authMsg" class="auth-msg"></p>
+        <p class="auth-alt">Already have an account? <a href="login.html">Sign in</a></p>
+    </main>
+    <script src="js/auth.js"></script>
+<script src="js/nibvok-topbar.js" defer></script>
+</body>
+</html>

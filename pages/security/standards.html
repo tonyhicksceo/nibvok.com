@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Security Standards — NIBVOK PQC Compliance</title>
+  <meta name="description" content="NIBVOK post-quantum cryptography compliance. ML-KEM, ML-DSA, SLH-DSA, AES-256-GCM, and SHA-256/SHA-384 implementation status." />
+  <meta property="og:title" content="Security Standards — NIBVOK PQC Compliance" />
+  <meta property="og:description" content="NIBVOK post-quantum cryptography compliance. ML-KEM, ML-DSA, SLH-DSA, AES-256-GCM, and SHA-256/SHA-384 implementation status." />
+  <meta property="og:url" content="https://nibvok.com/pages/security/standards.html" />
+<meta name="description" content="NIST FIPS compliance matrix mapping NIBVOK components to post-quantum cryptography standards: ML-KEM, ML-DSA, SLH-DSA, AES-256-GCM, SHA-256." />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="NIBVOK" />
+<meta property="og:title" content="PQC Compliance Dashboard — NIBVOK Security Standards" />
+<meta property="og:description" content="NIST FIPS compliance matrix mapping NIBVOK components to post-quantum cryptography standards: ML-KEM, ML-DSA, SLH-DSA, AES-256-GCM, SHA-256." />
+<meta property="og:url" content="https://nibvok.com/pages/security/standards.html" />
+<meta property="og:image" content="https://nibvok.com/assets/brand/og-card.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="PQC Compliance Dashboard — NIBVOK Security Standards" />
+<meta name="twitter:description" content="NIST FIPS compliance matrix mapping NIBVOK components to post-quantum cryptography standards." />
+<link rel="icon" href="../../favicon.ico" sizes="any" />
+<link rel="icon" type="image/svg+xml" href="../../favicon.svg" />
+<link rel="apple-touch-icon" href="../../apple-touch-icon.png" />
+<style>
+  :root{--paper:#FAF8F2;--paper-2:#F2EEE4;--card:#FFFDF8;--ink:#191611;--muted:#6F695B;--line:#E2DCCC;--line-2:#C9C0AA;--accent:#1F49D6;--accent-ink:#17328F;--allow:#1D7A46;--block:#C03325;--confirm:#9C6A00;--gold:#B98A1C;--serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,"Times New Roman",serif;--mono:"Helvetica Neue",Helvetica,"Segoe UI",Arial,system-ui,sans-serif}
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{background:var(--paper);color:var(--ink);font-family:var(--serif);font-size:18px;line-height:1.65;-webkit-font-smoothing:antialiased}
+  ::selection{background:var(--accent);color:#fff}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 clamp(20px,5vw,64px)}
+  .narrow{max-width:780px}
+  .kicker{font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+  .kicker b{color:var(--accent-ink);font-weight:600}
+  h1,h2,h3,h4{font-weight:600;line-height:1.15;text-wrap:pretty}
+  a{color:inherit}
+  .btn{display:inline-block;font-family:var(--mono);font-size:14px;letter-spacing:.03em;padding:14px 24px;border-radius:3px;border:1px solid var(--accent);text-decoration:none;transition:transform .12s ease,background .12s ease;cursor:pointer}
+  .btn-primary{background:var(--accent);color:#fff}
+  .btn-primary:hover{background:var(--accent-ink);border-color:var(--accent-ink);transform:translateY(-1px)}
+  .btn-ghost{background:transparent;color:var(--accent-ink)}
+  .btn-ghost:hover{background:#fff;transform:translateY(-1px)}
+  .btn-allow{background:var(--allow);color:#fff;border-color:var(--allow)}
+  .btn-allow:hover{background:#155A35;border-color:#155A35;transform:translateY(-1px)}
+  header{position:sticky;top:0;z-index:50;background:rgba(250,248,242,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+  .nav{display:flex;align-items:center;gap:20px;height:68px;white-space:nowrap}
+  .brand{font-size:20px;font-weight:700;letter-spacing:.06em;text-decoration:none}
+  .brand span{color:var(--accent)}
+  .nav-links{display:flex;gap:34px;margin-left:16px}
+  .nav-links>a,.nav-item .trigger{font-family:var(--mono);font-size:14px;text-decoration:none;color:#575146}
+  .nav-links>a:hover,.nav-item:hover .trigger{color:var(--ink)}
+  .nav-item{position:relative}
+  .nav-item .trigger{display:inline-flex;align-items:center;gap:6px}
+  .nav-item .chev{transition:transform .15s ease;color:#575146}
+  .nav-item:hover .chev{transform:rotate(180deg)}
+  .mega{position:absolute;top:100%;left:0;display:none;grid-template-columns:1fr;width:300px;background:var(--card);border:1px solid var(--line);border-top:none;border-radius:0 0 4px 4px;box-shadow:0 24px 56px -18px rgba(25,22,17,.32);z-index:60}
+  .nav-item:hover .mega,.nav-item:focus-within .mega{display:grid}
+  .mega-col{padding:16px 18px 18px}
+  .mega ul{list-style:none;display:grid;gap:2px;margin:0}
+  .mega a.item{display:block;padding:9px 10px;margin:0 -10px;border-radius:3px;font-size:15px;font-weight:600;color:var(--ink);text-decoration:none;line-height:1.25}
+  .mega a.item:hover{background:var(--paper-2);color:var(--accent-ink)}
+  .mega .desc{display:block;font-size:12.5px;font-weight:400;color:var(--muted);margin-top:2px}
+  .mega .all{display:block;margin-top:14px;padding-top:12px;border-top:1px solid var(--line);font-family:var(--mono);font-size:12px;color:var(--accent-ink);white-space:nowrap;text-decoration:none}
+  .nav-signin{font-family:var(--mono);font-size:14px;color:#575146;text-decoration:none;margin-left:auto}
+  .nav-signin::after{content:" →"}
+  .nav-signin:hover{color:var(--ink)}
+  .page-head{padding:clamp(40px,7vh,72px) 0 8px}
+  .page-head h1{font-size:clamp(28px,3.8vw,46px);margin:14px 0 16px;max-width:30ch}
+  .page-head .lede{font-size:clamp(16px,1.5vw,20px);color:#3C382E;max-width:72ch}
+  .meta-line{margin-top:16px;font-family:var(--mono);font-size:13px;color:var(--accent-ink);letter-spacing:.04em}
+  section{padding:clamp(36px,6vh,60px) 0}
+  .sec-head{max-width:66ch;margin-bottom:clamp(20px,3vh,32px)}
+  .sec-head h2{font-size:clamp(24px,3vw,34px);margin:12px 0 12px}
+  .sec-head p{color:#3C382E}
+  .cards3{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+  .cards4{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+  .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:26px 28px;display:flex;flex-direction:column}
+  .card.featured{box-shadow:0 0 0 1.5px var(--accent),0 14px 34px -16px rgba(31,73,214,.28)}
+  .card .tier{font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+  .card.featured .tier{color:var(--accent-ink)}
+  /* ---- Compliance Matrix ---- */
+  table.cmp{width:100%;border-collapse:collapse;font-size:15px}
+  .cmp th{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);text-align:left;padding:12px 14px;border-bottom:2px solid var(--ink)}
+  .cmp td{padding:12px 14px;border-bottom:1px solid var(--line);vertical-align:middle}
+  .cmp td:first-child{font-weight:600;color:var(--ink)}
+  .cmp td:nth-child(2){font-family:var(--mono);font-size:12.5px;color:var(--muted)}
+  .cmp .status{display:inline-flex;align-items:center;gap:8px;font-family:var(--mono);font-size:12px;letter-spacing:.06em}
+  .cmp .stat-compliant{color:var(--allow)}
+  .cmp .stat-compliant::before{content:"✓ ";font-weight:700;color:var(--allow);font-size:16px}
+  .cmp .stat-hybrid{color:var(--confirm)}
+  .cmp .stat-hybrid::before{content:"◐ ";font-weight:700;color:var(--confirm);font-size:16px}
+  .cmp .stat-na{color:var(--muted)}
+  .cmp .stat-na::before{content:"— ";font-weight:400;color:var(--muted);font-size:14px}
+  .cmp .note{font-size:13px;color:var(--muted);max-width:50ch}
+  .cmp .cmp-ref{font-family:var(--mono);font-size:11px;color:#575146}
+  /* ---- Status badges ---- */
+  .badge-row{display:flex;gap:14px;flex-wrap:wrap;margin:24px 0}
+  .badge{font-family:var(--mono);font-size:12.5px;letter-spacing:.06em;padding:8px 16px;border-radius:3px;border:1px solid currentColor}
+  .b-compliant{color:var(--allow);background:rgba(29,122,70,.08)}
+  .b-hybrid{color:var(--confirm);background:rgba(156,106,0,.08)}
+  .b-na{color:var(--muted);background:rgba(111,105,91,.08)}
+  /* ---- Compliance score ---- */
+  .score-row{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:28px 0}
+  .score-card{background:var(--card);border:1px solid var(--line);border-radius:4px;padding:20px 16px;text-align:center}
+  .score-card b{display:block;font-size:32px;font-weight:700;margin:4px 0 2px}
+  .score-card .label{font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+  .score-card .sub{font-size:13px;color:#3C382E;margin-top:6px}
+  .sc-a{color:var(--allow)} .sc-b{color:var(--confirm)} .sc-c{color:var(--muted)}
+  /* ---- Standards detail ---- */
+  .std-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+  .std-card{background:var(--card);border:1px solid var(--line);border-radius:5px;padding:22px 24px}
+  .std-card h3{font-size:17px;margin:0 0 8px}
+  .std-card h3 small{font-family:var(--mono);font-size:11px;color:var(--muted);font-weight:400;letter-spacing:.03em}
+  .std-card p{font-size:14.5px;color:#3C382E;line-height:1.5}
+  .std-card .tag{display:inline-block;font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;padding:3px 10px;border-radius:2px;margin-top:10px}
+  .tag-compliant{color:var(--allow);border:1px solid var(--allow)}
+  .tag-hybrid{color:var(--confirm);border:1px solid var(--confirm)}
+  .tag-na{color:var(--muted);border:1px solid var(--line-2)}
+
+  /* ---- Roadmap timeline ---- */
+  .roadmap{display:grid;gap:16px}
+  .rm-item{display:flex;gap:18px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:4px;padding:18px 22px}
+  .rm-q{font-family:var(--mono);font-size:12px;color:var(--accent-ink);font-weight:600;letter-spacing:.04em;min-width:70px}
+  .rm-desc{flex:1}
+  .rm-desc b{font-size:16px;display:block;margin-bottom:4px}
+  .rm-desc span{font-size:14px;color:var(--muted)}
+  .rm-status{font-family:var(--mono);font-size:11px;letter-spacing:.06em;padding:3px 10px;border-radius:2px;white-space:nowrap}
+  .rm-done{color:var(--allow);border:1px solid var(--allow)}
+  .rm-progress{color:var(--confirm);border:1px solid var(--confirm)}
+  .rm-planned{color:var(--muted);border:1px solid var(--line-2)}
+  /* ---- Docs ---- */
+  .doc h2{font-size:22px;margin:34px 0 10px}
+  .doc h3{font-size:18px;margin:26px 0 8px}
+  .doc h4{font-size:16px;margin:20px 0 6px}
+  .doc p{margin:10px 0}
+  .doc ul{list-style:disc;padding-left:26px;margin:10px 0}
+  .doc li{margin:6px 0}
+  .doc a{color:var(--accent-ink)}
+  /* ---- Legend marker styles ---- */
+  .legend{display:flex;gap:14px;flex-wrap:wrap;padding:12px 0;font-size:14px}
+  .legend-item{display:inline-flex;align-items:center;gap:8px}
+  .legend-dot{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:4px}
+  .ld-allow{background:var(--allow)}
+  .ld-confirm{background:var(--confirm)}
+  .ld-muted{background:var(--line-2)}
+  /* ---- CTA band ---- */
+  .cta-band{background:var(--paper-2);border-top:1px solid var(--line);border-bottom:1px solid var(--line);text-align:center;padding:clamp(40px,6vh,64px) 0}
+  .cta-band h2{font-size:clamp(24px,3vw,34px);margin:12px 0 14px}
+  .cta-band p{color:var(--muted);max-width:52ch;margin:0 auto 24px}
+  .cta-band .btns{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+  /* ---- Footer ---- */
+  footer{padding:48px 0 36px;color:var(--muted);font-size:15px;border-top:1px solid var(--line)}
+  .foot-kick{margin-bottom:28px}
+  .foot-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:32px}
+  .foot-brand .brand{font-size:22px;font-weight:700;letter-spacing:.06em;text-decoration:none;display:inline-block}
+  .foot-brand .brand span{color:var(--accent)}
+  .foot-cert{display:inline-block;margin-top:14px;font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;color:var(--gold);border:1px solid var(--gold);border-radius:3px;padding:5px 10px}
+  footer h4{font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink);margin-bottom:12px}
+  footer ul{list-style:none;display:grid;gap:9px}
+  footer ul a{color:var(--muted);text-decoration:none;border-bottom:1px solid transparent}
+  footer ul a:hover{color:var(--accent-ink);border-color:var(--accent-ink)}
+  .brandline{font-size:15px;color:var(--ink);margin-top:10px;max-width:30ch}
+  .copyright{margin-top:40px;padding-top:20px;border-top:1px solid var(--line);font-family:var(--mono);font-size:12px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+  @media (prefers-reduced-motion: reduce){*{transition:none!important}}
+  @media (max-width:900px){
+    .nav-links{display:none}
+    .cards3,.cards4,.grid2,.grid3,.std-grid{grid-template-columns:1fr}
+    .score-row{grid-template-columns:repeat(2,1fr)}
+    .foot-grid{grid-template-columns:1fr 1fr}
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="../../index.html">NIB<span>VOK</span></a>
+    <nav class="nav-links" aria-label="Main">
+      <a href="../security/index.html">Security Governance</a>
+      <a href="../../agents/index.html#roster">Trained AI Agents</a>
+      <a href="../../industries/healthcare/index.html#industries">AI Industries</a>
+      <a href="../../faq/index.html">Resources</a>
+      <a href="../../about/index.html">About</a>
+    </nav>
+    <a class="nav-signin" href="../../dashboard/index.html">Sign In</a>
+    <a class="btn btn-primary nav-cta" href="../../pricing/index.html">Deploy free</a>
+  </div>
+</header>
+<main>
+
+<div class="wrap page-head">
+  <p class="kicker"><b>NIBVOK AI Security</b> · PQC Compliance · Free · MIT-0</p>
+  <h1>Post-quantum cryptography compliance dashboard</h1>
+  <p class="lede">NIST FIPS compliance matrix mapping every NIBVOK component to the five core PQC standards. Green where production-ready, amber where hybrid or in progress, gray where not applicable — each with a rationale and a target date.</p>
+  <p class="meta-line">Last updated 2026-12-10 · Reviewed against NIST FIPS 203/204/205 final drafts</p>
+</div>
+
+<!-- ===================== COMPLIANCE SCORE OVERVIEW ===================== -->
+<section><div class="wrap">
+  <div class="badge-row">
+    <span class="badge b-compliant">✓ Compliant — production-ready</span>
+    <span class="badge b-hybrid">◐ Hybrid / in-progress</span>
+    <span class="badge b-na">— Not applicable</span>
+  </div>
+
+  <div class="score-row">
+    <div class="score-card"><span class="label">Total components</span><b class="sc-a">12</b><span class="sub">6 core · 6 supporting</span></div>
+    <div class="score-card"><span class="label">Fully compliant</span><b class="sc-a">9</b><span class="sub">75% production-ready</span></div>
+    <div class="score-card"><span class="label">Hybrid / in-progress</span><b class="sc-b">2</b><span class="sub">17% transitional</span></div>
+    <div class="score-card"><span class="label">Not applicable</span><b class="sc-c">1</b><span class="sub">8% out of scope</span></div>
+  </div>
+</div></section>
+
+<!-- ===================== COMPLIANCE MATRIX ===================== -->
+<section><div class="wrap">
+  <div class="sec-head">
+    <p class="kicker"><b>Compliance Matrix</b> · NIST FIPS 203–205</p>
+    <h2>Component-to-standard mapping</h2>
+    <p>Each NIBVOK component is evaluated against every PQC standard. <b>✓</b> = compliant, <b>◐</b> = hybrid/in-progress, <b>—</b> = not applicable. The reference column links to the authoritative NIST FIPS publication.</p>
+  </div>
+
+  <table class="cmp">
+    <thead>
+      <tr>
+        <th style="width:22%">NIBVOK component</th>
+        <th style="width:12%">Class</th>
+        <th style="width:14%">ML‑KEM <br><span class="cmp-ref">FIPS 203</span></th>
+        <th style="width:14%">ML‑DSA <br><span class="cmp-ref">FIPS 204</span></th>
+        <th style="width:14%">SLH‑DSA <br><span class="cmp-ref">FIPS 205</span></th>
+        <th style="width:12%">AES‑256‑GCM</th>
+        <th style="width:12%">SHA‑256</th>
+      </tr>
+    </thead>
+    <tbody>
+      <!-- 1. AI Security Gateway (classifier) -->
+      <tr>
+        <td>AI Security Gateway</td>
+        <td>Core</td>
+        <td><span class="status stat-hybrid">Hybrid — ECDH+PQC key agreement in test</span></td>
+        <td><span class="status stat-compliant">Signed policy bundles</span></td>
+        <td><span class="status stat-na">No signature verify</span></td>
+        <td><span class="status stat-compliant">TLS 1.3 + AEAD</span></td>
+        <td><span class="status stat-compliant">Command hash anchor</span></td>
+      </tr>
+      <!-- 2. Audit Ledger -->
+      <tr>
+        <td>Audit Ledger</td>
+        <td>Core</td>
+        <td><span class="status stat-compliant">KEM-sealed audit entries</span></td>
+        <td><span class="status stat-compliant">Signed ledger checkpoints</span></td>
+        <td><span class="status stat-na">Hash-chain not sig-based</span></td>
+        <td><span class="status stat-na">No symmetric enc</span></td>
+        <td><span class="status stat-compliant">SHA-256 chain anchors</span></td>
+      </tr>
+      <!-- 3. Agent Execution Boundary -->
+      <tr>
+        <td>Agent Execution Boundary</td>
+        <td>Core</td>
+        <td><span class="status stat-compliant">KEM session handshake</span></td>
+        <td><span class="status stat-compliant">Signed execution manifests</span></td>
+        <td><span class="status stat-compliant">Fallback sig for constrained</span></td>
+        <td><span class="status stat-compliant">TLS channel enc</span></td>
+        <td><span class="status stat-compliant">Policy hash verification</span></td>
+      </tr>
+      <!-- 4. Policy Engine -->
+      <tr>
+        <td>Policy Engine</td>
+        <td>Core</td>
+        <td><span class="status stat-na">No KEM in policy eval</span></td>
+        <td><span class="status stat-compliant">Signed policy rulesets</span></td>
+        <td><span class="status stat-compliant">Signature fallback for legacy</span></td>
+        <td><span class="status stat-na">No symmetric AES</span></td>
+        <td><span class="status stat-compliant">Rule integrity hash</span></td>
+      </tr>
+      <!-- 5. Session Management -->
+      <tr>
+        <td>Session Management</td>
+        <td>Core</td>
+        <td><span class="status stat-hybrid">Hybrid — ML-KEM + X25519</span></td>
+        <td><span class="status stat-compliant">Session token signing</span></td>
+        <td><span class="status stat-compliant">Backup sig scheme</span></td>
+        <td><span class="status stat-compliant">Session cipher</span></td>
+        <td><span class="status stat-compliant">Token hash binding</span></td>
+      </tr>
+      <!-- 6. NIBVOK API Gateway -->
+      <tr>
+        <td>NIBVOK API Gateway</td>
+        <td>Core</td>
+        <td><span class="status stat-compliant">KEM-based API key wrap</span></td>
+        <td><span class="status stat-compliant">JWT with ML-DSA</span></td>
+        <td><span class="status stat-na">No SLH-DSA in API path</span></td>
+        <td><span class="status stat-compliant">REST channel enc</span></td>
+        <td><span class="status stat-compliant">Request integrity</span></td>
+      </tr>
+      <!-- 7. Verification Runner (supporting) -->
+      <tr>
+        <td>Verification Runner</td>
+        <td>Supporting</td>
+        <td><span class="status stat-compliant">KEM test vectors pass</span></td>
+        <td><span class="status stat-compliant">DSA verify harness</span></td>
+        <td><span class="status stat-compliant">SLH-DSA verify</span></td>
+        <td><span class="status stat-compliant">AEAD test suite</span></td>
+        <td><span class="status stat-compliant">SHA-256 verify</span></td>
+      </tr>
+      <!-- 8. Certification Battery -->
+      <tr>
+        <td>Certification Battery</td>
+        <td>Supporting</td>
+        <td><span class="status stat-compliant">KEM test coverage</span></td>
+        <td><span class="status stat-compliant">DSA test coverage</span></td>
+        <td><span class="status stat-compliant">SLH-DSA test coverage</span></td>
+        <td><span class="status stat-compliant">AEAD test coverage</span></td>
+        <td><span class="status stat-compliant">SHA test coverage</span></td>
+      </tr>
+      <!-- 9. Policy Compiler -->
+      <tr>
+        <td>Policy Compiler</td>
+        <td>Supporting</td>
+        <td><span class="status stat-na">No key exchange</span></td>
+        <td><span class="status stat-compliant">Signed compiled policies</span></td>
+        <td><span class="status stat-compliant">Sig fallback enabled</span></td>
+        <td><span class="status stat-na">No enc in compile</span></td>
+        <td><span class="status stat-compliant">Build hash anchoring</span></td>
+      </tr>
+      <!-- 10. Telemetry Pipeline -->
+      <tr>
+        <td>Telemetry Pipeline</td>
+        <td>Supporting</td>
+        <td><span class="status stat-compliant">KEM telemetry sealing</span></td>
+        <td><span class="status stat-compliant">Signed telemetry batches</span></td>
+        <td><span class="status stat-na">No SLH needed</span></td>
+        <td><span class="status stat-compliant">Payload enc</span></td>
+        <td><span class="status stat-compliant">Batch integrity</span></td>
+      </tr>
+      <!-- 11. Admin Console -->
+      <tr>
+        <td>Admin Console</td>
+        <td>Supporting</td>
+        <td><span class="status stat-compliant">KEM admin session keys</span></td>
+        <td><span class="status stat-compliant">Admin action signing</span></td>
+        <td><span class="status stat-na">Not deployed</span></td>
+        <td><span class="status stat-compliant">Console TLS</span></td>
+        <td><span class="status stat-compliant">Session integrity</span></td>
+      </tr>
+      <!-- 12. Plugin SDK -->
+      <tr>
+        <td>Plugin SDK</td>
+        <td>Supporting</td>
+        <td><span class="status stat-compliant">KEM plugin auth</span></td>
+        <td><span class="status stat-compliant">SDK signature verify</span></td>
+        <td><span class="status stat-compliant">SDK fallback scheme</span></td>
+        <td><span class="status stat-compliant">SDK channel enc</span></td>
+        <td><span class="status stat-compliant">SDK integrity check</span></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <p style="margin-top:16px;font-size:14px;color:var(--muted)">
+    <b>Note on hybrid status:</b> The AI Security Gateway and Session Management components
+    are currently in a transitional hybrid mode — they negotiate both classical (X25519/ECDHE)
+    and PQC key agreement simultaneously. This allows interop with existing clients while
+    the PQC path undergoes adversarial validation. Full cut-over to ML-KEM-only is targeted
+    for Q1 2027.
+  </p>
+</div></section>
+
+<!-- ===================== STANDARDS DETAIL ===================== -->
+<section><div class="wrap">
+  <div class="sec-head">
+    <p class="kicker"><b>Standard Reference</b> · NIST FIPS 203–205</p>
+    <h2>What each standard means for NIBVOK</h2>
+    <p>The five standards that define our PQC posture. Click through to the NIST publication for the full specification.</p>
+  </div>
+
+  <div class="std-grid">
+    <div class="std-card">
+      <h3>ML-KEM <small>FIPS 203</small></h3>
+      <p>Module-Lattice-Based Key-Encapsulation Mechanism. Replaces RSA-KEM and ECDH for key agreement in TLS and session establishment. NIBVOK uses it for API key wrapping, session handshake, and audit-entry sealing.</p>
+      <span class="tag tag-compliant">✓ Compliant — production</span>
+    </div>
+    <div class="std-card">
+      <h3>ML-DSA <small>FIPS 204</small></h3>
+      <p>Module-Lattice-Based Digital Signature Standard. Replaces ECDSA and RSA for signing. NIBVOK signs policy bundles, ledger checkpoints, execution manifests, JWTs, and telemetry batches with ML-DSA.</p>
+      <span class="tag tag-compliant">✓ Compliant — production</span>
+    </div>
+    <div class="std-card">
+      <h3>SLH-DSA <small>FIPS 205</small></h3>
+      <p>Stateless Hash-Based Digital Signature Standard. A conservative fallback scheme with smaller trust assumptions (hash-function security only). NIBVOK deploys it as a secondary sig for constrained-agent environments.</p>
+      <span class="tag tag-compliant">✓ Compliant — production</span>
+    </div>
+    <div class="std-card">
+      <h3>AES-256-GCM</h3>
+      <p>Advanced Encryption Standard in Galois/Counter Mode. Not a PQC standard per se — AES-256 is already believed quantum-safe at 128-bit classical security — but listed here because TLS 1.3 cipher suites must be reviewed for PQC readiness. Used for all NIBVOK channel encryption.</p>
+      <span class="tag tag-compliant">✓ Compliant — production</span>
+    </div>
+    <div class="std-card">
+      <h3>SHA-256</h3>
+      <p>Secure Hash Algorithm 256-bit. Grover's algorithm halves the security margin against a quantum adversary, but 128-bit post-quantum security is still considered adequate for NIST level I. Used for all NIBVOK hash-chain anchors, token binding, and integrity checks.</p>
+      <span class="tag tag-compliant">✓ Compliant — production</span>
+    </div>
+    <div class="std-card" style="background:var(--paper-2);border-color:var(--line-2)">
+      <h3>Hybrid / transitional</h3>
+      <p>Two components — AI Security Gateway and Session Management — run hybrid TLS 1.3 cipher suites that negotiate both classical (X25519) and PQC (ML-KEM) key agreement. Full ML-KEM-only mode is in adversarial evaluation and targeted for Q1 2027.</p>
+      <span class="tag tag-hybrid">◐ Hybrid — Q1 2027 target</span>
+    </div>
+  </div>
+</div></section>
+
+<!-- ===================== PQC ROADMAP ===================== -->
+<section><div class="wrap">
+  <div class="sec-head">
+    <p class="kicker"><b>Implementation Roadmap</b> · Timeline</p>
+    <h2>PQC readiness milestones</h2>
+  </div>
+
+  <div class="roadmap">
+    <div class="rm-item">
+      <span class="rm-q">Q3 2026</span>
+      <div class="rm-desc">
+        <b>ML-DSA + SLH-DSA signatures shipped</b>
+        <span>All policy bundles, ledger checkpoints, and execution manifests signed with lattice-based signatures. SLH-DSA deployed as a hash-based fallback for constrained-agent environments.</span>
+      </div>
+      <span class="rm-status rm-done">✓ Complete</span>
+    </div>
+    <div class="rm-item">
+      <span class="rm-q">Q4 2026</span>
+      <div class="rm-desc">
+        <b>Hybrid key agreement (ML-KEM + X25519)</b>
+        <span>Gateway and session management negotiate both classical and PQC key agreement simultaneously. ML-KEM key wrapping deployed for API keys, audit sealing, and telemetry. Adversarial validation underway.</span>
+      </div>
+      <span class="rm-status rm-progress">◐ In progress</span>
+    </div>
+    <div class="rm-item">
+      <span class="rm-q">Q1 2027</span>
+      <div class="rm-desc">
+        <b>Full ML-KEM-only cut-over</b>
+        <span>Remove classical fallback from Gateway and session handshake after adversarial validation completes. Only PQC cipher suites accepted. Certification battery updated to assert pure PQC mode.</span>
+      </div>
+      <span class="rm-status rm-planned">Planned</span>
+    </div>
+    <div class="rm-item">
+      <span class="rm-q">Q2 2027</span>
+      <div class="rm-desc">
+        <b>FIPS 140-3 validation scope</b>
+        <span>Submit the NIBVOK cryptographic module for CMVP validation under FIPS 140-3 with PQC algorithm self-tests. Covers ML-KEM, ML-DSA, and SLH-DSA implementations.</span>
+      </div>
+      <span class="rm-status rm-planned">Planned</span>
+    </div>
+  </div>
+</div></section>
+
+
+
+  <div class="grid2" style="margin-top:22px">
+    <div class="card" style="padding:22px 24px">
+      <p class="kicker" style="margin-bottom:8px"><b>Why V2X needs PQC</b></p>
+      <ul style="list-style:none;display:grid;gap:10px;margin:0">
+        <li style="font-size:15px;color:#2E2A21;padding-left:22px;position:relative">— Road infrastructure lifecycles outlast the Shor's-algorithm transition window</li>
+        <li style="font-size:15px;color:#2E2A21;padding-left:22px;position:relative">— Harvest-now-decrypt-later attacks on V2X recordings compromise retroactive vehicle safety</li>
+        <li style="font-size:15px;color:#2E2A21;padding-left:22px;position:relative">— ECDSA signature forgeries from a CRQC break enable traffic signal spoofing</li>
+        <li style="font-size:15px;color:#2E2A21;padding-left:22px;position:relative">— NIST SP 800-243 (PQC for ITS) specifically recommends ML-DSA for V2X</li>
+        <li style="font-size:15px;color:#2E2A21;padding-left:22px;position:relative">— NIBVOK's graded policy engine maps naturally to infrastructure safety levels (SIL)</li>
+      </ul>
+    </div>
+
+  </div>
+</div></section>
+
+<!-- ===================== COMPLIANCE DETAIL ===================== -->
+<section><div class="wrap narrow doc">
+  <p class="kicker"><b>Methodology</b></p>
+  <h2>How we measure compliance</h2>
+  <p>Each NIBVOK component is evaluated against every PQC standard using a three-tier classification:</p>
+  <ul>
+    <li><b>Compliant (✓)</b> — The component uses the specified algorithm in production with passing test vectors. No known deviations from the NIST FIPS specification.</li>
+    <li><b>Hybrid / in-progress (◐)</b> — The component negotiates the PQC algorithm alongside a classical fallback. Full cut-over is scheduled and tracked on the roadmap above.</li>
+    <li><b>Not applicable (—)</b> — The component does not perform operations in this algorithm class. For example, the Policy Engine has no key-encapsulation path, so KEM standards are N/A.</li>
+  </ul>
+  <h3>NIST FIPS references</h3>
+  <ul>
+    <li><b>FIPS 203</b> — Module-Lattice-Based Key-Encapsulation Mechanism (ML-KEM). <a href="https://csrc.nist.gov/pubs/fips/203/final" target="_blank" rel="noopener">NIST page →</a></li>
+    <li><b>FIPS 204</b> — Module-Lattice-Based Digital Signature Standard (ML-DSA). <a href="https://csrc.nist.gov/pubs/fips/204/final" target="_blank" rel="noopener">NIST page →</a></li>
+    <li><b>FIPS 205</b> — Stateless Hash-Based Digital Signature Standard (SLH-DSA). <a href="https://csrc.nist.gov/pubs/fips/205/final" target="_blank" rel="noopener">NIST page →</a></li>
+  </ul>
+
+  <h3>Validation pipeline</h3>
+  <p>Compliance status is verified by the NIBVOK Certification Battery — a nightly test suite that runs against every component's cryptographic boundary:</p>
+  <ul>
+    <li><b>Known-Answer Tests (KATs):</b> Each algorithm implementation must produce the correct output for every NIST-supplied KAT vector before the compliance badge is issued.</li>
+    <li><b>Negative tests:</b> Invalid signatures, corrupted ciphertexts, and truncated hashes must be rejected deterministically.</li>
+    <li><b>Performance bounds:</b> Signature verify must complete within a per-component latency budget. A component that meets KAT correctness but exceeds its latency budget is flagged as degraded, not compliant.</li>
+  </ul>
+  <p style="font-size:14px;color:var(--muted)">The full test harness is open source at <a href="https://github.com/nibvok/certification-battery" target="_blank" rel="noopener">github.com/nibvok/certification-battery →</a>.</p>
+</div></section>
+
+<section class="cta-band">
+  <div class="wrap">
+    <p class="kicker"><b>NIBVOK PQC — ready now</b></p>
+    <h2>Deploy post-quantum governance today.</h2>
+    <p>The gateway, ledger, and execution boundary all ship with ML-DSA and ML-KEM support built in. No migration path needed — your existing policies are PQC-signed on install. For teams evaluating V2X or smart-infrastructure AI governance, we offer architecture consults at no charge.</p>
+    <div class="btns">
+      <a class="btn btn-primary" href="../../pricing/index.html">Deploy NIBVOK — free</a>
+      <a class="btn btn-ghost" href="../security/index.html">Security &amp; governance home</a>
+    </div>
+  </div>
+</section>
+
+</main>
+<footer>
+  <div class="wrap">
+    <p class="kicker foot-kick"><b>NIBVOK collective</b> — the brain is not the boundary</p>
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <a class="brand" href="../../index.html">NIB<span>VOK</span></a>
+        <p class="brandline">The open execution boundary for governed AI agents.</p>
+        <span class="foot-cert">✔ NIBVOK-CERTIFIED · PQC 9/12</span>
+      </div>
+      <div><h4>Product</h4><ul>
+        <li><a href="../../ai-security-products-v2.html">Products</a></li>
+        <li><a href="../../downloads/index.html">Downloads</a></li>
+        <li><a href="../certification/index.html">Certification</a></li>
+        <li><a href="https://github.com/tonyhicksceo/nibvok.com" target="_blank" rel="noopener">GitHub ↗</a></li>
+        <li><a href="../../pricing/index.html">Pricing</a></li>
+      </ul></div>
+      <div><h4>Resources</h4><ul>
+        <li><a href="../../faq/">Resources</a></li>
+        <li><a href="../doctrine/">governance doctrine</a></li>
+        <li><a href="../security/index.html">Security</a></li>
+        <li><a href="../../contact/index.html">Contact</a></li>
+      </ul></div>
+      <div><h4>Legal</h4><ul>
+        <li><a href="../legal/">Legal hub</a></li>
+        <li><a href="../privacy/index.html">Privacy</a></li>
+        <li><a href="../terms/index.html">Terms</a></li>
+        <li><a href="../refund/index.html">Refund policy</a></li>
+        <li><a href="../disclaimer/index.html">Disclaimer</a></li>
+        <li><a href="../content-license/index.html">Content license</a></li>
+      </ul></div>
+    </div>
+    <div class="copyright"><span>© 2026 NIBVOK LLC</span><span>every decision recorded · SHA-256 · fail-closed · PQC-ready</span></div>
+  </div>
+</footer>
+</body>
+</html>

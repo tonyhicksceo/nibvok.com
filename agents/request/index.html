@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hire an AI employee — request — NIBVOK</title>
+<meta name="description" content="Request an AI employee: pick the role, the toolsets and the industry ruleset. The team replies with the provisioning plan.">
+<style>
+  :root{--paper:#FAF8F2;--card:#FFFDF8;--ink:#191611;--muted:#6F695B;--line:#E2DCCC;--line-2:#C9C0AA;--accent:#1F49D6;--accent-ink:#17328F;--serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;--mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace}
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{font-family:var(--serif);background:var(--paper);color:var(--ink);font-size:16px;line-height:1.6}
+  .wrap{max-width:720px;margin:0 auto;padding:0 20px}
+  header{border-bottom:1px solid var(--line);padding:16px 0}
+  .brand{font-size:20px;font-weight:700;letter-spacing:.06em;text-decoration:none;color:var(--ink)}
+  .brand span{color:var(--accent)}
+  h1{font-size:32px;margin:26px 0 6px}
+  .kicker{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+  .lede{color:#3C382E;margin-bottom:18px}
+  form{display:grid;gap:14px;margin:18px 0 30px}
+  .field label{display:block;font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:5px}
+  .field input,.field select,.field textarea{width:100%;background:var(--card);border:1px solid var(--line-2);border-radius:4px;color:var(--ink);font-family:var(--serif);font-size:16px;padding:11px 13px}
+  .field textarea{min-height:110px;resize:vertical}
+  .row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .consent{display:flex;gap:10px;align-items:flex-start;font-size:14px;color:#3C382E}
+  .consent input{margin-top:3px}
+  .hp{position:absolute;left:-9999px;height:0;width:0;overflow:hidden}
+  button{font-family:var(--mono);font-size:14px;letter-spacing:.03em;padding:14px 24px;border-radius:3px;border:1px solid var(--accent);background:var(--accent);color:#fff;cursor:pointer}
+  button:hover{background:var(--accent-ink)}
+  button:disabled{opacity:.55;cursor:not-allowed}
+  .msg{padding:12px 14px;border-radius:4px;margin:14px 0;display:none}
+  .msg-ok{background:#E8F5E3;border:1px solid #1D7A46;display:block}
+  .msg-err{background:#FDE8E0;border:1px solid #C03325;display:block}
+  @media(max-width:640px){.row{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><a class="brand" href="../../index.html">NIB<span>VOK</span></a></div></header>
+<div class="wrap">
+  <p class="kicker">NIBVOK · Hire an AI employee</p>
+  <h1>Request an AI employee</h1>
+  <p class="lede">Pick the role, the toolsets it should touch, and the industry ruleset. The team reviews the request and replies with the provisioning plan and the right tier.</p>
+
+  <form id="arForm">
+    <div class="field">
+      <label for="email">Work email</label>
+      <input id="email" name="email" type="email" required placeholder="you@company.com">
+    </div>
+    <div class="row">
+      <div class="field">
+        <label for="contact_name">Your name</label>
+        <input id="contact_name" name="contact_name" type="text" placeholder="Jane Doe">
+      </div>
+      <div class="field">
+        <label for="company">Company</label>
+        <input id="company" name="company" type="text" placeholder="Company Inc.">
+      </div>
+    </div>
+    <div class="row">
+      <div class="field">
+        <label for="role">Role</label>
+        <select id="role" name="role">
+          <option value="">— choose —</option>
+          <option>Bookkeeper / audit prep</option>
+          <option>Data analyst</option>
+          <option>Compliance analyst</option>
+          <option>Support agent</option>
+          <option>Research analyst</option>
+          <option>Custom</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="employees">How many employees</label>
+        <input id="employees" name="employees" type="text" placeholder="e.g. 1, 3, 10+">
+      </div>
+    </div>
+    <div class="field">
+      <label for="toolsets">Tools the employee should touch</label>
+      <input id="toolsets" name="toolsets" type="text" placeholder="e.g. ledger, inbox, TMS, warehouse">
+    </div>
+    <div class="row">
+      <div class="field">
+        <label for="industry">Industry ruleset</label>
+        <select id="industry" name="industry">
+          <option value="">— choose —</option>
+          <option>Healthcare</option><option>Finance</option><option>Legal</option>
+          <option>E-commerce</option><option>Education</option><option>Real Estate</option>
+          <option>HR</option><option>Logistics</option><option>Transportation</option>
+          <option>Government</option><option>Other</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="deployment">Deployment</label>
+        <select id="deployment" name="deployment">
+          <option value="">— choose —</option>
+          <option>Hosted (NIBVOK)</option>
+          <option>Self-hosted (our cloud)</option>
+          <option>Unsure</option>
+        </select>
+      </div>
+    </div>
+    <div class="field">
+      <label for="timeline">When do you need it</label>
+      <input id="timeline" name="timeline" type="text" placeholder="e.g. next month / Q1 2027">
+    </div>
+    <div class="field">
+      <label for="message">What is the work</label>
+      <textarea id="message" name="message" placeholder="Describe the role and what it needs to get done."></textarea>
+    </div>
+    <div class="field hp" aria-hidden="true">
+      <label for="website">Website</label>
+      <input id="website" name="website" type="text" tabindex="-1" autocomplete="off">
+    </div>
+    <label class="consent">
+      <input id="consent" name="consent" type="checkbox" required>
+      <span>I agree NIBVOK may store this request and reply to it. Privacy: <a href="../../pages/privacy/index.html">privacy policy</a>.</span>
+    </label>
+    <div id="statusMsg" class="msg"></div>
+    <button type="submit" id="submitBtn">Send the request</button>
+  </form>
+</div>
+<script>
+document.getElementById('arForm').addEventListener('submit', async function(e){
+  e.preventDefault();
+  var f = e.target;
+  var status = document.getElementById('statusMsg');
+  var btn = document.getElementById('submitBtn');
+  status.className = 'msg'; status.textContent = '';
+  btn.disabled = true;
+  var body = {
+    email: f.email.value.trim(),
+    contact_name: f.contact_name.value.trim(),
+    company: f.company.value.trim(),
+    role: f.role.value,
+    employees: f.employees.value.trim(),
+    toolsets: f.toolsets.value.trim(),
+    industry: f.industry.value,
+    deployment: f.deployment.value,
+    timeline: f.timeline.value.trim(),
+    message: f.message.value.trim(),
+    consent: f.consent.checked,
+    website: f.website.value
+  };
+  try {
+    var r = await fetch('/api/public/agent-request', {
+      method: 'POST', headers: {'Content-Type':'application/json'}, body: JSON.stringify(body)
+    });
+    var d = await r.json();
+    if (r.ok) {
+      status.className = 'msg msg-ok';
+      status.textContent = d.message || 'Thanks — your request is in.';
+      f.reset();
+    } else {
+      status.className = 'msg msg-err';
+      status.textContent = (d.detail || 'Something went wrong.') ;
+    }
+  } catch(err) {
+    status.className = 'msg msg-err';
+    status.textContent = 'Could not reach the server. Try again.';
+  }
+  btn.disabled = false;
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Proof Dashboard — NIBVOK Verify</title>
+<meta name="description" content="Upload a ledger.jsonl file to verify the NIBVOK audit chain. Visual timeline with ALLOW/CONFIRM/DENY status, SHA-256 hash verification, and chain integrity checking.">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: #0f172a; color: #e2e8f0; line-height: 1.6; }
+  .container { max-width: 960px; margin: 0 auto; padding: 2rem 1.5rem; }
+
+  /* Header */
+  h1 { font-size: 2.2rem; font-weight: 700; margin-bottom: 0.25rem; color: #f8fafc; }
+  .subtitle { color: #94a3b8; margin-bottom: 2rem; font-size: 1.05rem; }
+  .subtitle a { color: #3b82f6; text-decoration: none; }
+  .subtitle a:hover { text-decoration: underline; }
+
+  /* Upload Card */
+  .upload-card { background: #1e293b; border: 1px solid #334155; border-radius: 10px; padding: 2rem; margin-bottom: 1.5rem; }
+  .upload-card h2 { font-size: 1.2rem; font-weight: 600; color: #f1f5f9; margin-bottom: 0.5rem; }
+  .upload-card .hint { color: #64748b; font-size: 0.88rem; margin-bottom: 1.25rem; }
+  .upload-zone { border: 2px dashed #334155; border-radius: 8px; padding: 2.5rem 1.5rem; text-align: center; cursor: pointer; transition: border-color 0.2s, background 0.2s; position: relative; }
+  .upload-zone:hover, .upload-zone.dragover { border-color: #3b82f6; background: #1e2d4a; }
+  .upload-zone.has-file { border-color: #22c55e; background: #1a2e1e; }
+  .upload-zone .icon { font-size: 2.5rem; margin-bottom: 0.5rem; }
+  .upload-zone .label { color: #94a3b8; font-size: 0.95rem; }
+  .upload-zone .label strong { color: #e2e8f0; }
+  .upload-zone .file-name { color: #22c55e; font-weight: 600; margin-top: 0.5rem; font-size: 0.9rem; }
+  .upload-zone input[type="file"] { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+  .btn-row { display: flex; gap: 0.75rem; margin-top: 1.25rem; flex-wrap: wrap; }
+  .btn { padding: 0.7rem 1.75rem; border-radius: 8px; font-size: 0.95rem; font-weight: 600; border: none; cursor: pointer; transition: background 0.2s, transform 0.1s; }
+  .btn:active { transform: translateY(1px); }
+  .btn-primary { background: #3b82f6; color: #fff; }
+  .btn-primary:hover { background: #2563eb; }
+  .btn-primary:disabled { background: #1e3a5f; color: #64748b; cursor: not-allowed; }
+  .btn-secondary { background: #334155; color: #cbd5e1; }
+  .btn-secondary:hover { background: #475569; }
+
+  /* Loading */
+  .loading { display: none; align-items: center; gap: 0.75rem; margin-top: 1rem; padding: 0.75rem 1rem; background: #1e293b; border-radius: 8px; border: 1px solid #334155; color: #94a3b8; }
+  .loading.active { display: flex; }
+  .spinner { width: 20px; height: 20px; border: 2.5px solid #334155; border-top-color: #3b82f6; border-radius: 50%; animation: spin 0.7s linear infinite; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  /* Error Banner */
+  .error-banner { display: none; margin-top: 1rem; padding: 0.75rem 1rem; background: #2d1b1b; border: 1px solid #7f1d1d; border-radius: 8px; color: #fca5a5; font-size: 0.9rem; }
+  .error-banner.active { display: block; }
+
+  /* Results Card */
+  .results-card { display: none; background: #1e293b; border: 1px solid #334155; border-radius: 10px; padding: 2rem; }
+  .results-card.active { display: block; }
+  .results-header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; margin-bottom: 1.5rem; padding-bottom: 1rem; border-bottom: 1px solid #334155; }
+  .results-header .summary { display: flex; align-items: center; gap: 0.75rem; }
+  .results-header .summary .status-icon { font-size: 1.5rem; }
+  .results-header .summary .status-icon.valid { color: #22c55e; }
+  .results-header .summary .status-icon.invalid { color: #ef4444; }
+  .results-header .summary .status-text { font-weight: 600; font-size: 1.1rem; }
+  .results-header .summary .status-text.valid { color: #22c55e; }
+  .results-header .summary .status-text.invalid { color: #ef4444; }
+  .results-header .chain-hash { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size: 0.75rem; color: #64748b; word-break: break-all; background: #0f172a; padding: 0.4rem 0.75rem; border-radius: 6px; border: 1px solid #334155; max-width: 100%; }
+  .results-header .chain-hash span { color: #94a3b8; }
+
+  /* Stats Row */
+  .stats-row { display: flex; gap: 1rem; margin-bottom: 1.5rem; flex-wrap: wrap; }
+  .stat { flex: 1; min-width: 100px; background: #0f172a; border: 1px solid #334155; border-radius: 8px; padding: 0.75rem 1rem; text-align: center; }
+  .stat .stat-num { font-size: 1.5rem; font-weight: 700; }
+  .stat .stat-num.allow { color: #22c55e; }
+  .stat .stat-num.confirm { color: #eab308; }
+  .stat .stat-num.deny { color: #ef4444; }
+  .stat .stat-label { font-size: 0.78rem; color: #64748b; text-transform: uppercase; letter-spacing: 0.05em; margin-top: 0.15rem; }
+
+  /* Timeline */
+  .timeline { position: relative; padding-left: 2rem; }
+  .timeline::before { content: ''; position: absolute; left: 11px; top: 8px; bottom: 8px; width: 2px; background: #334155; }
+
+  .timeline-entry { position: relative; padding: 0.85rem 1rem 0.85rem 1.5rem; margin-bottom: 0.5rem; background: #0f172a; border: 1px solid #334155; border-radius: 8px; transition: border-color 0.2s; }
+  .timeline-entry:hover { border-color: #475569; }
+  .timeline-entry .dot { position: absolute; left: -1.6rem; top: 1.1rem; width: 14px; height: 14px; border-radius: 50%; border: 2px solid #334155; background: #0f172a; z-index: 1; }
+  .timeline-entry .dot.allow { background: #22c55e; border-color: #22c55e; box-shadow: 0 0 6px rgba(34,197,94,0.3); }
+  .timeline-entry .dot.confirm { background: #eab308; border-color: #eab308; box-shadow: 0 0 6px rgba(234,179,8,0.3); }
+  .timeline-entry .dot.deny { background: #ef4444; border-color: #ef4444; box-shadow: 0 0 6px rgba(239,68,68,0.3); }
+  .timeline-entry .dot.chain-break { background: transparent; border-color: #ef4444; box-shadow: 0 0 8px rgba(239,68,68,0.5); }
+  .timeline-entry .dot.chain-break::after { content: '✕'; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); color: #ef4444; font-size: 10px; font-weight: 700; }
+
+  .timeline-entry.chain-break { border-color: #7f1d1d; background: #2d1b1b; }
+  .timeline-entry.chain-break:hover { border-color: #ef4444; }
+
+  .entry-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 0.75rem; flex-wrap: wrap; }
+  .entry-action { font-weight: 700; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.04em; padding: 0.15rem 0.6rem; border-radius: 4px; }
+  .entry-action.allow { color: #22c55e; background: rgba(34,197,94,0.1); }
+  .entry-action.confirm { color: #eab308; background: rgba(234,179,8,0.1); }
+  .entry-action.deny { color: #ef4444; background: rgba(239,68,68,0.1); }
+  .entry-index { color: #64748b; font-size: 0.78rem; font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
+  .entry-meta { margin-top: 0.35rem; display: flex; gap: 1rem; flex-wrap: wrap; font-size: 0.78rem; color: #64748b; font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
+  .entry-meta .hash { word-break: break-all; }
+  .entry-meta .hash span { color: #475569; }
+  .entry-detail { margin-top: 0.3rem; font-size: 0.85rem; color: #94a3b8; }
+
+  /* Chain Break Banner */
+  .chain-break-banner { display: none; margin-bottom: 1.5rem; padding: 1.25rem; background: #2d1b1b; border: 2px solid #ef4444; border-radius: 10px; text-align: center; }
+  .chain-break-banner.active { display: block; }
+  .chain-break-banner .big-x { font-size: 3rem; color: #ef4444; font-weight: 700; line-height: 1; margin-bottom: 0.5rem; }
+  .chain-break-banner .break-msg { color: #fca5a5; font-size: 1rem; font-weight: 600; }
+  .chain-break-banner .break-detail { color: #f87171; font-size: 0.85rem; margin-top: 0.35rem; font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
+
+  /* File format info */
+  .format-info { margin-top: 1rem; background: #0f172a; border: 1px solid #334155; border-radius: 8px; padding: 1rem 1.25rem; }
+  .format-info summary { color: #64748b; font-size: 0.85rem; cursor: pointer; font-weight: 600; }
+  .format-info summary:hover { color: #94a3b8; }
+  .format-info pre { margin-top: 0.75rem; font-size: 0.78rem; color: #94a3b8; background: #1e293b; padding: 0.75rem; border-radius: 6px; overflow-x: auto; white-space: pre-wrap; }
+
+  @media (max-width: 640px) {
+    .container { padding: 1.25rem 1rem; }
+    h1 { font-size: 1.6rem; }
+    .results-header { flex-direction: column; align-items: flex-start; }
+    .stats-row .stat { min-width: 80px; }
+    .timeline { padding-left: 1.5rem; }
+    .timeline-entry { padding: 0.65rem 0.75rem 0.65rem 1rem; }
+    .timeline-entry .dot { left: -1.2rem; width: 12px; height: 12px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <h1>Proof Dashboard</h1>
+  <p class="subtitle">Upload a <code>ledger.jsonl</code> file to verify the NIBVOK audit chain. The server checks hash integrity and returns a visual timeline.</p>
+
+  <!-- Upload Card -->
+  <div class="upload-card">
+    <h2>Upload Ledger File</h2>
+    <p class="hint">Select a <code>.jsonl</code> file containing the audit chain records.</p>
+
+    <div class="upload-zone" id="uploadZone">
+      <input type="file" id="fileInput" accept=".jsonl,.json,.txt" />
+      <div class="icon">📄</div>
+      <div class="label">Drag &amp; drop or <strong>browse</strong> for a <code>ledger.jsonl</code> file</div>
+      <div class="file-name" id="fileName"></div>
+    </div>
+
+    <div class="btn-row">
+      <button class="btn btn-primary" id="submitBtn" disabled>Verify Chain</button>
+      <button class="btn btn-secondary" id="clearBtn">Clear</button>
+    </div>
+
+    <div class="loading" id="loading">
+      <div class="spinner"></div>
+      <span>Verifying chain integrity…</span>
+    </div>
+
+    <div class="error-banner" id="errorBanner"></div>
+  </div>
+
+  <!-- Results Card -->
+  <div class="results-card" id="resultsCard">
+    <!-- Chain Break Banner (inside results, shown when chain is broken) -->
+    <div class="chain-break-banner" id="chainBreakBanner">
+      <div class="big-x">✕</div>
+      <div class="break-msg">Chain Integrity Broken</div>
+      <div class="break-detail" id="breakDetail"></div>
+    </div>
+
+    <div class="results-header">
+      <div class="summary">
+        <span class="status-icon" id="statusIcon">✓</span>
+        <span class="status-text" id="statusText">Chain Verified</span>
+      </div>
+      <div class="chain-hash" id="chainHash">SHA-256: <span id="hashValue">—</span></div>
+    </div>
+
+    <div class="stats-row" id="statsRow">
+      <div class="stat"><div class="stat-num allow" id="allowCount">0</div><div class="stat-label">ALLOW</div></div>
+      <div class="stat"><div class="stat-num confirm" id="confirmCount">0</div><div class="stat-label">CONFIRM</div></div>
+      <div class="stat"><div class="stat-num deny" id="denyCount">0</div><div class="stat-label">DENY</div></div>
+      <div class="stat"><div class="stat-num" id="totalCount" style="color:#94a3b8">0</div><div class="stat-label">Total</div></div>
+    </div>
+
+    <div class="timeline" id="timeline"></div>
+  </div>
+
+  <!-- Format Info -->
+  <details class="format-info">
+    <summary>Expected ledger.jsonl format</summary>
+    <pre>{"index":0,"action":"ALLOW","agent":"agent-1","tool":"read-file","detail":"Read config","timestamp":"2026-12-10T00:00:00Z","prev_hash":"0000000000000000000000000000000000000000000000000000000000000000","hash":"abc123..."}
+{"index":1,"action":"CONFIRM","agent":"agent-1","tool":"verify","detail":"Signature check passed","timestamp":"2026-12-10T00:01:00Z","prev_hash":"abc123...","hash":"def456..."}
+{"index":2,"action":"DENY","agent":"agent-2","tool":"write-file","detail":"Write to /etc/passwd blocked","timestamp":"2026-12-10T00:02:00Z","prev_hash":"def456...","hash":"ghi789..."}</pre>
+  </details>
+</div>
+
+<script>
+(function() {
+  'use strict';
+
+  const fileInput = document.getElementById('fileInput');
+  const uploadZone = document.getElementById('uploadZone');
+  const fileName = document.getElementById('fileName');
+  const submitBtn = document.getElementById('submitBtn');
+  const clearBtn = document.getElementById('clearBtn');
+  const loading = document.getElementById('loading');
+  const errorBanner = document.getElementById('errorBanner');
+  const resultsCard = document.getElementById('resultsCard');
+  const chainBreakBanner = document.getElementById('chainBreakBanner');
+  const breakDetail = document.getElementById('breakDetail');
+  const statusIcon = document.getElementById('statusIcon');
+  const statusText = document.getElementById('statusText');
+  const hashValue = document.getElementById('hashValue');
+  const allowCount = document.getElementById('allowCount');
+  const confirmCount = document.getElementById('confirmCount');
+  const denyCount = document.getElementById('denyCount');
+  const totalCount = document.getElementById('totalCount');
+  const timeline = document.getElementById('timeline');
+
+  let selectedFile = null;
+
+  /* ---- File Selection ---- */
+  fileInput.addEventListener('change', function(e) {
+    const file = e.target.files[0];
+    if (file) {
+      selectedFile = file;
+      fileName.textContent = '📎 ' + file.name + ' (' + formatSize(file.size) + ')';
+      uploadZone.classList.add('has-file');
+      submitBtn.disabled = false;
+      hideError();
+    } else {
+      clearSelection();
+    }
+  });
+
+  /* Drag & Drop */
+  uploadZone.addEventListener('dragover', function(e) {
+    e.preventDefault();
+    uploadZone.classList.add('dragover');
+  });
+  uploadZone.addEventListener('dragleave', function(e) {
+    e.preventDefault();
+    uploadZone.classList.remove('dragover');
+  });
+  uploadZone.addEventListener('drop', function(e) {
+    e.preventDefault();
+    uploadZone.classList.remove('dragover');
+    const files = e.dataTransfer.files;
+    if (files.length > 0) {
+      selectedFile = files[0];
+      fileName.textContent = '📎 ' + selectedFile.name + ' (' + formatSize(selectedFile.size) + ')';
+      uploadZone.classList.add('has-file');
+      submitBtn.disabled = false;
+      // Sync the file input
+      const dt = new DataTransfer();
+      dt.items.add(selectedFile);
+      fileInput.files = dt.files;
+      hideError();
+    }
+  });
+
+  /* Clear */
+  clearBtn.addEventListener('click', function() {
+    clearSelection();
+    resultsCard.classList.remove('active');
+    chainBreakBanner.classList.remove('active');
+    hideError();
+  });
+
+  function clearSelection() {
+    selectedFile = null;
+    fileInput.value = '';
+    fileName.textContent = '';
+    uploadZone.classList.remove('has-file');
+    submitBtn.disabled = true;
+  }
+
+  /* ---- Submit ---- */
+  submitBtn.addEventListener('click', function() {
+    if (!selectedFile) return;
+    verifyChain(selectedFile);
+  });
+
+  async function verifyChain(file) {
+    submitBtn.disabled = true;
+    loading.classList.add('active');
+    hideError();
+    resultsCard.classList.remove('active');
+    chainBreakBanner.classList.remove('active');
+
+    try {
+      const formData = new FormData();
+      formData.append('file', file, file.name);
+
+      const response = await fetch('/api/verify-ledger', {
+        method: 'POST',
+        body: formData
+      });
+
+      if (!response.ok) {
+        let errMsg = `Server returned ${response.status} ${response.statusText}`;
+        try {
+          const errBody = await response.json();
+          if (errBody.detail) errMsg = errBody.detail;
+          else if (errBody.error) errMsg = errBody.error;
+        } catch (_) {}
+        throw new Error(errMsg);
+      }
+
+      const data = await response.json();
+      displayResults(data, file.name);
+
+    } catch (err) {
+      showError(err.message || 'Failed to verify chain. Is the backend running?');
+    } finally {
+      submitBtn.disabled = false;
+      loading.classList.remove('active');
+    }
+  }
+
+  /* ---- Display Results ---- */
+  function displayResults(data, filename) {
+    // data format: { valid: bool, records: [...], chain_hash: "...", break_index: null|int, break_reason: null|str, stats: { allow: N, confirm: N, deny: N } }
+    const records = data.records || [];
+    const chainHash = data.chain_hash || data.root_hash || '—';
+    const isValid = data.valid === true;
+    const breakIndex = data.break_index != null ? data.break_index : null;
+    const breakReason = data.break_reason || '';
+
+    resultsCard.classList.add('active');
+
+    /* Header */
+    if (isValid) {
+      statusIcon.className = 'status-icon valid';
+      statusIcon.textContent = '✓';
+      statusText.className = 'status-text valid';
+      statusText.textContent = 'Chain Verified';
+    } else {
+      statusIcon.className = 'status-icon invalid';
+      statusIcon.textContent = '✕';
+      statusText.className = 'status-text invalid';
+      statusText.textContent = 'Chain Invalid';
+    }
+    hashValue.textContent = chainHash;
+
+    /* Chain Break Banner */
+    if (!isValid && breakIndex != null) {
+      chainBreakBanner.classList.add('active');
+      const record = records[breakIndex];
+      const prevRecord = breakIndex > 0 ? records[breakIndex - 1] : null;
+      let detail = breakReason;
+      if (!detail) {
+        if (prevRecord && record) {
+          detail = `Record #${breakIndex} (${record.action || '?'}) — expected prev_hash to match hash of record #${breakIndex - 1}`;
+        } else {
+          detail = `Chain integrity check failed at record #${breakIndex}`;
+        }
+      }
+      breakDetail.textContent = detail;
+    } else {
+      chainBreakBanner.classList.remove('active');
+    }
+
+    /* Stats */
+    const stats = data.stats || {};
+    allowCount.textContent = stats.allow || 0;
+    confirmCount.textContent = stats.confirm || 0;
+    denyCount.textContent = stats.deny || 0;
+    totalCount.textContent = records.length;
+
+    /* Timeline */
+    timeline.innerHTML = '';
+    records.forEach(function(record, idx) {
+      const action = (record.action || '').toUpperCase();
+      const actionLower = action.toLowerCase();
+      const isBreak = (!isValid && breakIndex != null && idx === breakIndex);
+
+      const entry = document.createElement('div');
+      entry.className = 'timeline-entry' + (isBreak ? ' chain-break' : '');
+
+      // Dot
+      const dot = document.createElement('div');
+      if (isBreak) {
+        dot.className = 'dot chain-break';
+      } else if (action === 'ALLOW') {
+        dot.className = 'dot allow';
+      } else if (action === 'CONFIRM') {
+        dot.className = 'dot confirm';
+      } else if (action === 'DENY') {
+        dot.className = 'dot deny';
+      } else {
+        dot.className = 'dot';
+        dot.style.borderColor = '#64748b';
+      }
+      entry.appendChild(dot);
+
+      // Top row: action badge + index
+      const top = document.createElement('div');
+      top.className = 'entry-top';
+
+      const actionSpan = document.createElement('span');
+      actionSpan.className = 'entry-action ' + actionLower;
+      actionSpan.textContent = action;
+
+      const indexSpan = document.createElement('span');
+      indexSpan.className = 'entry-index';
+      indexSpan.textContent = '#' + (record.index != null ? record.index : idx);
+
+      top.appendChild(actionSpan);
+      top.appendChild(indexSpan);
+      entry.appendChild(top);
+
+      // Detail
+      if (record.detail) {
+        const detailP = document.createElement('div');
+        detailP.className = 'entry-detail';
+        detailP.textContent = record.detail;
+        entry.appendChild(detailP);
+      }
+
+      // Meta: hash + prev_hash + agent/tool
+      const meta = document.createElement('div');
+      meta.className = 'entry-meta';
+
+      if (record.hash) {
+        const hashSpan = document.createElement('span');
+        hashSpan.className = 'hash';
+        hashSpan.innerHTML = '<span>hash:</span> ' + record.hash;
+        meta.appendChild(hashSpan);
+      }
+
+      if (isBreak && record.prev_hash) {
+        const prevSpan = document.createElement('span');
+        prevSpan.className = 'hash';
+        prevSpan.style.color = '#f87171';
+        prevSpan.innerHTML = '<span style="color:#f87171">prev_hash:</span> ' + record.prev_hash;
+        meta.appendChild(prevSpan);
+      }
+
+      if (record.agent) {
+        const agentSpan = document.createElement('span');
+        agentSpan.textContent = 'agent: ' + record.agent;
+        meta.appendChild(agentSpan);
+      }
+
+      if (record.tool) {
+        const toolSpan = document.createElement('span');
+        toolSpan.textContent = 'tool: ' + record.tool;
+        meta.appendChild(toolSpan);
+      }
+
+      if (record.timestamp) {
+        const tsSpan = document.createElement('span');
+        tsSpan.textContent = record.timestamp;
+        meta.appendChild(tsSpan);
+      }
+
+      entry.appendChild(meta);
+
+      // Chain break indicator in the entry body
+      if (isBreak) {
+        const breakLine = document.createElement('div');
+        breakLine.style.cssText = 'margin-top:0.5rem;padding:0.4rem 0.6rem;background:rgba(239,68,68,0.1);border-radius:4px;font-size:0.8rem;color:#fca5a5;font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace;';
+        breakLine.textContent = '✕ Chain break — ' + (breakReason || 'hash mismatch');
+        entry.appendChild(breakLine);
+      }
+
+      timeline.appendChild(entry);
+    });
+
+    // Scroll to results
+    resultsCard.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  /* ---- Helpers ---- */
+  function formatSize(bytes) {
+    if (bytes < 1024) return bytes + ' B';
+    if (bytes < 1048576) return (bytes / 1024).toFixed(1) + ' KB';
+    return (bytes / 1048576).toFixed(1) + ' MB';
+  }
+
+  function showError(msg) {
+    errorBanner.textContent = '⚠ ' + msg;
+    errorBanner.classList.add('active');
+  }
+
+  function hideError() {
+    errorBanner.classList.remove('active');
+    errorBanner.textContent = '';
+  }
+})();
+</script>
+</body>
+</html>
