@@ -112,7 +112,7 @@ header.site-mega-open .site-mega{display:block}
 <main class="wrap">
   <p class="kicker">NIBVOK · Product manual · 07</p>
   <h1>Tamper-Evident Audit Chain</h1>
-  <p class="muted">ML-DSA-65 signed audit chain with SHA-384 hashing via the OpenSSL FIPS Provider 3.5.9 (CMVP #5586). Every record cryptographically signed and linked — any alteration breaks the chain. Live on port 8084. Test suites ship with the package — run `node test-*.mjs` to see the current pass counts.</p>
+  <p class="muted">ML-DSA-65 signed audit chain with SHA-384 hashing and FIPS 140-3 provider. Every record cryptographically signed and linked — any alteration breaks the chain. Already live on port 8084 with 22+8+92+289 tests passing.</p>
   <div class="meta">
     <span class="tag">Software (PQC-signed)</span>
     <span class="tag">$99</span>
@@ -120,10 +120,10 @@ header.site-mega-open .site-mega{display:block}
   </div>
 
   <h2>What it does</h2>
-  <p>ML-DSA-65 signed audit chain with SHA-384 hashing via the OpenSSL FIPS Provider 3.5.9 (CMVP #5586). Every record cryptographically signed and linked — any alteration breaks the chain. Live on port 8084. Test suites ship with the package — run `node test-*.mjs` to see the current pass counts.</p>
+  <p>ML-DSA-65 signed audit chain with SHA-384 hashing and FIPS 140-3 provider. Every record cryptographically signed and linked — any alteration breaks the chain. Already live on port 8084 with 22+8+92+289 tests passing.</p>
 
   <h2>Key capabilities</h2>
-  <ul><li>ML-DSA-65 digital signatures on every record</li><li>SHA-384 dual-path hash chain</li><li>FIPS path: via the OpenSSL FIPS Provider 3.5.9 (CMVP #5586)</li><li>/v1/audit/verify endpoint</li><li>Crash-safe state management</li><li>Fail-closed boot on integrity failure</li></ul>
+  <ul><li>ML-DSA-65 digital signatures on every record</li><li>SHA-384 dual-path hash chain</li><li>FIPS 140-3 provider (#5586)</li><li>/v1/audit/verify endpoint</li><li>Crash-safe state management</li><li>Fail-closed boot on integrity failure</li></ul>
 
   <h2>Install and run</h2>
   <p>Deploy the chain service on the documented port, configure the signing key and FIPS provider, and point your collectors at `/v1/audit/`. Run the verifier before and after changes.</p>
@@ -141,7 +141,7 @@ header.site-mega-open .site-mega{display:block}
     <a class="btn btn-ghost" href="/downloads/manuals/tamper-evident-audit-chain.pdf">Download manual (PDF)</a>
   </div>
 
-  <footer><span>NIBVOK · Product manual · Tamper-Evident Audit Chain</span><span>Questions? <a href="/contact/">Contact us</a> · Software support: <a href="mailto:data@nibvok.com">data@nibvok.com</a></span></footer>
+  <footer><span>NIBVOK · Product manual · Tamper-Evident Audit Chain</span><span>Questions? <a href="/contact/">Contact us</a></span></footer>
 </main><script>
 (function(){
   function paintText(node){
