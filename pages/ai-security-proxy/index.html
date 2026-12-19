@@ -153,15 +153,12 @@ header .nav-toggle{display:none!important}
 .site-toggle{display:none;font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;font-size:13px;border:1px solid #D8D0BF;background:#FFFDF8;color:#191611;padding:9px 12px;border-radius:3px;cursor:pointer}
 .site-nav-links.open{display:flex;flex-wrap:wrap}
 @media (max-width:900px){
-  .site-nav{height:auto;flex-wrap:wrap;gap:10px;padding:10px 0}
-  .site-nav-links{display:none;order:3;flex-basis:100%;gap:10px 18px;margin-left:0;flex-wrap:wrap;padding:12px 0 0;border-top:1px solid #E5E0D5}
-  .site-nav-links.open{display:flex}
-  .site-nav-links .nav-item{width:100%}
-  .site-nav-links .mega-industries{position:static;display:none;width:auto;grid-template-columns:1fr}
+  .site-nav{height:auto;flex-wrap:wrap;gap:12px;padding:12px 0}
+  .site-nav-links{order:3;flex-basis:100%;gap:16px;flex-wrap:wrap;margin-left:0}
   .site-toggle{display:inline-flex;margin-left:auto}
-  .site-nav-actions{margin-left:0;gap:12px}
-  .site-phone,.site-demo{display:none}
-  .site-signin{font-size:13px}
+  .site-nav-actions{margin-left:0}
+  .site-phone span{display:none}
+  .site-phone{gap:0;padding:8px;border:1px solid #D8D0BF;border-radius:3px}
 }
 header{position:relative}
 .site-products{background:none;border:0;padding:0;font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;font-size:14px;color:#575146;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
@@ -201,7 +198,6 @@ header.site-mega-open .site-mega{display:block}
       <button type="button" class="site-products" id="products-trigger" aria-expanded="false" aria-controls="products-mega">Products <span class="caret" aria-hidden="true">▾</span></button>
       <a href="/agents/">Trained AI Agents</a>
       <a href="/pages/crash-safe.html">Crash-Safe</a>
-      <a href="/pricing/">Pricing</a>
       <div class="nav-item">
         <button type="button" class="trigger" id="industries-trigger" aria-expanded="false" aria-controls="industries-mega">AI Industries <span class="chev" aria-hidden="true">▾</span></button>
         <div class="mega mega-industries" id="industries-mega" role="region" aria-label="AI industries">
@@ -223,7 +219,7 @@ header.site-mega-open .site-mega{display:block}
     </nav>
     <div class="site-nav-actions">
       <a class="site-phone" href="tel:+18144845904"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.5.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.6 21 3 13.4 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.2.2 2.4.6 3.5.1.4 0 .8-.2 1l-2.3 2.2z"/></svg><span>(814) 484-5904</span></a>
-      <button class="site-toggle" type="button" aria-label="Menu" aria-expanded="false">☰</button>
+      <button class="site-toggle" type="button" aria-label="Menu" aria-expanded="false">☰ Menu</button>
       <a class="site-signin" href="/dashboard/">Sign In <span aria-hidden="true">→</span></a>
       <a class="site-demo" href="/pages/pqc-demo/">Enterprise demo</a>
     </div>
@@ -262,14 +258,7 @@ header.site-mega-open .site-mega{display:block}
     if(t&&n)t.addEventListener("click",function(){
       var o=n.classList.toggle("open");
       t.setAttribute("aria-expanded",o);
-      t.textContent=o?"✕":"☰";
-    });
-    if(t&&n)n.addEventListener("click",function(e){
-      if(e.target.closest("a")){
-        n.classList.remove("open");
-        t.setAttribute("aria-expanded","false");
-        t.textContent="☰";
-      }
+      t.textContent=o?"✕ Close":"☰ Menu";
     });
     var pt=document.getElementById("products-trigger"),pm=document.getElementById("products-mega"),hdr=document.querySelector("header");
     function openProducts(){if(!pt||!pm||!hdr)return;hdr.classList.add("site-mega-open");pt.setAttribute("aria-expanded","true");}
@@ -362,7 +351,7 @@ document.querySelector('.nav-toggle').addEventListener('click',function(){var n=
 
   <section><div class="wrap">
     <div class="sec-head"><p class="kicker"><b>More</b></p><h2>Related products</h2></div>
-    <div class="rel-grid"><a class="rel-card" href="../nibvok-gateway/index.html"><b>NIBVOK Gateway</b><span>Open-source CLI gateway for AI tool access control.</span></a><a class="rel-card" href="../audit-trail/index.html"><b>Audit Trail</b><span>Immutable per-agent action logging with compliance-grade export.</span></a><a class="rel-card" href="../tamper-evident-audit-chain/index.html"><b>Tamper-Evident Audit Chain</b><span>ML-DSA-65 signed audit chain with FIPS 140-3 provider.</span></a></div>
+    <div class="rel-grid"><a class="rel-card" href="../nibvok-gateway/index.html"><b>NIBVOK Gateway</b><span>Open-source CLI gateway for AI tool access control.</span></a><a class="rel-card" href="../audit-trail/index.html"><b>Audit Trail</b><span>Immutable per-agent action logging with compliance-grade export.</span></a><a class="rel-card" href="../tamper-evident-audit-chain/index.html"><b>Tamper-Evident Audit Chain</b><span>ML-DSA-65 signed audit chain via the OpenSSL FIPS Provider 3.5.9 (CMVP #5586).</span></a></div>
   </div></section>
 </main>
 <footer>
@@ -398,6 +387,7 @@ document.querySelector('.nav-toggle').addEventListener('click',function(){var n=
       </ul></div>
     </div>
     <div class="copyright"><span>© 2026 NIBVOK LLC</span><span>every decision recorded · SHA-256 · fail-closed</span></div>
+    <p style="margin-top:14px;font-family:var(--sans,Arial,Helvetica,sans-serif);font-size:12px;color:var(--muted)">Problems with the software? Email <a href="mailto:data@nibvok.com">data@nibvok.com</a> · <a href="/pages/support/">support</a></p>
   </div>
 </footer>
 <script>
