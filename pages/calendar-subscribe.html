@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Subscribe to the NIBVOK Company Calendar</title>
+<meta name="description" content="Add the NIBVOK company calendar to your calendar app via its public iCalendar (.ics) feed.">
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://nibvok.com/pages/calendar-subscribe.html">
+<style>
+:root{--paper:#FAF8F2;--card:#FFFDF8;--ink:#191611;--muted:#6F695B;--line:#E2DCCC;--line-2:#C9C0AA;--accent:#1F49D6;--accent-ink:#17328F;--ok:#1D7A46;--sans:"Helvetica Neue",Helvetica,"Segoe UI",Arial,system-ui,sans-serif;--serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased}
+a{color:var(--accent-ink)}
+.wrap{max-width:760px;margin:0 auto;padding:0 22px}
+.topbar{border-bottom:1px solid var(--line);background:rgba(250,248,242,.96);position:sticky;top:0;z-index:10}
+.topbar .wrap{display:flex;align-items:center;gap:12px;height:62px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:16px;color:var(--ink);text-decoration:none}
+.brand .mark{width:24px;height:24px;border-radius:50%;background:radial-gradient(circle at 32% 30%,#7EA6FF,#1F49D6 68%);display:inline-block}
+main{padding-top:40px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:32px;box-shadow:0 18px 50px -30px rgba(25,22,17,.35)}
+.kicker{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin:0 0 10px}
+h1{font-family:var(--serif);font-size:34px;line-height:1.1;margin:0 0 12px}
+h2{font-family:var(--serif);font-size:20px;margin:28px 0 8px}
+p{color:#3C382E;margin:0 0 16px}
+.muted,.small{color:var(--muted);font-size:14px}
+.actions{display:flex;gap:12px;flex-wrap:wrap;margin:22px 0 6px}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:11px 16px;border-radius:3px;font-weight:600;text-decoration:none;font-family:var(--sans);font-size:14px;border:1px solid transparent}
+.btn-primary{background:var(--accent);color:#fff}
+.btn-ghost{border-color:var(--line-2);color:var(--ink)}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.86em;background:var(--paper);border:1px solid var(--line);border-radius:3px;padding:1px 5px;word-break:break-all}
+table{width:100%;border-collapse:collapse;font-size:15px;margin:12px 0 18px}
+th{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);text-align:left;padding:8px 10px;border-bottom:1px solid var(--line-2)}
+td{padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top;color:#3C382E}
+.note{margin-top:22px;font-size:13px;color:var(--muted)}
+footer{margin-top:40px;border-top:1px solid var(--line);padding:22px 0 0;font-size:12.5px;color:var(--muted)}
+footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+</style>
+</head>
+<body>
+<div class="topbar"><div class="wrap"><a class="brand" href="/"><span class="mark"></span> NIBVOK</a></div></div>
+<main class="wrap">
+  <div class="card">
+    <p class="kicker">NIBVOK · Company calendar</p>
+    <h1>Subscribe to the NIBVOK company calendar</h1>
+    <p>The calendar is published as a public iCalendar feed — one URL, no account needed. Subscribe once and your calendar app stays in sync.</p>
+
+    <div class="actions">
+      <a class="btn btn-primary" href="webcal://nibvok.com/nibvok-calendar.ics">Subscribe (webcal)</a>
+      <a class="btn btn-ghost" href="/nibvok-calendar.ics">Download the .ics file</a>
+      <a class="btn btn-ghost" href="/calendar/">View the calendar page</a>
+    </div>
+
+    <h2>Subscribe by app</h2>
+    <table>
+      <tr><th>App</th><th>How</th></tr>
+      <tr><td>Apple Calendar (macOS / iOS)</td><td>Open the <code>webcal://nibvok.com/nibvok-calendar.ics</code> link, or <em>File → New Calendar Subscription…</em> and paste it.</td></tr>
+      <tr><td>Google Calendar</td><td><em>Other calendars → + → From URL</em> and paste <code>https://nibvok.com/nibvok-calendar.ics</code>.</td></tr>
+      <tr><td>Outlook</td><td><em>Add calendar → Subscribe from web</em> and paste <code>https://nibvok.com/nibvok-calendar.ics</code>.</td></tr>
+    </table>
+
+    <p class="small">The feed URL is <code>https://nibvok.com/nibvok-calendar.ics</code>.</p>
+    <p class="note">Calendar page: <a href="/calendar/">nibvok.com/calendar/</a> · Questions: <a href="/contact/">contact</a></p>
+  </div>
+</main>
+<footer><div class="wrap"><span>NIBVOK · Company calendar</span><span><a href="/calendar/">Calendar</a> · <a href="/contact/">Contact</a></span></div></footer>
+</body>
+</html>
