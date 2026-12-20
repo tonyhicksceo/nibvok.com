@@ -530,12 +530,15 @@ header.site-mega-open .site-mega{display:block}
       .rb-crumb a{color:#fff;text-decoration:none}
       .rb-crumb a:hover{text-decoration:underline}
       .rb-title{position:relative;font-size:clamp(26px,3.4vw,42px);line-height:1;letter-spacing:-.03em;font-weight:800;margin:0 0 10px;max-width:760px;display:grid;grid-template-columns:1fr;gap:0}
-      .rb-line{display:block;opacity:0;will-change:transform,opacity}
+      .rb-line{display:block;opacity:1;transform:none;animation:none;will-change:auto}
       .rb-line-a{color:#fff;animation:rbSlideR .72s cubic-bezier(.2,.8,.2,1) .1s forwards}
-      .rb-line-b{color:#7FE3EF;animation:rbSlideL .72s cubic-bezier(.2,.8,.2,1) .9s forwards}
+      .rb-line-b{color:#7FE3EF;position:relative;z-index:1}
+      .rb-plat{position:relative;display:inline-block}
+      .rb-brand{position:absolute;left:0;top:.92em;font-size:clamp(40px,6vw,68px);line-height:.85;letter-spacing:-.04em;font-weight:900;color:#FF8A00;white-space:nowrap;z-index:-1}
       @keyframes rbSlideR{from{opacity:0;transform:translateX(120%)}to{opacity:1;transform:translateX(0)}}
       @keyframes rbSlideL{from{opacity:0;transform:translateX(-120%)}to{opacity:1;transform:translateX(0)}}
       @media (prefers-reduced-motion: reduce){.rb-line{opacity:1;transform:none;animation:none}}
+      .rb-arrow{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;overflow:visible}
       .rb-cta{position:relative;display:inline-block;color:#fff;border:1px solid rgba(255,255,255,.55);padding:8px 12px;border-radius:3px;font-size:11.5px;text-decoration:none}
       @media(max-width:900px){
         .resource-banner{padding:24px 18px}
@@ -548,13 +551,17 @@ header.site-mega-open .site-mega{display:block}
     <div class="rb-wrap">
       <div class="rb-copy">
         <p class="rb-crumb"><a href="/faq/">Resources</a> / Top 6 AI Security Platforms of 2026</p>
-        <h2 class="rb-title" id="top6-title"><span class="rb-line rb-line-a">Top 6 AI Security Platforms</span><span class="rb-line rb-line-b">of 2026</span></h2>
+        <h2 class="rb-title" id="top6-title"><span class="rb-line rb-line-a">Top 6 AI Security</span><span class="rb-line rb-line-b"><span class="rb-plat">Platforms<span class="rb-brand">NIBVOK</span></span></span><span class="rb-line rb-line-b">of 2026</span></h2>
         <a class="rb-cta" href="/pages/top-6-ai-security-platforms-2026/">Read the full guide →</a>
       </div>
       <div class="rb-art">
         <img src="/assets/nibvok-execution-boundary-blue-wide.png" alt="NIBVOK execution boundary diagram">
       </div>
     </div>
+    <svg class="rb-arrow" viewBox="0 0 1440 302" aria-hidden="true">
+      <defs><marker id="rbArrowHead" markerWidth="22" markerHeight="22" refX="20" refY="11" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L22,11 L0,22 Z" fill="#FF8A00"/></marker></defs>
+      <path d="M397 211 L734 151" fill="none" stroke="#FF8A00" stroke-width="6" stroke-linecap="round" marker-end="url(#rbArrowHead)"/>
+    </svg>
   </section>
 
   <!-- HERO -->
@@ -1226,7 +1233,7 @@ var header=document.querySelector("header"),trigger=document.getElementById("pro
     if(!node || node.nodeType !== 3) return;
     var parent=node.parentNode;
     if(!parent || /^(SCRIPT|STYLE|NOSCRIPT|TEXTAREA|INPUT)$/.test(parent.tagName)) return;
-    if(parent.closest && parent.closest('.hero-sidebar')) return;
+    if(parent.closest && (parent.closest('.hero-sidebar') || parent.closest('.rb-brand'))) return;
     var text=node.nodeValue;
     if(text.indexOf("NIBVOK") === -1) return;
     var frag=document.createDocumentFragment();
