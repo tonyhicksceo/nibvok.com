@@ -520,12 +520,12 @@ header.site-mega-open .site-mega{display:block}
   <!-- RESOURCES BANNER — TOP 6 AI SECURITY PLATFORMS -->
   <section class="resource-banner" aria-labelledby="top6-title">
     <style>
-      .resource-banner{position:relative;overflow:hidden;color:#fff;background:linear-gradient(115deg,#071A33 0%,#102A55 52%,#1F49D6 125%);padding:clamp(24px,3vw,38px) clamp(18px,4vw,48px)}
+      .resource-banner{position:relative;overflow:hidden;color:#fff;background:linear-gradient(115deg,#071A33 0%,#102A55 52%,#1F49D6 125%);padding:0 clamp(18px,4vw,48px)}
       .resource-banner::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 82% 30%,rgba(34,211,238,.18),transparent 55%);pointer-events:none}
-      .rb-wrap{position:relative;max-width:1240px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(320px,460px);gap:32px;align-items:center}
+      .rb-wrap{position:relative;max-width:1240px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(320px,598px);gap:24px;align-items:center;height:302px}
       .rb-copy{min-width:0}
-      .rb-art{position:relative;min-width:0}
-      .rb-art img{display:block;width:100%;height:auto}
+      .rb-art{position:relative;min-width:0;height:302px;overflow:hidden}
+      .rb-art img{display:block;width:100%;height:100%;object-fit:cover}
       .rb-crumb{position:relative;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:#B9CBE8;margin:0 0 10px}
       .rb-crumb a{color:#fff;text-decoration:none}
       .rb-crumb a:hover{text-decoration:underline}
@@ -538,9 +538,11 @@ header.site-mega-open .site-mega{display:block}
       @media (prefers-reduced-motion: reduce){.rb-line{opacity:1;transform:none;animation:none}}
       .rb-cta{position:relative;display:inline-block;color:#fff;border:1px solid rgba(255,255,255,.55);padding:8px 12px;border-radius:3px;font-size:11.5px;text-decoration:none}
       @media(max-width:900px){
-        .rb-wrap{grid-template-columns:1fr}
+        .resource-banner{padding:24px 18px}
+        .rb-wrap{height:auto;grid-template-columns:1fr}
         .rb-crumb,.rb-title,.rb-cta{position:relative;z-index:1}
-        .rb-art{order:2;max-width:420px;width:100%}
+        .rb-art{order:2;width:100%;max-width:420px;height:auto}
+        .rb-art img{width:100%;height:auto;object-fit:contain}
       }
     </style>
     <div class="rb-wrap">
