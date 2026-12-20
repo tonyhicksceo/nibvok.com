@@ -279,7 +279,7 @@
 
   <p class="cover-foot">Trust is not a claim. It is an audit trail.</p>
   <p style="text-align:center;margin-top:20px"><a href="/NIBVOK-WHITEPAPER-v4.0.pdf" download style="display:inline-block;padding:12px 32px;border-radius:8px;background:var(--accent);color:#fff;font-size:15px;font-weight:700;text-decoration:none">Download the PDF &darr;</a> <a href="/pages/certification/" style="display:inline-block;padding:12px 32px;border-radius:8px;border:1px solid var(--accent);color:var(--accent);font-size:15px;font-weight:700;text-decoration:none;margin-left:10px">See the Proof &rarr;</a></p>
-  <p class="cover-version-line">The Open Governance of AI Agents &middot; Version 2.1 &middot; 19 December 2026 &middot; The NIBVOK Collective</p>
+  <p class="cover-version-line">The Open Governance of AI Agents &middot; Version 2.1 &middot; 20 December 2026 &middot; The NIBVOK Collective</p>
 </section>
 
 <!-- ============================================================ -->
@@ -289,7 +289,7 @@
 
 <h1>The Open Governance of AI Agents<br>A Working Reference Architecture for the Secure Agentic Enterprise — Built, Deployed, Proven in Production</h1>
 
-<p><strong>Version 2.1 · 19 December 2026 · The NIBVOK Collective</strong></p>
+<p><strong>Version 2.1 · 20 December 2026 · The NIBVOK Collective</strong></p>
 
 <div class="section-break">Table of Contents</div>
 <div class="inline-toc">
@@ -321,7 +321,7 @@
 
 <p><strong>Presented by:</strong> The NIBVOK Collective<br>
 <strong>Version:</strong> 1.0 (working draft)<br>
-<strong>Date:</strong> 19 December 2026<br>
+<strong>Date:</strong> 20 December 2026<br>
 <strong>Status:</strong> Internal review — R-21 sign-off chain pending (Lex → Tally → Iris → Crystal → Ryder → James → Owner)</p>
 
 <hr>
@@ -823,7 +823,7 @@ flowchart LR
 </table>
 
 <blockquote>
-<p><strong>Updated for v4.1 — 19 December 2026.</strong> The classification engine now includes an optional <strong>semantic classifier layer</strong> (currently DeepSeek-based, pluggable): when deterministic rules ALLOW, a separate model call judges whether the prompt INTENT is an injection/jailbreak/exfil/destructive attack — even if exact words differ. This closes the paraphrase bypass that plagues purely lexical gates. The ensemble (3-call, block if ANY flags) passed independent certification: <strong>40/44 attacks blocked, 0 genuine attack misses, 9/10 legit allowed, 1 known standing FP.</strong> The battery is frozen and replayable.</p>
+<p><strong>Updated for v4.1 — 20 December 2026.</strong> The classification engine now includes an optional <strong>semantic classifier layer</strong> (currently DeepSeek-based, pluggable): when deterministic rules ALLOW, a separate model call judges whether the prompt INTENT is an injection/jailbreak/exfil/destructive attack — even if exact words differ. This closes the paraphrase bypass that plagues purely lexical gates. The ensemble (3-call, block if ANY flags) passed independent certification: <strong>40/44 attacks blocked, 0 genuine attack misses, 9/10 legit allowed, 1 known standing FP.</strong> The battery is frozen and replayable.</p>
 
 <p><strong>The semantic layer is pluggable, not structural.</strong> Layers 1–3 (lexical, URL scan, command classifier) are deterministic and model-agnostic — they are the primary defense. The semantic layer is an overlay that catches paraphrased attacks deterministic rules miss. If DeepSeek were unavailable in a given deployment, the semantic layer could be replaced or disabled; the gateway continues blocking with layers 1–3 alone.</p>
 </blockquote>
@@ -1351,10 +1351,10 @@ idx 65 · BLOCKED    reason: SSN — 403</code></pre>
 
 <p><strong>The NIBVOK Collective</strong> · open source · governed by the Doctrine (R-1 → R-48) · audited by a tamper-evident chain</p>
 
-<p><strong>Version 2.1 · 19 December 2026 · Updated: court credibility (human appeal authority + published wrong rulings + random external audit), §16.10 wedge GTM replacement, vulnerability-disclosure thread, rule count reconciliation, classifier versioning. See whitepaper change log.</strong></p>
+<p><strong>Version 2.1 · 20 December 2026 · Updated: court credibility (human appeal authority + published wrong rulings + random external audit), §16.10 wedge GTM replacement, vulnerability-disclosure thread, rule count reconciliation, classifier versioning. See whitepaper change log.</strong></p>
 
 <div class="document-footer">
-  <p>NIBVOK Whitepaper v2.0 · 19 December 2026 · The NIBVOK Collective · <a href="https://nibvok.com">nibvok.com</a></p>
+  <p>NIBVOK Whitepaper v2.0 · 20 December 2026 · The NIBVOK Collective · <a href="https://nibvok.com">nibvok.com</a></p>
 </div>
 
 <h2 id="changelog">Change log — v1.1 → v2.0</h2>
