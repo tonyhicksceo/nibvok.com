@@ -533,8 +533,8 @@ header.site-mega-open .site-mega{display:block}
       .rb-line{display:block;opacity:1;transform:none;animation:none;will-change:auto}
       .rb-line-a{color:#fff;animation:rbSlideR .72s cubic-bezier(.2,.8,.2,1) .1s forwards}
       .rb-line-b{color:#7FE3EF;position:relative;z-index:1}
-      .rb-plat{position:relative;display:inline-block}
-      .rb-brand{position:absolute;left:0;top:.92em;font-size:clamp(40px,6vw,68px);line-height:.85;letter-spacing:-.04em;font-weight:900;color:#FF8A00;white-space:nowrap;z-index:-1}
+      .rb-plat{display:inline-block}
+      .rb-brand{position:absolute;left:188px;top:-9px;font-family:var(--serif);font-size:clamp(80px,7vw,100px);line-height:.8;letter-spacing:-.05em;font-weight:900;color:#FFFFFF;white-space:nowrap;z-index:0}
       @keyframes rbSlideR{from{opacity:0;transform:translateX(120%)}to{opacity:1;transform:translateX(0)}}
       @keyframes rbSlideL{from{opacity:0;transform:translateX(-120%)}to{opacity:1;transform:translateX(0)}}
       @media (prefers-reduced-motion: reduce){.rb-line{opacity:1;transform:none;animation:none}}
@@ -546,6 +546,8 @@ header.site-mega-open .site-mega{display:block}
         .rb-crumb,.rb-title,.rb-cta{position:relative;z-index:1}
         .rb-art{order:2;width:100%;max-width:420px;height:auto}
         .rb-art img{width:100%;height:auto;object-fit:contain}
+        .rb-brand{left:16px;top:0;font-size:clamp(48px,14vw,80px)}
+        .rb-arrow{display:none}
       }
     </style>
     <div class="rb-wrap">
@@ -560,7 +562,7 @@ header.site-mega-open .site-mega{display:block}
     </div>
     <svg class="rb-arrow" viewBox="0 0 1440 302" aria-hidden="true">
       <defs><marker id="rbArrowHead" markerWidth="22" markerHeight="22" refX="20" refY="11" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L22,11 L0,22 Z" fill="#FF8A00"/></marker></defs>
-      <path d="M397 211 L734 151" fill="none" stroke="#FF8A00" stroke-width="6" stroke-linecap="round" marker-end="url(#rbArrowHead)"/>
+      <path d="M722 151 L925 151" fill="none" stroke="#FFB000" stroke-width="6" stroke-linecap="round" marker-end="url(#rbArrowHead)"/>
     </svg>
   </section>
 
