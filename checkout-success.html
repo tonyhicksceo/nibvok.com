@@ -129,7 +129,6 @@ header.site-mega-open .site-mega{display:block}
   try { key = key || localStorage.getItem("nibvok_last_product") || ""; } catch(e){}
   var catalog = {
     "ai_security_proxy_29": ["AI Security Proxy", "/pages/ai-security-proxy/", "/pages/ai-security-proxy/manual/"],
-    "starter_49": ["AI Security Proxy", "/pages/ai-security-proxy/", "/pages/ai-security-proxy/manual/"],
     "audit_trail": ["Audit Trail", "/pages/audit-trail/", "/pages/audit-trail/manual/"],
     "court_system": ["Court System", "/pages/court-system/", "/pages/court-system/manual/"],
     "r42_sentence": ["R42 Sentence Framework", "/pages/r42-sentence-framework/", "/pages/r42-sentence-framework/manual/"],
@@ -147,7 +146,7 @@ header.site-mega-open .site-mega{display:block}
   if (!found && /r42/.test(key)) found = catalog["r42_sentence"];
   if (!found && /lms|crash/.test(key)) found = catalog["crash_safe_lms"];
   if (!found && /pqc|governance/.test(key)) found = catalog["pqc_governance"];
-  if (!found && /proxy/.test(key)) found = catalog["starter_49"];
+  if (!found && /proxy/.test(key)) found = catalog["ai_security_proxy_29"];
 
   if (found) {
     document.getElementById("title").textContent = "Thank you — " + found[0] + " is activated.";
