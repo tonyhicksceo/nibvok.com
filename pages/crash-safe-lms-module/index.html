@@ -116,6 +116,45 @@
     .page-head h1{font-size:38px}
   }
   @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+
+  /* ---- crash-safe LMS page: research-backed blocks ---- */
+  .pullq{margin:0 0 18px;padding:18px 22px;border-left:3px solid var(--accent);background:var(--card);border:1px solid var(--line);border-radius:4px;font-size:17px;line-height:1.55;max-width:900px}
+  .pullq p{margin:0 0 8px}
+  .pullq p:last-child{margin-bottom:0}
+  .pullq cite{display:block;margin-top:8px;font-family:var(--sans);font-size:12px;letter-spacing:.06em;color:var(--muted);font-style:normal}
+  .pullq strong{font-weight:700}
+  .table-wrap{overflow-x:auto;max-width:960px;margin:14px 0 8px}
+  table.ctable{width:100%;border-collapse:collapse;font-size:15px;line-height:1.45;background:var(--card);border:1px solid var(--line);border-radius:4px}
+  table.ctable th{font-family:var(--sans);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);text-align:left;padding:10px 12px;border-bottom:2px solid var(--line-2);vertical-align:bottom}
+  table.ctable td{padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top;color:#3C382E}
+  table.ctable tr:last-child td{border-bottom:none}
+  table.ctable td.num,table.ctable td code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:14px;white-space:nowrap}
+  table.ctable .warn{color:var(--confirm)}
+  .proof-strip{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:4px;overflow:hidden;max-width:960px;margin:0 0 18px}
+  .proof-strip>div{background:var(--card);padding:16px 18px}
+  .proof-strip b{display:block;font-family:var(--sans);font-size:26px;line-height:1.1;color:var(--ink)}
+  .proof-strip span{display:block;font-family:var(--sans);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-top:4px}
+  .proto{background:#191611;color:#EDE9DC;border-radius:4px;padding:18px 20px;overflow:auto;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13.5px;line-height:1.6;max-width:960px}
+  .proto b{color:#8FA3E8}
+  .proto .case{color:#EDE9DC}
+  .proto .fail{color:#F0A6A0}
+  .faq{max-width:900px;display:grid;gap:10px}
+  .faq details{border:1px solid var(--line);background:var(--card);border-radius:4px;padding:0 18px}
+  .faq summary{cursor:pointer;padding:14px 0;font-size:17px;font-weight:600;line-height:1.4}
+  .faq details p{padding:0 0 16px;font-size:16px;line-height:1.6;color:#3C382E}
+  .dont-claim{border:1px solid var(--line-2);background:var(--paper-2);border-left:3px solid var(--confirm);border-radius:4px;padding:18px 22px;max-width:960px;margin:0 0 8px}
+  .dont-claim b.h{display:block;font-family:var(--sans);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
+  .dont-claim ul{margin:0;padding-left:20px;font-size:15.5px;line-height:1.55;color:#3C382E}
+  .dont-claim li{margin:4px 0}
+  .dl-strip{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;max-width:960px}
+  .dl-strip>div{border:1px solid var(--line);background:var(--card);border-radius:4px;padding:16px 18px}
+  .dl-strip b{display:block;font-family:var(--sans);font-size:15px;margin-bottom:4px}
+  .dl-strip span{display:block;font-size:14.5px;line-height:1.5;color:var(--muted)}
+  .dl-strip .date{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;color:var(--accent-ink);margin-top:6px}
+  @media (max-width:720px){
+    .proof-strip,.dl-strip{grid-template-columns:1fr}
+  }
+
 </style>
 <style>
 header{background:#FCFBF8!important;border-bottom:1px solid #E5E0D5!important}
@@ -310,6 +349,152 @@ document.querySelector('.nav-toggle').addEventListener('click',function(){var n=
     <div class="sec-head"><p class="kicker"><b>Why now</b></p><h2>The problem</h2></div>
     <p class="lead">Stateful hash-based signatures fail catastrophically on key reuse, and the environments that need them most — roadside infrastructure, industrial sensors, implantable medical devices — lose power as a normal operating condition. Existing guidance assumes an HSM and stable power, which doesn't survive a battery-powered device in a road cabinet.</p>
   </div></section>
+
+  <!-- ================= Research-backed sections (Compass 2026-12-21) ================= -->
+
+  <section><div class="wrap narrow">
+    <div class="sec-head"><p class="kicker"><b>The failure mode</b></p><h2>One reused leaf breaks the key</h2></div>
+    <div class="pullq">
+      <p>“In contrast to traditional signature schemes, the signature schemes described in this document are <strong>stateful</strong>, meaning the secret key changes over time. <strong>If a secret key state is used twice, no cryptographic security guarantees remain. In consequence, it becomes feasible to forge a signature on a new message.</strong> … Developers should not use the schemes described here except in systems that prevent the reuse of secret key states.”</p>
+      <cite>— RFC 8554 §1.1 (the CFRG warning)</cite>
+    </div>
+    <div class="pullq">
+      <p>“If the LMS private key is maintained in nonvolatile memory, then the implementation <strong>MUST</strong> ensure that the incremented value has been stored before releasing the signature. The issue this tries to prevent is a scenario where a) we generate a signature using one LM-OTS private key and release it to the application, b) before we update the nonvolatile memory, we crash, and c) we reboot and generate a second signature using the same LM-OTS private key. <strong>With two different signatures using the same LM-OTS private key, an attacker could potentially generate a forged signature of a third message.</strong>”</p>
+      <cite>— RFC 8554 §5.4.1 (the crash scenario, verbatim)</cite>
+    </div>
+    <p class="lead">That is the whole failure mode: a power cut mid-signature becomes one-time-key reuse. The attacker gets two signatures from the same one-time key and from those can derive the OTS private key and forge a signature on any third message. Because the leaf sits in a Merkle tree whose root is the device's public key, the forgery verifies against the same public key the verifier already trusts — forged firmware update, forged sensor reading, forged telemetry — with no way to tell it apart afterward.</p>
+    <p class="lead">The attack literature is named and citable: <a href="https://eprint.iacr.org/2016/1042" target="_blank" rel="noopener">BH16 — van Bruinderink &amp; Hülsing, 2016</a> and <a href="https://eprint.iacr.org/2023/1905" target="_blank" rel="noopener">Fluhrer23, 2023</a> (the two papers RFC 10033 cites for “two signatures on the same OTS key ⇒ forgery is computationally feasible”).</p>
+    <p class="lead">We have <strong>no published incident</strong> of a real-world LMS key-reuse breach to cite — the support for this section is the standard's own warning plus the peer-reviewed attack papers.</p>
+  </div></section>
+
+  <section><div class="wrap narrow">
+    <div class="sec-head"><p class="kicker"><b>Why not just an HSM</b></p><h2>The standard concedes the gap</h2></div>
+    <div class="pullq">
+      <p>“One must not reuse any OTS key that is part of a Stateful HBS private key. If an attacker is able to obtain signatures for two different messages created using the same OTS key, <strong>it is computationally feasible for that attacker to create forgeries</strong> [BH16] [Fluhrer23].”</p>
+      <cite>— RFC 10033 (2026) §1</cite>
+    </div>
+    <p class="lead">RFC 10033 catalogs what state management has to guarantee: <strong>atomicity</strong> — “Each operation on the state must be indivisible — such that it either commits completely or leaves the state unchanged.” — and <strong>durability</strong> — “Once a state transition (e.g., before issuing a signature) is committed, that transition must survive crashes, power loss, or device failure.”</p>
+    <p class="lead">And then the RFC itself concedes that, in most scenarios, those requirements are only met when using purpose-designed hardware such as hardware-security modules (RFC 10033 §1.1). A road cabinet on battery power is not that.</p>
+    <p class="lead">NIBVOK's module implements the same requirements — atomic reserve, durable commit, fail-closed recovery — in software, on a counter in the device's own NVM — so a cost-constrained device can hold a post-quantum signing identity without an HSM.</p>
+  </div></section>
+
+  <section><div class="wrap narrow">
+    <div class="sec-head"><p class="kicker"><b>The protocol</b></p><h2>Reserve → sign → commit → recover</h2></div>
+    <p class="lead">The crux is one ordering: <strong>the NVM-resident leaf counter is the state</strong>, and it advances before the signature can leave RAM.</p>
+    <div class="proto"><b>1. RESERVE</b>  — atomically advance the NVM leaf counter (one slot write; read-back confirm)
+<b>2. SIGN</b>     — compute the LMS signature in RAM (no NVM write)
+<b>3. COMMIT</b>   — append the signed record to the NVM journal (checkpointed, constant size)
+<b>4. RECOVER</b>  — at boot, compare counter vs last committed journal entry:
+<span class="case">     Case A   counter == last_committed</span>  → clean shutdown, resume
+<span class="case">     Case B   counter &gt;  last_committed</span>  → power loss between reserve and commit →
+                                              RETIRE the gap leaves, next = counter
+<span class="fail">     Case C   counter &lt;  last_committed</span>  → corruption → FAIL-CLOSED (do not sign)</div>
+    <p class="lead" style="margin-top:16px">The fix is not exotic: the increment is written and confirmed <em>before</em> signing, and on restart anything the counter has passed is <strong>retired, never reissued</strong>. That single ordering is the whole product.</p>
+  </div></section>
+
+  <section><div class="wrap narrow">
+    <div class="sec-head"><p class="kicker"><b>Proof</b></p><h2>Tested, and independently red-teamed</h2></div>
+    <div class="proof-strip">
+      <div><b>875</b><span>tests passing (0 failed)</span></div>
+      <div><b>1</b><span>invariant: a leaf is never reused</span></div>
+      <div><b>0</b><span>CRITICAL findings, independent red team</span></div>
+    </div>
+    <p class="lead">The crash harness runs 875 tests, 875 passed, 0 failed — and asserts the invariant in every case: a leaf is never reused, the counter is monotonic, recovery returns RETIRED or FAIL_CLOSED. It was independently red-teamed at the gated tree (<code>defd1161</code>): no leaf-reuse found.</p>
+    <ul class="spec-list">
+      <li>The earlier 12-test crash report (historical) is the first round; the 875-test suite is the current number.</li>
+      <li>Gate hashes (sha256): <code>lms_crash_safe.c</code> <code>b36f0fe6…</code> · <code>test_harness.c</code> <code>defd1161…</code> · <code>mock_nvm.c</code> <code>232ba2b4…</code> · <code>lms_se_stub.c</code> <code>8197bbba…</code></li>
+      <li>Wear analysis: slot-append counter with N=64 slots → 1 erase per 64 signatures → 64 years at 100k signatures/yr on a 100k-erase sector; batch reservation k=8 → 1/512 erases per signature, k=16 → 1/1024.</li>
+    </ul>
+  </div></section>
+
+  <section><div class="wrap narrow">
+    <div class="sec-head"><p class="kicker"><b>Power-cut tests</b></p><h2>What the harness cuts, and what comes back</h2></div>
+    <div class="table-wrap"><table class="ctable">
+      <thead><tr><th>Scenario</th><th>Expected outcome on restart</th></tr></thead>
+      <tbody>
+        <tr><td>crash after reserve (counter incremented, no sign)</td><td>leaf retired, next = counter (Case B)</td></tr>
+        <tr><td>crash after sign (signature in RAM, no commit)</td><td>leaf retired, next = counter (Case B)</td></tr>
+        <tr><td>crash during journal append (torn write)</td><td>last committed entry wins; leaf retired</td></tr>
+        <tr><td>NVM full (journal append fails)</td><td>operation fails closed; no signature released</td></tr>
+        <tr><td>counter exhaustion (all leaves used)</td><td>refuse to sign (fail-closed)</td></tr>
+        <tr><td>counter &lt; last_committed (corruption)</td><td>FAIL_CLOSED (Case C) — do not sign</td></tr>
+        <tr><td>torn counter write (partial 8-byte write)</td><td>recovered to last valid value; leaf not reused</td></tr>
+        <tr><td>multiple reserve-without-commit across crash cycles</td><td>each gap leaf retired; counter monotonic</td></tr>
+        <tr><td>last valid leaf usable exactly once</td><td>second attempt stopped</td></tr>
+        <tr><td>batch reservation k=1..64, crash mid-batch, exhaustion at boundary</td><td>batch gap leaves retired; boundary handled</td></tr>
+        <tr><td>torn slot at every offset; forged high slot; duplicate sequence; replay</td><td>rejected (fail-closed)</td></tr>
+      </tbody>
+    </table></div>
+  </div></section>
+
+  <section><div class="wrap narrow">
+    <div class="sec-head"><p class="kicker"><b>Numbers</b></p><h2>What an LMS signature and its state cost</h2></div>
+    <div class="table-wrap"><table class="ctable">
+      <thead><tr><th>Parameter</th><th class="num">Value</th><th>Note</th></tr></thead>
+      <tbody>
+        <tr><td>LM-OTS n=32, w=8 (<code>LMOTS_SHA256_N32_W8</code>)</td><td class="num">1,124 bytes</td><td>p = 34</td></tr>
+        <tr><td>LMS h=20 (<code>LMS_SHA256_M32_H20</code>)</td><td class="num">1,772 bytes</td><td>leaves: 1,048,576</td></tr>
+        <tr><td>LMS h=5 / h=10 / h=15 / h=25</td><td class="num">1,292 / 1,452 / 1,612 / 1,932 B</td><td>leaves: 32 / 1,024 / 32,768 / 33,554,432</td></tr>
+        <tr><td>Leaf counter</td><td class="num">8 bytes</td><td>NVM-resident; monotonic</td></tr>
+        <tr><td>Erase rate (N=64 slots)</td><td class="num">1 per 64 signatures</td><td>64 years at 100k sigs/yr on a 100k-erase sector</td></tr>
+        <tr><td>Journal</td><td class="num">1,536 B after 100k commits</td><td>bounded — constant size</td></tr>
+      </tbody>
+    </table></div>
+    <p class="lead">Signature sizes are RFC 8554 Table 1/2 (the LMS signature = 4 + lmots_sig + 4 + h·m, m=32 bytes). Our module uses tree height h=20 (<code>MAX_LEAF_IDX = 2^20 − 1 = 1,048,575</code>).</p>
+  </div></section>
+
+  <section><div class="wrap narrow">
+    <div class="sec-head"><p class="kicker"><b>Deadlines</b></p><h2>Why firmware signing is moving to stateful HBS</h2></div>
+    <div class="dl-strip">
+      <div><b>CNSA 2.0</b><span>LMS and XMSS are the stateful schemes allowed <strong>for firmware/software signing</strong>.</span><span class="date">exclusive by 2030</span></div>
+      <div><b>NIST SP 800-208</b><span>The standard for LMS, XMSS, HSS, XMSSMT — requires state management; recommends FIPS 140-3 validated modules.</span></div>
+      <div><b>RFC 10033 (2026)</b><span>Catalogs state + backup management for stateful HBS — and concedes HSM-grade hardware is usually needed.</span></div>
+    </div>
+    <p class="lead" style="margin-top:16px">We do not quote dates we have not verified. The CNSA 2.0 2030 cutoff is the one date on this page; no FDA, IEC 62443 or EU CRA date is claimed here.</p>
+  </div></section>
+
+  <section><div class="wrap narrow">
+    <div class="sec-head"><p class="kicker"><b>Comparison</b></p><h2>What the alternatives do — and don't</h2></div>
+    <div class="table-wrap"><table class="ctable">
+      <thead><tr><th>Who</th><th>What they have</th><th>Crash-safety of LMS state</th></tr></thead>
+      <tbody>
+        <tr><td>NIST SP 800-208's own approach</td><td>HSM-backed, distributed multi-tree, sectorization</td><td><strong>the standard assumes an HSM</strong> — RFC 10033 §1.1 says so in print</td></tr>
+        <tr><td>wolfSSL / wolfCrypt</td><td>LMS/XMSS in the crypto library; wolfBoot does secure boot</td><td class="warn">no crash-safe LMS state module is documented in wolfSSL's public documentation (basis: a search of public docs, not a statement from wolfSSL)</td></tr>
+        <tr><td>PQShield</td><td>Hardware-rooted PQC IP; participates in standards</td><td class="warn">hardware IP model, not a software state module (from our market notes; not independently verified)</td></tr>
+        <tr><td>Crypto4A</td><td>HSM appliance, FIPS 140-3 validated</td><td class="warn">HSM model assumes stable power + serialized access; a road cabinet does not (an argument, not a finding)</td></tr>
+        <tr><td><strong>NIBVOK Crash-Safe LMS Module</strong></td><td>C99 state module + Python reference</td><td><strong>atomic reserve, durable commit, fail-closed recovery</strong> in software on the device's own NVM</td></tr>
+      </tbody>
+    </table></div>
+    <p class="lead">A comparison the buyer can trust is worth more than one that overclaims: the caveats in this table are part of the claim.</p>
+  </div></section>
+
+  <section><div class="wrap narrow">
+    <div class="sec-head"><p class="kicker"><b>FAQ</b></p><h2>Questions engineers ask first</h2></div>
+    <div class="faq">
+      <details><summary>Why LMS rather than ML-DSA?</summary><p>LMS is a CNSA 2.0 scheme for firmware and software signing, and its signatures are smaller: LMS h=20 is 1,772 bytes vs ML-DSA-65 at 3,309 bytes. LMS is stateful — that is precisely why the crash-safe state module exists. (ML-DSA is stateless and is used for our other signing paths.)</p></details>
+      <details><summary>What if the counter is corrupted?</summary><p>If the counter reads lower than the last committed journal entry (Case C), the module FAIL-CLOSES: it refuses to sign rather than risk reusing a leaf.</p></details>
+      <details><summary>What does a crash cost?</summary><p>At most one leaf from the budget. On restart the counter has advanced past it and the gap leaves are retired, never reissued. With 2^20 leaves at h=20, that is one signature out of 1,048,576.</p></details>
+      <details><summary>Does it need an HSM?</summary><p>No — that is the point. RFC 10033 §1.1 says the state requirements are usually only met with purpose-built hardware; this module implements the same requirements in software on the device's own NVM.</p></details>
+      <details><summary>Is it patented?</summary><p>Patent pending — U.S. provisional applications 64/218,434 and 64/217,380. Applications, not granted. We do not say “patented”.</p></details>
+      <details><summary>Why is the test suite 875 tests?</summary><p>Because the harness cuts power at every point in the protocol (after reserve, after sign, mid-journal-append, torn counter write, …) and asserts the invariant in each case: a leaf is never reused; the counter is monotonic; recovery returns RETIRED or FAIL_CLOSED.</p></details>
+    </div>
+  </div></section>
+
+  <section><div class="wrap narrow">
+    <div class="sec-head"><p class="kicker"><b>Honest gaps</b></p><h2>What we don't claim</h2></div>
+    <div class="dont-claim">
+      <b class="h">What we don't claim</b>
+      <ul>
+        <li>No “certified”, “FIPS compliant”, “proven secure” or “zero risk” claims. The module's own signing path is not in FIPS-validated mode; the OpenSSL FIPS Provider 3.5.9 (CMVP #5586) is used for ML-DSA elsewhere — the FIPS path here is “FIPS 140-3 validation-path support” only.</li>
+        <li>No claim of a real LMS key-reuse incident — none is known; the evidence is RFC 8554 §1.1/§5.4.1, RFC 10033 §1 and the BH16 / Fluhrer23 papers.</li>
+        <li>No market-size dollar figures and no invented regulatory dates (CNSA 2.0 2030 is the only date on the page).</li>
+        <li>No measured millisecond figures for signing or keygen — none has been benchmarked yet.</li>
+        <li>“No crash-safe LMS state module is documented in wolfSSL's public documentation” — a statement about what the docs show, not a claim about their internals.</li>
+        <li>Patents are pending applications, not grants.</li>
+      </ul>
+    </div>
+  </div></section>
+
   <section><div class="wrap narrow">
     <div class="sec-head"><p class="kicker"><b>In practice</b></p><h2>How it works</h2></div>
     <ol class="how-list"><li>Integrate the C99 module into firmware (e.g. wolfBoot build-time link) or the Python reference into your stack.</li><li>Each signature uses RFC 8554 LMS/NTS hash-based signing with an NVM-resident leaf counter.</li><li>Reserve-sign-commit makes power loss safe: state either commits or recovers cleanly on restart.</li><li>Integrations: wolfBoot, REST bridge, Python module; NIST SP 800-208.</li></ol>
@@ -317,16 +502,16 @@ document.querySelector('.nav-toggle').addEventListener('click',function(){var n=
 
   <section><div class="wrap">
     <div class="sec-head"><p class="kicker"><b>Features</b></p><h2>Key features</h2></div>
-    <ul class="feature-list"><li><span class="check">✓</span><span>RFC 8554 LMS/NTS hash-based signing</span></li><li><span class="check">✓</span><span>crash-safe reservation-commit protocol</span></li><li><span class="check">✓</span><span>no state loss on power failure</span></li><li><span class="check">✓</span><span>C99 crash-safe state module for wolfSSL</span></li><li><span class="check">✓</span><span>Python reference + test vectors</span></li><li><span class="check">✓</span><span>FIPS 140-3 validation-path support.</span></li></ul>
+    <ul class="feature-list"><li><span class="check">✓</span><span>RFC 8554 LMS/NTS hash-based signing</span></li><li><span class="check">✓</span><span>crash-safe reservation-commit protocol</span></li><li><span class="check">✓</span><span>no leaf reuse on power failure</span></li><li><span class="check">✓</span><span>C99 crash-safe state module for wolfSSL</span></li><li><span class="check">✓</span><span>Python reference + test vectors</span></li><li><span class="check">✓</span><span>FIPS 140-3 validation-path support.</span></li></ul>
   </div></section>
 
   <section><div class="wrap narrow">
     <div class="sec-head"><p class="kicker"><b>Technical</b></p><h2>Specs</h2></div>
-    <ul class="spec-list"><li>C99 production module; Python 3 reference</li><li>RFC 8554 (LMS/NTS), NIST SP 800-208</li><li>integrations wolfBoot (build-time link), REST bridge, Python module</li><li>NVM-resident leaf counter, atomic reserve/commit, restart recovery</li><li>unit tests, concurrency tests, published test vectors</li><li>patent pending — apps 64/218,434 and 64/217,380 (not granted)</li><li>commercial binary licence, integration fee + per-device royalty</li><li>included: C module, Python reference, integration guide, test vectors, FIPS compliance report.</li></ul>
+    <ul class="spec-list"><li>C99 production module; Python 3 reference</li><li>RFC 8554 (LMS/NTS), NIST SP 800-208</li><li>integrations wolfBoot (build-time link), REST bridge, Python module</li><li>NVM-resident leaf counter, atomic reserve/commit, restart recovery</li><li>unit tests, concurrency tests, published test vectors</li><li>patent pending — apps 64/218,434 and 64/217,380 (not granted)</li><li>commercial binary licence, integration fee + per-device royalty</li><li>included: C module, Python reference, integration guide, test vectors, FIPS 140-3 validation-path documentation.</li></ul>
   </div></section>
   <section><div class="wrap narrow">
     <div class="sec-head"><p class="kicker"><b>Why NIBVOK</b></p><h2>Differentiators</h2></div>
-    <ul class="diff-list"><li>reservation-commit recovery for uncontrolled power loss ↔ wolfSSL/wolfBoot has no crash-safe LMS module</li><li>software-first, Cortex-M class hardware ↔ PQShield is hardware IP, Crypto4A is an HSM appliance</li><li>designed for a $0.50–$2.00/device cost point ↔ HSM-backed approaches assume a bill of materials constrained devices cannot carry</li><li>patent-pending protocol + published reference implementation ↔ competing guidance describes the problem without a mechanism.</li></ul>
+    <ul class="diff-list"><li>reservation-commit recovery for uncontrolled power loss ↔ no crash-safe LMS state module is documented in wolfSSL's public documentation</li><li>software-first, Cortex-M class hardware ↔ PQShield is hardware IP, Crypto4A is an HSM appliance</li><li>software-only: no HSM on the bill of materials ↔ HSM-backed approaches assume a bill of materials constrained devices cannot carry</li><li>patent-pending protocol + published reference implementation ↔ competing guidance describes the problem without a mechanism.</li></ul>
   </div></section>
   
   

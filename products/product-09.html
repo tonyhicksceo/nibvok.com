@@ -265,7 +265,7 @@
   <section class="sec" id="specs">
     <div class="wrap">
       <div class="sec-head"><span class="n">05</span><h2>Technical specification</h2></div>
-      <table class="spec"><tbody><tr><th scope="row">Languages</th><td>C99 production module; Python 3 reference implementation</td></tr><tr><th scope="row">Standards</th><td>RFC 8554 (LMS/NTS), NIST SP 800-208</td></tr><tr><th scope="row">Integrations</th><td>wolfBoot build-time link, REST bridge, Python module</td></tr><tr><th scope="row">State</th><td>NVM-resident leaf counter, atomic reserve/commit, restart recovery</td></tr><tr><th scope="row">Test assets</th><td>Unit tests, concurrency tests, published test vectors</td></tr><tr><th scope="row">Patent status</th><td>Pending — applications 64/218,434 and 64/217,380 (not granted)</td></tr><tr><th scope="row">Licensing</th><td>Commercial binary licence: integration fee + per-device royalty</td></tr><tr><th scope="row">Included</th><td>C module, Python reference, integration guide, test vectors, FIPS compliance report</td></tr></tbody></table>
+      <table class="spec"><tbody><tr><th scope="row">Languages</th><td>C99 production module; Python 3 reference implementation</td></tr><tr><th scope="row">Standards</th><td>RFC 8554 (LMS/NTS), NIST SP 800-208</td></tr><tr><th scope="row">Integrations</th><td>wolfBoot build-time link, REST bridge, Python module</td></tr><tr><th scope="row">State</th><td>NVM-resident leaf counter, atomic reserve/commit, restart recovery</td></tr><tr><th scope="row">Test assets</th><td>Unit tests, concurrency tests, published test vectors</td></tr><tr><th scope="row">Patent status</th><td>Pending — applications 64/218,434 and 64/217,380 (not granted)</td></tr><tr><th scope="row">Licensing</th><td>Commercial binary licence: integration fee + per-device royalty</td></tr><tr><th scope="row">Included</th><td>C module, Python reference, integration guide, test vectors, FIPS 140-3 validation-path documentation</td></tr></tbody></table>
     </div>
   </section>
 
@@ -274,7 +274,7 @@
       <div class="sec-head"><span class="n">06</span><h2>How it differs</h2></div>
       <table class="diff">
         <thead><tr><th scope="col">NIBVOK</th><th scope="col">The alternative</th></tr></thead>
-        <tbody><tr><td>Crash-safe by design</td><td>wolfSSL/wolfBoot has no crash-safe LMS module.</td></tr><tr><td>Software-first</td><td>PQShield is hardware IP; Crypto4A is an HSM appliance.</td></tr><tr><td>Constrained-device cost point</td><td>HSM-backed approaches assume a bill of materials these devices cannot carry.</td></tr><tr><td>Published reference</td><td>Competing guidance describes the problem without a mechanism.</td></tr></tbody>
+        <tbody><tr><td>Crash-safe by design</td><td>no crash-safe LMS state module is documented in wolfSSL’s public documentation.</td></tr><tr><td>Software-first</td><td>PQShield is hardware IP; Crypto4A is an HSM appliance.</td></tr><tr><td>Constrained-device cost point</td><td>HSM-backed approaches assume a bill of materials these devices cannot carry.</td></tr><tr><td>Published reference</td><td>Competing guidance describes the problem without a mechanism.</td></tr></tbody>
       </table>
     </div>
   </section>

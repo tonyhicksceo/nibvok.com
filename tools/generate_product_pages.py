@@ -738,12 +738,12 @@ DECISION = {'ai-security-proxy': {'description': 'Runtime gateway intercepting e
                                      'unit tests, concurrency tests, published test vectors',
                                      'patent pending — apps 64/218,434 and 64/217,380 (not granted)',
                                      'commercial binary licence, integration fee + per-device royalty',
-                                     'included: C module, Python reference, integration guide, test vectors, FIPS compliance report.'],
-                           'differentiators': ['reservation-commit recovery for uncontrolled power loss ↔ wolfSSL/wolfBoot has no '
-                                               'crash-safe LMS module',
+                                     'included: C module, Python reference, integration guide, test vectors, FIPS 140-3 validation-path documentation.'],
+                           'differentiators': ['reservation-commit recovery for uncontrolled power loss ↔ no crash-safe LMS state '
+                                               'module is documented in wolfSSL’s public documentation',
                                                'software-first, Cortex-M class hardware ↔ PQShield is hardware IP, Crypto4A is an HSM '
                                                'appliance',
-                                               'designed for a $0.50–$2.00/device cost point ↔ HSM-backed approaches assume a bill of '
+                                               'software-only: no HSM on the bill of materials ↔ HSM-backed approaches assume a bill of '
                                                'materials constrained devices cannot carry',
                                                'patent-pending protocol + published reference implementation ↔ competing guidance '
                                                'describes the problem without a mechanism.'],
