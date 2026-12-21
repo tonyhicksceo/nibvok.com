@@ -651,11 +651,26 @@ function render() {
   document.getElementById('book-grid').innerHTML = BOOKS.map(renderProduct).join('');
 }
 
+/* Atlas: the modal must not drift from data/products.json. /api/products
+   carries the catalog's own contact_cta/checkout flags — mirror them onto the
+   card entry when the modal opens (best-effort; the hardcoded contact:true
+   stays as the offline fallback). */
+var CONTACT_FLAGS = null; /* num -> {contact_cta, checkout} */
+fetch('/api/products').then(function(r){ return r.ok ? r.json() : null; })
+  .then(function(d){ if(!d) return; var ps = d.products || d; CONTACT_FLAGS = {};
+    ps.forEach(function(q){ if(q && q.num) CONTACT_FLAGS[String(q.num)] = q; }); })
+  .catch(function(){});
+
 function showDetail(id) {
   let p = TOOLS.find(x => (x.key || 'free_'+x.num) === id)
         || EMBEDDED.find(x => (x.key || 'free_'+x.num) === id)
         || BOOKS.find(x => (x.key || 'free_'+x.num) === id);
   if (!p) return;
+  if (CONTACT_FLAGS && CONTACT_FLAGS[String(p.num)]) {
+    var cf = CONTACT_FLAGS[String(p.num)];
+    if (cf.contact_cta === true) p.contact = true;
+    if (cf.contact_cta === false && cf.checkout === true) p.contact = false;
+  }
 
   const features = p.features.map(f => `<li>${f}</li>`).join('');
   const tiersHtml = p.tier
