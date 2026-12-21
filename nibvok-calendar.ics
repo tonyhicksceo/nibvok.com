@@ -149,15 +149,15 @@ BEGIN:VEVENT
 UID:nibvok-open-023@nibvok.com
 DTSTART:20261216T090000Z
 DTEND:20261216T100000Z
-SUMMARY:P0: NPI Demo Backend API (Atlas + Ryder)
-DESCRIPTION:Category: internal-deadline\nOwner: Atlas/Ryder\nBuild FastAPI backend with liboqs ML-DSA signing\, SQLite\, 6 endpoints for NPI demo console.
+SUMMARY:P0: Demo Backend API (Atlas + Ryder)
+DESCRIPTION:Category: internal-deadline\nOwner: Atlas/Ryder\nBuild FastAPI backend with liboqs ML-DSA signing\, SQLite\, 6 endpoints for Demo console.
 END:VEVENT
 BEGIN:VEVENT
 UID:nibvok-open-024@nibvok.com
 DTSTART:20261216T090000Z
 DTEND:20261216T100000Z
-SUMMARY:P0: NPI Demo Console Frontend (Hammer)
-DESCRIPTION:Category: internal-deadline\nOwner: Hammer\nDesign and build NPI-facing demo UI. Dark theme\, industrial dashboard\, PQC signing visualization.
+SUMMARY:P0: Demo Console Frontend (Hammer)
+DESCRIPTION:Category: internal-deadline\nOwner: Hammer\nDesign and build Partner-facing demo UI. Dark theme\, industrial dashboard\, PQC signing visualization.
 END:VEVENT
 BEGIN:VEVENT
 UID:nibvok-hammer-002@nibvok.com
@@ -233,8 +233,8 @@ BEGIN:VEVENT
 UID:nibvok-open-008@nibvok.com
 DTSTART:20261222T090000Z
 DTEND:20261222T100000Z
-SUMMARY:P1: NPI roadside marker case study due (Scribe)
-DESCRIPTION:Category: internal-deadline\nOwner: Scribe\nDraft case study documenting NPI demo deployment with signed readings. Assigned to Scribe.
+SUMMARY:P1: Roadside marker case study due (Scribe)
+DESCRIPTION:Category: internal-deadline\nOwner: Scribe\nDraft case study documenting partner demo deployment with signed readings. Assigned to Scribe.
 END:VEVENT
 BEGIN:VEVENT
 UID:nibvok-event-006@nibvok.com

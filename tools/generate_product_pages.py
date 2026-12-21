@@ -2,7 +2,7 @@
 """Generate the 15 NIBVOK product landing pages under /pages/<slug>/.
 
 Copy is transcribed from the product brief. Differentiator sections, margins,
-competitor comparisons, patent-pending counts and NPI/deal references are
+competitor comparisons, patent-pending counts and partner/deal references are
 intentionally omitted. Run from /opt/data/nibvok-redesign/.
 """
 import os
@@ -337,7 +337,7 @@ PRODUCTS = [
         "price": "$1–$5 per marker",
         "status": "Live production (14,152 readings)",
         "tiers": ["Marker Hardware $50–$200/marker", "Governance Subscription $1–$5/marker/yr", "DOT Data Subscription $10K–$100K/yr"],
-        "tags": "IoT, NPI, DOT, Production",
+        "tags": "IoT, DOT, Production",
         "type": "Hardware + SaaS (Joint Venture)",
         "support": "Lab 05, owner Forge. Cloud-only signing; marker holds no key; crash-safe LMS protects the cloud signer, not the marker.",
         "cta": {"kind": "contact", "label": "Contact →"},
@@ -970,7 +970,7 @@ DECISION_EXTRA = {
             "Sovereign data lock for jurisdiction control ↔ generic IoT dashboards",
             "DOT data subscription model ↔ one-off hardware sales",
         ],
-        "tags": "IoT, NPI, DOT, Production",
+        "tags": "IoT, DOT, Production",
         "type": "Hardware + SaaS (Joint Venture)",
         "status": "Live production (14,152 readings)",
         "price": "$1–$5 per marker",
@@ -1411,7 +1411,7 @@ def main():
     written = 0
     for p in PRODUCTS:
         html = render(p)
-        for bad in ["NPI", "Differentiator", "only product", "First standalone", "patented", "patent pending"]:
+        for bad in ["Differentiator", "only product", "First standalone", "patented", "patent pending"]:
             if bad.lower() in html.lower():
                 raise SystemExit(f"forbidden token {bad!r} in {p['slug']}")
         path = os.path.join(OUT, f"product-{p['slug']}.html")

@@ -1,15 +1,52 @@
-%PDF-1.4
+%PDF-1.3
+%‚„œ”
 1 0 obj
-<< /Type /Catalog /Pages 2 0 R >>
+<<
+/Type /Catalog
+/Pages 2 0 R
+>>
 endobj
 2 0 obj
-<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+<<
+/Type /Pages
+/Kids [ 3 0 R ]
+/Count 1
+>>
 endobj
 3 0 obj
-<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 5 0 R /F2 6 0 R >> >> /Contents 4 0 R >>
+<<
+/Type /Page
+/Parent 2 0 R
+/MediaBox [ 0 0 612 792 ]
+/Resources <<
+/Font <<
+/F1 4 0 R
+/F2 5 0 R
+>>
+>>
+/Contents 6 0 R
+>>
 endobj
 4 0 obj
-<< /Length 5229 >>
+<<
+/Type /Font
+/Subtype /Type1
+/BaseFont /Helvetica
+/Encoding /WinAnsiEncoding
+>>
+endobj
+5 0 obj
+<<
+/Type /Font
+/Subtype /Type1
+/BaseFont /Helvetica-Bold
+/Encoding /WinAnsiEncoding
+>>
+endobj
+6 0 obj
+<<
+/Length 5250
+>>
 stream
 BT /F1 12 Tf 14.4 TL ET
 q
@@ -23,7 +60,7 @@ q
 1 0 0 1 56.4 691.6 cm
 q
 0 0 0 rg
-BT 1 0 0 1 0 4 Tm /F2 20 Tf 24 TL (NPI Roadside Marker System) Tj ET
+BT 1 0 0 1 0 4 Tm /F2 20 Tf 24 TL (Roadside Marker System) Tj ET
 Q
 Q
 q
@@ -185,7 +222,7 @@ q
 1 0 0 1 56.4 207.60000000000002 cm
 q
 0 0 0 rg
-BT 1 0 0 1 0 3.5 Tm /F1 9.5 Tf 13 TL (* Pricing: hardware $50ñ$200/marker ∑ governance $1ñ$5/marker/yr ∑ DOT data subscription) Tj T* ($10Kñ$100K/yr; 50 markers live, 14,152 signed readings. Deployment is a joint venture with NPI;) Tj T* (state procurement via NPI.) Tj ET
+BT 1 0 0 1 0 3.5 Tm /F1 9.5 Tf 13 TL (* Pricing: hardware $50ñ$200/marker ∑ governance $1ñ$5/marker/yr ∑ DOT data subscription) Tj T* ($10Kñ$100K/yr; 50 markers live, 14,152 signed readings. Deployment is a JV with our partner;) Tj T* (state procurement through our partner.) Tj ET
 Q
 Q
 q
@@ -213,7 +250,7 @@ q
 1 0 0 1 56.4 94.60000000000002 cm
 q
 0 0 0 rg
-BT 1 0 0 1 0 3.5 Tm /F1 9.5 Tf 13 TL (no data yet ? the deployment is procured via NPI; ask for the pilot pack.) Tj ET
+BT 1 0 0 1 0 3.5 Tm /F1 9.5 Tf 13 TL (no data yet ? the deployment is procured through our partner; ask for the pilot pack.) Tj ET
 Q
 Q
 q
@@ -227,7 +264,7 @@ q
 1 0 0 1 56.4 57.60000000000002 cm
 q
 0 0 0 rg
-BT 1 0 0 1 0 3.5 Tm /F1 9.5 Tf 13 TL (it does not let the marker sign \(no key in the marker\); the hardware/roadway install is the) Tj T* (customer's/NPI's scope.) Tj ET
+BT 1 0 0 1 0 3.5 Tm /F1 9.5 Tf 13 TL (it does not let the marker sign \(no key in the marker\); the hardware/roadway install is the) Tj T* (customer's/partner's scope.) Tj ET
 Q
 Q
 q
@@ -246,23 +283,20 @@ Q
 Q
 endstream
 endobj
-5 0 obj
-<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
-endobj
-6 0 obj
-<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>
-endobj
 xref
 0 7
 0000000000 65535 f 
-0000000009 00000 n 
-0000000058 00000 n 
-0000000115 00000 n 
-0000000251 00000 n 
-0000005532 00000 n 
-0000005629 00000 n 
+0000000015 00000 n 
+0000000064 00000 n 
+0000000123 00000 n 
+0000000261 00000 n 
+0000000358 00000 n 
+0000000460 00000 n 
 trailer
-<< /Size 7 /Root 1 0 R >>
+<<
+/Size 7
+/Root 1 0 R
+>>
 startxref
-5731
+5762
 %%EOF
