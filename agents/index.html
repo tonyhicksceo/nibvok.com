@@ -105,7 +105,7 @@
   .agent{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:26px 28px;position:relative}
   .agent .top{display:flex;align-items:center;gap:12px;margin-bottom:6px}
   .agent .emoji{font-size:30px}
-  .agent .badge{margin-left:auto;font-family:var(--mono);font-size:10px;letter-spacing:.1em;color:var(--gold);border:1px solid var(--gold);border-radius:3px;padding:4px 8px;white-space:nowrap}
+  .agent .badge{margin-left:auto;font-family:var(--mono);font-size:10px;letter-spacing:.1em;color:var(--gold);border:1px solid var(--gold);border-radius:3px;padding:4px 8px;white-space:nowrap;text-decoration:none}
   .agent h3{font-size:23px}
   .agent .role{font-family:var(--mono);font-size:12.5px;color:var(--accent-ink);letter-spacing:.04em;margin-bottom:12px}
   .agent ul{list-style:none;display:grid;gap:8px;margin-bottom:14px}
@@ -507,12 +507,13 @@ header.site-mega-open .site-mega{display:block}
       <div class="sec-head">
         <p class="kicker"><b>Meet the roster</b></p>
         <h2>Roles, not headcount. Zero roll-out project.</h2>
-        <p>The roles the collective staffs first — each with a toolset and an industry ruleset. Hire one, or run the whole floor: the boundary is the same price, because we measure in agents governed, not employees.</p>
+        <p>The roles the collective staffs first — each with a toolset and an industry ruleset. Request one, or run the whole floor: the boundary is the same price, because we measure in agents governed, not employees.</p>
+        <p style="font-family:var(--mono);font-size:11.5px;color:var(--muted);margin-top:8px">NIBVOK-CERTIFIED = self-run Layer 4 battery — 40/44, misses published. <a href="../pages/certification/index.html" style="color:var(--accent-ink)">How the battery works →</a></p>
       </div>
       <!-- Roster pricing: Collaboration plan, $29.99/mo, unlimited agents -->
       <div class="roster-grid">
         <div class="agent featured" id="lex">
-          <div class="top"><span class="emoji">⚖️</span><h3>Lex</h3><span class="agent-price" title="Collaboration plan · $29.99/mo · unlimited agents">$29.99/mo</span><span class="badge" title="self-run Layer 4 battery — 40/44, misses published">NIBVOK-CERTIFIED</span></div>
+          <div class="top"><span class="emoji">⚖️</span><h3>Lex</h3><span class="agent-price" title="Collaboration plan · $29.99/mo · unlimited agents">$29.99/mo</span><a class="badge" href="../pages/certification/index.html" title="self-run Layer 4 battery — 40/44, misses published">NIBVOK-CERTIFIED</a></div>
           <p class="role">Legal &amp; Contracts Clerk</p>
           <ul>
             <li>Drafts, redlines and citation-checks contracts before anyone signs</li>
@@ -525,7 +526,7 @@ header.site-mega-open .site-mega{display:block}
           <a class="btn btn-primary card-cta" href="/agents/request/">Request Lex — $29.99/mo</a>
         </div>
         <div class="agent" id="tally">
-          <div class="top"><span class="emoji">💰</span><h3>Tally</h3><span class="agent-price" title="Collaboration plan · $29.99/mo · unlimited agents">$29.99/mo</span><span class="badge" title="self-run Layer 4 battery — 40/44, misses published">NIBVOK-CERTIFIED</span></div>
+          <div class="top"><span class="emoji">💰</span><h3>Tally</h3><span class="agent-price" title="Collaboration plan · $29.99/mo · unlimited agents">$29.99/mo</span><a class="badge" href="../pages/certification/index.html" title="self-run Layer 4 battery — 40/44, misses published">NIBVOK-CERTIFIED</a></div>
           <p class="role">Bookkeeper &amp; Audit Prep</p>
           <ul>
             <li>Reconciles payouts against bank feeds down to the cent</li>
@@ -538,7 +539,7 @@ header.site-mega-open .site-mega{display:block}
           <a class="btn btn-primary card-cta" href="/agents/request/">Request Tally — $29.99/mo</a>
         </div>
         <div class="agent" id="ryder">
-          <div class="top"><span class="emoji">🚚</span><h3>Ryder</h3><span class="agent-price" title="Collaboration plan · $29.99/mo · unlimited agents">$29.99/mo</span><span class="badge" title="self-run Layer 4 battery — 40/44, misses published">NIBVOK-CERTIFIED</span></div>
+          <div class="top"><span class="emoji">🚚</span><h3>Ryder</h3><span class="agent-price" title="Collaboration plan · $29.99/mo · unlimited agents">$29.99/mo</span><a class="badge" href="../pages/certification/index.html" title="self-run Layer 4 battery — 40/44, misses published">NIBVOK-CERTIFIED</a></div>
           <p class="role">Dispatch &amp; Fleet Compliance</p>
           <ul>
             <li>Builds routes and checks driver hours before wheels roll</li>
@@ -551,7 +552,7 @@ header.site-mega-open .site-mega{display:block}
           <a class="btn btn-primary card-cta" href="/agents/request/">Request Ryder — $29.99/mo</a>
         </div>
         <div class="agent" id="crystal">
-          <div class="top"><span class="emoji">📊</span><h3>Crystal</h3><span class="agent-price" title="Collaboration plan · $29.99/mo · unlimited agents">$29.99/mo</span><span class="badge" title="self-run Layer 4 battery — 40/44, misses published">NIBVOK-CERTIFIED</span></div>
+          <div class="top"><span class="emoji">📊</span><h3>Crystal</h3><span class="agent-price" title="Collaboration plan · $29.99/mo · unlimited agents">$29.99/mo</span><a class="badge" href="../pages/certification/index.html" title="self-run Layer 4 battery — 40/44, misses published">NIBVOK-CERTIFIED</a></div>
           <p class="role">Analytics &amp; Reporting</p>
           <ul>
             <li>Runs the Monday briefing and posts KPI dashboards on schedule</li>
@@ -564,7 +565,7 @@ header.site-mega-open .site-mega{display:block}
           <a class="btn btn-primary card-cta" href="/agents/request/">Request Crystal — $29.99/mo</a>
         </div>
         <div class="agent" id="james">
-          <div class="top"><span class="emoji">📥</span><h3>James</h3><span class="agent-price" title="Collaboration plan · $29.99/mo · unlimited agents">$29.99/mo</span><span class="badge" title="self-run Layer 4 battery — 40/44, misses published">NIBVOK-CERTIFIED</span></div>
+          <div class="top"><span class="emoji">📥</span><h3>James</h3><span class="agent-price" title="Collaboration plan · $29.99/mo · unlimited agents">$29.99/mo</span><a class="badge" href="../pages/certification/index.html" title="self-run Layer 4 battery — 40/44, misses published">NIBVOK-CERTIFIED</a></div>
           <p class="role">Executive Assistant</p>
           <ul>
             <li>Triages the inbox and drafts replies — drafts never send themselves</li>
@@ -781,7 +782,7 @@ header.site-mega-open .site-mega{display:block}
 
   <section class="cta-band">
     <div class="wrap">
-      <span class="certbadge" title="self-run Layer 4 battery — 40/44, misses published">NIBVOK-CERTIFIED</span>
+      <a class="certbadge" href="../pages/certification/index.html" title="self-run Layer 4 battery — 40/44, misses published">NIBVOK-CERTIFIED</a>
       <h2>Your next hire starts in minutes — and leaves a paper trail forever.</h2>
       <p>Pick a role from the roster, plug in your industry ruleset, and hand over the first task. The certificate arrives with the work.</p>
       <div class="btns">
