@@ -1569,10 +1569,11 @@ body.is-dashboard .brand-tag{color:var(--accent)}
   function boot(){
     if(new URLSearchParams(location.search).get("public")==="1"){ applyPublic(); return; }
     var headers={};
-    var token=localStorage.getItem("nb_token"); if(token) headers.Authorization="Bearer "+token;
+    /* login writes nibvok_session; nb_token was never written (Atlas F3) */
+    var token=localStorage.getItem("nibvok_session")||localStorage.getItem("nb_token"); if(token) headers.Authorization="Bearer "+token;
     fetch("/api/billing/subscription",{headers:headers,cache:"no-store"})
       .then(function(r){ if(!r.ok) throw new Error("HTTP "+r.status); return r.json(); })
-      .then(function(d){ if(d && d.status==="active") applyDashboard(d,demoFlag(d)); else applyPublic(); })
+      .then(function(d){ if(d && (d.status==="active"||d.status==="trialing")) applyDashboard(d,demoFlag(d)); else applyPublic(); })
       .catch(function(){ applyDashboard({plan:"runtime",status:"active",amount:0},true); });
   }
   document.addEventListener("click",function(e){
