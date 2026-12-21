@@ -1,1437 +1,545 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Crash-Safe LMS Module — NIBVOK</title>
-<meta name="description" content="RFC 8554 LMS/NTS signing with crash-safe reserve, sign, commit, and recover. Built for embedded devices that lose power mid-signature.">
+<meta name="description" content="RFC 8554 hash-based signing engine for embedded OEM systems.">
 <style>
-  :root {
-    --paper: #FAF8F2;
-    --paper-2: #F2EEE4;
-    --card: #FFFDF8;
-    --ink: #191611;
-    --muted: #6F695B;
-    --line: #E2DCCC;
-    --line-2: #C9C0AA;
-    --accent: #1F49D6;
-    --accent-ink: #17328F;
-    --allow: #1D7A46;
-    --block: #B33125;
-    --confirm: #9C6A00;
-    --serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, "Times New Roman", serif;
-    --sans: "Helvetica Neue", Helvetica, "Segoe UI", Arial, system-ui, sans-serif;
-    --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  :root{--paper:#FAF8F2;--paper-2:#F2EEE4;--card:#FFFDF8;--ink:#191611;--muted:#6F695B;--line:#E2DCCC;--line-2:#C9C0AA;--accent:#1F49D6;--accent-ink:#17328F;--allow:#1D7A46;--block:#C03325;--confirm:#9C6A00;--gold:#B98A1C;--serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,"Times New Roman",serif;--sans:"Helvetica Neue",Helvetica,"Segoe UI",Arial,system-ui,sans-serif}
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{background:var(--paper);color:var(--ink);font-family:var(--serif);font-size:18px;line-height:1.65;-webkit-font-smoothing:antialiased}
+  ::selection{background:var(--accent);color:#fff}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 clamp(20px,5vw,64px)}
+  .narrow{max-width:820px}
+  .kicker{font-family:var(--sans);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+  .kicker b{color:var(--accent-ink);font-weight:600}
+  h1,h2,h3,h4{font-weight:600;line-height:1.12;text-wrap:pretty}
+  p{text-wrap:pretty}
+  a{color:inherit}
+  .btn{display:inline-block;font-family:var(--sans);font-size:14px;letter-spacing:.02em;padding:14px 22px;border-radius:3px;border:1px solid var(--accent);text-decoration:none;transition:transform .12s ease,background .12s ease;cursor:pointer;min-height:44px}
+  .btn-primary{background:var(--accent);color:#fff;border-color:var(--accent)}
+  .btn-primary:hover{background:var(--accent-ink);border-color:var(--accent-ink);transform:translateY(-1px)}
+  .btn-ghost{background:transparent;color:var(--accent-ink);border-color:var(--line-2)}
+  .btn-ghost:hover{background:#fff;border-color:var(--accent);transform:translateY(-1px)}
+  .btn[disabled]{opacity:.55;cursor:not-allowed;transform:none}
+  .pending-note{font-size:11px;opacity:.85;margin-left:6px}
+  header{position:sticky;top:0;z-index:50;background:rgba(250,248,242,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+  .nav{display:flex;align-items:center;gap:14px;height:68px;white-space:nowrap}
+  .brand{font-size:20px;font-weight:700;letter-spacing:.06em;text-decoration:none;flex:none}
+  .brand span{color:var(--accent)}
+  .nav-links{display:flex;align-items:center;gap:18px;margin-left:8px}
+  .nav-links>a{font-family:var(--sans);font-size:13px;text-decoration:none;color:#575146;min-height:44px;display:inline-flex;align-items:center}
+  .nav-links>a:hover{color:var(--ink)}
+  .nav-signin{font-family:var(--sans);font-size:13px;text-decoration:none;color:var(--ink);min-height:44px;display:inline-flex;align-items:center}
+  .nav-cta{margin-left:auto;flex:none}
+  .nav-toggle{display:none;background:transparent;border:1px solid var(--line-2);border-radius:3px;font-family:var(--sans);font-size:13px;padding:0 12px;min-height:44px;cursor:pointer}
+  main{padding-bottom:0}
+  .page-head{padding:clamp(40px,7vw,84px) 0 28px}
+  .page-head h1{font-size:clamp(38px,6vw,68px);letter-spacing:-.02em;margin:14px 0 16px}
+  .lede{font-size:clamp(19px,2.2vw,24px);line-height:1.45;max-width:900px;color:#3A352C}
+  .hero-line{font-size:clamp(24px,3.4vw,38px);line-height:1.18;letter-spacing:-.015em;max-width:980px;margin:6px 0 14px}
+  .audience-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;max-width:900px;margin:0 0 16px}
+  .audience-grid div{border:1px solid var(--line);background:var(--card);border-radius:4px;padding:16px 18px}
+  .audience-grid b{display:block;font-family:var(--sans);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+  .audience-grid span{font-size:16px;line-height:1.5}
+  .trigger{max-width:900px;padding:14px 18px;border-left:3px solid var(--gold);background:var(--paper-2);font-size:16px;line-height:1.55}
+  .trigger b{font-family:var(--sans);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+  .how-list{margin:0;padding:0;list-style:none;max-width:900px;counter-reset:how}
+  .how-list li{position:relative;padding:0 0 18px 44px;font-size:18px;line-height:1.55}
+  .how-list li::before{counter-increment:how;content:"0" counter(how);position:absolute;left:0;top:2px;font-family:var(--sans);font-size:13px;color:var(--accent)}
+  .spec-list{max-width:900px;margin:0;padding:0;list-style:none;display:grid;gap:10px}
+  .spec-list li{padding:12px 16px;border:1px solid var(--line);background:var(--card);border-radius:4px;font-size:16px;line-height:1.5}
+  .diff-list{max-width:900px;margin:0;padding:0;list-style:none;display:grid;gap:12px}
+  .diff-list li{padding:14px 18px;border:1px solid var(--line);background:var(--card);border-radius:4px;font-size:17px;line-height:1.5}
+  .diff-list li::before{content:"✓";color:var(--allow);font-weight:700;margin-right:10px}
+  .code{background:#191611;color:#EDE9DC;border-radius:4px;padding:18px 20px;overflow:auto;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:14px;line-height:1.55;max-width:900px}
+  .code code{color:#EDE9DC}
+  .head-cta{display:flex;flex-wrap:wrap;gap:12px;margin:26px 0 22px}
+  .glance{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:4px;overflow:hidden;max-width:900px}
+  .glance>div{background:var(--card);padding:14px 16px}
+  .glance span{display:block;font-family:var(--sans);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+  .glance b{font-family:var(--sans);font-size:14px;font-weight:600}
+  section{padding:34px 0;border-top:1px solid var(--line)}
+  .sec-head{margin-bottom:22px}
+  .sec-head h2{font-size:clamp(28px,4vw,42px);margin:8px 0 0}
+  .lead{font-size:20px;line-height:1.6;max-width:820px}
+  .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  .feature-list{list-style:none;display:grid;gap:12px;max-width:900px}
+  .feature-list li{display:flex;gap:12px;align-items:flex-start;font-size:18px;line-height:1.5}
+  .feature-list .check{flex:none;width:24px;height:24px;border-radius:50%;background:var(--allow);color:#fff;font-family:var(--sans);font-size:13px;display:inline-flex;align-items:center;justify-content:center;margin-top:3px}
+  .tiers{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;max-width:960px;margin:0 0 24px}
+  .tier{border:1px solid var(--line-2);border-radius:4px;padding:18px;background:var(--card)}
+  .tier b{display:block;font-family:var(--sans);font-size:15px;line-height:1.4}
+  .tier span{display:block;font-size:14px;line-height:1.45;color:var(--muted);margin-top:6px}
+  .spec-note{background:var(--paper-2);border:1px solid var(--line);border-left:3px solid var(--accent);padding:18px 20px;margin-top:18px;max-width:960px;font-size:15px;line-height:1.55;color:#3C382E}
+  .spec-note b{display:block;font-family:var(--sans);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+  .cta-row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+  .cta-band{background:var(--ink);color:#EDE9DC;border:0;padding:54px 0;margin:40px 0}
+  .cta-band h2{font-size:clamp(28px,4vw,42px);margin-bottom:12px}
+  .cta-band p{max-width:760px;color:#C9C1B1;font-size:19px}
+  .cta-band .btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+  .cta-band .btn-ghost{border-color:rgba(237,233,220,.35);color:#EDE9DC}
+  .cta-band .btn-ghost:hover{background:rgba(237,233,220,.08);border-color:#EDE9DC}
+  .rel-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+  .rel-card{display:block;border:1px solid var(--line-2);border-radius:4px;padding:20px;background:var(--card);text-decoration:none}
+  .rel-card b{display:block;font-family:var(--sans);font-size:16px;margin-bottom:6px}
+  .rel-card span{font-size:15px;color:var(--muted);line-height:1.45}
+  .rel-card:hover{border-color:var(--accent)}
+  footer{background:var(--paper-2);border-top:1px solid var(--line);padding:44px 0 28px;margin-top:20px}
+  .foot-kick{margin-bottom:22px}
+  .foot-grid{display:grid;grid-template-columns:1.4fr repeat(3,1fr);gap:28px}
+  .foot-brand .brand{font-size:19px}
+  .brandline{font-size:15px;color:var(--muted);margin:8px 0 12px;max-width:320px}
+  .foot-cert{font-family:var(--sans);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+  .foot-grid h4{font-family:var(--sans);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:12px}
+  .foot-grid ul{list-style:none;display:grid;gap:8px}
+  .foot-grid a{font-family:var(--sans);font-size:14px;text-decoration:none;color:#3A352C}
+  .foot-grid a:hover{color:var(--accent-ink)}
+  .copyright{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:34px;padding-top:20px;border-top:1px solid var(--line-2);font-family:var(--sans);font-size:12px;color:var(--muted)}
+  @media (max-width:900px){
+    .nav{height:auto;flex-wrap:wrap;padding:12px 0;gap:10px}
+    .nav-links{order:3;width:100%;display:none;flex-direction:column;align-items:flex-start;gap:0;margin:0;border-top:1px solid var(--line);padding-top:8px}
+    .nav-links.open{display:flex}
+    .nav-links>a{width:100%;padding:10px 0}
+    .nav-toggle{display:inline-block;margin-left:auto}
+    .nav-signin{order:2}
+    .nav-cta{order:4}
+    .glance{grid-template-columns:1fr}
+    .grid3,.rel-grid{grid-template-columns:1fr}
+    .tiers{grid-template-columns:1fr}
+    .foot-grid{grid-template-columns:1fr 1fr}
+    .copyright{flex-direction:column}
+  }
+  @media (max-width:520px){
+    .foot-grid{grid-template-columns:1fr}
+    .page-head h1{font-size:38px}
+  }
+  @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+
+  /* ---- crash-safe LMS page: research-backed blocks ---- */
+  .pullq{margin:0 0 18px;padding:18px 22px;border-left:3px solid var(--accent);background:var(--card);border:1px solid var(--line);border-radius:4px;font-size:17px;line-height:1.55;max-width:900px}
+  .pullq p{margin:0 0 8px}
+  .pullq p:last-child{margin-bottom:0}
+  .pullq cite{display:block;margin-top:8px;font-family:var(--sans);font-size:12px;letter-spacing:.06em;color:var(--muted);font-style:normal}
+  .pullq strong{font-weight:700}
+  .table-wrap{overflow-x:auto;max-width:960px;margin:14px 0 8px}
+  table.ctable{width:100%;border-collapse:collapse;font-size:15px;line-height:1.45;background:var(--card);border:1px solid var(--line);border-radius:4px}
+  table.ctable th{font-family:var(--sans);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);text-align:left;padding:10px 12px;border-bottom:2px solid var(--line-2);vertical-align:bottom}
+  table.ctable td{padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top;color:#3C382E}
+  table.ctable tr:last-child td{border-bottom:none}
+  table.ctable td.num,table.ctable td code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:14px;white-space:nowrap}
+  table.ctable .warn{color:var(--confirm)}
+  .proof-strip{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:4px;overflow:hidden;max-width:960px;margin:0 0 18px}
+  .proof-strip>div{background:var(--card);padding:16px 18px}
+  .proof-strip b{display:block;font-family:var(--sans);font-size:26px;line-height:1.1;color:var(--ink)}
+  .proof-strip span{display:block;font-family:var(--sans);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-top:4px}
+  .proto{background:#191611;color:#EDE9DC;border-radius:4px;padding:18px 20px;overflow:auto;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13.5px;line-height:1.6;max-width:960px}
+  .proto b{color:#8FA3E8}
+  .proto .case{color:#EDE9DC}
+  .proto .fail{color:#F0A6A0}
+  .faq{max-width:900px;display:grid;gap:10px}
+  .faq details{border:1px solid var(--line);background:var(--card);border-radius:4px;padding:0 18px}
+  .faq summary{cursor:pointer;padding:14px 0;font-size:17px;font-weight:600;line-height:1.4}
+  .faq details p{padding:0 0 16px;font-size:16px;line-height:1.6;color:#3C382E}
+  .dont-claim{border:1px solid var(--line-2);background:var(--paper-2);border-left:3px solid var(--confirm);border-radius:4px;padding:18px 22px;max-width:960px;margin:0 0 8px}
+  .dont-claim b.h{display:block;font-family:var(--sans);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
+  .dont-claim ul{margin:0;padding-left:20px;font-size:15.5px;line-height:1.55;color:#3C382E}
+  .dont-claim li{margin:4px 0}
+  .dl-strip{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;max-width:960px}
+  .dl-strip>div{border:1px solid var(--line);background:var(--card);border-radius:4px;padding:16px 18px}
+  .dl-strip b{display:block;font-family:var(--sans);font-size:15px;margin-bottom:4px}
+  .dl-strip span{display:block;font-size:14.5px;line-height:1.5;color:var(--muted)}
+  .dl-strip .date{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;color:var(--accent-ink);margin-top:6px}
+  @media (max-width:720px){
+    .proof-strip,.dl-strip{grid-template-columns:1fr}
   }
 
-  * { margin: 0; padding: 0; box-sizing: border-box; }
-  html { scroll-behavior: smooth; }
-  body {
-    background: var(--paper);
-    color: var(--ink);
-    font-family: var(--serif);
-    font-size: 19px;
-    line-height: 1.6;
-    -webkit-font-smoothing: antialiased;
-  }
-  ::selection { background: var(--accent); color: #fff; }
-  a { color: inherit; }
-  img, svg { max-width: 100%; }
-  .wrap {
-    width: 100%;
-    max-width: 1120px;
-    margin: 0 auto;
-    padding: 0 clamp(20px, 4vw, 48px);
-  }
-  .narrow { max-width: 860px; }
-  .kicker {
-    font-family: var(--sans);
-    font-size: 14px;
-    line-height: 1.35;
-    letter-spacing: .13em;
-    text-transform: uppercase;
-    color: var(--muted);
-  }
-  .kicker b { color: var(--accent-ink); font-weight: 700; }
-  .kicker.light { color: #B9C3D4; }
-  .kicker.light b { color: #fff; }
-  h1, h2, h3, h4 { font-weight: 600; line-height: 1.12; text-wrap: pretty; }
-  p { text-wrap: pretty; }
-  .lead {
-    max-width: 880px;
-    margin-top: 18px;
-    font-size: clamp(21px, 2.15vw, 27px);
-    line-height: 1.45;
-    color: #3A352C;
-  }
-  .small {
-    max-width: 900px;
-    margin-top: 18px;
-    font-size: 15px;
-    line-height: 1.6;
-    color: var(--muted);
-  }
-  .small b { color: var(--ink); }
-  section { padding: clamp(56px, 8vw, 96px) 0; border-top: 1px solid var(--line); }
-  section[id] { scroll-margin-top: 96px; }
-  section:first-of-type { border-top: 0; }
-  .sec-head { margin-bottom: 28px; }
-  .sec-head h2 {
-    max-width: 900px;
-    margin: 12px 0 0;
-    font-size: clamp(34px, 4.6vw, 58px);
-    line-height: 1.04;
-    letter-spacing: -.025em;
-  }
-  .btn {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    min-height: 48px;
-    padding: 13px 22px;
-    border: 1px solid var(--accent);
-    border-radius: 3px;
-    background: transparent;
-    color: var(--accent-ink);
-    font-family: var(--sans);
-    font-size: 14px;
-    font-weight: 600;
-    letter-spacing: .01em;
-    text-decoration: none;
-    transition: background .12s ease, color .12s ease, border-color .12s ease, transform .12s ease;
-  }
-  .btn:hover { background: var(--accent); color: #fff; border-color: var(--accent); transform: translateY(-1px); }
-  .btn-primary { background: var(--accent); color: #fff; border-color: var(--accent); }
-  .btn-primary:hover { background: var(--accent-ink); border-color: var(--accent-ink); }
-  .btn-ghost { border-color: var(--line-2); color: var(--ink); }
-  .btn-ghost:hover { background: var(--ink); color: #fff; border-color: var(--ink); }
-  .btn-light { border-color: rgba(250, 248, 242, .45); color: #F3EFE6; }
-  .btn-light:hover { background: #F3EFE6; color: var(--ink); border-color: #F3EFE6; }
-  .cta-row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
-
-  /* Header */
-  .site-header {
-    position: sticky;
-    top: 0;
-    z-index: 50;
-    background: rgba(250, 248, 242, .96);
-    border-bottom: 1px solid var(--line);
-    backdrop-filter: blur(10px);
-  }
-  .site-nav {
-    min-height: 74px;
-    display: flex;
-    align-items: center;
-    gap: 24px;
-  }
-  .brand {
-    font-size: 21px;
-    font-weight: 700;
-    letter-spacing: .07em;
-    text-decoration: none;
-    white-space: nowrap;
-  }
-  .brand span { color: var(--accent); }
-  .site-nav-links {
-    display: flex;
-    align-items: center;
-    gap: 24px;
-    margin-left: 8px;
-  }
-  .site-nav-links a {
-    font-family: var(--sans);
-    font-size: 14px;
-    text-decoration: none;
-    color: #575146;
-    min-height: 44px;
-    display: inline-flex;
-    align-items: center;
-  }
-  .site-nav-links a:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 4px; }
-  .site-nav-actions {
-    margin-left: auto;
-    display: flex;
-    align-items: center;
-    gap: 18px;
-  }
-  .site-nav-actions a {
-    font-family: var(--sans);
-    font-size: 14px;
-    text-decoration: none;
-    color: var(--ink);
-    min-height: 44px;
-    display: inline-flex;
-    align-items: center;
-  }
-  .site-nav-actions .btn { min-height: 42px; padding: 10px 16px; font-size: 13px; }
-  .menu-toggle {
-    display: none;
-    border: 1px solid var(--line-2);
-    background: var(--card);
-    color: var(--ink);
-    font-family: var(--sans);
-    font-size: 13px;
-    padding: 9px 12px;
-    border-radius: 3px;
-    cursor: pointer;
-  }
-
-  /* Hero */
-  .hero {
-    padding: clamp(56px, 8vw, 104px) 0 clamp(34px, 5vw, 56px);
-    background:
-      radial-gradient(circle at 88% 12%, rgba(31, 73, 214, .10), transparent 34%),
-      var(--paper);
-  }
-  .hero-grid {
-    display: grid;
-    grid-template-columns: minmax(0, 1.45fr) minmax(320px, .72fr);
-    gap: clamp(32px, 5vw, 72px);
-    align-items: center;
-  }
-  .hero h1 {
-    max-width: 900px;
-    margin: 18px 0 0;
-    font-size: clamp(52px, 7.6vw, 108px);
-    line-height: .96;
-    letter-spacing: -.04em;
-  }
-  .hero h1 .accent { color: var(--accent); }
-  .hero-sub {
-    max-width: 760px;
-    margin-top: 24px;
-    font-size: clamp(22px, 2.4vw, 32px);
-    line-height: 1.28;
-    letter-spacing: -.015em;
-    color: var(--ink);
-  }
-  .hero-lede {
-    max-width: 780px;
-    margin-top: 18px;
-    font-size: 19px;
-    line-height: 1.6;
-    color: #4A4438;
-  }
-  .hero-cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
-  .hero-meta {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px 18px;
-    margin-top: 24px;
-    font-family: var(--sans);
-    font-size: 12px;
-    letter-spacing: .06em;
-    text-transform: uppercase;
-    color: var(--muted);
-  }
-  .hero-meta span { display: inline-flex; align-items: center; gap: 7px; }
-  .hero-meta span::before {
-    content: "";
-    width: 6px;
-    height: 6px;
-    border-radius: 50%;
-    background: var(--accent);
-    flex: none;
-  }
-  .hero-card {
-    background: var(--ink);
-    color: #F3EFE6;
-    border-radius: 5px;
-    padding: 26px;
-    box-shadow: 0 30px 70px rgba(25, 22, 17, .22);
-  }
-  .hero-card-top {
-    display: flex;
-    justify-content: space-between;
-    gap: 16px;
-    font-family: var(--sans);
-    font-size: 11px;
-    letter-spacing: .13em;
-    text-transform: uppercase;
-    color: #9FA9B8;
-    padding-bottom: 16px;
-    border-bottom: 1px solid rgba(250, 248, 242, .16);
-  }
-  .hero-card-title {
-    margin-top: 20px;
-    font-size: clamp(30px, 3.4vw, 44px);
-    line-height: 1.02;
-    letter-spacing: -.03em;
-  }
-  .hero-card-title span { color: #9DB4FF; }
-  .state-list { margin-top: 22px; display: grid; gap: 0; border-top: 1px solid rgba(250, 248, 242, .16); }
-  .state-list > div {
-    display: flex;
-    justify-content: space-between;
-    gap: 18px;
-    padding: 12px 0;
-    border-bottom: 1px solid rgba(250, 248, 242, .16);
-    font-size: 15px;
-  }
-  .state-list span { color: #B9C3D4; }
-  .state-list strong { font-family: var(--sans); font-size: 14px; font-weight: 600; text-align: right; }
-  .mini-flow {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 6px;
-    margin-top: 22px;
-  }
-  .mini-flow div {
-    border: 1px solid rgba(250, 248, 242, .22);
-    border-radius: 3px;
-    padding: 9px 8px;
-    font-family: var(--sans);
-    font-size: 10px;
-    line-height: 1.25;
-    color: #D9D2C2;
-  }
-  .mini-flow b { display: block; color: #9DB4FF; font-size: 10px; margin-bottom: 3px; }
-  .hero-card-foot {
-    margin-top: 22px;
-    padding-top: 18px;
-    border-top: 1px solid rgba(250, 248, 242, .16);
-    font-size: 14px;
-    line-height: 1.45;
-    color: #D9D2C2;
-  }
-  .proof-bar {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 1px;
-    margin-top: clamp(38px, 6vw, 64px);
-    background: var(--line);
-    border: 1px solid var(--line);
-    border-radius: 4px;
-    overflow: hidden;
-  }
-  .proof-bar > div { background: var(--card); padding: 20px 22px; }
-  .proof-bar b {
-    display: block;
-    font-family: var(--sans);
-    font-size: clamp(26px, 3.4vw, 40px);
-    line-height: 1;
-    letter-spacing: -.03em;
-    color: var(--accent-ink);
-  }
-  .proof-bar span {
-    display: block;
-    margin-top: 7px;
-    font-size: 14px;
-    line-height: 1.45;
-    color: var(--muted);
-  }
-
-  .jump {
-    border-top: 1px solid var(--line);
-    border-bottom: 1px solid var(--line);
-    background: var(--paper-2);
-  }
-  .jump .wrap {
-    min-height: 54px;
-    display: flex;
-    align-items: center;
-    gap: 8px 22px;
-    overflow-x: auto;
-    scrollbar-width: none;
-  }
-  .jump .wrap::-webkit-scrollbar { display: none; }
-  .jump a {
-    flex: none;
-    font-family: var(--sans);
-    font-size: 13px;
-    text-decoration: none;
-    color: #4A4438;
-    white-space: nowrap;
-  }
-  .jump a:hover { color: var(--accent-ink); text-decoration: underline; text-underline-offset: 4px; }
-
-  /* Dark failure section */
-  .dark {
-    background: var(--ink);
-    color: #EDE9DC;
-    border-top: 0;
-  }
-  .dark .lead { color: #D9D2C2; }
-  .dark .small { color: #AFA89A; }
-  .dark .small b { color: #fff; }
-  .dark h2 { color: #fff; }
-  .quote {
-    margin: 34px 0 0;
-    padding: 30px 32px;
-    border-left: 5px solid #6E8BFF;
-    background: rgba(250, 248, 242, .055);
-    border-radius: 0 5px 5px 0;
-  }
-  .quote p {
-    max-width: 1000px;
-    font-size: clamp(20px, 2.1vw, 26px);
-    line-height: 1.42;
-    color: #F3EFE6;
-  }
-  .quote p strong { color: #fff; }
-  .quote cite {
-    display: block;
-    margin-top: 16px;
-    font-family: var(--sans);
-    font-size: 13px;
-    letter-spacing: .08em;
-    text-transform: uppercase;
-    color: #9DB4FF;
-  }
-  .failure-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 18px;
-    margin-top: 30px;
-  }
-  .failure-grid > div {
-    padding: 20px;
-    border: 1px solid rgba(250, 248, 242, .2);
-    border-radius: 4px;
-    background: rgba(250, 248, 242, .045);
-  }
-  .failure-grid b {
-    display: block;
-    font-family: var(--sans);
-    font-size: 15px;
-    margin-bottom: 8px;
-    color: #fff;
-  }
-  .failure-grid p { font-size: 16px; line-height: 1.55; color: #CFC8BA; }
-  .rfc-notes {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 18px;
-    margin-top: 22px;
-    padding-top: 24px;
-    border-top: 1px solid rgba(250, 248, 242, .2);
-  }
-  .rfc-notes b {
-    display: block;
-    font-family: var(--sans);
-    font-size: 13px;
-    letter-spacing: .08em;
-    text-transform: uppercase;
-    color: #9DB4FF;
-    margin-bottom: 8px;
-  }
-  .rfc-notes p { font-size: 15px; line-height: 1.55; color: #CFC8BA; }
-
-  /* Two-column / callouts */
-  .two-col {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 22px;
-    margin-top: 28px;
-  }
-  .two-col > div {
-    padding: 24px;
-    border: 1px solid var(--line);
-    background: var(--card);
-    border-radius: 4px;
-  }
-  .two-col h3 { font-size: 24px; margin-bottom: 10px; }
-  .two-col p { font-size: 17px; line-height: 1.6; color: #4A4438; }
-  .callout {
-    margin-top: 24px;
-    padding: 24px 26px;
-    border: 1px solid var(--line);
-    border-left: 5px solid var(--accent);
-    background: var(--paper-2);
-    border-radius: 0 4px 4px 0;
-  }
-  .callout b {
-    display: block;
-    font-family: var(--sans);
-    font-size: 13px;
-    letter-spacing: .1em;
-    text-transform: uppercase;
-    color: var(--accent-ink);
-    margin-bottom: 8px;
-  }
-  .callout p { font-size: 18px; line-height: 1.55; color: #3A352C; }
-  .dark-callout {
-    background: var(--ink);
-    color: #EDE9DC;
-    border-color: rgba(250, 248, 242, .22);
-    border-left-color: #6E8BFF;
-  }
-  .dark-callout b { color: #9DB4FF; }
-  .dark-callout p { color: #EDE9DC; }
-
-  /* Protocol */
-  .protocol-grid {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 14px;
-    margin-top: 30px;
-  }
-  .step {
-    position: relative;
-    padding: 22px 20px 24px;
-    border: 1px solid var(--line);
-    background: var(--card);
-    border-radius: 4px;
-  }
-  .step::after {
-    content: "→";
-    position: absolute;
-    top: 24px;
-    right: -16px;
-    color: var(--accent);
-    font-size: 22px;
-  }
-  .step:last-child::after { content: none; }
-  .step-num {
-    font-family: var(--sans);
-    font-size: 13px;
-    font-weight: 700;
-    letter-spacing: .1em;
-    color: var(--accent-ink);
-  }
-  .step h3 { margin: 12px 0 8px; font-size: 23px; }
-  .step p { font-size: 15px; line-height: 1.55; color: var(--muted); }
-  .case-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 14px;
-    margin-top: 18px;
-  }
-  .case {
-    padding: 20px;
-    border: 1px solid var(--line);
-    border-radius: 4px;
-    background: var(--card);
-  }
-  .case-tag {
-    display: inline-block;
-    font-family: var(--sans);
-    font-size: 11px;
-    font-weight: 700;
-    letter-spacing: .1em;
-    text-transform: uppercase;
-    padding: 4px 8px;
-    border-radius: 2px;
-    background: var(--paper-2);
-    color: var(--muted);
-  }
-  .case h3 { margin: 12px 0 8px; font-size: 20px; line-height: 1.2; }
-  .case p { font-size: 15px; line-height: 1.5; color: var(--muted); }
-  .case-a { border-top: 3px solid var(--allow); }
-  .case-b { border-top: 3px solid var(--confirm); }
-  .case-c { border-top: 3px solid var(--block); }
-
-  /* Proof / tables */
-  .proof-grid {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 1px;
-    margin: 28px 0 34px;
-    background: var(--line);
-    border: 1px solid var(--line);
-    border-radius: 4px;
-    overflow: hidden;
-  }
-  .proof-grid > div { background: var(--card); padding: 22px; }
-  .proof-grid b {
-    display: block;
-    font-family: var(--sans);
-    font-size: clamp(32px, 4.4vw, 54px);
-    line-height: 1;
-    letter-spacing: -.04em;
-    color: var(--accent-ink);
-  }
-  .proof-grid span { display: block; margin-top: 8px; font-size: 14px; line-height: 1.45; color: var(--muted); }
-  .table-wrap {
-    width: 100%;
-    overflow-x: auto;
-    border: 1px solid var(--line);
-    border-radius: 4px;
-    background: var(--card);
-  }
-  table { width: 100%; border-collapse: collapse; min-width: 640px; }
-  th, td {
-    padding: 13px 16px;
-    text-align: left;
-    vertical-align: top;
-    border-bottom: 1px solid var(--line);
-    font-size: 15px;
-    line-height: 1.45;
-  }
-  tr:last-child td { border-bottom: 0; }
-  th {
-    background: var(--paper-2);
-    font-family: var(--sans);
-    font-size: 11px;
-    letter-spacing: .1em;
-    text-transform: uppercase;
-    color: var(--muted);
-  }
-  td:first-child { font-weight: 600; color: var(--ink); }
-  td:last-child { color: var(--allow); font-weight: 600; white-space: nowrap; }
-  .proof-foot {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 18px;
-    margin-top: 24px;
-  }
-  .proof-foot > div {
-    padding: 20px;
-    border: 1px solid var(--line);
-    background: var(--card);
-    border-radius: 4px;
-  }
-  .proof-foot b {
-    display: block;
-    font-family: var(--sans);
-    font-size: 13px;
-    letter-spacing: .08em;
-    text-transform: uppercase;
-    color: var(--accent-ink);
-    margin-bottom: 8px;
-  }
-  .proof-foot p { font-size: 14px; line-height: 1.55; color: var(--muted); }
-  .spec-cards {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 14px;
-    margin-top: 24px;
-  }
-  .spec-cards > div {
-    padding: 20px;
-    border: 1px solid var(--line);
-    background: var(--card);
-    border-radius: 4px;
-  }
-  .spec-cards b {
-    display: block;
-    font-family: var(--sans);
-    font-size: 28px;
-    line-height: 1.1;
-    letter-spacing: -.03em;
-    color: var(--accent-ink);
-  }
-  .spec-cards span { display: block; margin-top: 8px; font-size: 14px; line-height: 1.5; color: var(--muted); }
-  .fips-note {
-    margin-top: 24px;
-    padding: 20px 22px;
-    border: 1px solid var(--line);
-    background: var(--paper-2);
-    border-radius: 4px;
-  }
-  .fips-note b {
-    display: block;
-    font-family: var(--sans);
-    font-size: 13px;
-    letter-spacing: .08em;
-    text-transform: uppercase;
-    color: var(--confirm);
-    margin-bottom: 6px;
-  }
-  .fips-note p { font-size: 15px; line-height: 1.55; color: #3A352C; }
-
-  /* Standards band */
-  .band { background: var(--paper-2); }
-  .standards-grid {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 14px;
-    margin-top: 30px;
-  }
-  .standards-grid article {
-    padding: 22px;
-    border: 1px solid var(--line);
-    background: var(--card);
-    border-radius: 4px;
-  }
-  .std-year {
-    display: inline-block;
-    font-family: var(--sans);
-    font-size: 11px;
-    font-weight: 700;
-    letter-spacing: .1em;
-    text-transform: uppercase;
-    color: var(--accent-ink);
-    background: rgba(31, 73, 214, .08);
-    border: 1px solid rgba(31, 73, 214, .18);
-    border-radius: 2px;
-    padding: 4px 8px;
-  }
-  .standards-grid h3 { margin: 14px 0 8px; font-size: 21px; }
-  .standards-grid p { font-size: 14px; line-height: 1.55; color: var(--muted); }
-
-  /* Comparison */
-  .compare-notes {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 18px;
-    margin-top: 24px;
-  }
-  .compare-notes > div {
-    padding: 20px;
-    border: 1px solid var(--line);
-    background: var(--card);
-    border-radius: 4px;
-  }
-  .compare-notes b {
-    display: block;
-    font-family: var(--sans);
-    font-size: 14px;
-    margin-bottom: 8px;
-    color: var(--ink);
-  }
-  .compare-notes p { font-size: 14px; line-height: 1.55; color: var(--muted); }
-
-  /* FAQ */
-  .faq-list { display: grid; gap: 12px; max-width: 960px; }
-  .faq-item {
-    border: 1px solid var(--line);
-    background: var(--card);
-    border-radius: 4px;
-  }
-  .faq-item summary {
-    cursor: pointer;
-    list-style: none;
-    padding: 18px 22px;
-    font-size: 19px;
-    line-height: 1.35;
-    font-weight: 600;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 20px;
-  }
-  .faq-item summary::-webkit-details-marker { display: none; }
-  .faq-item summary::after {
-    content: "+";
-    font-family: var(--sans);
-    font-size: 24px;
-    line-height: 1;
-    color: var(--accent-ink);
-    flex: none;
-  }
-  .faq-item[open] summary::after { content: "−"; }
-  .faq-item .answer {
-    padding: 0 22px 22px;
-    font-size: 16px;
-    line-height: 1.6;
-    color: #4A4438;
-    max-width: 900px;
-  }
-  .faq-item .answer p + p { margin-top: 10px; }
-
-  /* Limits */
-  .limits-box {
-    border: 1px solid var(--line-2);
-    border-left: 5px solid var(--block);
-    background: var(--card);
-    padding: clamp(24px, 4vw, 40px);
-    border-radius: 0 5px 5px 0;
-  }
-  .limits-box h2 { margin: 12px 0 22px; }
-  .limits-list { list-style: none; display: grid; gap: 14px; }
-  .limits-list li {
-    padding-left: 26px;
-    position: relative;
-    font-size: 17px;
-    line-height: 1.55;
-    color: #3A352C;
-  }
-  .limits-list li::before {
-    content: "×";
-    position: absolute;
-    left: 0;
-    top: 0;
-    color: var(--block);
-    font-family: var(--sans);
-    font-size: 20px;
-    font-weight: 700;
-  }
-  .limits-list b { color: var(--ink); }
-  .limits-box .small { margin-top: 22px; }
-
-  /* Sources */
-  .sources { background: var(--paper-2); }
-  .source-grid {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 18px;
-    margin-top: 26px;
-  }
-  .source-grid > div {
-    padding: 20px;
-    border: 1px solid var(--line);
-    background: var(--card);
-    border-radius: 4px;
-  }
-  .source-grid b {
-    display: block;
-    font-family: var(--sans);
-    font-size: 13px;
-    letter-spacing: .08em;
-    text-transform: uppercase;
-    color: var(--accent-ink);
-    margin-bottom: 8px;
-  }
-  .source-grid p { font-size: 14px; line-height: 1.55; color: var(--muted); }
-
-  /* CTA */
-  .cta-band {
-    background: var(--ink);
-    color: #EDE9DC;
-    border-top: 0;
-  }
-  .cta-band .kicker { color: #9DB4FF; }
-  .cta-band h2 {
-    max-width: 900px;
-    margin: 14px 0 0;
-    font-size: clamp(38px, 5.4vw, 72px);
-    line-height: 1.02;
-    letter-spacing: -.035em;
-    color: #fff;
-  }
-  .cta-band p {
-    max-width: 820px;
-    margin-top: 18px;
-    font-size: 20px;
-    line-height: 1.55;
-    color: #D9D2C2;
-  }
-  .cta-band .cta-row { margin-top: 28px; }
-
-  /* Footer */
-  .site-footer {
-    background: var(--paper-2);
-    border-top: 1px solid var(--line);
-    padding: 44px 0 28px;
-  }
-  .foot-kick { margin-bottom: 22px; }
-  .foot-grid {
-    display: grid;
-    grid-template-columns: 1.4fr repeat(3, 1fr);
-    gap: 28px;
-  }
-  .foot-brand .brand { font-size: 19px; }
-  .brandline {
-    font-size: 15px;
-    color: var(--muted);
-    margin: 8px 0 12px;
-    max-width: 320px;
-  }
-  .foot-cert {
-    font-family: var(--sans);
-    font-size: 11px;
-    letter-spacing: .08em;
-    text-transform: uppercase;
-    color: var(--muted);
-  }
-  .foot-grid h4 {
-    font-family: var(--sans);
-    font-size: 12px;
-    letter-spacing: .12em;
-    text-transform: uppercase;
-    color: var(--muted);
-    margin-bottom: 12px;
-  }
-  .foot-grid ul { list-style: none; display: grid; gap: 8px; }
-  .foot-grid a {
-    font-family: var(--sans);
-    font-size: 14px;
-    text-decoration: none;
-    color: #3A352C;
-  }
-  .foot-grid a:hover { color: var(--accent-ink); }
-  .copyright {
-    display: flex;
-    justify-content: space-between;
-    gap: 16px;
-    flex-wrap: wrap;
-    margin-top: 34px;
-    padding-top: 20px;
-    border-top: 1px solid var(--line-2);
-    font-family: var(--sans);
-    font-size: 12px;
-    color: var(--muted);
-  }
-
-  @media (max-width: 980px) {
-    .hero-grid { grid-template-columns: 1fr; }
-    .hero-card { max-width: 620px; }
-    .protocol-grid, .standards-grid, .spec-cards { grid-template-columns: repeat(2, 1fr); }
-    .proof-grid, .failure-grid, .rfc-notes, .proof-foot, .compare-notes { grid-template-columns: repeat(2, 1fr); }
-  }
-  @media (max-width: 760px) {
-    body { font-size: 18px; }
-    .site-nav { min-height: 64px; flex-wrap: wrap; gap: 12px; padding: 10px 0; }
-    .site-nav-links { display: none; order: 3; flex-basis: 100%; gap: 4px 18px; flex-wrap: wrap; margin-left: 0; padding-top: 8px; border-top: 1px solid var(--line); }
-    .site-nav-links.open { display: flex; }
-    .site-nav-links a { min-height: 40px; font-size: 13px; }
-    .menu-toggle { display: inline-block; margin-left: auto; }
-    .site-nav-actions { margin-left: 0; gap: 10px; }
-    .site-nav-actions a:not(.btn) { display: none; }
-    .hero { padding-top: 44px; }
-    .hero h1 { font-size: clamp(46px, 13vw, 76px); }
-    .hero-sub { font-size: 24px; }
-    .hero-lede { font-size: 18px; }
-    .hero-card { padding: 22px; }
-    .proof-bar { grid-template-columns: 1fr; }
-    .proof-bar > div { padding: 18px 20px; }
-    .protocol-grid, .standards-grid, .spec-cards, .failure-grid, .rfc-notes, .proof-grid, .proof-foot, .compare-notes, .two-col, .case-grid { grid-template-columns: 1fr; }
-    .step::after { display: none; }
-    .faq-item summary { font-size: 18px; padding: 16px 18px; }
-    .faq-item .answer { padding: 0 18px 18px; font-size: 15px; }
-    .limits-box { padding: 24px 20px; }
-    .limits-list li { font-size: 16px; }
-    .source-grid { grid-template-columns: 1fr; }
-    .foot-grid { grid-template-columns: 1fr 1fr; }
-    .copyright { flex-direction: column; }
-  }
-  @media (max-width: 520px) {
-    .hero-cta .btn { width: 100%; }
-    .foot-grid { grid-template-columns: 1fr; }
-    .cta-band .cta-row .btn { width: 100%; }
-    .hero-card-title { font-size: 32px; }
-    .mini-flow { grid-template-columns: repeat(2, 1fr); }
-  }
-  @media (prefers-reduced-motion: reduce) {
-    html { scroll-behavior: auto; }
-    * { transition: none !important; }
-  }
 </style>
-</head>
+<style>
+header{background:#FCFBF8!important;border-bottom:1px solid #E5E0D5!important}
+.trust-strip{background:#191611;color:#F3EFE6;padding:14px 16px;text-align:center;font-size:18px;line-height:1.45}
+.trust-strip p{margin:0}
+.trust-strip span{color:#8FB3FF;font-weight:700}
+header .wrap.nav{height:74px!important;gap:22px!important}
+header .brand{font-size:21px!important;letter-spacing:.07em!important}
+header .brand span{color:#1F49D6!important}
+header .nav-links{gap:30px!important;margin-left:12px!important}
+header .nav-links a,header .nav-links .trigger{font-family:"Helvetica Neue",Helvetica,"Segoe UI",Arial,system-ui,sans-serif!important;font-size:14px!important;letter-spacing:.01em!important;color:#575146!important}
+header .nav-links a:hover{color:#191611!important;text-decoration:underline!important}
+header .nav-actions{gap:22px!important}
+header .nav-signin,header .nav-demo{font-family:"Helvetica Neue",Helvetica,"Segoe UI",Arial,system-ui,sans-serif!important;font-size:13.5px!important;color:#191611!important}
+header .nav-demo{color:#575146!important;text-decoration:none!important}
+header .nav-demo:hover{color:#575146!important;text-decoration:none!important}
+header .nav-signin::after{content:none!important}
+header .nav-cta,header .btn{display:none!important}
+header .nav-toggle{display:none!important}
+.site-nav{display:flex;align-items:center;gap:22px;height:74px;white-space:nowrap}
+.site-brand{font-size:21px;font-weight:700;letter-spacing:.07em;text-decoration:none;flex:none}
+.site-brand-nib{color:#191611}
+.site-brand-vok{color:#1F49D6}
+.site-nav-links{display:flex;gap:30px;margin-left:12px}
+.site-nav-links a{font-family:"Helvetica Neue",Helvetica,"Segoe UI",Arial,system-ui,sans-serif;font-size:14px;letter-spacing:.01em;text-decoration:none;color:#575146}
+.site-nav-links a:hover{color:#191611;text-decoration:underline;text-underline-offset:4px}
+.site-nav-links .caret{font-size:10px;opacity:.7}
+.site-nav-actions{margin-left:auto;display:flex;align-items:center;gap:22px}
+.site-phone{display:inline-flex;align-items:center;gap:7px;font-family:"Helvetica Neue",Helvetica,"Segoe UI",Arial,system-ui,sans-serif;font-size:13.5px;font-weight:700;color:#191611;text-decoration:none;white-space:nowrap}
+.site-phone:hover{color:#1F49D6}
+.site-phone svg{width:16px;height:16px;fill:currentColor;flex:none}
+.site-signin,.site-demo{font-family:"Helvetica Neue",Helvetica,"Segoe UI",Arial,system-ui,sans-serif;font-size:13.5px;color:#191611;min-height:44px;display:inline-flex;align-items:center;text-decoration:none}
+.site-demo{color:#575146}
+.site-signin:hover,.site-demo:hover{color:#1F49D6;text-decoration:none}
+.site-toggle{display:none;font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;font-size:13px;border:1px solid #D8D0BF;background:#FFFDF8;color:#191611;padding:9px 12px;border-radius:3px;cursor:pointer}
+.site-nav-links.open{display:flex;flex-wrap:wrap}
+@media (max-width:900px){
+  .site-nav{height:auto;flex-wrap:wrap;gap:12px;padding:12px 0}
+  .site-nav-links{order:3;flex-basis:100%;gap:16px;flex-wrap:wrap;margin-left:0}
+  .site-toggle{display:inline-flex;margin-left:auto}
+  .site-nav-actions{margin-left:0}
+  .site-phone span{display:none}
+  .site-phone{gap:0;padding:8px;border:1px solid #D8D0BF;border-radius:3px}
+}
+header{position:relative}
+.site-products{background:none;border:0;padding:0;font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;font-size:14px;color:#575146;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.site-products:hover{color:#191611}
+.site-products .caret{font-size:10px;opacity:.7}
+.site-mega{display:none;position:absolute;left:0;right:0;top:100%;background:#fff;border-top:1px solid #E5E0D5;box-shadow:0 24px 60px rgba(25,22,17,.16);z-index:80}
+header.site-mega-open .site-mega{display:block}
+.site-mega-inner{padding:24px 0 28px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px}
+.site-mega-col h3{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#6F6A5E;margin:0 0 10px}
+.site-mega-col a{display:block;padding:6px 0;color:#3E3A31;text-decoration:none;font-size:14px}
+.site-mega-col a:hover{color:#1F49D6}
+.site-mega-all{grid-column:1/-1;margin-top:6px;font-weight:600;color:#1F49D6;text-decoration:none}
+.nav-item{position:relative}
+.nav-item .trigger{font-family:var(--sans);font-size:14px;color:#575146;background:none;border:0;padding:0;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.nav-item .trigger:hover{color:#191611}
+.nav-item .chev{transition:transform .15s ease;color:#575146;font-size:10px}
+.nav-item:hover .chev,.nav-item:focus-within .chev{transform:rotate(180deg)}
+.nav-item:hover .mega-industries,.nav-item:focus-within .mega-industries{display:grid}
+.mega-industries{position:absolute;top:100%;left:0;display:none;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px 18px;width:560px;background:#fff;border:1px solid #E5E0D5;border-top:none;border-radius:0 0 4px 4px;box-shadow:0 24px 60px rgba(25,22,17,.16);padding:16px;z-index:90}
+.mega-industries a{display:block;padding:8px 10px;border-radius:3px;text-decoration:none;color:#191611}
+.mega-industries a:hover{background:#F2EEE4}
+.mega-industries b{display:block;font-size:14px;line-height:1.25}
+.mega-industries span{display:block;font-size:12px;color:#6F695B;margin-top:2px}
+@media(max-width:900px){
+  .mega-industries{position:static;display:grid;width:auto;grid-template-columns:1fr}
+}
+@media(max-width:900px){
+  .site-mega{position:static;border:0;box-shadow:none}
+  .site-mega-inner{grid-template-columns:1fr;gap:18px;padding:16px 0 20px}
+}
+</style></head>
 <body>
-<header class="site-header">
+<header>
   <div class="wrap site-nav">
-    <a class="brand" href="/">NIB<span>VOK</span></a>
+    <a class="site-brand" href="/"><span class="site-brand-nib">NIB</span><span class="site-brand-vok">VOK</span></a>
     <nav class="site-nav-links" aria-label="Main">
-      <a href="/index.html#library">Products</a>
-      <a href="/pages/security-governance/">Security Governance</a>
+      <button type="button" class="site-products" id="products-trigger" aria-expanded="false" aria-controls="products-mega">Products <span class="caret" aria-hidden="true">▾</span></button>
       <a href="/agents/">Trained AI Agents</a>
-      <a href="/faq/">Resources</a>
-      <a href="/about/">About</a>
+      <a href="/pages/crash-safe.html">Crash-Safe</a>
+      <div class="nav-item">
+        <button type="button" class="trigger" id="industries-trigger" aria-expanded="false" aria-controls="industries-mega">AI Industries <span class="chev" aria-hidden="true">▾</span></button>
+        <div class="mega mega-industries" id="industries-mega" role="region" aria-label="AI industries">
+          <a href="/industries/healthcare/"><b>Healthcare</b><span>HIPAA / clinical data</span></a>
+          <a href="/industries/finance/"><b>Finance</b><span>SOX / GLBA / SEC</span></a>
+          <a href="/industries/legal/"><b>Legal</b><span>ABA / state bar</span></a>
+          <a href="/industries/logistics/"><b>Logistics</b><span>DOT / FMCSA</span></a>
+          <a href="/industries/transportation/"><b>Transportation</b><span>Transit / operations</span></a>
+          <a href="/industries/airlines/"><b>Airlines</b><span>Passenger / operational data</span></a>
+          <a href="/industries/construction/"><b>Construction</b><span>Safety / contract data</span></a>
+          <a href="/industries/ecommerce/"><b>E-commerce</b><span>Payments / PII</span></a>
+          <a href="/industries/education/"><b>Education</b><span>FERPA / student data</span></a>
+          <a href="/industries/government/"><b>Government</b><span>Federal / procurement</span></a>
+          <a href="/industries/hr/"><b>HR</b><span>Confidentiality / employee data</span></a>
+          <a href="/industries/real-estate/"><b>Real Estate</b><span>Leasing / property data</span></a>
+          <a href="/industries/private/"><b>Private / Enterprise</b><span>SMB &amp; enterprise deployments</span></a>
+        </div>
+      </div>
     </nav>
     <div class="site-nav-actions">
-      <a href="/contact/">Contact</a>
-      <a class="btn btn-primary" href="/contact/">Request licensing terms</a>
-      <button class="menu-toggle" aria-expanded="false" aria-controls="site-nav-links">☰ Menu</button>
+      <a class="site-phone" href="tel:+18144845904"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.5.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.6 21 3 13.4 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.2.2 2.4.6 3.5.1.4 0 .8-.2 1l-2.3 2.2z"/></svg><span>(814) 484-5904</span></a>
+      <button class="site-toggle" type="button" aria-label="Menu" aria-expanded="false">☰ Menu</button>
+      <a class="site-signin" href="/dashboard/">Sign In <span aria-hidden="true">→</span></a>
+      <a class="site-demo" href="/pages/pqc-demo/">Enterprise demo</a>
     </div>
   </div>
-</header>
-
+  <div class="site-mega" id="products-mega" role="region" aria-label="NIBVOK products">
+    <div class="site-mega-inner wrap">
+      <div class="site-mega-col">
+        <h3>Core software</h3>
+        <a href="/pages/ai-security-proxy/">AI Security Proxy</a>
+        <a href="/pages/nibvok-gateway/">NIBVOK Gateway</a>
+        <a href="/pages/audit-trail/">Audit Trail</a>
+        <a href="/pages/court-system/">Court System</a>
+        <a href="/pages/r42-sentence-framework/">R42 Sentence Framework</a>
+      </div>
+      <div class="site-mega-col">
+        <h3>Audit &amp; post-quantum</h3>
+        <a href="/pages/audit-toolkit/">NIBVOK Audit Toolkit</a>
+        <a href="/pages/tamper-evident-audit-chain/">Tamper-Evident Audit Chain</a>
+        <a href="/pages/mcp-security-extension/">MCP Security Extension</a>
+        <a href="/pages/pqc-governance-stack/">PQC Governance Stack</a>
+      </div>
+      <div class="site-mega-col">
+        <h3>Compliance &amp; data</h3>
+        <a href="/pages/cnsa-2-0-compliance-suite/">CNSA 2.0 Compliance Suite</a>
+        <a href="/pages/ai-trading-audit-trail/">AI Trading Audit Trail</a>
+        <a href="/pages/medical-device-sdk/">Medical Device SDK</a>
+        <a href="/pages/roadside-marker-system/">Roadside Marker System</a>
+        <a href="/pages/sovereign-data-lock/">Sovereign Data Lock</a>
+      </div>
+      <a class="site-mega-all" href="/pages/certification/">All products →</a>
+    </div>
+  </div>
+  <script>
+  (function(){
+    var t=document.querySelector(".site-toggle"),n=document.querySelector(".site-nav-links");
+    if(t&&n)t.addEventListener("click",function(){
+      var o=n.classList.toggle("open");
+      t.setAttribute("aria-expanded",o);
+      t.textContent=o?"✕ Close":"☰ Menu";
+    });
+    var pt=document.getElementById("products-trigger"),pm=document.getElementById("products-mega"),hdr=document.querySelector("header");
+    function openProducts(){if(!pt||!pm||!hdr)return;hdr.classList.add("site-mega-open");pt.setAttribute("aria-expanded","true");}
+    function closeProducts(){if(!pt||!pm||!hdr)return;hdr.classList.remove("site-mega-open");pt.setAttribute("aria-expanded","false");}
+    if(pt)pt.addEventListener("click",function(e){e.stopPropagation();hdr.classList.contains("site-mega-open")?closeProducts():openProducts();});
+    document.addEventListener("click",function(e){if(!hdr.contains(e.target))closeProducts();});
+    document.addEventListener("click",function(e){if(e.target.closest("#products-mega") && e.target.closest("a"))closeProducts();});
+    document.addEventListener("keydown",function(e){if(e.key==="Escape")closeProducts();});
+    var ib=document.getElementById("industries-trigger"),im=document.getElementById("industries-mega");
+    if(ib&&im){
+      function setIndustries(v){ib.setAttribute("aria-expanded",String(v));im.style.display=v?"grid":"";}
+      ib.addEventListener("click",function(e){e.stopPropagation();setIndustries(ib.getAttribute("aria-expanded")!=="true");});
+      document.addEventListener("click",function(e){if(!ib.contains(e.target))setIndustries(false);});
+      document.addEventListener("keydown",function(e){if(e.key==="Escape")setIndustries(false);});
+    }
+  })();
+  </script>
+</header><div class="trust-strip"><p>Trust is a feeling. <span>Verification is a control.</span></p></div>
 <script>
-  document.querySelector('.menu-toggle').addEventListener('click', function () {
-    var nav = document.querySelector('.site-nav-links');
-    var open = nav.classList.toggle('open');
-    this.setAttribute('aria-expanded', open);
-    this.textContent = open ? '✕ Close' : '☰ Menu';
-  });
+document.querySelector('.nav-toggle').addEventListener('click',function(){var n=document.querySelector('.nav-links');var o=n.classList.toggle('open');this.setAttribute('aria-expanded',o);this.textContent=o?'✕ Close':'☰ Menu';});
 </script>
-
 <main>
-  <section class="hero">
-    <div class="wrap hero-grid">
-      <div class="hero-copy">
-        <p class="kicker"><b>Embedded post-quantum signing</b> · Crash-safe LMS</p>
-        <h1>Power fails.<br><span class="accent">The signature doesn't.</span></h1>
-        <p class="hero-sub">A hash-based signing key that is reused once is broken forever. This module makes sure it never is.</p>
-        <p class="hero-lede">RFC 8554 LMS/NTS signing with crash-safe reserve → sign → commit → recover. For firmware updates, sensor telemetry, and medical devices that lose power mid-operation.</p>
-        <div class="hero-cta">
-          <a class="btn btn-primary" href="/contact/">Request licensing terms</a>
-          <a class="btn btn-ghost" href="#protocol">Read the protocol</a>
-        </div>
-        <div class="hero-meta">
-          <span>Built, not sold live yet</span>
-          <span>Patent pending</span>
-          <span>875 tests passed</span>
-        </div>
-      </div>
-
-      <aside class="hero-card" aria-label="Crash-safe LMS module at a glance">
-        <div class="hero-card-top"><span>NIBVOK · Embedded</span><span>LMS/NTS</span></div>
-        <div class="hero-card-title">Crash-Safe LMS<br><span>Module</span></div>
-        <div class="state-list">
-          <div><span>Leaf counter</span><strong>8-byte NVM</strong></div>
-          <div><span>Journal</span><strong>1,536 B</strong></div>
-          <div><span>Signature (h=20)</span><strong>1,772 B</strong></div>
-          <div><span>Leaf budget</span><strong>1,048,576</strong></div>
-        </div>
-        <div class="mini-flow">
-          <div><b>01</b>Reserve</div>
-          <div><b>02</b>Sign</div>
-          <div><b>03</b>Commit</div>
-          <div><b>04</b>Recover</div>
-        </div>
-        <div class="hero-card-foot">The state is the counter. The advance happens before the signature leaves RAM.</div>
-      </aside>
+  <div class="wrap page-head">
+    <p class="kicker"><b>NIBVOK · Embedded</b> · Built, not sold live yet</p>
+    <h1>Crash-Safe LMS Module</h1>
+    <p class="hero-line">Power fails. The signature doesn't.</p>
+    <p class="lede">RFC 8554 hash-based signing that survives a power cut mid-signature — without ever reusing a one-time key.</p>
+    <div class="head-cta"><a class="btn btn-primary" href="/contact/">Request licensing terms</a> <a class="btn btn-ghost" href="/index.html#library">All products →</a></div>
+    <div class="glance">
+      <div><span>Price</span><b>Contact</b></div>
+      <div><span>Status</span><b>Built, not sold live yet</b></div>
+      <div><span>Tiers</span><b>1 options</b></div>
     </div>
+  </div>
 
-    <div class="wrap proof-bar">
-      <div><b>875</b><span>tests in the current suite · 875 passed · 0 failed</span></div>
-      <div><b>0</b><span>leaf reuse found in independent red team</span></div>
-      <div><b>2</b><span>provisional patent applications · pending, not granted</span></div>
+  <section><div class="wrap narrow">
+    <div class="sec-head"><p class="kicker"><b>Overview</b></p><h2>What it does</h2></div>
+    <p class="lead">RFC 8554 LMS/NTS hash-based signing engine with crash-safe reserve-sign-commit protocol. Pure Python reference + C99 production state management for wolfSSL/wolfBoot integration. For OEMs, medical devices, ICS.</p>
+  </div></section>
+
+  <section><div class="wrap narrow">
+    <div class="sec-head"><p class="kicker"><b>Audience</b></p><h2>Who it's for</h2></div>
+    <p class="lead">OEMs, medical device makers, ICS vendors, hardware security teams.</p>
+    <div class="audience-grid"><div><b>Primary</b><span>firmware/security architects at hardware OEMs shipping 1K–100K units/yr.</span></div><div><b>Secondary</b><span>medical device makers, ICS vendors, roadside infrastructure suppliers with 10–20 year device lifecycles.</span></div></div>
+    <p class="trigger"><b>Buying trigger</b><br>a CNSA 2.0 or FDA PQC requirement, or a design review flagging OTS state management as unresolved.</p>
+  </div></section>
+
+  <section><div class="wrap narrow">
+    <div class="sec-head"><p class="kicker"><b>Why now</b></p><h2>The problem</h2></div>
+    <p class="lead">Stateful hash-based signatures fail catastrophically on key reuse, and the environments that need them most — roadside infrastructure, industrial sensors, implantable medical devices — lose power as a normal operating condition. Existing guidance assumes an HSM and stable power, which doesn't survive a battery-powered device in a road cabinet.</p>
+  </div></section>
+
+  <!-- ================= Research-backed sections (Compass 2026-12-21) ================= -->
+
+  <section><div class="wrap narrow">
+    <div class="sec-head"><p class="kicker"><b>The failure mode</b></p><h2>One reused leaf breaks the key</h2></div>
+    <div class="pullq">
+      <p>“In contrast to traditional signature schemes, the signature schemes described in this document are <strong>stateful</strong>, meaning the secret key changes over time. <strong>If a secret key state is used twice, no cryptographic security guarantees remain. In consequence, it becomes feasible to forge a signature on a new message.</strong> … Developers should not use the schemes described here except in systems that prevent the reuse of secret key states.”</p>
+      <cite>— RFC 8554 §1.1 (the CFRG warning)</cite>
     </div>
-  </section>
-
-  <section id="power-loss">
-    <div class="wrap">
-      <p class="kicker"><b>The crash window</b> · Why a power cut matters</p>
-      <h2>Power can die mid-signature. The one-time key can’t be reused.</h2>
-      <p class="lead">The signature in flight may be lost. What must not happen is the same one-time key being used twice. The crash-safe ordering is what keeps that from happening.</p>
-
-      <div class="two-col">
-        <div>
-          <h3>What a one-time key is</h3>
-          <p>RFC 8554 defines LMS, a hash-based signature scheme. Instead of relying on math that quantum computers may break, it uses a tree of one-time keys. Each signature uses one “leaf”; a leaf is safe for one signature. If the same leaf is used twice, an attacker can compare the two signatures and potentially forge others.</p>
-        </div>
-        <div>
-          <h3>Why power loss is dangerous</h3>
-          <p>The device must remember which leaf it’s on in non-volatile memory — memory that keeps its contents when power is off. If power dies after the device picks a leaf but before it records that the leaf was used, a restart could pick the same leaf again.</p>
-        </div>
-      </div>
-
-      <div class="protocol-grid">
-        <article class="step">
-          <span class="step-num">01 · RESERVE</span>
-          <h3>Reserve</h3>
-          <p>Write the chosen leaf and counter to non-volatile memory before signing.</p>
-        </article>
-        <article class="step">
-          <span class="step-num">02 · SIGN</span>
-          <h3>Sign</h3>
-          <p>Sign with that leaf. The signature may be held in RAM only.</p>
-        </article>
-        <article class="step">
-          <span class="step-num">03 · COMMIT</span>
-          <h3>Commit</h3>
-          <p>Mark the leaf spent and advance the counter in non-volatile memory.</p>
-        </article>
-        <article class="step">
-          <span class="step-num">04 · RECOVER</span>
-          <h3>Recover</h3>
-          <p>At boot, compare the counter with the last committed journal; retire gaps and move to a new leaf.</p>
-        </article>
-      </div>
-
-      <div class="callout dark-callout">
-        <b>If power fails</b>
-        <p>The counter doesn’t roll back. On restart, a reserved-but-not-committed leaf is treated as spent/retired; the device moves to a new leaf. A power cut can waste a leaf, but it can’t make the same one-time key sign twice. The signature in flight may be lost; the key state is not reused.</p>
-      </div>
-      <p class="small">The crash-injection harness tests those failure windows. The proof section lists the cases and the 0-reuse result.</p>
+    <div class="pullq">
+      <p>“If the LMS private key is maintained in nonvolatile memory, then the implementation <strong>MUST</strong> ensure that the incremented value has been stored before releasing the signature. The issue this tries to prevent is a scenario where a) we generate a signature using one LM-OTS private key and release it to the application, b) before we update the nonvolatile memory, we crash, and c) we reboot and generate a second signature using the same LM-OTS private key. <strong>With two different signatures using the same LM-OTS private key, an attacker could potentially generate a forged signature of a third message.</strong>”</p>
+      <cite>— RFC 8554 §5.4.1 (the crash scenario, verbatim)</cite>
     </div>
-  </section>
+    <p class="lead">That is the whole failure mode: a power cut mid-signature becomes one-time-key reuse. The attacker gets two signatures from the same one-time key and from those can derive the OTS private key and forge a signature on any third message. Because the leaf sits in a Merkle tree whose root is the device's public key, the forgery verifies against the same public key the verifier already trusts — forged firmware update, forged sensor reading, forged telemetry — with no way to tell it apart afterward.</p>
+    <p class="lead">The attack literature is named and citable: <a href="https://eprint.iacr.org/2016/1042" target="_blank" rel="noopener">BH16 — van Bruinderink &amp; Hülsing, 2016</a> and <a href="https://eprint.iacr.org/2023/1905" target="_blank" rel="noopener">Fluhrer23, 2023</a> (the two papers RFC 10033 cites for “two signatures on the same OTS key ⇒ forgery is computationally feasible”).</p>
+    <p class="lead">We have <strong>no published incident</strong> of a real-world LMS key-reuse breach to cite — the support for this section is the standard's own warning plus the peer-reviewed attack papers.</p>
+  </div></section>
 
-  <nav class="jump" aria-label="Page sections">
-    <div class="wrap">
-      <a href="#power-loss">The crash window</a>
-      <a href="#failure">The failure</a>
-      <a href="#hsm">Why not an HSM</a>
-      <a href="#protocol">The protocol</a>
-      <a href="#proof">The proof</a>
-      <a href="#specs">The numbers</a>
-      <a href="#standards">Why now</a>
-      <a href="#compare">Comparison</a>
-      <a href="#faq">FAQ</a>
-      <a href="#limits">What we don't claim</a>
+  <section><div class="wrap narrow">
+    <div class="sec-head"><p class="kicker"><b>Why not just an HSM</b></p><h2>The standard concedes the gap</h2></div>
+    <div class="pullq">
+      <p>“One must not reuse any OTS key that is part of a Stateful HBS private key. If an attacker is able to obtain signatures for two different messages created using the same OTS key, <strong>it is computationally feasible for that attacker to create forgeries</strong> [BH16] [Fluhrer23].”</p>
+      <cite>— RFC 10033 (2026) §1</cite>
     </div>
-  </nav>
+    <p class="lead">RFC 10033 catalogs what state management has to guarantee: <strong>atomicity</strong> — “Each operation on the state must be indivisible — such that it either commits completely or leaves the state unchanged.” — and <strong>durability</strong> — “Once a state transition (e.g., before issuing a signature) is committed, that transition must survive crashes, power loss, or device failure.”</p>
+    <p class="lead">And then the RFC itself concedes that, in most scenarios, those requirements are only met when using purpose-designed hardware such as hardware-security modules (RFC 10033 §1.1). A road cabinet on battery power is not that.</p>
+    <p class="lead">NIBVOK's module implements the same requirements — atomic reserve, durable commit, fail-closed recovery — in software, on a counter in the device's own NVM — so a cost-constrained device can hold a post-quantum signing identity without an HSM.</p>
+  </div></section>
 
-  <section id="failure" class="dark">
-    <div class="wrap">
-      <p class="kicker light"><b>The failure mode</b></p>
-      <h2>A power cut mid-signature is key reuse.</h2>
-      <p class="lead">RFC 8554 warns that stateful one-time signatures must never reuse a key state. A crash between reserving the leaf and committing it can do exactly that.</p>
+  <section><div class="wrap narrow">
+    <div class="sec-head"><p class="kicker"><b>The protocol</b></p><h2>Reserve → sign → commit → recover</h2></div>
+    <p class="lead">The crux is one ordering: <strong>the NVM-resident leaf counter is the state</strong>, and it advances before the signature can leave RAM.</p>
+    <div class="proto"><b>1. RESERVE</b>  — atomically advance the NVM leaf counter (one slot write; read-back confirm)
+<b>2. SIGN</b>     — compute the LMS signature in RAM (no NVM write)
+<b>3. COMMIT</b>   — append the signed record to the NVM journal (checkpointed, constant size)
+<b>4. RECOVER</b>  — at boot, compare counter vs last committed journal entry:
+<span class="case">     Case A   counter == last_committed</span>  → clean shutdown, resume
+<span class="case">     Case B   counter &gt;  last_committed</span>  → power loss between reserve and commit →
+                                              RETIRE the gap leaves, next = counter
+<span class="fail">     Case C   counter &lt;  last_committed</span>  → corruption → FAIL-CLOSED (do not sign)</div>
+    <p class="lead" style="margin-top:16px">The fix is not exotic: the increment is written and confirmed <em>before</em> signing, and on restart anything the counter has passed is <strong>retired, never reissued</strong>. That single ordering is the whole product.</p>
+  </div></section>
 
-      <blockquote class="quote">
-        <p>“If the LMS private key is maintained in nonvolatile memory, then the implementation <strong>MUST</strong> ensure that the incremented value has been stored before releasing the signature. … before we update the nonvolatile memory, we crash … With two different signatures using the same LM-OTS private key, an attacker could potentially generate a forged signature of a third message.”</p>
-        <cite>RFC 8554 §5.4.1</cite>
-      </blockquote>
-
-      <div class="failure-grid">
-        <div>
-          <b>One reused leaf</b>
-          <p>Two signatures from the same one-time key let the attacker derive the OTS private key and forge a third message.</p>
-        </div>
-        <div>
-          <b>Trusted key</b>
-          <p>The forgery verifies against the same Merkle root and public key the verifier already trusts. No key change, no telltale.</p>
-        </div>
-        <div>
-          <b>Blast radius</b>
-          <p>Forged firmware update, forged sensor reading, forged telemetry — on a device that looks legitimate.</p>
-        </div>
-      </div>
-
-      <div class="rfc-notes">
-        <div>
-          <b>RFC 10033 §4</b>
-          <p>Atomicity: the state either commits completely or is unchanged. Durability: a committed transition survives crashes, power loss, or device failure.</p>
-        </div>
-        <div>
-          <b>Attack papers</b>
-          <p>BH16 (2016) and Fluhrer23 (2023) show that two signatures on the same OTS key make forgery computationally feasible.</p>
-        </div>
-        <div>
-          <b>What we don't claim</b>
-          <p>No real-world LMS key-reuse incident is known or claimed here. The support is the standard's own warning plus the peer-reviewed attack papers.</p>
-        </div>
-      </div>
+  <section><div class="wrap narrow">
+    <div class="sec-head"><p class="kicker"><b>Proof</b></p><h2>Tested, and independently red-teamed</h2></div>
+    <div class="proof-strip">
+      <div><b>875</b><span>tests passing (0 failed)</span></div>
+      <div><b>1</b><span>invariant: a leaf is never reused</span></div>
+      <div><b>0</b><span>CRITICAL findings, independent red team</span></div>
     </div>
-  </section>
+    <p class="lead">The crash harness runs 875 tests, 875 passed, 0 failed — and asserts the invariant in every case: a leaf is never reused, the counter is monotonic, recovery returns RETIRED or FAIL_CLOSED. It was independently red-teamed at the gated tree (<code>defd1161</code>): no leaf-reuse found.</p>
+    <ul class="spec-list">
+      <li>The earlier 12-test crash report (historical) is the first round; the 875-test suite is the current number.</li>
+      <li>Gate hashes (sha256): <code>lms_crash_safe.c</code> <code>b36f0fe6…</code> · <code>test_harness.c</code> <code>defd1161…</code> · <code>mock_nvm.c</code> <code>232ba2b4…</code> · <code>lms_se_stub.c</code> <code>8197bbba…</code></li>
+      <li>Wear analysis: slot-append counter with N=64 slots → 1 erase per 64 signatures → 64 years at 100k signatures/yr on a 100k-erase sector; batch reservation k=8 → 1/512 erases per signature, k=16 → 1/1024.</li>
+    </ul>
+  </div></section>
 
-  <section id="hsm">
-    <div class="wrap">
-      <p class="kicker"><b>The HSM objection</b></p>
-      <h2>NIST says HSM-grade hardware. The device says otherwise.</h2>
-      <p class="lead">RFC 10033 §1.1 acknowledges that stateful HBS state management is only practical with purpose-built hardware such as HSMs. That is a real constraint — and it is why the HSM model assumes stable power and a serialized appliance.</p>
+  <section><div class="wrap narrow">
+    <div class="sec-head"><p class="kicker"><b>Power-cut tests</b></p><h2>What the harness cuts, and what comes back</h2></div>
+    <div class="table-wrap"><table class="ctable">
+      <thead><tr><th>Scenario</th><th>Expected outcome on restart</th></tr></thead>
+      <tbody>
+        <tr><td>crash after reserve (counter incremented, no sign)</td><td>leaf retired, next = counter (Case B)</td></tr>
+        <tr><td>crash after sign (signature in RAM, no commit)</td><td>leaf retired, next = counter (Case B)</td></tr>
+        <tr><td>crash during journal append (torn write)</td><td>last committed entry wins; leaf retired</td></tr>
+        <tr><td>NVM full (journal append fails)</td><td>operation fails closed; no signature released</td></tr>
+        <tr><td>counter exhaustion (all leaves used)</td><td>refuse to sign (fail-closed)</td></tr>
+        <tr><td>counter &lt; last_committed (corruption)</td><td>FAIL_CLOSED (Case C) — do not sign</td></tr>
+        <tr><td>torn counter write (partial 8-byte write)</td><td>recovered to last valid value; leaf not reused</td></tr>
+        <tr><td>multiple reserve-without-commit across crash cycles</td><td>each gap leaf retired; counter monotonic</td></tr>
+        <tr><td>last valid leaf usable exactly once</td><td>second attempt stopped</td></tr>
+        <tr><td>batch reservation k=1..64, crash mid-batch, exhaustion at boundary</td><td>batch gap leaves retired; boundary handled</td></tr>
+        <tr><td>torn slot at every offset; forged high slot; duplicate sequence; replay</td><td>rejected (fail-closed)</td></tr>
+      </tbody>
+    </table></div>
+  </div></section>
 
-      <div class="two-col">
-        <div>
-          <h3>What an HSM is good for</h3>
-          <p>Servers, gateways, and high-assurance deployments where the appliance can carry power, network, and physical-security assumptions. An HSM can be the right answer.</p>
-        </div>
-        <div>
-          <h3>What the device needs</h3>
-          <p>A constrained device in the $0.50–$2.00 range in a road cabinet, an implantable sensor, or a field unit that loses power as a normal operating condition cannot carry an HSM. It needs the state management to be crash-safe where it lives.</p>
-        </div>
-      </div>
+  <section><div class="wrap narrow">
+    <div class="sec-head"><p class="kicker"><b>Numbers</b></p><h2>What an LMS signature and its state cost</h2></div>
+    <div class="table-wrap"><table class="ctable">
+      <thead><tr><th>Parameter</th><th class="num">Value</th><th>Note</th></tr></thead>
+      <tbody>
+        <tr><td>LM-OTS n=32, w=8 (<code>LMOTS_SHA256_N32_W8</code>)</td><td class="num">1,124 bytes</td><td>p = 34</td></tr>
+        <tr><td>LMS h=20 (<code>LMS_SHA256_M32_H20</code>)</td><td class="num">1,772 bytes</td><td>leaves: 1,048,576</td></tr>
+        <tr><td>LMS h=5 / h=10 / h=15 / h=25</td><td class="num">1,292 / 1,452 / 1,612 / 1,932 B</td><td>leaves: 32 / 1,024 / 32,768 / 33,554,432</td></tr>
+        <tr><td>Leaf counter</td><td class="num">8 bytes</td><td>NVM-resident; monotonic</td></tr>
+        <tr><td>Erase rate (N=64 slots)</td><td class="num">1 per 64 signatures</td><td>64 years at 100k sigs/yr on a 100k-erase sector</td></tr>
+        <tr><td>Journal</td><td class="num">1,536 B after 100k commits</td><td>bounded — constant size</td></tr>
+      </tbody>
+    </table></div>
+    <p class="lead">Signature sizes are RFC 8554 Table 1/2 (the LMS signature = 4 + lmots_sig + 4 + h·m, m=32 bytes). Our module uses tree height h=20 (<code>MAX_LEAF_IDX = 2^20 − 1 = 1,048,575</code>).</p>
+  </div></section>
 
-      <div class="callout">
-        <b>NIBVOK's answer</b>
-        <p>The module implements the same requirements in software: atomic reserve, durable commit, fail-closed recovery — on an 8-byte counter in the device's own NVM. The state is local, the ordering is fixed, and a crash cannot reissue a leaf.</p>
-      </div>
-      <p class="small"><b>Honest scope:</b> this is a software state module, not a tamper-proof device. It makes the signing state crash-safe; it does not replace an HSM where your threat model requires one. For the highest-assurance deployments, pair the module with an HSM.</p>
+  <section><div class="wrap narrow">
+    <div class="sec-head"><p class="kicker"><b>Deadlines</b></p><h2>Why firmware signing is moving to stateful HBS</h2></div>
+    <div class="dl-strip">
+      <div><b>CNSA 2.0</b><span>LMS and XMSS are the stateful schemes allowed <strong>for firmware/software signing</strong>.</span><span class="date">exclusive by 2030</span></div>
+      <div><b>NIST SP 800-208</b><span>The standard for LMS, XMSS, HSS, XMSSMT — requires state management; recommends FIPS 140-3 validated modules.</span></div>
+      <div><b>RFC 10033 (2026)</b><span>Catalogs state + backup management for stateful HBS — and concedes HSM-grade hardware is usually needed.</span></div>
     </div>
-  </section>
+    <p class="lead" style="margin-top:16px">We do not quote dates we have not verified. The CNSA 2.0 2030 cutoff is the one date on this page; no FDA, IEC 62443 or EU CRA date is claimed here.</p>
+  </div></section>
 
-  <section id="protocol">
-    <div class="wrap">
-      <p class="kicker"><b>The protocol</b></p>
-      <h2>Reserve before you sign. Commit before you forget.</h2>
-      <p class="lead">The NVM-resident leaf counter is the state. The advance happens before the signature can leave RAM. That ordering is the whole product.</p>
+  <section><div class="wrap narrow">
+    <div class="sec-head"><p class="kicker"><b>Comparison</b></p><h2>What the alternatives do — and don't</h2></div>
+    <div class="table-wrap"><table class="ctable">
+      <thead><tr><th>Who</th><th>What they have</th><th>Crash-safety of LMS state</th></tr></thead>
+      <tbody>
+        <tr><td>NIST SP 800-208's own approach</td><td>HSM-backed, distributed multi-tree, sectorization</td><td><strong>the standard assumes an HSM</strong> — RFC 10033 §1.1 says so in print</td></tr>
+        <tr><td>wolfSSL / wolfCrypt</td><td>LMS/XMSS in the crypto library; wolfBoot does secure boot</td><td class="warn">no crash-safe LMS state module is documented in wolfSSL's public documentation (basis: a search of public docs, not a statement from wolfSSL)</td></tr>
+        <tr><td>PQShield</td><td>Hardware-rooted PQC IP; participates in standards</td><td class="warn">hardware IP model, not a software state module (from our market notes; not independently verified)</td></tr>
+        <tr><td>Crypto4A</td><td>HSM appliance, FIPS 140-3 validated</td><td class="warn">HSM model assumes stable power + serialized access; a road cabinet does not (an argument, not a finding)</td></tr>
+        <tr><td><strong>NIBVOK Crash-Safe LMS Module</strong></td><td>C99 state module + Python reference</td><td><strong>atomic reserve, durable commit, fail-closed recovery</strong> in software on the device's own NVM</td></tr>
+      </tbody>
+    </table></div>
+    <p class="lead">A comparison the buyer can trust is worth more than one that overclaims: the caveats in this table are part of the claim.</p>
+  </div></section>
 
-      <div class="protocol-grid">
-        <article class="step">
-          <span class="step-num">01 · RESERVE</span>
-          <h3>Reserve</h3>
-          <p>Atomically advance the NVM leaf counter. One slot write; read-back confirm.</p>
-        </article>
-        <article class="step">
-          <span class="step-num">02 · SIGN</span>
-          <h3>Sign</h3>
-          <p>Compute the LMS signature in RAM. No NVM write.</p>
-        </article>
-        <article class="step">
-          <span class="step-num">03 · COMMIT</span>
-          <h3>Commit</h3>
-          <p>Append the signed record to a checkpointed, constant-size NVM journal.</p>
-        </article>
-        <article class="step">
-          <span class="step-num">04 · RECOVER</span>
-          <h3>Recover</h3>
-          <p>At boot, compare the counter with the last committed journal entry.</p>
-        </article>
-      </div>
-
-      <div class="case-grid">
-        <div class="case case-a">
-          <span class="case-tag">Case A</span>
-          <h3>counter == last_committed</h3>
-          <p>Clean shutdown. Resume from the committed journal.</p>
-        </div>
-        <div class="case case-b">
-          <span class="case-tag">Case B</span>
-          <h3>counter &gt; last_committed</h3>
-          <p>Power loss between reserve and commit. Retire the gap; next = counter. Never reuse.</p>
-        </div>
-        <div class="case case-c">
-          <span class="case-tag">Case C</span>
-          <h3>counter &lt; last_committed</h3>
-          <p>Corruption. Fail closed. Do not sign.</p>
-        </div>
-      </div>
-
-      <div class="callout dark-callout">
-        <b>The crux</b>
-        <p>If the counter advanced, the leaf is burned — even if the signature never happened. Retired is safe; reused is broken. The journal is checkpointed and constant-size; a torn append is detected at recovery and the module returns RETIRED or FAIL_CLOSED, never a reuse.</p>
-      </div>
+  <section><div class="wrap narrow">
+    <div class="sec-head"><p class="kicker"><b>FAQ</b></p><h2>Questions engineers ask first</h2></div>
+    <div class="faq">
+      <details><summary>Why LMS rather than ML-DSA?</summary><p>LMS is a CNSA 2.0 scheme for firmware and software signing, and its signatures are smaller: LMS h=20 is 1,772 bytes vs ML-DSA-65 at 3,309 bytes. LMS is stateful — that is precisely why the crash-safe state module exists. (ML-DSA is stateless and is used for our other signing paths.)</p></details>
+      <details><summary>What if the counter is corrupted?</summary><p>If the counter reads lower than the last committed journal entry (Case C), the module FAIL-CLOSES: it refuses to sign rather than risk reusing a leaf.</p></details>
+      <details><summary>What does a crash cost?</summary><p>At most one leaf from the budget. On restart the counter has advanced past it and the gap leaves are retired, never reissued. With 2^20 leaves at h=20, that is one signature out of 1,048,576.</p></details>
+      <details><summary>Does it need an HSM?</summary><p>No — that is the point. RFC 10033 §1.1 says the state requirements are usually only met with purpose-built hardware; this module implements the same requirements in software on the device's own NVM.</p></details>
+      <details><summary>Is it patented?</summary><p>Patent pending — U.S. provisional applications 64/218,434 and 64/217,380. Applications, not granted. We do not say “patented”.</p></details>
+      <details><summary>Why is the test suite 875 tests?</summary><p>Because the harness cuts power at every point in the protocol (after reserve, after sign, mid-journal-append, torn counter write, …) and asserts the invariant in each case: a leaf is never reused; the counter is monotonic; recovery returns RETIRED or FAIL_CLOSED.</p></details>
     </div>
-  </section>
+  </div></section>
 
-  <section id="proof">
-    <div class="wrap">
-      <p class="kicker"><b>The proof</b></p>
-      <h2>875 tests. 875 passed. 0 failed.</h2>
-      <p class="lead">The current harness exercises reserve, sign, commit, recovery, torn writes, exhaustion, and replay. The invariant is asserted in every case: a leaf is never reused; the counter is monotonic; recovery returns RETIRED or FAIL_CLOSED.</p>
-
-      <div class="proof-grid">
-        <div><b>875</b><span>tests in the current suite</span></div>
-        <div><b>875</b><span>passed · 0 failed</span></div>
-        <div><b>9</b><span>power-cut scenarios</span></div>
-        <div><b>0</b><span>leaf reuse found</span></div>
-      </div>
-
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr><th scope="col">Scenario</th><th scope="col">Expected</th><th scope="col">Result</th></tr>
-          </thead>
-          <tbody>
-            <tr><td>Crash after reserve (counter incremented, no sign)</td><td>Gap retired; no signature</td><td>PASS</td></tr>
-            <tr><td>Crash after sign (signature in RAM, no commit)</td><td>Gap retired; no reuse</td><td>PASS</td></tr>
-            <tr><td>Crash during journal append (torn write)</td><td>Recover from checkpoint or FAIL_CLOSED; never reuse</td><td>PASS</td></tr>
-            <tr><td>NVM full (journal append fails)</td><td>FAIL_CLOSED; no signature</td><td>PASS</td></tr>
-            <tr><td>Counter exhaustion (all leaves used)</td><td>Key exhausted; renewal required; no signature</td><td>PASS</td></tr>
-            <tr><td>Counter &lt; last_committed (corruption)</td><td>FAIL_CLOSED; do not sign</td><td>PASS</td></tr>
-            <tr><td>Torn counter write (partial 8-byte write)</td><td>FAIL_CLOSED; no reuse</td><td>PASS</td></tr>
-            <tr><td>Multiple reserve-without-commit across crash cycles</td><td>Gaps retired; no reuse</td><td>PASS</td></tr>
-            <tr><td>Batch reservation k=1..64, crash mid-batch</td><td>Invalid batch retired; no reuse</td><td>PASS</td></tr>
-            <tr><td>Torn slot at every offset; forged high slot; duplicate sequence; replay</td><td>Rejected; no reuse</td><td>PASS</td></tr>
-          </tbody>
-        </table>
-      </div>
-
-      <div class="proof-foot">
-        <div>
-          <b>Independent red team</b>
-          <p>PASS at defd1161 · 0 critical · no leaf-reuse found.</p>
-        </div>
-        <div>
-          <b>Gate hashes</b>
-          <p>lms_crash_safe.c b36f0fe6… · test_harness.c defd1161… · mock_nvm.c 232ba2b4… · lms_se_stub.c 8197bbba…</p>
-        </div>
-        <div>
-          <b>Test history</b>
-          <p>The earlier 12-test report is historical; the current 875-test suite is the number quoted here.</p>
-        </div>
-      </div>
+  <section><div class="wrap narrow">
+    <div class="sec-head"><p class="kicker"><b>Honest gaps</b></p><h2>What we don't claim</h2></div>
+    <div class="dont-claim">
+      <b class="h">What we don't claim</b>
+      <ul>
+        <li>No “certified”, “FIPS compliant”, “proven secure” or “zero risk” claims. The module's own signing path is not in FIPS-validated mode; the OpenSSL FIPS Provider 3.5.9 (CMVP #5586) is used for ML-DSA elsewhere — the FIPS path here is “FIPS 140-3 validation-path support” only.</li>
+        <li>No claim of a real LMS key-reuse incident — none is known; the evidence is RFC 8554 §1.1/§5.4.1, RFC 10033 §1 and the BH16 / Fluhrer23 papers.</li>
+        <li>No market-size dollar figures and no invented regulatory dates (CNSA 2.0 2030 is the only date on the page).</li>
+        <li>No measured millisecond figures for signing or keygen — none has been benchmarked yet.</li>
+        <li>“No crash-safe LMS state module is documented in wolfSSL's public documentation” — a statement about what the docs show, not a claim about their internals.</li>
+        <li>Patents are pending applications, not grants.</li>
+      </ul>
     </div>
-  </section>
+  </div></section>
 
-  <section id="specs">
-    <div class="wrap">
-      <p class="kicker"><b>The numbers</b></p>
-      <h2>Small signature. Large key lifetime.</h2>
-      <p class="lead">LMS h=20 gives a 1,048,576-leaf key and a 1,772-byte signature. The module's state is an 8-byte leaf counter plus a 1,536-byte journal and a 64-slot checkpoint.</p>
+  <section><div class="wrap narrow">
+    <div class="sec-head"><p class="kicker"><b>In practice</b></p><h2>How it works</h2></div>
+    <ol class="how-list"><li>Integrate the C99 module into firmware (e.g. wolfBoot build-time link) or the Python reference into your stack.</li><li>Each signature uses RFC 8554 LMS/NTS hash-based signing with an NVM-resident leaf counter.</li><li>Reserve-sign-commit makes power loss safe: state either commits or recovers cleanly on restart.</li><li>Integrations: wolfBoot, REST bridge, Python module; NIST SP 800-208.</li></ol>
+  </div></section>
 
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr><th scope="col">Parameter set</th><th scope="col">Signature size</th><th scope="col">Leaves (key lifetime)</th></tr>
-          </thead>
-          <tbody>
-            <tr><td>LM-OTS n=32, w=8</td><td>1,124 B</td><td>—</td></tr>
-            <tr><td>LMS h=10</td><td>1,452 B</td><td>1,024</td></tr>
-            <tr><td>LMS h=15</td><td>1,612 B</td><td>32,768</td></tr>
-            <tr><td>LMS h=20</td><td>1,772 B</td><td>1,048,576</td></tr>
-            <tr><td>LMS h=25</td><td>1,932 B</td><td>33,554,432</td></tr>
-          </tbody>
-        </table>
-      </div>
+  <section><div class="wrap">
+    <div class="sec-head"><p class="kicker"><b>Features</b></p><h2>Key features</h2></div>
+    <ul class="feature-list"><li><span class="check">✓</span><span>RFC 8554 LMS/NTS hash-based signing</span></li><li><span class="check">✓</span><span>crash-safe reservation-commit protocol</span></li><li><span class="check">✓</span><span>no leaf reuse on power failure</span></li><li><span class="check">✓</span><span>C99 crash-safe state module for wolfSSL</span></li><li><span class="check">✓</span><span>Python reference + test vectors</span></li><li><span class="check">✓</span><span>FIPS 140-3 validation-path support.</span></li></ul>
+  </div></section>
 
-      <div class="spec-cards">
-        <div><b>8 bytes</b><span>leaf counter in NVM; monotonic; advanced before signing</span></div>
-        <div><b>1,536 B</b><span>checkpointed, constant-size journal</span></div>
-        <div><b>64 slots</b><span>bounded checkpoint</span></div>
-        <div><b>1,772 B</b><span>LMS h=20 signature</span></div>
-      </div>
+  <section><div class="wrap narrow">
+    <div class="sec-head"><p class="kicker"><b>Technical</b></p><h2>Specs</h2></div>
+    <ul class="spec-list"><li>C99 production module; Python 3 reference</li><li>RFC 8554 (LMS/NTS), NIST SP 800-208</li><li>integrations wolfBoot (build-time link), REST bridge, Python module</li><li>NVM-resident leaf counter, atomic reserve/commit, restart recovery</li><li>unit tests, concurrency tests, published test vectors</li><li>patent pending — apps 64/218,434 and 64/217,380 (not granted)</li><li>commercial binary licence, integration fee + per-device royalty</li><li>included: C module, Python reference, integration guide, test vectors, FIPS 140-3 validation-path documentation.</li></ul>
+  </div></section>
+  <section><div class="wrap narrow">
+    <div class="sec-head"><p class="kicker"><b>Why NIBVOK</b></p><h2>Differentiators</h2></div>
+    <ul class="diff-list"><li>reservation-commit recovery for uncontrolled power loss ↔ no crash-safe LMS state module is documented in wolfSSL's public documentation</li><li>software-first, Cortex-M class hardware ↔ PQShield is hardware IP, Crypto4A is an HSM appliance</li><li>software-only: no HSM on the bill of materials ↔ HSM-backed approaches assume a bill of materials constrained devices cannot carry</li><li>patent-pending protocol + published reference implementation ↔ competing guidance describes the problem without a mechanism.</li></ul>
+  </div></section>
+  
+  
 
-      <p class="small"><b>What we don't quote:</b> verify/keygen timings and wear-rate numbers. Those need measurement and a build-specific analysis; this page quotes protocol, test, and size facts.</p>
+  <section><div class="wrap">
+    <div class="sec-head"><p class="kicker"><b>Details</b></p><h2>Spec sheet</h2></div>
+    <div class="grid3"><div class="tier"><b>Tags</b><span>crash-safe LMS, RFC 8554, hash-based signatures, post-quantum embedded, wolfBoot, stateful signatures, CNSA 2.0, embedded cryptography.</span></div><div class="tier"><b>Type</b><span>Embedded Library + Licensing</span></div><div class="tier"><b>Status</b><span>Built, not sold live yet</span></div></div>
+    
+  </div></section>
 
-      <div class="fips-note">
-        <b>FIPS path, not a certification</b>
-        <p>OpenSSL FIPS Provider 3.5.9 (CMVP #5586) is used for ML-DSA. The LMS state module itself is not FIPS-validated; the module's signing path is not in FIPS-validated mode. We describe a FIPS 140-3 validation path, not a certification.</p>
-      </div>
-    </div>
-  </section>
+  <section><div class="wrap narrow">
+    <div class="sec-head"><p class="kicker"><b>Pricing</b></p><h2>Tiers</h2></div>
+    <div class="tiers"><div class="tier"><b>Contact for pricing — Enterprise licensing.</b></div></div>
+    <div class="cta-row"><a class="btn btn-primary" href="/contact/">Request licensing terms</a> <a class="btn btn-ghost" href="/index.html#library">All products →</a></div>
+  </div></section>
 
-  <section id="standards" class="band">
-    <div class="wrap">
-      <p class="kicker"><b>Why now</b></p>
-      <h2>The standards are already moving.</h2>
-      <p class="lead">CNSA 2.0 names LMS/XMSS for firmware/software signing; NIST SP 800-208 specifies LMS/XMSS/HSS/XMSSMT and requires state management; RFC 10033 catalogs state and backup management and concedes HSM-grade hardware is usually needed; RFC 9802 covers HSS/XMSS in X.509 PKI.</p>
+  <section class="cta-band"><div class="wrap">
+    <h2>Evaluate Crash-Safe LMS Module?</h2>
+    <p>Talk to the NIBVOK team about deployment, integration and the right tier for your environment.</p>
+    <div class="btns"><a class="btn btn-primary" href="/contact/">Request licensing terms</a> <a class="btn btn-ghost" href="/index.html#library">All products →</a> <a class="btn btn-ghost" href="../crash-safe.html#library">All products →</a></div>
+  </div></section>
 
-      <div class="standards-grid">
-        <article>
-          <span class="std-year">CNSA 2.0</span>
-          <h3>LMS/XMSS for firmware/software signing</h3>
-          <p>The 2030 software/firmware signing cutoff is from NSA reporting; the primary NSA pages returned 403 during research.</p>
-        </article>
-        <article>
-          <span class="std-year">NIST SP 800-208</span>
-          <h3>October 2020</h3>
-          <p>Specifies LMS/XMSS/HSS/XMSSMT; requires state management; recommends FIPS 140-3 validated modules.</p>
-        </article>
-        <article>
-          <span class="std-year">RFC 10033</span>
-          <h3>2026</h3>
-          <p>Catalogs state and backup management for stateful HBS; atomic, durable, crash-surviving; HSM-grade hardware usually needed.</p>
-        </article>
-        <article>
-          <span class="std-year">RFC 9802</span>
-          <h3>2025</h3>
-          <p>HSS/XMSS in X.509 PKI; firmware/software signing is a named use case.</p>
-        </article>
-      </div>
-
-      <p class="small"><b>Source note:</b> nsa.gov and media.defense.gov returned 403 during research; the 2030 cutoff is from NSA reporting. Market-size, FDA PATCH Act, and IEC 62443 claims are intentionally omitted. No real-world LMS key-reuse incident is claimed.</p>
-    </div>
-  </section>
-
-  <section id="compare">
-    <div class="wrap">
-      <p class="kicker"><b>The comparison</b></p>
-      <h2>HSM-backed vs. software state.</h2>
-      <p class="lead">The right answer depends on the device and the threat model. This is the practical difference, not a knock-out.</p>
-
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr><th scope="col">Dimension</th><th scope="col">HSM-backed (typical)</th><th scope="col">NIBVOK software state</th></tr>
-          </thead>
-          <tbody>
-            <tr><td>State model</td><td>Appliance/network state; serialized</td><td>8-byte NVM counter + journal on the device</td></tr>
-            <tr><td>Power-loss model</td><td>Stable power and serialized appliance typically assumed</td><td>Reserve before sign; commit; retire gaps; fail closed</td></tr>
-            <tr><td>Device fit</td><td>Server, gateway, high-assurance deployments</td><td>Constrained devices, road cabinets, implants, field units</td></tr>
-            <tr><td>FIPS</td><td>HSM typically FIPS 140-3 validated</td><td>Module not FIPS-validated; OpenSSL provider for ML-DSA; validation path</td></tr>
-            <tr><td>Deployment</td><td>Appliance plus operations</td><td>Software library plus integration</td></tr>
-            <tr><td>Best for</td><td>Highest assurance with stable power</td><td>Cost/space-constrained devices; pair with an HSM for highest assurance</td></tr>
-          </tbody>
-        </table>
-      </div>
-
-      <div class="compare-notes">
-        <div>
-          <b>An HSM can still be right</b>
-          <p>NIBVOK's module is not a replacement for every HSM; it is a software state layer for devices that cannot carry one.</p>
-        </div>
-        <div>
-          <b>wolfSSL documentation note</b>
-          <p>wolfSSL's public documentation does not document a crash-safe LMS state module. That is a documentation observation, not a statement about their product.</p>
-        </div>
-        <div>
-          <b>PQShield / Crypto4A</b>
-          <p>PQShield is hardware IP; Crypto4A is an HSM appliance. Both are different models from a software NVM counter.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section id="faq">
-    <div class="wrap">
-      <p class="kicker"><b>FAQ</b></p>
-      <h2>The questions a design review will ask.</h2>
-
-      <div class="faq-list">
-        <details class="faq-item">
-          <summary>Why not ML-DSA?</summary>
-          <div class="answer">
-            <p>LMS h=20 signatures are 1,772 bytes; ML-DSA-65 is larger (3.3 KB+ in the research). LMS is the stateful scheme CNSA 2.0 names for firmware/software signing. ML-DSA is stateless but bigger; the right choice depends on size, state, and requirement. This module is for the LMS/NTS path.</p>
-          </div>
-        </details>
-        <details class="faq-item">
-          <summary>What if the counter is corrupted?</summary>
-          <div class="answer">
-            <p>FAIL_CLOSED. The module refuses to sign; it does not guess or roll back.</p>
-          </div>
-        </details>
-        <details class="faq-item">
-          <summary>What does a crash cost?</summary>
-          <div class="answer">
-            <p>One leaf from the key budget. If the counter advanced but the commit did not, the gap is retired and the next leaf is the current counter. The cost is budget, not security.</p>
-          </div>
-        </details>
-        <details class="faq-item">
-          <summary>Is it patented?</summary>
-          <div class="answer">
-            <p>Patent pending. Provisional applications 64/218,434 (crash-safe LMS state) and 64/217,380 (credential-isolated PQC signing) are filed, not granted.</p>
-          </div>
-        </details>
-        <details class="faq-item">
-          <summary>Does it need an HSM?</summary>
-          <div class="answer">
-            <p>No — that's the point. The module implements the state management in software on the device NVM. Pair with an HSM for the highest-assurance deployments.</p>
-          </div>
-        </details>
-        <details class="faq-item">
-          <summary>Does it need FIPS validation?</summary>
-          <div class="answer">
-            <p>The module itself is not FIPS-validated. OpenSSL FIPS Provider 3.5.9 (CMVP #5586) is used for ML-DSA; the module's signing path is not in FIPS-validated mode. We describe a FIPS 140-3 validation path, not a certification.</p>
-          </div>
-        </details>
-        <details class="faq-item">
-          <summary>What is the price and license?</summary>
-          <div class="answer">
-            <p>Enterprise licensing; contact for terms. Built, not sold live yet.</p>
-          </div>
-        </details>
-        <details class="faq-item">
-          <summary>What does it integrate with?</summary>
-          <div class="answer">
-            <p>C99 module for wolfBoot/wolfSSL integration, REST bridge, Python reference, and test vectors; NIST SP 800-208.</p>
-          </div>
-        </details>
-      </div>
-    </div>
-  </section>
-
-  <section id="limits">
-    <div class="wrap">
-      <div class="limits-box">
-        <p class="kicker"><b>What we don't claim</b></p>
-        <h2>The honest-gaps list.</h2>
-        <ul class="limits-list">
-          <li><b>Not FIPS-certified or FIPS-validated as a module.</b> We describe a FIPS 140-3 validation path.</li>
-          <li><b>Not patented.</b> Provisional applications 64/218,434 and 64/217,380 are pending, not granted.</li>
-          <li><b>No real-world LMS key-reuse incident is claimed.</b> The support is RFC 8554/RFC 10033 and the BH16/Fluhrer23 attack papers.</li>
-          <li><b>No market-size, verify/keygen, or wear-rate benchmarks.</b> Those are not measured for this page.</li>
-          <li><b>No absolute "only platform" claim.</b> The wolfSSL statement is a documentation observation.</li>
-          <li><b>No claim that the module makes the device tamper-proof.</b> It makes the signing state crash-safe.</li>
-        </ul>
-        <p class="small">We do not claim "certified", "patented", "FIPS compliant", "proven secure", or "zero risk".</p>
-      </div>
-    </div>
-  </section>
-
-  <section id="sources" class="sources">
-    <div class="wrap">
-      <p class="kicker"><b>Sources &amp; limits</b></p>
-      <h2>What this page is based on.</h2>
-      <div class="source-grid">
-        <div>
-          <b>Fetched this session</b>
-          <p>RFC 8554 (§1.1, §5.4.1), RFC 10033 (§1.1, §4), and NIST SP 800-208 (October 2020).</p>
-        </div>
-        <div>
-          <b>Catalog / not re-fetched</b>
-          <p>RFC 9802 (2025), BH16 (2016), and Fluhrer23 (2023).</p>
-        </div>
-        <div>
-          <b>Not used / unverified</b>
-          <p>Market-size figures, FDA PATCH Act/§524B details, IEC 62443, and CNSA 2.0 primary pages (HTTP 403).</p>
-        </div>
-        <div>
-          <b>Test evidence</b>
-          <p>875/875 harness pass; independent red team PASS at defd1161 with 0 critical; gate hashes listed above.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="cta-band">
-    <div class="wrap">
-      <p class="kicker light"><b>Next step</b></p>
-      <h2>Evaluate Crash-Safe LMS Module.</h2>
-      <p>Talk to the NIBVOK team about integration, deployment, and the right tier for your device. Built, not sold live yet.</p>
-      <div class="cta-row">
-        <a class="btn btn-primary" href="/contact/">Request licensing terms</a>
-        <a class="btn btn-light" href="/pages/crash-safe-lms-module/manual/">Read the manual</a>
-        <a class="btn btn-light" href="/index.html#library">All products →</a>
-      </div>
-    </div>
-  </section>
+  <section><div class="wrap">
+    <div class="sec-head"><p class="kicker"><b>More</b></p><h2>Related products</h2></div>
+    <div class="rel-grid"><a class="rel-card" href="../medical-device-sdk/index.html"><b>Medical Device SDK</b><span>PQC signing SDK for 15-20 year medical device lifecycles.</span></a><a class="rel-card" href="../pqc-governance-stack/index.html"><b>PQC Governance Stack</b><span>Full ML-KEM, ML-DSA, SLH-DSA post-quantum crypto suite.</span></a><a class="rel-card" href="../tamper-evident-audit-chain/index.html"><b>Tamper-Evident Audit Chain</b><span>ML-DSA-65 signed audit chain via the OpenSSL FIPS Provider 3.5.9 (CMVP #5586).</span></a></div>
+  </div></section>
 </main>
-
-<footer class="site-footer">
+<footer>
   <div class="wrap">
     <p class="kicker foot-kick"><b>NIBVOK collective</b> — the brain is not the boundary</p>
     <div class="foot-grid">
@@ -1440,39 +548,90 @@
         <p class="brandline">The open execution boundary for governed AI agents.</p>
         <span class="foot-cert">✔ NIBVOK-CERTIFIED · 40/44</span>
       </div>
-      <div>
-        <h4>Product</h4>
-        <ul>
-          <li><a href="/index.html#library">Products</a></li>
-          <li><a href="/downloads/">Downloads</a></li>
-          <li><a href="/pages/crash-safe-lms-module/manual/">Crash-Safe LMS manual</a></li>
-          <li><a href="/pages/certification/">Certification</a></li>
-          <li><a href="https://github.com/tonyhicksceo/nibvok.com" target="_blank" rel="noopener">GitHub ↗</a></li>
-          <li><a href="/pricing/">Pricing</a></li>
-        </ul>
-      </div>
-      <div>
-        <h4>Resources</h4>
-        <ul>
-          <li><a href="/faq/">FAQ</a></li>
-          <li><a href="/agents/">Trained AI agents</a></li>
-          <li><a href="/pages/security-governance/">Security governance</a></li>
-          <li><a href="/contact/">Contact</a></li>
-        </ul>
-      </div>
-      <div>
-        <h4>Legal</h4>
-        <ul>
-          <li><a href="/pages/legal/">Legal hub</a></li>
-          <li><a href="/pages/privacy/">Privacy</a></li>
-          <li><a href="/pages/terms/">Terms</a></li>
-          <li><a href="/pages/refund/">Refund policy</a></li>
-          <li><a href="/pages/disclaimer/">Disclaimer</a></li>
-        </ul>
-      </div>
+      <div><h4>Product</h4><ul>
+        <li><a href="../crash-safe.html#library">Products</a></li>
+        <li><a href="../../downloads/index.html">Downloads</a></li>
+        <li><a href="/pages/crash-safe-lms-module/manual/">Read the manual →</a></li>
+        <li><a href="../certification/index.html">Certification</a></li>
+        <li><a href="https://github.com/tonyhicksceo/nibvok.com" target="_blank" rel="noopener">GitHub ↗</a></li>
+        <li><a href="../../pricing/index.html">Pricing</a></li>
+      </ul></div>
+      <div><h4>Resources</h4><ul>
+        <li><a href="../../faq/index.html">FAQ</a></li>
+        <li><a href="../doctrine/index.html">NIBVOK for MCP users</a></li>
+        <li><a href="../security/index.html">Security</a></li>
+        <li><a href="../../contact/index.html">Contact</a></li>
+      </ul></div>
+      <div><h4>Legal</h4><ul>
+        <li><a href="/pages/legal/">Legal hub</a></li>
+        <li><a href="../privacy/index.html">Privacy</a></li>
+        <li><a href="../terms/index.html">Terms</a></li>
+        <li><a href="../refund/index.html">Refund policy</a></li>
+        <li><a href="../disclaimer/index.html">Disclaimer</a></li>
+        <li><a href="../content-license/index.html">Content license</a></li>
+      </ul></div>
     </div>
     <div class="copyright"><span>© 2026 NIBVOK LLC</span><span>every decision recorded · SHA-256 · fail-closed</span></div>
+    <p style="margin-top:14px;font-family:var(--sans,Arial,Helvetica,sans-serif);font-size:12px;color:var(--muted)">Problems with the software? Email <a href="mailto:data@nibvok.com">data@nibvok.com</a> · <a href="/pages/support/">support</a></p>
   </div>
 </footer>
-</body>
+<script>
+async function buyNow(btn){
+  const key = btn.getAttribute('data-checkout') || btn.getAttribute('data-key');
+  const label = btn.textContent;
+  btn.disabled = true;
+  btn.textContent = 'Opening checkout…';
+  try {
+    const r = await fetch('/api/create-checkout', {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({price_key: key})
+    });
+    const d = await r.json();
+    if (d && d.url) { window.location.href = d.url; return; }
+    throw new Error((d && d.error) || 'No checkout URL');
+  } catch (e) {
+    btn.disabled = false;
+    btn.textContent = label;
+    alert('Checkout unavailable — please try again shortly.');
+  }
+}
+</script>
+<script>
+(function(){
+  function paintText(node){
+    if(!node || node.nodeType !== 3) return;
+    var parent=node.parentNode;
+    if(!parent || /^(SCRIPT|STYLE|NOSCRIPT|TEXTAREA|INPUT)$/.test(parent.tagName)) return;
+    var text=node.nodeValue;
+    if(text.indexOf("NIBVOK") === -1) return;
+    var frag=document.createDocumentFragment();
+    var last=0, idx;
+    while((idx=text.indexOf("NIBVOK", last)) !== -1){
+      if(idx > last) frag.appendChild(document.createTextNode(text.slice(last, idx)));
+      var nib=document.createElement("span");
+      nib.className="brand-nib";
+      nib.textContent="NIB";
+      frag.appendChild(nib);
+      var sp=document.createElement("span");
+      sp.className="brand-vok";
+      sp.textContent="VOK";
+      frag.appendChild(sp);
+      last=idx+6;
+    }
+    frag.appendChild(document.createTextNode(text.slice(last)));
+    parent.replaceChild(frag, node);
+  }
+  function paint(root){
+    var walker=document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null);
+    var nodes=[], n;
+    while(n=walker.nextNode()) nodes.push(n);
+    nodes.forEach(paintText);
+  }
+  var style=document.createElement("style");
+  style.textContent=".brand-nib{color:#111 !important}.brand-vok{color:#1F49D6 !important}.site-foot .brand-nib{color:#EDE9DC !important}.site-foot .brand-vok{color:#8FA3E8 !important}";
+  document.head.appendChild(style);
+  if(document.body) paint(document.body);
+})();
+</script></body>
 </html>

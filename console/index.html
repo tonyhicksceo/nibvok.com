@@ -622,8 +622,21 @@
       addMsg("msg-user", '<div class="meta">YOU · now</div>' + esc(v));
       try { document.dispatchEvent(new CustomEvent("nb_msg_sent", {detail: {text: v}})); } catch(e) {}
       fetch("/api/chat/send", {method: "POST", headers: authH(), body: JSON.stringify({message: v, agent: agent})})
-        .then(function(r){ if (!r.ok) throw new Error("http "+r.status); return r.json(); })
+        .then(function(r){
+          if (r.status === 402) {
+            if (window.nb_free_turns_exhausted) window.nb_free_turns_exhausted();
+            return r.json().then(function(j){
+              var m = (j && j.detail && (j.detail.message || j.detail.error)) || "The chat dashboard is included with the Collaboration plan ($29.99/mo).";
+              addMsg("msg-agent", '<div class="meta"><b>'+esc(agent)+'</b></div><div class="body" style="opacity:.75">'+esc(m)+'</div>');
+              return null;
+            });
+          }
+          if (!r.ok) throw new Error("http "+r.status);
+          return r.json();
+        })
         .then(function(j){
+          if (!j) return;
+          if (window.nb_free_turns && typeof j.free_turns_remaining === "number") window.nb_free_turns(j.free_turns_remaining);
           var reply = j.reply || j.message || j.response || j.text || (j.data && (j.data.reply || j.data.message));
           if (reply) addMsg("msg-agent", '<div class="meta"><b>'+esc(agent)+'</b> · now · <span class="governed">governed</span></div><div class="body">'+esc(reply)+'</div>');
         })
@@ -668,27 +681,31 @@
 </script>
 
 <script>
-/* Free chat meter — new users chat free up to 3¢, then the composer locks with a sign-up upsell */
+/* Free chat allowance — owner 2026-12-21: a signed-in FREE user gets 10
+   server-counted chat turns, then the composer locks with the Collaboration
+   upsell. The server (chat_store.free_turns_remaining) is the source of truth:
+   the response carries `free_turns_remaining`; a 402 means the allowance is gone. */
 (function(){
-  var COST = 0.005, CAP = 0.03;
-  function get(){ try { return Math.min(parseFloat(localStorage.getItem("nb_chat_usage")) || 0, CAP); } catch(e){ return 0; } }
-  function set(v){ try { localStorage.setItem("nb_chat_usage", v.toFixed(3)); } catch(e){} }
-  var bar = document.getElementById("usage-bar"), txt = document.getElementById("usage-txt"),
-      inputRow = document.querySelector(".composer .input-row"), chips = document.querySelector(".composer .chips"),
-      upsell = document.getElementById("upsell"), ta = document.querySelector(".composer textarea");
-  function render(){
-    var u = get();
-    if (bar) bar.style.width = Math.round(u / CAP * 100) + "%";
-    if (txt) txt.textContent = "free chat usage: $" + u.toFixed(3) + " of $0.030" + (u >= CAP ? " — limit reached" : " — new accounts chat free up to 3¢");
-    if (u >= CAP && inputRow && upsell) {
+  var CAP = 10;
+  var left = null; /* unknown until the server tells us */
+  function bar(){
+    var b = document.getElementById("usage-bar"), txt = document.getElementById("usage-txt"),
+        inputRow = document.querySelector(".composer .input-row"), chips = document.querySelector(".composer .chips"),
+        upsell = document.getElementById("upsell"), ta = document.querySelector(".composer textarea");
+    if (left === null) return;
+    if (b) b.style.width = Math.max(0, Math.min(100, Math.round(left / CAP * 100))) + "%";
+    if (txt) txt.textContent = "free chat turns: " + left + " of " + CAP + (left <= 0 ? " — limit reached" : " — free turns included with your account");
+    if (left <= 0 && inputRow && upsell) {
       inputRow.style.display = "none";
       if (chips) chips.style.display = "none";
       upsell.hidden = false;
       if (ta) ta.disabled = true;
     }
   }
-  document.addEventListener("nb_msg_sent", function(){ set(get() + COST); render(); });
-  render();
+  window.nb_free_turns = function(n){ if (typeof n === "number") { left = n; bar(); } };
+  window.nb_free_turns_exhausted = function(){ left = 0; bar(); };
+  document.addEventListener("nb_msg_sent", function(){ if (left !== null && left > 0) { left -= 1; } bar(); });
+  bar();
 })();
 </script>
 <!-- ===== Provision modal (5 steps: Identity -> Role & Ruleset -> Access & Governance -> Provisioning -> Ready) ===== -->
