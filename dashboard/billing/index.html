@@ -595,9 +595,16 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
       banner("warn", "Cancelled (demo)", "Access ends at the end of the current period. You can resubscribe any time.");
       return;
     }
-    post("/api/billing/portal", {action:"cancel"}).then(function(){
-      state.data.subscription.status="cancelled";
-      render(); toast("Subscription cancelled");
+    post("/api/billing/portal", {action:"cancel"}).then(function(r){
+      if(r && r.cancelled){
+        state.data.subscription.status="cancelled";
+        state.data.subscription.next_billing=null;
+        render(); toast("Subscription cancelled — access ends at period end");
+        banner("warn","Cancelled","Access ends at the end of the current period. You can resubscribe any time.");
+        return;
+      }
+      if(r && r.url){ window.location.href = r.url; return; }
+      toast((r && r.note) || "Cancellation unavailable right now.");
     }).catch(function(err){ toast("Cancellation needs the billing service ("+(err&&err.message||"unavailable")+")"); });
   }
 
