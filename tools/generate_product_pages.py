@@ -25,9 +25,9 @@ PRODUCTS = [
             "Audit log of every intercepted call",
             "Zero-code agent integration",
         ],
-        "price": "$29/mo",
+        "price": "$29.99/mo",
         "status": "Live",
-        "tiers": ["$29/mo Single", "$99/mo Pro", "$299/mo Enterprise"],
+        "tiers": ["$29.99/mo Single", "$99/mo Pro", "$299/mo Enterprise"],
         "tags": "Runtime Governance, Policy Engine, MCP",
         "type": "SaaS + Browser Extension",
         "cta": {"kind": "deploy", "label": "Deploy Free →"},
@@ -399,7 +399,7 @@ DECISION = {'ai-security-proxy': {'description': 'Runtime gateway intercepting e
                        'differentiators': ['deterministic classifier — no model on the decision path, cannot be prompt-injected ↔ '
                                            'competitors route classification through a model that can be argued with',
                                            'policy rules versioned in your repo ↔ hosted black-box policy',
-                                           '$29/mo flat self-serve ↔ WitnessAI $29–$99/mo sales-led; AgentShield $29/mo',
+                                           '$29.99/mo flat self-serve ↔ WitnessAI $29–$99/mo sales-led; AgentShield $29/mo',
                                            'upgrade path to PQC-signed externally verifiable records ↔ logs that stop at "trust our '
                                            'database".'],
                        'features': ['real-time tool-call interception + classification',
@@ -411,8 +411,8 @@ DECISION = {'ai-security-proxy': {'description': 'Runtime gateway intercepting e
                        'tags': 'AI agent security, tool call interception, runtime governance, MCP proxy, AI policy engine, prompt '
                                'injection defense, agent sandboxing, AI security proxy.',
                        'status': 'Live',
-                       'price': '$29/mo',
-                       'tiers': ['Single $29/mo', 'Pro (proposed) $99/mo', 'Enterprise (proposed) $299/mo.'],
+                       'price': '$29.99/mo',
+                       'tiers': ['Single $29.99/mo', 'Pro (proposed) $99/mo', 'Enterprise (proposed) $299/mo.'],
                        'cta': {'kind': 'deploy', 'label': 'Start free — deploy the gate'},
                        'cta_secondary': {'label': 'See a blocked call in 90 seconds', 'href': '/pages/pqc-demo/'}},
  'nibvok-gateway': {'description': 'Lightweight, transparent CLI gateway for developers who want full visibility into agent activity. Runs '
