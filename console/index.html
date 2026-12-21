@@ -1561,6 +1561,8 @@ body.is-dashboard .brand-tag{color:var(--accent)}
   function applyDashboard(d,demo){
     document.body.classList.add("is-dashboard");
     var tag=$(".brand-tag"); if(tag) tag.textContent="Dashboard · "+planLabel(d.plan)+" · active";
+    var p=(d&&d.plan)||"runtime";
+    if(TIERS[p]) setPlan(p); /* paid tier from the API drives the console tier (not demo buttons) */
     swapWelcomeActive(d,demo);
     mountCard(billingCardInner(d));
   }
