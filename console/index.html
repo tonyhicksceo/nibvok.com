@@ -1501,7 +1501,7 @@ body.is-dashboard .brand-tag{color:var(--accent)}
 
 <script>
 (function(){
-  var PRICE_KEY="managed_299"; /* TODO: confirm the $299/mo Stripe price key */
+  var PRICE_KEY="managed_299"; /* confirmed 2026-12-21: $299/mo Managed Governance -> STRIPE_MANAGED_PRICE, plan "managed" */
   function $(s,r){return (r||document).querySelector(s)}
   function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
   function planLabel(p){return ({runtime:"Runtime",collaboration:"Collaboration",managed:"Managed",enterprise:"Enterprise"}[p]||p||"Runtime")}
