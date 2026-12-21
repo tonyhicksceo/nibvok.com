@@ -111,6 +111,8 @@
   .hero-sidebar h2{font-size:22px;line-height:1.15;letter-spacing:-.01em;margin:0 0 12px}
   .hero-sidebar ul{list-style:none;margin:0;padding:0}
   .hero-sidebar li{display:flex;gap:0;padding:8px 0;border-top:1px solid var(--line);font-size:13.5px;line-height:1.35;white-space:nowrap;letter-spacing:0}
+  .hero-sidebar li a{color:inherit;text-decoration:none}
+  .hero-sidebar li a:hover{text-decoration:underline}
   .hero-sidebar .sb-note{font-size:11.5px;line-height:1.4;color:var(--muted);margin:10px 0 0;border-top:1px solid var(--line);padding-top:8px}
   .hero-sidebar .sb-more{display:inline-block;margin-top:12px;font:700 12px/1.4 var(--mono);color:var(--accent-ink);text-decoration:underline}
   .hero-sidebar .sb-more:hover{color:var(--ink)}
@@ -590,6 +592,8 @@ header.site-mega-open .site-mega{display:block}
   <circle cx="401" cy="220" r="145" fill="none" stroke="#00D2D3" stroke-width="2" stroke-dasharray="7 9" opacity=".95"/>
 
   <circle class="brain-core" cx="401" cy="220" r="90" fill="url(#brain)" stroke="#B35900" stroke-width="1.5" opacity=".98"/>
+  <text x="401" y="168" text-anchor="middle" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="18" font-weight="800" fill="#FFFFFF">NIBVOK</text>
+  <text x="401" y="188" text-anchor="middle" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="11" font-weight="700" fill="#FFFFFF">EXECUTION-BOUNDRY</text>
   <text x="401" y="216" text-anchor="middle" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="24" font-weight="800" fill="#111111">THE BRAIN</text>
   <text x="401" y="234" text-anchor="middle" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="16" fill="#2B2B2B">Anthropic API</text>
   <text x="401" y="248" text-anchor="middle" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="16" fill="#2B2B2B">DeepSeek</text>
@@ -633,12 +637,12 @@ header.site-mega-open .site-mega{display:block}
         <p class="sb-kick">Agent governance lane · 2026</p>
         <h2>Top 6 AI Security Platforms 2026</h2>
         <ul>
-          <li>NIBVOK</li>
-          <li>HiddenLayer</li>
-          <li>Palo Alto Prisma AIRS</li>
-          <li>Arthur</li>
-          <li>Lakera</li>
-          <li>Cranium AI</li>
+          <li><a href="#top6-1">1. NIBVOK</a></li>
+          <li><a href="#top6-2">2. HiddenLayer</a></li>
+          <li><a href="#top6-3">3. Palo Alto Prisma AIRS</a></li>
+          <li><a href="#top6-4">4. Arthur</a></li>
+          <li><a href="#top6-5">5. Lakera</a></li>
+          <li><a href="#top6-6">6. Cranium AI</a></li>
         </ul>
         <a class="sb-more" href="/pages/top-6-ai-security-platforms-2026/">Read the full article →</a>
       </aside>
@@ -791,12 +795,12 @@ header.site-mega-open .site-mega{display:block}
           <h3>3. The Top 6 (in the execution-boundary lane)</h3>
           <p>This ranking is NIBVOK's own — scored against the five-row lane we defined. We are the vendor in the list; the scores are our assessment, and the lane is the one we compete in.</p>
           <ul class="ha-list">
-            <li>NIBVOK</li>
-            <li>HiddenLayer</li>
-            <li>Palo Alto Prisma AIRS</li>
-            <li>Arthur</li>
-            <li>Lakera</li>
-            <li>Cranium AI</li>
+            <li id="top6-1">1. NIBVOK</li>
+            <li id="top6-2">2. HiddenLayer</li>
+            <li id="top6-3">3. Palo Alto Prisma AIRS</li>
+            <li id="top6-4">4. Arthur</li>
+            <li id="top6-5">5. Lakera</li>
+            <li id="top6-6">6. Cranium AI</li>
           </ul>
 
           <h3>4. The scoring — and how it works</h3>
@@ -1295,7 +1299,7 @@ var header=document.querySelector("header"),trigger=document.getElementById("pro
     if(!node || node.nodeType !== 3) return;
     var parent=node.parentNode;
     if(!parent || /^(SCRIPT|STYLE|NOSCRIPT|TEXTAREA|INPUT)$/.test(parent.tagName)) return;
-    if(parent.closest && (parent.closest('.hero-sidebar') || parent.closest('.rb-brand'))) return;
+    if(parent.closest && (parent.closest('.hero-sidebar') || parent.closest('.rb-brand') || parent.closest('.rb-art'))) return;
     var text=node.nodeValue;
     if(text.indexOf("NIBVOK") === -1) return;
     var frag=document.createDocumentFragment();

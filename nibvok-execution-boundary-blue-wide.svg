@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="802" height="405" viewBox="0 0 802 405" role="img" aria-labelledby="title desc">
+  <title id="title">NIBVOK Execution Boundary</title>
+  <desc id="desc">A diagram showing NIBVOK governing an AI brain behind a code-enforced boundary. Agent requests are allowed; prompt injection and data exfiltration are blocked; model output is written to a ledger.</desc>
+  <defs>
+    <radialGradient id="brain" cx="35%" cy="30%" r="75%">
+      <stop offset="0%" stop-color="#FFE28A"/>
+      <stop offset="35%" stop-color="#FFD13B"/>
+      <stop offset="70%" stop-color="#E68A00"/>
+      <stop offset="100%" stop-color="#B35900"/>
+    </radialGradient>
+    <radialGradient id="halo" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#FFF8E7" stop-opacity=".95"/>
+      <stop offset="70%" stop-color="#FFF1D6" stop-opacity=".55"/>
+      <stop offset="100%" stop-color="#FFF1D6" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <style>
+    .brain-halo{transform-box:fill-box;transform-origin:center;animation:haloPulse 2.4s ease-in-out infinite}
+    .brain-core{transform-box:fill-box;transform-origin:center;animation:brainPulse 2.4s ease-in-out infinite}
+    @keyframes haloPulse{0%,100%{opacity:.55;transform:scale(1)}50%{opacity:.9;transform:scale(1.12)}}
+    @keyframes brainPulse{0%,100%{transform:scale(1);filter:brightness(1)}50%{transform:scale(1.08);filter:brightness(1.12)}}
+  </style>
+
+  <line x1="401" y1="375" x2="401" y2="395" stroke="#C9B8E8" stroke-width="1.5" stroke-dasharray="4 6" opacity=".9"/>
+
+  <circle class="brain-halo" cx="401" cy="220" r="120" fill="url(#halo)"/>
+  <circle cx="401" cy="220" r="120" fill="none" stroke="#F0D9A8" stroke-width="6" opacity=".75"/>
+  <circle cx="401" cy="220" r="145" fill="none" stroke="#A9C8FF" stroke-width="18" opacity=".75"/>
+  <circle cx="401" cy="220" r="145" fill="none" stroke="#00D2D3" stroke-width="2" stroke-dasharray="7 9" opacity=".95"/>
+
+  <circle class="brain-core" cx="401" cy="220" r="90" fill="url(#brain)" stroke="#B35900" stroke-width="1.5" opacity=".98"/>
+  <text x="401" y="168" text-anchor="middle" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="18" font-weight="800" fill="#FFFFFF">NIBVOK</text>
+  <text x="401" y="188" text-anchor="middle" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="11" font-weight="700" fill="#FFFFFF">EXECUTION-BOUNDRY</text>
+  <text x="401" y="216" text-anchor="middle" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="24" font-weight="800" fill="#111111">THE BRAIN</text>
+  <text x="401" y="234" text-anchor="middle" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="16" fill="#2B2B2B">Anthropic API</text>
+  <text x="401" y="248" text-anchor="middle" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="16" fill="#2B2B2B">DeepSeek</text>
+
+  <g>
+    <circle cx="275" cy="147" r="21" fill="#D1F7E5" stroke="#2ECC71" stroke-width="2"/>
+    <path d="M266 147l6 6 12-13" fill="none" stroke="#1E8449" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="240" y="142" text-anchor="end" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="24" font-weight="700" fill="#FFFFFF">Agent in</text>
+    <text x="240" y="158" text-anchor="end" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="18" fill="#CFE3FF">allowed</text>
+  </g>
+
+  <g>
+    <circle cx="527" cy="147" r="21" fill="#FFD6D6" stroke="#FF6B6B" stroke-width="2"/>
+    <path d="M518 138l14 14M532 138L518 152" fill="none" stroke="#C0392B" stroke-width="2.6" stroke-linecap="round"/>
+    <text x="553" y="142" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="22" font-weight="700" fill="#FFFFFF">Prompt injection</text>
+    <text x="553" y="158" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="18" fill="#CFE3FF">blocked</text>
+  </g>
+
+  <g>
+    <circle cx="527" cy="293" r="21" fill="#FFD6D6" stroke="#FF6B6B" stroke-width="2"/>
+    <path d="M518 284l14 14M532 284L518 298" fill="none" stroke="#C0392B" stroke-width="2.6" stroke-linecap="round"/>
+    <text x="553" y="287" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="22" font-weight="700" fill="#FFFFFF">Data exfiltration</text>
+    <text x="553" y="303" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="18" fill="#CFE3FF">blocked</text>
+  </g>
+
+  <g>
+    <circle cx="275" cy="293" r="21" fill="#E8E0FF" stroke="#9B51E0" stroke-width="2"/>
+    <path d="M265 286v14M275 282v22M285 286v14" fill="none" stroke="#9B51E0" stroke-width="2.5" stroke-linecap="round"/>
+    <text x="240" y="287" text-anchor="end" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="24" font-weight="700" fill="#FFFFFF">Model out</text>
+    <text x="240" y="303" text-anchor="end" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="18" fill="#E2D4FF">written to ledger</text>
+  </g>
+</svg>
