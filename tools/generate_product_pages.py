@@ -693,7 +693,7 @@ DECISION = {'ai-security-proxy': {'description': 'Runtime gateway intercepting e
                             'differentiators': ['no model on the decision path — cannot be prompt-injected ↔ proxies classifying with a '
                                                 'model that can be argued with',
                                                 "separate ledger writer holds a credential the agent does not ↔ proxies whose audit chain is "
-                                                'written by the tool itself',
+                                                'written by the governed process itself',
                                                 'chain head externally anchorable (OpenTimestamps) ↔ vendors ask you to trust their server',
                                                 'MIT-0 with published bypasses ↔ closed classifiers with undisclosed error rates',
                                                 'free core, not a trial ↔ commercial MCP proxies paid from first call.'],
