@@ -37,6 +37,8 @@
   .stack-figure{margin:0}
   .stack-figure img{width:100%;height:auto;display:block;border-radius:6px;border:1px solid var(--line);box-shadow:0 18px 40px rgba(15,23,42,.18)}
   .stack-figure svg{width:100%;height:auto;display:block;border-radius:6px;border:1px solid var(--line);box-shadow:0 18px 40px rgba(15,23,42,.18)}
+  .stack-caption{margin:10px 0 0;font-size:13px;line-height:1.45;color:var(--muted)}
+  .stack-caption a{color:var(--accent-ink)}
   .layer-card{position:relative;border:1px solid var(--line);border-radius:6px;padding:18px 20px;background:var(--surface);display:flex;flex-direction:column;gap:8px}
   .layer-top{display:flex;align-items:center;gap:12px}
   .layer-num{flex:0 0 auto;font:600 12px/1 var(--mono);letter-spacing:.12em;color:var(--accent-ink);background:rgba(31,73,214,.08);border:1px solid rgba(31,73,214,.18);border-radius:999px;padding:5px 9px}
@@ -670,106 +672,87 @@ header.site-mega-open .site-mega{display:block}
           </div>
       </div>
 
-        <!-- 7 LAYERS OF PROTECTION -->
+        <!-- CORE LAYERS + PII SCANNING -->
   <section id="layers">
     <div class="wrap">
             <div class="layers-head">
         <div class="sec-head">
-          <p class="kicker layers-kicker"><b>7 layers of protection</b></p>
+          <p class="kicker layers-kicker"><b>4 core layers + PII scanning</b></p>
           <h2>Security that outlasts the hardware.</h2>
-          <p class="measure">Most security dies when the math breaks. Quantum computers will break today's crypto. NIBVOK built seven layers — from NIST-standard post-quantum algorithms to credential isolation — so your infrastructure stays verifiable for 20+ years. Five provisional patent applications filed.</p>
+          <p class="measure">Most security dies when the math breaks. Quantum computers will break today's crypto. The $9.99 AI-governance product starts with four core layers — verdict-gated governance, tamper-proof audit chain, credential isolation, and sovereign data lock — plus PII scanning. The full seven-layer stack, including PQC and the FIPS Provider boundary, is on the governance page. Five provisional patent applications filed.</p>
         </div>
 <figure class="stack-figure">
-          <svg xmlns="http://www.w3.org/2000/svg" width="600" height="780" viewBox="0 0 600 780" role="img" aria-label="Colorful seven-layer AI protection stack, with each layer a different color: quantum-proof crypto, 20-year signatures, OpenSSL FIPS Provider boundary, tamper-proof audit chain, verdict-gated governance, sovereign data lock, and credential isolation.">
+          <svg xmlns="http://www.w3.org/2000/svg" width="600" height="700" viewBox="0 0 600 700" role="img" aria-label="Five protections in the core AI-governance product: verdict-gated governance, tamper-proof audit chain, credential isolation, sovereign data lock, and PII scanning. A note points to the full seven-layer stack on the governance page.">
 
-  <rect width="600" height="780" fill="#0F172A"/>
-  <rect x="16" y="16" width="568" height="748" rx="14" fill="#111C2E" stroke="#24344D"/>
-  <text x="32" y="52" fill="#F8FAFC" font-family="Arial, Helvetica, sans-serif" font-size="27" font-weight="700">7-LAYERS OF AI PROTECTION</text>
-  <text x="32" y="78" fill="#93A4B8" font-family="Arial, Helvetica, sans-serif" font-size="13">A stack of controls, not one lock</text>
+  <rect width="600" height="700" fill="#0F172A"/>
+  <rect x="16" y="16" width="568" height="668" rx="14" fill="#111C2E" stroke="#24344D"/>
+  <text x="32" y="52" fill="#F8FAFC" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="700">4 CORE LAYERS + PII</text>
+  <text x="32" y="78" fill="#93A4B8" font-family="Arial, Helvetica, sans-serif" font-size="13">What the $9.99 AI-governance product includes</text>
 
   <g font-family="Arial, Helvetica, sans-serif">
-    <rect x="24" y="104" width="552" height="72" rx="10" fill="#2563EB"/>
-    <circle cx="56" cy="140" r="16" fill="#FFFFFF" opacity="0.22"/>
-    <text x="56" y="146" fill="#FFFFFF" font-size="15" font-weight="700" text-anchor="middle">01</text>
-    <text x="84" y="136" fill="#FFFFFF" font-size="17" font-weight="700">Quantum-Proof Crypto</text>
-    <text x="84" y="158" fill="#DBEAFE" font-size="11.5">ML-KEM · ML-DSA · SLH-DSA</text>
+    <rect x="24" y="104" width="552" height="92" rx="10" fill="#2563EB"/>
+    <circle cx="56" cy="150" r="16" fill="#FFFFFF" opacity="0.22"/>
+    <text x="56" y="156" fill="#FFFFFF" font-size="15" font-weight="700" text-anchor="middle">01</text>
+    <text x="84" y="144" fill="#FFFFFF" font-size="17" font-weight="700">Verdict-Gated Governance</text>
+    <text x="84" y="170" fill="#DBEAFE" font-size="11.5">ALLOW · CONFIRM · DENY</text>
 
-    <rect x="24" y="186" width="552" height="72" rx="10" fill="#0D9488"/>
-    <circle cx="56" cy="222" r="16" fill="#FFFFFF" opacity="0.22"/>
-    <text x="56" y="228" fill="#FFFFFF" font-size="15" font-weight="700" text-anchor="middle">02</text>
-    <text x="84" y="218" fill="#FFFFFF" font-size="17" font-weight="700">20-Year Signatures</text>
-    <text x="84" y="240" fill="#CCFBF1" font-size="11.5">LMS/XMSS hash-based</text>
+    <rect x="24" y="206" width="552" height="92" rx="10" fill="#0D9488"/>
+    <circle cx="56" cy="252" r="16" fill="#FFFFFF" opacity="0.22"/>
+    <text x="56" y="258" fill="#FFFFFF" font-size="15" font-weight="700" text-anchor="middle">02</text>
+    <text x="84" y="246" fill="#FFFFFF" font-size="17" font-weight="700">Tamper-Proof Audit Chain</text>
+    <text x="84" y="272" fill="#CCFBF1" font-size="11.5">Hash-chained · gaps flagged</text>
 
-    <rect x="24" y="268" width="552" height="72" rx="10" fill="#16A34A"/>
-    <circle cx="56" cy="304" r="16" fill="#FFFFFF" opacity="0.22"/>
-    <text x="56" y="310" fill="#FFFFFF" font-size="15" font-weight="700" text-anchor="middle">03</text>
-    <text x="84" y="300" fill="#FFFFFF" font-size="17" font-weight="700">OpenSSL FIPS Provider Boundary</text>
-    <text x="84" y="322" fill="#DCFCE7" font-size="11.5">OpenSSL FIPS Provider 3.5.9 (CMVP #5586)</text>
+    <rect x="24" y="308" width="552" height="92" rx="10" fill="#7C3AED"/>
+    <circle cx="56" cy="354" r="16" fill="#FFFFFF" opacity="0.22"/>
+    <text x="56" y="360" fill="#FFFFFF" font-size="15" font-weight="700" text-anchor="middle">03</text>
+    <text x="84" y="348" fill="#FFFFFF" font-size="17" font-weight="700">Credential Isolation</text>
+    <text x="84" y="374" fill="#E9D5FF" font-size="11.5">Key never touches the device</text>
 
-    <rect x="24" y="350" width="552" height="72" rx="10" fill="#F59E0B"/>
-    <circle cx="56" cy="386" r="16" fill="#1F2937" opacity="0.16"/>
-    <text x="56" y="392" fill="#1F2937" font-size="15" font-weight="700" text-anchor="middle">04</text>
-    <text x="84" y="382" fill="#1F2937" font-size="17" font-weight="700">Tamper-Proof Audit Chain</text>
-    <text x="84" y="404" fill="#3B2A10" font-size="11.5">Hash-chained · gaps flagged</text>
+    <rect x="24" y="410" width="552" height="92" rx="10" fill="#F59E0B"/>
+    <circle cx="56" cy="456" r="16" fill="#1F2937" opacity="0.16"/>
+    <text x="56" y="462" fill="#1F2937" font-size="15" font-weight="700" text-anchor="middle">04</text>
+    <text x="84" y="450" fill="#1F2937" font-size="17" font-weight="700">Sovereign Data Lock</text>
+    <text x="84" y="476" fill="#3B2A10" font-size="11.5">US stays in US · EU in EU</text>
 
-    <rect x="24" y="432" width="552" height="72" rx="10" fill="#DC2626"/>
-    <circle cx="56" cy="468" r="16" fill="#FFFFFF" opacity="0.22"/>
-    <text x="56" y="474" fill="#FFFFFF" font-size="15" font-weight="700" text-anchor="middle">05</text>
-    <text x="84" y="464" fill="#FFFFFF" font-size="17" font-weight="700">Verdict-Gated Governance</text>
-    <text x="84" y="486" fill="#FEE2E2" font-size="11.5">ALLOW · CONFIRM · DENY</text>
-
-    <rect x="24" y="514" width="552" height="72" rx="10" fill="#7C3AED"/>
-    <circle cx="56" cy="550" r="16" fill="#FFFFFF" opacity="0.22"/>
-    <text x="56" y="556" fill="#FFFFFF" font-size="15" font-weight="700" text-anchor="middle">06</text>
-    <text x="84" y="546" fill="#FFFFFF" font-size="17" font-weight="700">Sovereign Data Lock</text>
-    <text x="84" y="568" fill="#E9D5FF" font-size="11.5">US stays in US · EU in EU</text>
-
-    <rect x="24" y="596" width="552" height="72" rx="10" fill="#DB2777"/>
-    <circle cx="56" cy="632" r="16" fill="#FFFFFF" opacity="0.22"/>
-    <text x="56" y="638" fill="#FFFFFF" font-size="15" font-weight="700" text-anchor="middle">07</text>
-    <text x="84" y="628" fill="#FFFFFF" font-size="17" font-weight="700">Credential Isolation</text>
-    <text x="84" y="650" fill="#FCE7F3" font-size="11.5">Key never touches the device</text>
+    <rect x="24" y="512" width="552" height="92" rx="10" fill="#DB2777"/>
+    <circle cx="56" cy="558" r="16" fill="#FFFFFF" opacity="0.22"/>
+    <text x="56" y="564" fill="#FFFFFF" font-size="15" font-weight="700" text-anchor="middle">05</text>
+    <text x="84" y="548" fill="#FFFFFF" font-size="17" font-weight="700">PII Scanning</text>
+    <text x="84" y="574" fill="#FCE7F3" font-size="11.5">Sensitive data in agent traffic</text>
   </g>
 
-  <text x="32" y="714" fill="#93A4B8" font-family="Arial, Helvetica, sans-serif" font-size="12">Deterministic · Fail-closed · Verifiable</text>
+  <text x="32" y="646" fill="#93A4B8" font-family="Arial, Helvetica, sans-serif" font-size="12">Full seven-layer stack, PQC, and FIPS boundary → governance page</text>
           </svg>
+          <figcaption class="stack-caption">Full seven-layer stack, including PQC and the FIPS Provider boundary: <a href="/pages/security-governance/">governance page →</a></figcaption>
         </figure>
       </div>
       <div class="layers-grid">
         <article class="layer-card">
-          <div class="layer-top"><span class="layer-num">01</span><h3>Quantum-Proof Crypto</h3></div>
-          <p>ML-KEM, ML-DSA, and SLH-DSA are the NIST-standard post-quantum algorithms NIBVOK uses to replace today’s RSA/ECDH/ECDSA assumptions. They are built to keep the infrastructure verifiable for 20+ years, after today’s crypto is broken.</p>
-        </article>
-        <article class="layer-card">
-          <div class="layer-top"><span class="layer-num">02</span><h3>20-Year Signatures</h3></div>
-          <p>LMS/XMSS hash-based signatures — NSA-recommended for infrastructure. Data you sign today will still verify in 2046. No lattice math, no quantum risk.</p>
-        </article>
-        <article class="layer-card">
-          <div class="layer-top"><span class="layer-num">03</span><h3>OpenSSL FIPS Provider Boundary</h3></div>
-          <p>Cryptographic boundary via the OpenSSL FIPS Provider 3.5.9 (CMVP #5586). DOT, DOD, and federal primes require it. Ours is live.</p>
-        </article>
-        <article class="layer-card">
-          <div class="layer-top"><span class="layer-num">04</span><h3>Tamper-Proof Audit Chain</h3></div>
-          <p>Every action is hash-chained. Change one entry, every entry after it breaks. Gaps are flagged. Data becomes legally provable evidence.</p>
-        </article>
-        <article class="layer-card">
-          <div class="layer-top"><span class="layer-num">05</span><h3>Verdict-Gated Governance</h3></div>
+          <div class="layer-top"><span class="layer-num">01</span><h3>Verdict-Gated Governance</h3></div>
           <p>Every action passes a deterministic classifier: ALLOW, CONFIRM, or DENY. One compromised sensor can't poison the whole system.</p>
         </article>
         <article class="layer-card">
-          <div class="layer-top"><span class="layer-num">06</span><h3>Sovereign Data Lock</h3></div>
+          <div class="layer-top"><span class="layer-num">02</span><h3>Tamper-Proof Audit Chain</h3></div>
+          <p>Every action is hash-chained. Change one entry, every entry after it breaks. Gaps are flagged. Data becomes legally provable evidence.</p>
+        </article>
+        <article class="layer-card">
+          <div class="layer-top"><span class="layer-num">03</span><h3>Credential Isolation</h3></div>
+          <p>The signing key never touches the data-collection device. A stolen sensor returns temperature readings, not cryptographic forgery. No keys to extract. No credentials to compromise.</p>
+        </article>
+        <article class="layer-card">
+          <div class="layer-top"><span class="layer-num">04</span><h3>Sovereign Data Lock</h3></div>
           <p>Data bound to geographic jurisdiction — US stays in US, EU stays in EU. Enforced in software, not a line in the TOS. FedRAMP and GDPR, same system.</p>
         </article>
         <article class="layer-card">
-          <div class="layer-top"><span class="layer-num">07</span><h3>Credential Isolation</h3></div>
-          <p>The signing key never touches the data-collection device. A stolen sensor returns temperature readings, not cryptographic forgery. No keys to extract. No credentials to compromise.</p>
+          <div class="layer-top"><span class="layer-num">05</span><h3>PII Scanning</h3></div>
+          <p>Detects sensitive data in agent traffic and tool calls. The new scanning layer is part of the $9.99 AI-governance product today.</p>
         </article>
       </div>
 <div class="verdicts">
-        <span class="verdict v-allow" style="background:var(--accent);color:#fff">5 provisional patent applications filed</span>
+        <span class="verdict v-allow" style="background:var(--accent);color:#fff">Five provisional patent applications filed</span>
         <span class="verdict v-confirm" style="background:var(--accent);color:#fff">NIST FIPS 203/204/205</span>
         <span class="verdict v-deny" style="background:var(--accent);color:#fff">NSA-recommended</span>
-        <span class="v-note">Built for infrastructure that needs to last — roads, fleets, energy, defense.</span>
+        <span class="v-note">Built for infrastructure that needs to stay — roads, fleets, energy, defense.</span>
       </div>
     </div>
   </section>
@@ -1144,8 +1127,8 @@ header.site-mega-open .site-mega{display:block}
           <p style="color:var(--muted);margin-top:8px">Years your infrastructure data must stay verifiable</p>
         </div>
         <div style="flex:1;min-width:200px;padding:20px;background:var(--surface);border-radius:12px">
-          <div style="font-size:48px;font-weight:700;color:var(--accent)">7</div>
-          <p style="color:var(--muted);margin-top:8px">Layers of protection — not one lock that can be picked</p>
+          <div style="font-size:48px;font-weight:700;color:var(--accent)">5</div>
+          <p style="color:var(--muted);margin-top:8px">Core layers + PII scanning — not one lock that can be picked</p>
         </div>
       </div>
       <div style="text-align:center;margin-top:24px">
