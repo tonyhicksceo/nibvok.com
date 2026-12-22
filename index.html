@@ -474,7 +474,16 @@ header.site-mega-open .site-mega{display:block}
   .site-mega{position:static;border:0;box-shadow:none}
   .site-mega-inner{grid-template-columns:1fr;gap:18px;padding:16px 0 20px}
 }
-</style></head>
+</style>
+<style>
+  @media (max-width:900px){
+    header .wrap.nav{transform:none!important;height:auto!important;gap:10px!important}
+    header .nav-toggle{display:inline-flex!important;margin-left:auto}
+    header .nav-demo{display:none}
+    header .nav-signin{margin-left:0}
+  }
+</style>
+</head>
 <body>
 
 <header>
