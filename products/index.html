@@ -391,7 +391,7 @@ const TOOLS = [
     tags:["Runtime Governance","Policy Engine","MCP"],
     desc:"A runtime gateway that intercepts every tool call your AI agents make — sandboxing untrusted actions, classifying requests by risk level, and blocking policy violations in real time. Deploys as a browser extension or server-side proxy with zero code changes.",
     features:["Real-time tool-call interception and classification","Sandboxed execution for high-risk actions","Policy-based allow/deny/flag rules","Browser extension + server-side proxy","Audit log of every intercepted call","Zero-code agent integration"],
-    margin:"95%", comparable:"WitnessAI $29–$99/mo",
+    margin:"95%", comparable:"self-serve band",
     tier:[{name:"Single",price:"$29.99/mo"},{name:"Pro (proposed)",price:"$99/mo"},{name:"Enterprise (proposed)",price:"$299/mo"}],
     key:"ai_security_proxy_29", free:false, soon:false
   },
@@ -413,7 +413,7 @@ const TOOLS = [
     tags:["Compliance","Logging","SIEM"],
     desc:"Per-agent action-level logging and compliance trail. Every tool call, every decision, every policy hit — recorded in an immutable audit log. Export to SIEM, generate compliance reports, and replay agent sessions for post-incident analysis.",
     features:["Immutable per-agent action log","SIEM-compatible export (JSON, Syslog)","Compliance report generation","Session replay for incident analysis","Configurable retention policies","Tamper-evident audit chain"],
-    margin:"96%", comparable:"WitnessAI audit add-on $49/mo",
+    margin:"96%", comparable:"enterprise add-on",
     tier:[{name:"One-time",price:"$49"},{name:"Managed (proposed)",price:"$99/mo"}],
     key:"audit_trail", free:false, soon:false
   },
@@ -493,7 +493,7 @@ const EMBEDDED = [
     tags:["ML-KEM","ML-DSA","SLH-DSA","FIPS 203-205"],
     desc:"Full post-quantum cryptography suite: ML-KEM-768/1024 (FIPS 203), ML-DSA-65/87 (FIPS 204), SLH-DSA (FIPS 205). Hybrid key exchange, algorithm agility, and PQC-signed audit trail with credential isolation.",
     features:["ML-KEM-768/1024 key encapsulation (FIPS 203)","ML-DSA-65/87 digital signatures (FIPS 204)","SLH-DSA stateless hash-based signatures (FIPS 205)","Hybrid X25519+ML-KEM key exchange","PQC-signed audit trail + credential isolation","Algorithm agility for future cipher rotation"],
-    margin:"92–97%", comparable:"WitnessAI $49–$199/mo (no PQC)",
+    margin:"92–97%", comparable:"governance tools without PQC",
     tier:[{name:"Free/OSS",price:"$0 (MIT-0)"},{name:"Premium (Managed)",price:"$299/mo"},{name:"Enterprise",price:"$999–$3,588/mo"}],
     key:"pqc_governance", free:false, soon:false
   },

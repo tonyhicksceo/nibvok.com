@@ -399,7 +399,6 @@ DECISION = {'ai-security-proxy': {'description': 'Runtime gateway intercepting e
                        'differentiators': ['deterministic classifier — no model on the decision path, cannot be prompt-injected ↔ '
                                            'competitors route classification through a model that can be argued with',
                                            'policy rules versioned in your repo ↔ hosted black-box policy',
-                                           '$29.99/mo flat self-serve ↔ WitnessAI $29–$99/mo sales-led; AgentShield $29/mo',
                                            'upgrade path to PQC-signed externally verifiable records ↔ logs that stop at "trust our '
                                            'database".'],
                        'features': ['real-time tool-call interception + classification',
@@ -480,7 +479,7 @@ DECISION = {'ai-security-proxy': {'description': 'Runtime gateway intercepting e
                            'PDF + Markdown reports',
                            'policy-driven per-agent retention',
                            'included: service, schema docs, report templates, replay CLI, 12 months updates.'],
-                 'differentiators': ['$49 once ↔ WitnessAI audit add-on $49/month recurring',
+                 'differentiators': ['$49 once ↔ enterprise audit add-ons are recurring subscriptions',
                                      'per-agent attribution with rule provenance ↔ most logs record the call, not the decision',
                                      'tamper-evident chain included at this price ↔ usually an enterprise add-on',
                                      'replay built in ↔ Splunk can search but not replay an agent session as a sequence of decisions.'],
@@ -693,7 +692,7 @@ DECISION = {'ai-security-proxy': {'description': 'Runtime gateway intercepting e
                                       'included: CLI, policy packs, verifier, README, changelog.'],
                             'differentiators': ['no model on the decision path — cannot be prompt-injected ↔ proxies classifying with a '
                                                 'model that can be argued with',
-                                                "separate ledger writer holds a credential the agent does not ↔ AgentShield's chain is "
+                                                "separate ledger writer holds a credential the agent does not ↔ proxies whose audit chain is "
                                                 'written by the tool itself',
                                                 'chain head externally anchorable (OpenTimestamps) ↔ vendors ask you to trust their server',
                                                 'MIT-0 with published bypasses ↔ closed classifiers with undisclosed error rates',
@@ -786,7 +785,7 @@ DECISION = {'ai-security-proxy': {'description': 'Runtime gateway intercepting e
                                     'REST for sign/verify/audit; SDKs on request',
                                     'tiers Free/OSS, Premium $299/mo, Enterprise $999–$3,588/mo',
                                     'included: managed stack, onboarding, policy templates, support.'],
-                          'differentiators': ['all three NIST PQC standards in one governed stack ↔ WitnessAI/AgentShield are '
+                          'differentiators': ['all three NIST PQC standards in one governed stack ↔ governance tools without PQC are '
                                               'classical-crypto governance tools',
                                               'credential isolation as an architectural property ↔ most gateways let the agent hold its '
                                               'own key',
