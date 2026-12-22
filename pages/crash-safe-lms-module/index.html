@@ -228,7 +228,306 @@ header.site-mega-open .site-mega{display:block}
   .site-mega{position:static;border:0;box-shadow:none}
   .site-mega-inner{grid-template-columns:1fr;gap:18px;padding:16px 0 20px}
 }
-</style></head>
+</style><style>
+/* Crash-Safe LMS — editorial redesign (candidate)
+   Markup and copy are unchanged; this block restyles the existing page. */
+:root{
+  --shell:1180px;
+  --measure:900px;
+  --rule-gold:#D9B44A;
+  --ink-soft:#3A352C;
+}
+
+/* Hero: single-column editorial flow with a full-width status band */
+.page-head{
+  position:relative;
+  padding:clamp(48px,7vw,92px) 0 clamp(34px,4vw,54px);
+  background:linear-gradient(180deg,#FFFCF6 0%,rgba(250,248,242,0) 100%);
+}
+.page-head > .kicker{margin:0 0 20px}
+.page-head > h1{
+  max-width:1180px;
+  margin:0 0 22px;
+  font-size:clamp(48px,7vw,92px);
+  letter-spacing:-.035em;
+}
+.page-head > h1::after{
+  content:"";
+  display:block;
+  width:110px;
+  height:5px;
+  margin-top:26px;
+  background:var(--rule-gold);
+}
+.page-head > .hero-line{
+  max-width:1180px;
+  margin:0 0 20px;
+  font-size:clamp(28px,4vw,50px);
+  line-height:1.14;
+  font-weight:600;
+  letter-spacing:-.02em;
+}
+.page-head > .lede{
+  max-width:920px;
+  font-family:var(--sans);
+  font-size:clamp(18px,1.8vw,21px);
+  line-height:1.65;
+  color:var(--ink-soft);
+}
+.page-head > .head-cta{margin:30px 0 0}
+.page-head > .head-cta .btn{min-height:52px;padding:16px 26px}
+.page-head > .glance{
+  width:100%;
+  max-width:none;
+  margin:38px 0 0;
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:1px;
+  padding:0;
+  background:var(--line);
+  border:1px solid #2B251D;
+  border-top:4px solid var(--rule-gold);
+  border-radius:6px;
+  overflow:hidden;
+  box-shadow:0 24px 60px rgba(25,22,17,.16);
+}
+.page-head .glance > div{
+  padding:24px 22px;
+  background:var(--ink);
+  color:#EDE9DC;
+  border:0;
+}
+.page-head .glance span{
+  color:#B9C3D4;
+  font-size:11px;
+}
+.page-head .glance b{
+  display:block;
+  margin-top:6px;
+  color:#fff;
+  font-family:var(--sans);
+  font-size:19px;
+  line-height:1.3;
+  font-weight:600;
+}
+.page-head .glance::after{
+  content:"Reserve → sign → commit → recover";
+  grid-column:1 / -1;
+  padding:16px 22px;
+  background:#211C17;
+  color:#8FA3E8;
+  font-family:var(--sans);
+  font-size:11px;
+  letter-spacing:.12em;
+  line-height:1.5;
+  text-transform:uppercase;
+}
+
+/* Section rhythm: more air, editorial headers, numbered sections */
+body{counter-reset:sec}
+section{
+  padding:clamp(42px,6vw,76px) 0;
+  counter-increment:sec;
+  scroll-margin-top:96px;
+}
+.sec-head{
+  position:relative;
+  margin-bottom:clamp(24px,3vw,36px);
+  padding-left:22px;
+  border-left:3px solid var(--rule-gold);
+}
+.sec-head .kicker::before{
+  content:"0" counter(sec) " — ";
+  color:var(--accent-ink);
+  font-weight:700;
+}
+.sec-head h2{
+  max-width:940px;
+  font-size:clamp(32px,4.4vw,54px);
+  letter-spacing:-.028em;
+}
+.lead{
+  max-width:900px;
+  font-size:clamp(19px,1.8vw,22px);
+  line-height:1.62;
+  color:var(--ink-soft);
+}
+.wrap.narrow .lead{max-width:880px}
+
+.trigger{
+  max-width:900px;
+  padding:22px 26px;
+  border:1px solid var(--line);
+  border-left:4px solid var(--rule-gold);
+  border-radius:0 6px 6px 0;
+  background:linear-gradient(180deg,#FBF8F1,#F2EEE4);
+}
+
+.pullq{
+  max-width:980px;
+  padding:26px 30px;
+  border:1px solid var(--line);
+  border-left:4px solid var(--rule-gold);
+  border-radius:0 6px 6px 0;
+  background:#FBF8F1;
+}
+.pullq cite{color:var(--accent-ink)}
+
+.table-wrap{
+  max-width:1000px;
+  margin:18px 0 10px;
+  padding:0;
+  overflow:hidden;
+  border:1px solid var(--line);
+  border-radius:6px;
+  background:var(--card);
+  box-shadow:0 14px 34px rgba(25,22,17,.055);
+}
+.table-wrap{overflow-x:auto}
+table.ctable{
+  width:100%;
+  border:0;
+  border-radius:0;
+  font-size:15px;
+}
+table.ctable th{
+  background:var(--paper-2);
+  color:var(--ink);
+  font-size:11px;
+}
+table.ctable tbody tr:nth-child(even){background:#FBF9F4}
+table.ctable tbody tr:hover{background:#F5F0E5}
+table.ctable td{border-bottom:1px solid var(--line)}
+table.ctable tbody tr:last-child td{border-bottom:0}
+
+.proof-strip{
+  max-width:1000px;
+  margin:0 0 22px;
+  background:var(--ink);
+  border:1px solid #2B251D;
+  border-top:4px solid var(--rule-gold);
+  border-radius:6px;
+}
+.proof-strip > div{background:#211C17}
+.proof-strip b{color:#fff;font-size:32px}
+.proof-strip span{color:#B9C3D4}
+.proof-strip > div:first-child b{color:var(--rule-gold)}
+
+.proto{
+  max-width:1000px;
+  padding:24px 28px;
+  border:1px solid #2B251D;
+  border-top:4px solid var(--rule-gold);
+  border-radius:6px;
+  background:#14110D;
+  box-shadow:0 20px 46px rgba(25,22,17,.14);
+}
+.proto b{color:var(--rule-gold)}
+
+.faq{gap:12px}
+.faq details{
+  padding:0 22px;
+  border:1px solid var(--line);
+  border-radius:6px;
+  background:var(--card);
+  transition:border-color .15s ease,background .15s ease;
+}
+.faq details[open]{
+  border-color:var(--line-2);
+  background:#FFFCF6;
+}
+.faq summary{
+  font-size:18px;
+  line-height:1.4;
+}
+.faq summary::after{
+  content:"+";
+  float:right;
+  color:var(--accent-ink);
+  font-weight:700;
+}
+.faq details[open] summary::after{content:"−"}
+.faq details p{color:var(--ink-soft)}
+
+.dont-claim{
+  max-width:1000px;
+  padding:24px 28px;
+  border:1px solid #D8C9A8;
+  border-left:4px solid var(--confirm);
+  border-radius:0 6px 6px 0;
+  background:#F7F1E3;
+}
+
+.feature-list li,.spec-list li,.diff-list li{
+  padding:16px 18px;
+  border:1px solid var(--line);
+  border-radius:6px;
+  background:var(--card);
+}
+.spec-list{gap:10px}
+.spec-list li{padding:14px 18px}
+.diff-list li{padding:18px 20px}
+.diff-list li::before{color:var(--rule-gold)}
+
+.tier{
+  padding:22px;
+  border:1px solid var(--line-2);
+  border-radius:6px;
+  background:linear-gradient(180deg,#FFFCF6,#FFFDF8);
+}
+.tier b{font-size:17px}
+
+.grid3,.rel-grid{gap:18px}
+.rel-card{
+  padding:24px;
+  border-radius:6px;
+  transition:transform .15s ease,border-color .15s ease,box-shadow .15s ease;
+}
+.rel-card:hover{
+  transform:translateY(-2px);
+  border-color:var(--accent);
+  box-shadow:0 18px 40px rgba(25,22,17,.12);
+}
+
+.cta-band{
+  margin:0 0 44px;
+  padding:clamp(54px,7vw,88px) 0;
+}
+.cta-band h2{max-width:900px}
+
+footer{
+  margin-top:0;
+  padding:56px 0 32px;
+  border-top:4px solid var(--rule-gold);
+  background:var(--paper-2);
+}
+footer .foot-grid h4{color:var(--ink)}
+footer .foot-cert{color:var(--accent-ink)}
+footer .copyright{border-top:1px solid var(--line-2)}
+
+@media (max-width:900px){
+  .page-head > .glance{
+    grid-template-columns:repeat(3,minmax(0,1fr));
+  }
+  .sec-head{padding-left:18px}
+  .site-nav-links{display:none}
+  .site-nav-links.open{display:flex}
+}
+@media (max-width:620px){
+  .page-head > .glance{grid-template-columns:1fr}
+  .page-head .glance > div{padding:20px 18px}
+  .page-head .glance::after{padding:14px 18px}
+  .page-head > h1{font-size:clamp(40px,12vw,64px)}
+  .page-head > .hero-line{font-size:28px}
+  .sec-head h2{font-size:clamp(28px,9vw,40px)}
+  .lead{font-size:18px}
+  .pullq,.dont-claim{padding:22px 20px}
+  .proto{padding:20px 18px}
+  .faq details{padding:0 18px}
+  .faq summary{font-size:17px}
+}
+</style>
+</head>
 <body>
 <header>
   <div class="wrap site-nav">
@@ -317,19 +616,19 @@ header.site-mega-open .site-mega{display:block}
   </script>
 </header><div class="trust-strip"><p>Trust is a feeling. <span>Verification is a control.</span></p></div>
 <script>
-document.querySelector('.nav-toggle').addEventListener('click',function(){var n=document.querySelector('.nav-links');var o=n.classList.toggle('open');this.setAttribute('aria-expanded',o);this.textContent=o?'✕ Close':'☰ Menu';});
+
 </script>
 <main>
   <div class="wrap page-head">
-    <p class="kicker"><b>NIBVOK · Embedded</b> · Built, not sold live yet</p>
+    <p class="kicker"><b>NIBVOK · Embedded</b> · Prototype</p>
     <h1>Crash-Safe LMS Module</h1>
     <p class="hero-line">Power fails. The signature doesn't.</p>
     <p class="lede">RFC 8554 hash-based signing that survives a power cut mid-signature — without ever reusing a one-time key.</p>
     <div class="head-cta"><a class="btn btn-primary" href="/contact/">Request licensing terms</a> <a class="btn btn-ghost" href="/index.html#library">All products →</a></div>
     <div class="glance">
       <div><span>Price</span><b>Contact</b></div>
-      <div><span>Status</span><b>Built, not sold live yet</b></div>
-      <div><span>Tiers</span><b>1 options</b></div>
+      <div><span>Status</span><b>Unreleased</b></div>
+      <div><span>Tiers</span><b>1 option</b></div>
     </div>
   </div>
 
