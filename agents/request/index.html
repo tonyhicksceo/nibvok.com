@@ -53,7 +53,7 @@
     <h2>Buy now — start today</h2>
     <p>You do not have to wait for a reply. Buy the Collaboration plan directly and your workspace opens straight after checkout. 30-day free trial · $9.99/mo · cancel anytime.</p>
     <p class="price">$9.99/mo &nbsp;·&nbsp; 30-day free trial</p>
-    <button type="button" class="buybtn" id="buyBtn" data-key="collaboration_1999">Start Collaboration — $9.99/mo first year</button>
+    <button type="button" class="buybtn" id="buyBtn" data-key="collaboration_1999">Start Collaboration — $9.99/mo</button>
     <div class="buy-err" id="buyErr">Checkout unavailable — try again shortly.</div>
   </div>
   <p class="or">or ask us first</p>
@@ -192,7 +192,7 @@ document.getElementById('buyBtn').addEventListener('click', async function(){
     throw new Error('no url');
   } catch (e) {
     err.style.display = 'block';
-    btn.textContent = 'Start Collaboration — $9.99/mo first year';
+    btn.textContent = 'Start Collaboration — $9.99/mo';
     btn.disabled = false;
   }
 });
