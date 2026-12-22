@@ -47,13 +47,13 @@
 <div class="wrap">
   <p class="kicker">NIBVOK · Hire an AI employee</p>
   <h1>Request an AI employee</h1>
-  <p class="lede">Pick the role, the toolsets it should touch, and the industry ruleset. The team reviews the request and replies with the provisioning plan and the right tier. The Collaboration plan is $29.99/mo (7-day free trial · first month $7.99 · then $29.99/mo).</p>
+  <p class="lede">Pick the role, the toolsets it should touch, and the industry ruleset. The team reviews the request and replies with the provisioning plan and the right tier. The Collaboration plan is $9.99/mo (30-day free trial included).</p>
 
   <div class="buybox" id="buyBox">
     <h2>Buy now — start today</h2>
-    <p>You do not have to wait for a reply. Buy the Collaboration plan directly and your workspace opens straight after checkout. 7-day free trial · first month $7.99 · then $29.99/mo · cancel anytime.</p>
-    <p class="price">$29.99/mo &nbsp;·&nbsp; 7-day free trial &nbsp;·&nbsp; first month $7.99</p>
-    <button type="button" class="buybtn" id="buyBtn" data-key="collaboration_2999">Start Collaboration — $29.99/mo</button>
+    <p>You do not have to wait for a reply. Buy the Collaboration plan directly and your workspace opens straight after checkout. 30-day free trial · $9.99/mo · cancel anytime.</p>
+    <p class="price">$9.99/mo &nbsp;·&nbsp; 30-day free trial</p>
+    <button type="button" class="buybtn" id="buyBtn" data-key="collaboration_1999">Start Collaboration — $9.99/mo first year</button>
     <div class="buy-err" id="buyErr">Checkout unavailable — try again shortly.</div>
   </div>
   <p class="or">or ask us first</p>
@@ -185,14 +185,14 @@ document.getElementById('buyBtn').addEventListener('click', async function(){
   try {
     var r = await fetch('/api/create-checkout', {
       method: 'POST', headers: {'Content-Type':'application/json'},
-      body: JSON.stringify({price_key: btn.getAttribute('data-key') || 'collaboration_2999'})
+      body: JSON.stringify({price_key: btn.getAttribute('data-key') || 'collaboration_1999'})
     });
     var d = await r.json();
     if (d && d.url) { window.location.href = d.url; return; }
     throw new Error('no url');
   } catch (e) {
     err.style.display = 'block';
-    btn.textContent = 'Start Collaboration — $29.99/mo';
+    btn.textContent = 'Start Collaboration — $9.99/mo first year';
     btn.disabled = false;
   }
 });
