@@ -1,3 +1,7 @@
+## 2026-12-23 — Crash-safe use-case section
+- Added a professional “Where it applies” section immediately after the crash-safe hero: five use-case cards (medical, industrial/IoT, aerospace/defense, automotive/transportation, remote edge/telecom), fit criteria, failure-mode note, and quote/proof CTAs.
+- Wording keeps the technical cause clear: power loss between reserve and commit can leave an uncommitted one-time leaf; a reboot that reuses it can forge the tree.
+
 ## 2026-12-23 — Seven-layer stack correction
 - Added the missing layer 01 (Post-Quantum Crypto) card to `/pages/security-governance/`; the page now lists 01–07, matching the SVG and the homepage pointer.
 - Retired “Quantum-Proof” in favor of “Post-Quantum”; described PQC as believed-resistant, with migration as a process.
