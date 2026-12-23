@@ -2,13 +2,863 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="robots" content="noindex,follow">
-<title>Crash-Safe LMS Module — NIBVOK</title>
-<link rel="canonical" href="https://nibvok.com/pages/crash-safe-lms-module/">
-<meta http-equiv="refresh" content="0; url=/pages/crash-safe-lms-module/">
-</head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NIBVOK — Crash-safe signing for the physical world</title>
+<meta name="description" content="Crash-safe signing for LMS/XMSS power loss: 12/12 harness results, patent-pending U.S. Provisional 64/218,434, and why HSM/PKI incumbents do not solve the power-unreliable edge.">
+<link rel="canonical" href="https://nibvok.com/pages/crash-safe.html">
+<style>
+  :root{
+    --paper:#FAF8F2; --paper-2:#F2EEE4; --card:#FFFDF8;
+    --ink:#191611; --muted:#6F695B; --line:#E2DCCC; --line-2:#C9C0AA;
+    --accent:#1F49D6; --accent-ink:#17328F;
+    --allow:#1D7A46; --confirm:#9C6A00; --block:#C03325;
+    --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,"Times New Roman",serif;
+    --sans:"Helvetica Neue",Helvetica,"Segoe UI",Arial,system-ui,sans-serif;
+    --max:1180px; --pad:clamp(20px,5vw,64px);
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    background:var(--paper);color:var(--ink);font-family:var(--serif);
+    font-size:18px;line-height:1.6;-webkit-font-smoothing:antialiased;
+  }
+  ::selection{background:var(--accent);color:#fff}
+  a{color:inherit}
+  img,svg{max-width:100%}
+  .wrap{max-width:var(--max);margin:0 auto;padding:0 var(--pad)}
+  .sans{font-family:var(--sans)}
+  .kicker{font-family:var(--sans);font-size:12px;line-height:1.4;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+  .kicker b{color:var(--accent-ink)}
+  .kicker.light{color:#B9B1A0}
+  .fine{font-size:14px;line-height:1.65;color:var(--muted)}
+  .fine.light{color:#B9B1A0}
+  h1,h2,h3{font-weight:600;line-height:1.05;letter-spacing:-.02em;text-wrap:balance}
+  p{text-wrap:pretty}
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:8px;
+    font-family:var(--sans);font-size:14px;letter-spacing:.01em;
+    padding:15px 22px;border-radius:3px;border:1px solid var(--accent);
+    text-decoration:none;cursor:pointer;min-height:48px;
+    transition:transform .12s ease,background .12s ease,box-shadow .12s ease;
+  }
+  .btn-primary{background:var(--accent);color:#fff;box-shadow:0 1px 0 rgba(23,50,143,.22)}
+  .btn-primary:hover{background:var(--accent-ink);border-color:var(--accent-ink);transform:translateY(-1px)}
+  .btn-ghost{background:transparent;color:var(--accent-ink)}
+  .btn-ghost:hover{background:#fff;transform:translateY(-1px)}
+  .btn-light{background:var(--paper);color:var(--ink);border-color:var(--paper)}
+  .btn-light:hover{background:#fff;transform:translateY(-1px)}
+  .btn-ghost-light{background:transparent;color:#EDE9DC;border-color:rgba(237,233,220,.45)}
+  .btn-ghost-light:hover{background:rgba(237,233,220,.1);border-color:#EDE9DC}
+  :focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+
+  /* Header */
+  .site-header{position:sticky;top:0;z-index:50;background:rgba(250,248,242,.96);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  .nav{display:flex;align-items:center;gap:22px;height:74px}
+  .brand{font-size:21px;font-weight:700;letter-spacing:.07em;text-decoration:none;flex:none}
+  .brand span{color:var(--accent)}
+  .nav-links{display:flex;align-items:center;gap:28px;margin-left:12px}
+  .nav-links a{font-family:var(--sans);font-size:14px;letter-spacing:.01em;text-decoration:none;color:#575146}
+  .nav-links a:hover{color:var(--ink);text-decoration:underline;text-underline-offset:4px}
+  .nav-actions{margin-left:auto;display:flex;align-items:center;gap:22px}
+  .nav-signin,.nav-demo{font-family:var(--sans);font-size:13.5px;color:var(--ink);min-height:44px;display:inline-flex;align-items:center;text-decoration:none}
+  .nav-demo{color:var(--muted)}
+  .nav-toggle{display:none;min-height:44px;align-items:center;font-family:var(--sans);font-size:13px;border:1px solid var(--line-2);background:var(--card);color:var(--ink);padding:9px 12px;border-radius:3px;cursor:pointer}
+  .trust-strip{background:var(--ink);color:#EDE9DC;padding:13px 16px;text-align:center;font-family:var(--sans);font-size:13px;line-height:1.5}
+  .trust-strip span{color:#8FA3E8;font-weight:700}
+
+  /* Hero */
+  .hero{padding:clamp(42px,6vw,82px) 0 0}
+  .hero .kicker{margin-bottom:18px}
+  .hero h1{max-width:1120px;font-size:clamp(52px,7.2vw,104px);line-height:.98;letter-spacing:-.035em;margin:0 0 24px}
+  .hero-sub{max-width:820px;font-size:clamp(19px,1.65vw,23px);line-height:1.5;color:#3C382E}
+  .hero-cta{display:flex;flex-wrap:wrap;gap:12px;margin:28px 0 16px}
+  .hero-status{font-family:var(--sans);font-size:12.5px;line-height:1.6;color:var(--muted);max-width:70ch}
+
+  /* Cobalt site hero */
+  .hero-blue{
+    position:relative;overflow:hidden;color:#fff;
+    background:linear-gradient(135deg,#071A33 0%,#102A55 52%,#1F49D6 125%);
+    padding:clamp(48px,7vw,92px) 0 clamp(40px,5vw,72px);
+  }
+  .hero-blue:before{
+    content:"";position:absolute;inset:0;pointer-events:none;
+    background:
+      radial-gradient(circle at 82% 22%,rgba(34,211,238,.22),transparent 38%),
+      radial-gradient(circle at 12% 82%,rgba(143,163,232,.16),transparent 42%);
+  }
+  .hero-blue .wrap{position:relative;z-index:1}
+  .hero-blue .kicker{color:#B9C7E0}
+  .hero-head{max-width:1100;margin:0 0 28px}
+  .hero-blue h1{max-width:1080;color:#fff;font-size:clamp(50px,6.4vw,96px);margin:0}
+  .hero-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,5vw,64px);align-items:center}
+  .hero-copy .hero-sub{max-width:700px;color:#D9D1C1}
+  .hero-copy .hero-cta{margin-top:24px}
+  .hero-copy .hero-status{margin-top:18px;max-width:78ch;color:#C9C0AA}
+  .hero-blue .hero-status{color:#C9C0AA}
+  .hero-blue .hero-status a{color:#9CC1FF;text-decoration:underline;text-underline-offset:3px}
+  .hero-blue .btn-primary{background:#fff;color:#0B1728;border-color:#fff}
+  .hero-blue .btn-primary:hover{background:#DCE8FF;border-color:#DCE8FF}
+  .hero-blue .btn-ghost{color:#EDE9DC;border-color:rgba(237,233,220,.5)}
+  .hero-blue .btn-ghost:hover{background:rgba(237,233,220,.12);border-color:#EDE9DC}
+  .hero-grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(32px,5vw,72px);align-items:center}
+  .hero-art{min-width:0}
+  .hero-fig{font-family:var(--sans);font-size:11px;line-height:1.6;color:#B9C7E0;margin-top:12px;text-align:right;max-width:466px;margin-left:auto}
+  .hero-art svg{display:block;width:100%;height:auto;border:1px solid rgba(237,233,220,.22);border-radius:8px;background:#0B1728}
+  .compliance-band{background:var(--paper);border-bottom:1px solid var(--line)}
+  .compliance-inner{display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px;align-items:start;padding:22px 0}
+  .compliance-pill{background:var(--accent);color:#fff;font-family:var(--sans);font-size:11px;line-height:1;letter-spacing:.12em;text-transform:uppercase;font-weight:700;padding:10px 11px;border-radius:3px;white-space:nowrap}
+  .compliance-inner p{font-size:15px;line-height:1.6;color:#3C382E;max-width:1000px}
+  .hsm{background:var(--paper-2)}
+  .hsm-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;margin-top:30px}
+  .hsm-card{background:var(--card);border:1px solid var(--line);border-top:4px solid var(--line-2);padding:26px 24px}
+  .hsm-card h3{font-size:26px;line-height:1.15;margin:0 0 12px}
+  .hsm-card p{font-size:16.5px;line-height:1.65;color:#3C382E}
+  .hsm-card.nib{border-top-color:var(--accent)}
+  .hsm-card.nib h3{color:var(--accent-ink)}
+  .source-quote{margin:28px 0 0;padding:22px 0 0;border-top:1px solid var(--line);font-size:clamp(22px,2.4vw,32px);line-height:1.3;max-width:980px;color:#191611}
+  .source-quote .cite{display:block;margin-top:10px;font-family:var(--sans);font-size:12px;line-height:1.6;letter-spacing:.02em;color:var(--muted)}
+  .hsm-src{margin-top:22px;font-family:var(--sans);font-size:12px;line-height:1.7;color:var(--muted);max-width:100ch}
+  .sources{background:var(--paper-2)}
+  .sources ol{margin:18px 0 0 22px;display:grid;gap:10px}
+  .sources li{font-size:15px;line-height:1.6;color:#3C382E}
+  .sources a{color:var(--accent-ink)}
+  .cnsa-ready{
+    display:flex;align-items:flex-start;gap:12px;margin:22px 0 0;padding:14px 16px;
+    border:1px solid #B9C7F0;background:#F2F6FF;border-left:4px solid var(--accent);
+    font-family:var(--sans);font-size:14px;line-height:1.55;color:#2A2A26;
+  }
+  .cnsa-ready > span:last-child{min-width:0}
+  .cnsa-pill{
+    flex:none;display:inline-block;background:var(--accent);color:#fff;
+    font-size:11px;line-height:1;letter-spacing:.12em;text-transform:uppercase;
+    padding:9px 10px;border-radius:3px;font-weight:700;
+  }
+
+  /* Rail */
+  .rail{margin:46px 0 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .rail-grid{display:grid;grid-template-columns:1fr 1fr 1.15fr 1fr;align-items:stretch}
+  .rail-step{padding:22px 24px 24px 0}
+  .rail-step + .rail-step{padding-left:24px;border-left:1px solid var(--line)}
+  .rail-label{display:block;font-family:var(--sans);font-size:11px;line-height:1.4;letter-spacing:.14em;text-transform:uppercase;color:var(--accent-ink);font-weight:700}
+  .rail-value{display:block;font-size:24px;line-height:1.15;margin-top:10px}
+  .rail-note{display:block;font-size:14px;line-height:1.5;color:var(--muted);margin-top:8px;max-width:30ch}
+  .rail-break{
+    display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;
+    padding:22px 20px;background:#FBF0EE;color:var(--block);border-left:1px solid var(--line);border-right:1px solid var(--line);
+  }
+  .rail-break .x{font-size:30px;line-height:1}
+  .rail-break .rail-label{color:var(--block);margin-top:10px}
+  .rail-break .rail-note{color:#7A4038;max-width:26ch}
+  .rail-foot{
+    display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:22px;align-items:center;
+    background:var(--ink);color:#EDE9DC;padding:20px 22px;
+  }
+  .rail-foot .proto{font-family:var(--sans);font-size:11px;line-height:1.4;letter-spacing:.14em;text-transform:uppercase;color:#9A927C;white-space:nowrap}
+  .rail-foot p{font-size:15px;line-height:1.5;color:#D9D1C1;max-width:72ch}
+  .rail-foot .stat{font-family:var(--sans);font-size:13px;line-height:1.45;color:#EDE9DC;white-space:nowrap}
+  .rail-foot .stat b{color:#8FA3E8;font-size:18px}
+
+  /* Sections */
+  .section{padding:clamp(64px,8vw,110px) 0;border-top:1px solid var(--line)}
+  .section h2{max-width:1050px;font-size:clamp(36px,4.6vw,64px);line-height:1.02;margin:16px 0 22px}
+  .section .lede{max-width:760px;font-size:20px;line-height:1.55;color:#3C382E;margin-bottom:34px}
+  .dark-section{background:var(--ink);color:#EDE9DC;border-top:1px solid rgba(237,233,220,.16)}
+  .dark-section h2{color:#EDE9DC}
+  .dark-section .lede{color:#D9D1C1}
+
+  /* Failure */
+  .failure-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(28px,5vw,64px);align-items:center}
+  .failure-copy p{font-size:20px;line-height:1.6;margin-bottom:18px;max-width:60ch}
+  .failure-copy p:last-child{margin-bottom:0}
+  .failure-copy .fine{max-width:58ch}
+  .equation{border-top:3px solid var(--block)}
+  .equation-row{display:grid;grid-template-columns:1fr auto 1fr;gap:14px;align-items:stretch}
+  .equation-row + .equation-row{margin-top:14px}
+  .equation-node{background:var(--card);border:1px solid var(--line);padding:20px 18px;min-width:0}
+  .equation-node b{display:block;font-size:19px;line-height:1.25;margin-bottom:6px}
+  .equation-node span{display:block;font-size:14px;line-height:1.5;color:var(--muted)}
+  .equation-arrow{display:flex;align-items:center;justify-content:center;color:var(--block);font-size:28px;line-height:1;padding:0 4px}
+
+  /* Protocol */
+  .protocol-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border-top:1px solid var(--line)}
+  .protocol-step{padding:26px 28px 30px 0;border-right:1px solid var(--line)}
+  .protocol-step:last-child{border-right:0;padding-right:0}
+  .protocol-step:not(:first-child){padding-left:28px}
+  .protocol-step .num{display:block;font-family:var(--sans);font-size:12px;line-height:1;letter-spacing:.14em;color:var(--accent-ink);font-weight:700;margin-bottom:28px}
+  .protocol-step h3{font-size:30px;line-height:1.1;margin:0 0 14px}
+  .protocol-step p{font-size:17px;line-height:1.6;color:#3C382E;max-width:34ch}
+  .protocol-note{margin-top:28px;padding-top:22px;border-top:1px solid var(--line);font-size:15px;line-height:1.65;color:var(--muted);max-width:90ch}
+
+  /* Test Us band */
+  .test-us-band{background:var(--paper-2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .test-us-inner{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:28px;align-items:center;padding:34px 0}
+  .test-us-inner h3{font-size:32px;line-height:1.12;margin:8px 0 8px}
+  .test-us-inner p{color:var(--muted);font-size:16px;line-height:1.6;max-width:62ch}
+  .test-us-actions{display:flex;flex-wrap:wrap;gap:12px;justify-content:flex-end}
+
+  /* Proof */
+  .proof{background:var(--ink);color:#EDE9DC}
+  .proof .kicker{color:#B9B1A0}
+  .proof h2{color:#EDE9DC;max-width:900px}
+  .proof-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;border-top:1px solid rgba(237,233,220,.18);border-bottom:1px solid rgba(237,233,220,.18);margin:34px 0 26px}
+  .proof-stat{padding:28px 24px 30px 0;border-right:1px solid rgba(237,233,220,.16)}
+  .proof-stat:last-child{border-right:0}
+  .proof-stat:not(:first-child){padding-left:24px}
+  .proof-stat .big{display:block;font-family:var(--sans);font-size:clamp(44px,5vw,76px);line-height:.95;letter-spacing:-.03em;color:#fff;font-weight:600}
+  .proof-stat b{display:block;font-size:17px;line-height:1.3;margin:14px 0 8px;color:#EDE9DC}
+  .proof-stat p{font-size:14px;line-height:1.55;color:#B9B1A0;max-width:28ch}
+  .proof-status{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 18px;align-items:start;border-top:1px solid rgba(237,233,220,.16);padding-top:22px}
+  .proof-status > span{grid-row:span 2;font-family:var(--sans);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#9A927C;margin-top:4px}
+  .proof-status strong{font-size:20px;line-height:1.3;color:#EDE9DC;font-weight:600}
+  .proof-status p{font-size:14.5px;line-height:1.6;color:#B9B1A0;max-width:80ch}
+
+  /* OEM */
+  .oem-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border-top:1px solid var(--line)}
+  .oem-item{padding:26px 30px 32px 0;border-right:1px solid var(--line)}
+  .oem-item:last-child{border-right:0}
+  .oem-item:not(:first-child){padding-left:30px}
+  .oem-item .tag{display:block;font-family:var(--sans);font-size:11px;line-height:1.4;letter-spacing:.14em;text-transform:uppercase;color:var(--accent-ink);font-weight:700;margin-bottom:26px}
+  .oem-item h3{font-size:27px;line-height:1.15;margin:0 0 14px}
+  .oem-item p{font-size:16px;line-height:1.6;color:#3C382E;max-width:34ch}
+  .oem-foot{margin-top:26px;display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+  .oem-foot .fine{max-width:82ch}
+
+  /* Governance */
+  .gov-grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(32px,6vw,80px);align-items:center}
+  .gov-grid h2{max-width:760px}
+  .gov-grid > div > p:not(.kicker){font-size:20px;line-height:1.6;color:#D9D1C1;max-width:62ch}
+  .gov-cols{display:grid;gap:0;border-top:1px solid rgba(237,233,220,.2)}
+  .gov-col{padding:22px 0 24px;border-bottom:1px solid rgba(237,233,220,.16)}
+  .gov-col:last-child{border-bottom:0}
+  .gov-col h3{font-size:22px;line-height:1.2;margin:0 0 8px;color:#EDE9DC}
+  .gov-col p{font-size:15px;line-height:1.6;color:#B9B1A0}
+
+  /* Market */
+  .market-strip{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border-top:1px solid var(--line)}
+  .market-item{padding:24px 30px 30px 0;border-right:1px solid var(--line)}
+  .market-item:last-child{border-right:0}
+  .market-item:not(:first-child){padding-left:30px}
+  .market-item .year{display:block;font-family:var(--sans);font-size:11px;line-height:1;letter-spacing:.14em;text-transform:uppercase;color:var(--accent-ink);font-weight:700;margin-bottom:28px}
+  .market-item h3{font-size:25px;line-height:1.15;margin:0 0 10px}
+  .market-item p{font-size:15.5px;line-height:1.6;color:var(--muted);max-width:34ch}
+
+  /* Citation */
+  .citation{background:var(--paper-2)}
+  .citation-grid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:36px;align-items:start}
+  .citation-grid > div > p:first-child{font-size:19px;line-height:1.65;max-width:64ch;margin-bottom:24px}
+  .protocol-steps{list-style:none;margin:0;padding:0;counter-reset:protocol}
+  .protocol-steps li{position:relative;padding:0 0 22px 54px;border-top:1px solid var(--line-2);margin:0}
+  .protocol-steps li:first-child{border-top:0;padding-top:0}
+  .protocol-steps li::before{
+    counter-increment:protocol;content:counter(protocol,decimal-leading-zero);
+    position:absolute;left:0;top:3px;
+    font-family:var(--sans);font-size:12px;font-weight:700;letter-spacing:.08em;color:var(--accent-ink);
+  }
+  .protocol-steps strong{display:block;font-size:21px;line-height:1.2;margin:0 0 6px}
+  .protocol-steps span{display:block;font-size:16px;line-height:1.6;color:#3C382E}
+  .cite-card{background:var(--card);border:1px solid var(--line);padding:26px 24px}
+  .cite-card .kicker{margin-bottom:14px}
+  .cite-blockquote{margin:0 0 18px;padding:18px 0 0;border-top:1px solid var(--line);font-size:16px;line-height:1.65;color:#3C382E}
+  .patent-inline{color:var(--accent-ink);font-weight:700}
+  #proof,#citation{scroll-margin-top:90px}
+
+  /* Footer */
+  .site-foot{background:var(--ink);color:#EDE9DC;padding:52px 0 34px}
+  .foot-grid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr) minmax(0,1fr);gap:32px;align-items:start}
+  .site-foot .brand{color:#EDE9DC;font-size:22px}
+  .site-foot .brand span{color:#8FA3E8}
+  .foot-brand p{font-size:15px;line-height:1.6;color:#B9B1A0;max-width:46ch;margin:12px 0 0}
+  .foot-status{font-family:var(--sans);font-size:11px;line-height:1.7;color:#9A927C;margin-top:14px !important}
+  .foot-cta{display:inline-block;margin-top:16px;padding:9px 12px;border:1px solid rgba(237,233,220,.35);color:#EDE9DC;text-decoration:none;font-family:var(--sans);font-size:12px;letter-spacing:.04em}
+  .foot-cta:hover{background:#EDE9DC;color:var(--ink);border-color:#EDE9DC}
+  .foot-col{font-family:var(--sans);font-size:12px;line-height:1.8;color:#9A927C}
+  .foot-col h4{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#EDE9DC;margin:0 0 10px}
+  .foot-col ul{list-style:none;margin:0;padding:0}
+  .foot-col li{margin:2px 0}
+  .foot-col a{color:#B9B1A0;text-decoration:none}
+  .foot-col a:hover{color:#fff;text-decoration:underline}
+  .foot-fine{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-top:34px;padding-top:22px;border-top:1px solid rgba(237,233,220,.16);font-family:var(--sans);font-size:11px;line-height:1.7;color:#8F8777}
+
+  /* Responsive */
+  @media(max-width:980px){
+    .hero-grid{grid-template-columns:1fr}
+    .hero-art{order:2;max-width:680px;width:100%;margin:22px auto 0}
+    .compliance-inner{grid-template-columns:1fr}
+    .hsm-grid{grid-template-columns:1fr}
+    .nav{position:relative;height:auto;flex-wrap:wrap;gap:12px;padding:12px 0}
+    .nav-toggle{display:inline-flex;align-items:center;gap:6px;margin-left:auto}
+    .nav-signin,.nav-demo{display:none}
+    .nav-links{display:none;flex-basis:100%;order:3;flex-direction:column;gap:2px;background:var(--paper);border-top:1px solid var(--line);padding:8px 0 14px;margin:0}
+    .nav-links.open{display:flex}
+    .nav-links a{font-size:14px;padding:10px 8px;margin:0 -8px;border-radius:3px}
+    .hero h1{font-size:clamp(46px,10vw,76px)}
+    .rail-grid{grid-template-columns:1fr 1fr}
+    .rail-step{padding:20px 20px 22px 0}
+    .rail-step:nth-child(2){border-left:0;padding-left:0}
+    .rail-step:nth-child(n+3){border-top:1px solid var(--line);padding-left:20px}
+    .rail-break{border:0;border-top:1px solid var(--line);padding:20px}
+    .rail-foot{grid-template-columns:1fr;gap:12px;padding:18px}
+    .rail-foot .stat{white-space:normal}
+    .failure-grid,.gov-grid,.citation-grid{grid-template-columns:1fr}
+    .protocol-grid,.oem-grid,.market-strip{grid-template-columns:1fr}
+    .protocol-step,.oem-item,.market-item{border:0;border-top:1px solid var(--line);padding:22px 0 26px}
+    .protocol-step:first-child,.oem-item:first-child,.market-item:first-child{border-top:0}
+    .protocol-step:not(:first-child),.oem-item:not(:first-child),.market-item:not(:first-child){padding-left:0}
+    .test-us-inner{grid-template-columns:1fr;gap:18px}
+    .test-us-actions{justify-content:flex-start}
+    .proof-grid{grid-template-columns:1fr 1fr}
+    .proof-stat{border:0;border-top:1px solid rgba(237,233,220,.16);padding:24px 0}
+    .proof-stat:nth-child(2){border-top:0}
+    .proof-stat:nth-child(n+3){border-top:1px solid rgba(237,233,220,.16)}
+    .proof-stat:nth-child(2n){border-right:0;padding-right:0}
+    .proof-stat:nth-child(2n+1){padding-left:0}
+    .foot-grid{grid-template-columns:1fr;gap:20px}
+  }
+  @media(max-width:640px){
+    body{font-size:17px}
+    .hero-blue h1{font-size:clamp(40px,11vw,60px)}
+    .hero-art{margin-top:18px}
+    .hero h1{font-size:clamp(40px,12vw,60px)}
+    .hero-sub{font-size:19px}
+    .hero-cta .btn{width:100%}
+    .rail-grid{grid-template-columns:1fr}
+    .rail-step,.rail-step:nth-child(2),.rail-step:nth-child(n+3){border:0;border-top:1px solid var(--line);padding:20px 0}
+    .rail-step:first-child{border-top:0}
+    .rail-break{border-top:1px solid var(--line)}
+    .proof-grid{grid-template-columns:1fr}
+    .proof-stat,.proof-stat:nth-child(2),.proof-stat:nth-child(n+3){border:0;border-top:1px solid rgba(237,233,220,.16);padding:22px 0}
+    .proof-stat:first-child{border-top:0}
+    .test-us-actions .btn{width:100%}
+    .oem-foot .fine{max-width:100%}
+    .cite-card{padding:22px 20px}
+    .foot-fine{align-items:flex-start}
+  }
+</style>
+<style>
+header{background:#FCFBF8!important;border-bottom:1px solid #E5E0D5!important}
+.trust-strip{background:#191611;color:#F3EFE6;padding:14px 16px;text-align:center;font-size:18px;line-height:1.45}
+.trust-strip p{margin:0}
+.trust-strip span{color:#8FB3FF;font-weight:700}
+header .wrap.nav{height:74px!important;gap:22px!important}
+header .brand{font-size:21px!important;letter-spacing:.07em!important}
+header .brand span{color:#1F49D6!important}
+header .nav-links{gap:30px!important;margin-left:12px!important}
+header .nav-links a,header .nav-links .trigger{font-family:"Helvetica Neue",Helvetica,"Segoe UI",Arial,system-ui,sans-serif!important;font-size:14px!important;letter-spacing:.01em!important;color:#575146!important}
+header .nav-links a:hover{color:#191611!important;text-decoration:underline!important}
+header .nav-actions{gap:22px!important}
+header .nav-signin,header .nav-demo{font-family:"Helvetica Neue",Helvetica,"Segoe UI",Arial,system-ui,sans-serif!important;font-size:13.5px!important;color:#191611!important}
+header .nav-demo{color:#575146!important;text-decoration:none!important}
+header .nav-demo:hover{color:#575146!important;text-decoration:none!important}
+header .nav-signin::after{content:none!important}
+header .nav-cta,header .btn{display:none!important}
+header .nav-toggle{display:none!important}
+.site-nav{display:flex;align-items:center;gap:22px;height:74px;white-space:nowrap}
+.site-brand{font-size:21px;font-weight:700;letter-spacing:.07em;text-decoration:none;flex:none}
+.site-brand-nib{color:#191611}
+.site-brand-vok{color:#1F49D6}
+.site-nav-links{display:flex;gap:30px;margin-left:12px}
+.site-nav-links a{font-family:"Helvetica Neue",Helvetica,"Segoe UI",Arial,system-ui,sans-serif;font-size:14px;letter-spacing:.01em;text-decoration:none;color:#575146}
+.site-nav-links a:hover{color:#191611;text-decoration:underline;text-underline-offset:4px}
+.site-nav-links .caret{font-size:10px;opacity:.7}
+.site-nav-actions{margin-left:auto;display:flex;align-items:center;gap:22px}
+.site-phone{display:inline-flex;align-items:center;gap:7px;font-family:"Helvetica Neue",Helvetica,"Segoe UI",Arial,system-ui,sans-serif;font-size:13.5px;font-weight:700;color:#191611;text-decoration:none;white-space:nowrap}
+.site-phone:hover{color:#1F49D6}
+.site-phone svg{width:16px;height:16px;fill:currentColor;flex:none}
+.site-signin,.site-demo{font-family:"Helvetica Neue",Helvetica,"Segoe UI",Arial,system-ui,sans-serif;font-size:13.5px;color:#191611;min-height:44px;display:inline-flex;align-items:center;text-decoration:none}
+.site-demo{color:#575146}
+.site-signin:hover,.site-demo:hover{color:#1F49D6;text-decoration:none}
+.site-toggle{display:none;min-height:44px;align-items:center;font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;font-size:13px;border:1px solid #D8D0BF;background:#FFFDF8;color:#191611;padding:9px 12px;border-radius:3px;cursor:pointer}
+.site-nav-links.open{display:flex;flex-wrap:wrap}
+@media (max-width:900px){
+  .site-nav{height:auto;flex-wrap:wrap;gap:10px;padding:10px 0}
+  .site-nav-links{display:none;order:3;flex-basis:100%;gap:10px 18px;margin-left:0;flex-wrap:wrap;padding:12px 0 0;border-top:1px solid #E5E0D5}
+  .site-nav-links.open{display:flex}
+  .site-nav-links .nav-item{width:100%}
+  .site-nav-links .mega-industries{position:static;display:none;width:auto;grid-template-columns:1fr}
+  .site-toggle{display:inline-flex;margin-left:auto}
+  .site-nav-actions{margin-left:0;gap:12px}
+  .site-phone,.site-demo{display:none}
+  .site-signin{font-size:13px}
+}
+header{position:relative}
+.site-products{background:none;border:0;padding:0;font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;font-size:14px;color:#575146;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.site-products:hover{color:#191611}
+.site-products .caret{font-size:10px;opacity:.7}
+.site-mega{display:none;position:absolute;left:0;right:0;top:100%;background:#fff;border-top:1px solid #E5E0D5;box-shadow:0 24px 60px rgba(25,22,17,.16);z-index:80}
+header.site-mega-open .site-mega{display:block}
+.site-mega-inner{padding:24px 0 28px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px}
+.site-mega-col h3{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#6F6A5E;margin:0 0 10px}
+.site-mega-col a{display:block;padding:6px 0;color:#3E3A31;text-decoration:none;font-size:14px}
+.site-mega-col a:hover{color:#1F49D6}
+.site-mega-all{grid-column:1/-1;margin-top:6px;font-weight:600;color:#1F49D6;text-decoration:none}
+.nav-item{position:relative}
+.nav-item .trigger{font-family:var(--sans);font-size:14px;color:#575146;background:none;border:0;padding:0;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.nav-item .trigger:hover{color:#191611}
+.nav-item .chev{transition:transform .15s ease;color:#575146;font-size:10px}
+.nav-item:hover .chev,.nav-item:focus-within .chev{transform:rotate(180deg)}
+.nav-item:hover .mega-industries,.nav-item:focus-within .mega-industries{display:grid}
+.mega-industries{position:absolute;top:100%;left:0;display:none;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px 18px;width:560px;background:#fff;border:1px solid #E5E0D5;border-top:none;border-radius:0 0 4px 4px;box-shadow:0 24px 60px rgba(25,22,17,.16);padding:16px;z-index:90}
+.mega-industries a{display:block;padding:8px 10px;border-radius:3px;text-decoration:none;color:#191611}
+.mega-industries a:hover{background:#F2EEE4}
+.mega-industries b{display:block;font-size:14px;line-height:1.25}
+.mega-industries span{display:block;font-size:12px;color:#6F695B;margin-top:2px}
+@media(max-width:900px){
+  .mega-industries{position:static;display:grid;width:auto;grid-template-columns:1fr}
+}
+@media(max-width:900px){
+  .site-mega{position:static;border:0;box-shadow:none}
+  .site-mega-inner{grid-template-columns:1fr;gap:18px;padding:16px 0 20px}
+}
+</style></head>
 <body>
-<p>This page has moved to <a href="/pages/crash-safe-lms-module/">/pages/crash-safe-lms-module/</a>.</p>
-<script src="../../js/nibvok-legal-footer.js" defer></script>
+
+<header>
+  <div class="wrap site-nav">
+    <a class="site-brand" href="/"><span class="site-brand-nib">NIB</span><span class="site-brand-vok">VOK</span></a>
+    <nav class="site-nav-links" aria-label="Main">
+      <button type="button" class="site-products" id="products-trigger" aria-expanded="false" aria-controls="products-mega">Products <span class="caret" aria-hidden="true">▾</span></button>
+      <a href="/agents/">Trained AI Agents</a>
+      <a href="/pages/crash-safe.html">Crash-Safe</a>
+      <a href="/pricing/">Pricing</a>
+      <div class="nav-item">
+        <button type="button" class="trigger" id="industries-trigger" aria-expanded="false" aria-controls="industries-mega">AI Industries <span class="chev" aria-hidden="true">▾</span></button>
+        <div class="mega mega-industries" id="industries-mega" role="region" aria-label="AI industries">
+          <a href="/industries/healthcare/"><b>Healthcare</b><span>HIPAA / clinical data</span></a>
+          <a href="/industries/finance/"><b>Finance</b><span>SOX / GLBA / SEC</span></a>
+          <a href="/industries/legal/"><b>Legal</b><span>ABA / state bar</span></a>
+          <a href="/industries/logistics/"><b>Logistics</b><span>DOT / FMCSA</span></a>
+          <a href="/industries/transportation/"><b>Transportation</b><span>Transit / operations</span></a>
+          <a href="/industries/airlines/"><b>Airlines</b><span>Passenger / operational data</span></a>
+          <a href="/industries/construction/"><b>Construction</b><span>Safety / contract data</span></a>
+          <a href="/industries/ecommerce/"><b>E-commerce</b><span>Payments / PII</span></a>
+          <a href="/industries/education/"><b>Education</b><span>FERPA / student data</span></a>
+          <a href="/industries/government/"><b>Government</b><span>Federal / procurement</span></a>
+          <a href="/industries/hr/"><b>HR</b><span>Confidentiality / employee data</span></a>
+          <a href="/industries/real-estate/"><b>Real Estate</b><span>Leasing / property data</span></a>
+          <a href="/industries/private/"><b>Private / Enterprise</b><span>SMB &amp; enterprise deployments</span></a>
+        </div>
+      </div>
+    </nav>
+    <div class="site-nav-actions">
+      <a class="site-phone" href="tel:+18144845904"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.5.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.6 21 3 13.4 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.2.2 2.4.6 3.5.1.4 0 .8-.2 1l-2.3 2.2z"/></svg><span>(814) 484-5904</span></a>
+      <button class="site-toggle" type="button" aria-label="Menu" aria-expanded="false">☰</button>
+      <a class="site-signin" href="/dashboard/">Sign In <span aria-hidden="true">→</span></a>
+      <a class="site-demo" href="/pages/pqc-demo/">Enterprise demo</a>
+    </div>
+  </div>
+  <div class="site-mega" id="products-mega" role="region" aria-label="NIBVOK products">
+    <div class="site-mega-inner wrap">
+      <div class="site-mega-col">
+        <h3>Core software</h3>
+        <a href="/pages/ai-security-proxy/">AI Security Proxy</a>
+        <a href="/pages/nibvok-gateway/">NIBVOK Gateway</a>
+        <a href="/pages/audit-trail/">Audit Trail</a>
+        <a href="/pages/court-system/">Court System</a>
+        <a href="/pages/r42-sentence-framework/">R42 Sentence Framework</a>
+      </div>
+      <div class="site-mega-col">
+        <h3>Audit &amp; post-quantum</h3>
+        <a href="/pages/audit-toolkit/">NIBVOK Audit Toolkit</a>
+        <a href="/pages/tamper-evident-audit-chain/">Tamper-Evident Audit Chain</a>
+        <a href="/pages/mcp-security-extension/">MCP Security Extension</a>
+        <a href="/pages/pqc-governance-stack/">PQC Governance Stack</a>
+      </div>
+      <div class="site-mega-col">
+        <h3>Compliance &amp; data</h3>
+        <a href="/pages/cnsa-2-0-compliance-suite/">CNSA 2.0 Compliance Suite</a>
+        <a href="/pages/ai-trading-audit-trail/">AI Trading Audit Trail</a>
+        <a href="/pages/medical-device-sdk/">Medical Device SDK</a>
+        <a href="/pages/roadside-marker-system/">Roadside Marker System</a>
+        <a href="/pages/sovereign-data-lock/">Sovereign Data Lock</a>
+      </div>
+      <a class="site-mega-all" href="/pages/certification/">All products →</a>
+    </div>
+  </div>
+  <script>
+  (function(){
+    var t=document.querySelector(".site-toggle"),n=document.querySelector(".site-nav-links");
+    if(t&&n)t.addEventListener("click",function(){
+      var o=n.classList.toggle("open");
+      t.setAttribute("aria-expanded",o);
+      t.textContent=o?"✕":"☰";
+    });
+    if(t&&n)n.addEventListener("click",function(e){
+      if(e.target.closest("a")){
+        n.classList.remove("open");
+        t.setAttribute("aria-expanded","false");
+        t.textContent="☰";
+      }
+    });
+    var pt=document.getElementById("products-trigger"),pm=document.getElementById("products-mega"),hdr=document.querySelector("header");
+    function openProducts(){if(!pt||!pm||!hdr)return;hdr.classList.add("site-mega-open");pt.setAttribute("aria-expanded","true");}
+    function closeProducts(){if(!pt||!pm||!hdr)return;hdr.classList.remove("site-mega-open");pt.setAttribute("aria-expanded","false");}
+    if(pt)pt.addEventListener("click",function(e){e.stopPropagation();hdr.classList.contains("site-mega-open")?closeProducts():openProducts();});
+    document.addEventListener("click",function(e){if(!hdr.contains(e.target))closeProducts();});
+    document.addEventListener("click",function(e){if(e.target.closest("#products-mega") && e.target.closest("a"))closeProducts();});
+    document.addEventListener("keydown",function(e){if(e.key==="Escape")closeProducts();});
+    var ib=document.getElementById("industries-trigger"),im=document.getElementById("industries-mega");
+    if(ib&&im){
+      function setIndustries(v){ib.setAttribute("aria-expanded",String(v));im.style.display=v?"grid":"";}
+      ib.addEventListener("click",function(e){e.stopPropagation();setIndustries(ib.getAttribute("aria-expanded")!=="true");});
+      document.addEventListener("click",function(e){if(!ib.contains(e.target))setIndustries(false);});
+      document.addEventListener("keydown",function(e){if(e.key==="Escape")setIndustries(false);});
+    }
+  })();
+  </script>
+</header><div class="trust-strip"><p>Trust is a feeling. <span>Verification is a control.</span></p></div>
+
+
+<main>
+  <section class="hero hero-blue">
+    <div class="wrap">
+      <div class="hero-head">
+        <p class="kicker">Crash-safe signing · power-unreliable edge</p>
+        <h1>A power cut should cost you a retry, not your root of trust.</h1>
+      </div>
+      <div class="hero-grid">
+        <div class="hero-copy">
+          <p class="hero-sub">LMS and XMSS signatures depend on one-time leaves. If power fails between reserve and commit, a field device can reuse a leaf — and forge the whole tree. NIBVOK’s reserve-sign-commit protocol retires that leaf before reboot.</p>
+
+          <div class="hero-cta">
+            <a class="btn btn-primary" href="#proof">See the 12/12 proof</a>
+            <a class="btn btn-ghost" href="/pages/quote/">Get a quote</a>
+          </div>
+          <p class="hero-status">Patent-pending · <a href="#citation">U.S. Provisional 64/218,434</a> · prototype · 875-test harness (state-machine + crash-injection + corruption matrices) · deployment in progress.</p>
+        </div>
+
+        <div class="hero-art">
+          <svg viewBox="0 0 620 520" role="img" aria-label="NIBVOK crash-safe edge state diagram: a field device loses power between the counter write and signature commit; the reserved leaf is retired on reboot, with 12/12 harness events and zero leaf reuse.">
+            <defs>
+              <linearGradient id="hb" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#102A55"/><stop offset="1" stop-color="#1F49D6"/>
+              </linearGradient>
+            </defs>
+            <rect width="620" height="520" rx="18" fill="#0B1728" stroke="rgba(237,233,220,.22)"/>
+            <text x="32" y="48" fill="#8FA3E8" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="700" letter-spacing="1.6">NIBVOK / EDGE STATE</text>
+            <text x="32" y="78" fill="#F3EFE4" font-family="Georgia, serif" font-size="22">Power lost between counter write and commit</text>
+
+            <rect x="44" y="132" width="250" height="190" rx="14" fill="#111C2E" stroke="#2A3B57"/>
+            <rect x="70" y="158" width="198" height="82" rx="8" fill="#0B1728" stroke="#2A3B57"/>
+            <text x="88" y="190" fill="#EDE9DC" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="700">FIELD DEVICE</text>
+            <text x="88" y="214" fill="#D9D1C1" font-family="Arial, Helvetica, sans-serif" font-size="12">solar / battery powered</text>
+            <path d="M110 282h120" stroke="#8FA3E8" stroke-width="4" stroke-dasharray="8 7"/>
+            <text x="88" y="318" fill="#D9D1C1" font-family="Arial, Helvetica, sans-serif" font-size="12">counter + leaf state</text>
+
+            <rect x="356" y="166" width="100" height="46" rx="8" fill="#1D7A46"/>
+            <text x="374" y="195" fill="#fff" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="700">BATTERY</text>
+
+            <path d="M302 190h58" stroke="#8FA3E8" stroke-width="6" stroke-dasharray="12 10"/>
+            <path d="M372 190h58" stroke="#C03325" stroke-width="6"/>
+            <path d="M442 190h58" stroke="#8FA3E8" stroke-width="6"/>
+            <text x="390" y="186" fill="#fff" font-family="Arial, Helvetica, sans-serif" font-size="26" font-weight="700">✕</text>
+
+            <circle cx="536" cy="208" r="48" fill="#B45309" stroke="#F59E0B" stroke-width="4"/>
+            <text x="536" y="202" fill="#1F2937" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="700" text-anchor="middle">LEAF</text>
+            <text x="536" y="226" fill="#1F2937" font-family="Arial, Helvetica, sans-serif" font-size="12" text-anchor="middle">01 / 42</text>
+
+            <path d="M500 286l14 14 30-34" fill="none" stroke="#1D7A46" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+            <text x="470" y="342" fill="#8FA3E8" font-family="Arial, Helvetica, sans-serif" font-size="12">retired on reboot</text>
+
+            <rect x="40" y="380" width="540" height="102" rx="10" fill="#1F49D6"/>
+            <text x="64" y="418" fill="#fff" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700">NIBVOK RETIRES THE LEAF</text>
+            <text x="64" y="448" fill="#DBEAFE" font-family="Arial, Helvetica, sans-serif" font-size="14">On reboot: uncommitted leaf is spent. No reuse.</text>
+            <text x="64" y="476" fill="#DBEAFE" font-family="Arial, Helvetica, sans-serif" font-size="14"><b>12/12</b> harness events survived · <b>0</b> leaf reuse</text>
+          </svg>
+          <div class="hero-fig">Figure 1 · Power loss between counter write and commit. NIBVOK retires the leaf on reboot.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="compliance-band">
+    <div class="wrap">
+      <div class="compliance-inner">
+        <span class="compliance-pill">CNSA 2.0 Ready</span>
+        <p>CNSA 2.0 approves LMS and XMSS for firmware signing. NIBVOK Crash-Safe Signing makes them survive power loss — configurable for ML-DSA-87 and SHA-384 for federal deployments.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section hsm">
+    <div class="wrap">
+      <p class="kicker">The distinction</p>
+      <h2>HSMs use fault-tolerant servers. They don’t solve the power cut.</h2>
+      <p class="lede">A data center can be designed around a reliable feed. A pavement marker cannot. NIBVOK Crash-Safe Signing is built for the power-unreliable edge.</p>
+      <div class="hsm-grid">
+        <article class="hsm-card">
+          <h3>HSM / PKI incumbents</h3>
+          <p>Entrust, Keyfactor, Thales, and Cryptomathic build high-assurance HSM, key-lifecycle, and qualified-signature infrastructure for powered, high-assurance environments. Google’s Dec 23, 2026 AI overview describes them as high-availability/fault-tolerant HSM and PKI providers; it does not describe a standalone crash-safe edge signing product.</p>
+        </article>
+        <article class="hsm-card nib">
+          <h3>NIBVOK</h3>
+          <p>Crash-safe signing for the power-unreliable edge: a field device — such as a solar-powered pavement marker — that can lose power between the counter write and the signature commit. NIBVOK retires the reserved leaf before reboot; it does not rely on an always-on server. An HSM’s power and key lifecycle are engineered for a data center; a marker’s is not.</p>
+        </article>
+      </div>
+      <blockquote class="source-quote">“No single company markets a standalone product explicitly called ‘crash-safe signing.’”<span class="cite">Google AI Overview, Dec 23, 2026</span></blockquote>
+      <p class="hsm-src">Source: Google AI Overview, Dec 23, 2026, “Crash-safe signing / market landscape”; NIST SP 800-208; NIBVOK provisional 64/218,434.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <p class="kicker">The failure</p>
+      <h2>The math is standardized. The state machine is the risk.</h2>
+      <div class="failure-grid">
+        <div class="failure-copy">
+          <p>LMS and XMSS are standardized under NIST SP 800-208. They define one-time leaves and Merkle tree authentication. They do not make a device crash-safe.</p>
+          <p>If power is lost after a leaf is reserved but before it is committed, a reboot can restore the old state. The same leaf signs two messages, and an attacker can forge the tree.</p>
+          <p class="fine">The reserve, sign, and commit steps are the controlled sequence. The crash-injection harness tests what happens when power is lost inside that window.</p>
+        </div>
+        <div class="equation" aria-label="Failure chain">
+          <div class="equation-row">
+            <div class="equation-node"><b>Reused leaf</b><span>One index signs two different messages.</span></div>
+            <div class="equation-arrow" aria-hidden="true">→</div>
+            <div class="equation-node"><b>Forged signature</b><span>The attacker uses the second signature.</span></div>
+          </div>
+          <div class="equation-row">
+            <div class="equation-node"><b>Forged tree</b><span>The root of trust is compromised.</span></div>
+            <div class="equation-arrow" aria-hidden="true">→</div>
+            <div class="equation-node"><b>Unrecoverable</b><span>No software rollback can undo it.</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="protocol">
+    <div class="wrap">
+      <p class="kicker">The protocol</p>
+      <h2>Persist first. Sign second. Retire on restart.</h2>
+      <div class="protocol-grid">
+        <article class="protocol-step">
+          <span class="num">01</span>
+          <h3>Reserve</h3>
+          <p>Advance and persist the leaf reservation before signing begins.</p>
+        </article>
+        <article class="protocol-step">
+          <span class="num">02</span>
+          <h3>Sign</h3>
+          <p>Generate the signature using the reserved key material.</p>
+        </article>
+        <article class="protocol-step">
+          <span class="num">03</span>
+          <h3>Commit</h3>
+          <p>Mark the leaf spent; on restart, retire reserved-but-uncommitted leaves instead of reusing them.</p>
+        </article>
+      </div>
+      <p class="protocol-note">The rule is simple: never reuse a one-time key index. Persist the reservation before the signature; treat a partially used index as spent after reboot; never restore an active signer from a backup; never run two signers against the same key without coordination.</p>
+    </div>
+  </section>
+
+  <section class="test-us-band">
+    <div class="wrap">
+      <div class="test-us-inner">
+        <div>
+          <p class="kicker">Test Us</p>
+          <h3>See the harness, then the adversarial battery.</h3>
+          <p>Crash-injection results first; the 40/44 adversarial report is a separate battery.</p>
+        </div>
+        <div class="test-us-actions">
+          <a class="btn btn-primary" href="#proof">See the Crash-Injection Harness Proof</a>
+          <a class="btn btn-ghost" href="/pages/certification/">Read the 40/44 Adversarial Test Report</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section proof" id="proof">
+    <div class="wrap">
+      <p class="kicker light">The proof</p>
+      <h2>12/12. Zero reuse.</h2>
+      <div class="proof-grid">
+        <div class="proof-stat">
+          <span class="big">12/12</span>
+          <b>Injected power-loss events survived</b>
+          <p>Crash-injection harness results across the tested runs.</p>
+        </div>
+        <div class="proof-stat">
+          <span class="big">0</span>
+          <b>Leaf counter reuse in the harness</b>
+          <p>The counter never reused a leaf across the injected events.</p>
+        </div>
+        <div class="proof-stat">
+          <span class="big">C</span>
+          <b>Working C library</b>
+          <p>A working C library is built; the test suite is ASan-clean.</p>
+        </div>
+        <div class="proof-stat">
+          <span class="big">875</span>
+          <b>Tests</b>
+          <p>875 passed, 0 failed under ASan. State-machine + crash-injection + corruption matrices.</p>
+        </div>
+      </div>
+      <div class="proof-status">
+        <span>Status</span>
+        <strong>Deployment in progress</strong>
+        <p>Working C library and ASan-clean tests. The stateful signer build is in progress. Harness results are test results, not production guarantees.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <p class="kicker">For OEMs &amp; device manufacturers</p>
+      <h2>Three reasons device teams look at NIBVOK.</h2>
+      <div class="oem-grid">
+        <article class="oem-item">
+          <span class="tag">01 · Reliability</span>
+          <h3>Close the leaf-reuse failure</h3>
+          <p>Stateful hash-based signatures can reuse a one-time leaf if power fails mid-signature. NIBVOK retires the reserved leaf on restart; the counter does not roll back.</p>
+        </article>
+        <article class="oem-item">
+          <span class="tag">02 · Schedule</span>
+          <h3>Ship PQC firmware on schedule</h3>
+          <p>Aligned with the 2030 CNSA 2.0 timeline and FDA premarket cybersecurity requirements (FD&C §524B, active), without building and validating your own NVM state machine in-house.</p>
+        </article>
+        <article class="oem-item">
+          <span class="tag">03 · Economics</span>
+          <h3>Predictable unit economics</h3>
+          <p>Simple per-device OEM licensing — one integration, no recurring cloud overhead. A commercial model being evaluated for OEM deployments.</p>
+        </article>
+      </div>
+      <div class="oem-foot">
+        <p class="fine">FDA premarket cybersecurity requirements (FD&C §524B, active) · 2030 CNSA 2.0 · per-device OEM licensing · patent pending (U.S. Provisional 64/218,434).</p>
+        <a class="btn btn-ghost" href="/pages/oem/">See the full OEM comparison →</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section dark-section">
+    <div class="wrap gov-grid">
+      <div>
+        <p class="kicker light">Governance layer · second</p>
+        <h2>Records, not decisions.</h2>
+        <p>NIBVOK’s governance layer records the signing action; it does not decide the signing operation. The signing protocol remains the signer’s control.</p>
+      </div>
+      <div class="gov-cols">
+        <div class="gov-col">
+          <h3>What it records</h3>
+          <p>The signing action, leaf state, verdict, and an auditable trail — so a crash or a review can be reconstructed.</p>
+        </div>
+        <div class="gov-col">
+          <h3>What it enables</h3>
+          <p>Compliance evidence, risk review, and post-incident analysis without turning the signer into a policy engine.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <p class="kicker">Market</p>
+      <h2>The need is pointed.</h2>
+      <div class="market-strip">
+        <article class="market-item">
+          <span class="year">2027</span>
+          <h3>FDA device cybersecurity guidance</h3>
+          <p>Device cybersecurity guidance for medical devices is a 2027 market marker. FD&C §524B is active.</p>
+        </article>
+        <article class="market-item">
+          <span class="year">2030</span>
+          <h3>CNSA 2.0</h3>
+          <p>CNSA 2.0 is a 2030 market marker for national security systems.</p>
+        </article>
+        <article class="market-item">
+          <span class="year">OEM</span>
+          <h3>Per-device royalty</h3>
+          <p>A per-device royalty to OEMs is the commercial model being considered.</p>
+        </article>
+      </div>
+      <p class="fine" style="margin-top:26px">2027 FDA device cybersecurity guidance · 2030 CNSA 2.0 · per-device royalty to OEMs.</p>
+    </div>
+  </section>
+
+  <section class="section citation" id="citation">
+    <div class="wrap">
+      <p class="kicker">Cite / protocol</p>
+      <h2>The Crash-Safe Signing Protocol <span class="patent-inline">(Patent Pending 64/218,434)</span></h2>
+      <div class="citation-grid">
+        <div>
+          <p>The three-step sequence the crash-safe signer implements. Deployment is in progress; the harness tests the sequence under injected power loss.</p>
+          <ol class="protocol-steps">
+            <li><strong>Reserve</strong><span>Advance and persist the leaf reservation before signing.</span></li>
+            <li><strong>Sign</strong><span>Generate the signature using the reserved key material.</span></li>
+            <li><strong>Commit</strong><span>Mark the leaf spent; retire reserved-but-uncommitted leaves on restart.</span></li>
+          </ol>
+        </div>
+        <aside class="cite-card">
+          <p class="kicker">Cite this page</p>
+          <blockquote class="cite-blockquote">NIBVOK, “Crash-Safe Signing for the Physical World,” nibvok.com/pages/crash-safe.html, accessed December 22, 2026. Patent Pending 64/218,434.</blockquote>
+          <p class="fine">U.S. Provisional application 64/218,434. Protocol implemented; deployment in progress. Harness results are test results, not production guarantees.</p>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <section class="section sources">
+    <div class="wrap">
+      <p class="kicker">Sources / citations</p>
+      <h2>Sources &amp; citations.</h2>
+      <ol>
+        <li>NIBVOK, U.S. Provisional 64/218,434 (patent-pending).</li>
+        <li>Google AI Overview, “Crash-safe signing / market landscape,” Dec 23, 2026; summary of Entrust, Keyfactor, Thales, and Cryptomathic.</li>
+        <li>NIST SP 800-208, guidelines for stateful hash-based signature schemes.</li>
+        <li>FDA premarket cybersecurity requirements under FD&amp;C §524B (active); CNSA 2.0 2030 market marker.</li>
+        <li>NIBVOK crash-injection harness, Dec 2026: 12/12 events survived, 0 leaf reuse, 875 tests / 0 failures under ASan.</li>
+      </ol>
+    </div>
+  </section>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap foot-grid">
+    <div class="foot-brand">
+      <div class="brand">NIB<span>VOK</span></div>
+      <p class="foot-tag">Crash-safe signing for the physical world. A governance layer for the record.</p>
+      <p class="foot-status">Patent-pending · prototype · deployment in progress.</p>
+      <a class="foot-cta" href="/investors/">Investor access <span aria-hidden="true">→</span></a>
+    </div>
+    <div class="foot-col">
+      <h4>Company</h4>
+      <ul>
+        <li><a href="/about/">About</a></li>
+        <li><a href="/pages/security-governance/">Security governance</a></li>
+        <li><a href="/agents/">Trained AI agents</a></li>
+        <li><a href="/faq/">Resources</a></li>
+      </ul>
+    </div>
+    <div class="foot-col">
+      <h4>Legal</h4>
+      <ul>
+        <li><a href="/pages/legal/">Legal hub</a></li>
+        <li><a href="/privacy/">Privacy</a></li>
+        <li><a href="/terms/">Terms</a></li>
+        <li><a href="/contact/">Contact</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="wrap foot-fine">
+    <span>© 2026 NIBVOK LLC</span>
+    <span>All rights reserved.</span>
+  </div>
+</footer>
+
+<script>
+  (function(){
+    var toggle=document.querySelector('.nav-toggle');
+    var menu=document.querySelector('.nav-links');
+    if(!toggle || !menu) return;
+    toggle.addEventListener('click', function(){
+      var open=menu.classList.toggle('open');
+      toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+    menu.addEventListener('click', function(e){
+      if(e.target.closest('a')){
+        menu.classList.remove('open');
+        toggle.setAttribute('aria-expanded','false');
+      }
+    });
+  })();
+</script>
 </body>
 </html>

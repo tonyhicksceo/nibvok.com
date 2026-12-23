@@ -1,3 +1,8 @@
+## 2026-12-23 — Crash-safe total redesign
+- Replaced `/pages/crash-safe.html` with a cobalt-hero redesign: inline edge-state diagram, HSM/PKI contrast naming Entrust, Keyfactor, Thales, and Cryptomathic, the Google AI Overview quote, a linked U.S. Provisional 64/218,434 in the hero, and a Sources & citations block.
+- Added the solar-powered pavement marker example and the “No single company markets…” category quote; deployment-in-progress and patent-pending language preserved.
+- Cleaned the old `/pages/crash-safe.html` redirect so the explainer owns the canonical URL; the LMS module remains at `/pages/crash-safe-lms-module/`.
+
 ## 2026-12-17 — Hire scope / tier split
 - Added the what-every-hire-includes section to /agents/ with the standard 12 rulesets, the $299 Managed tier at 13 rulesets, the free Runtime 1-agent note, and a /pricing/ link.
 - Aligned the agents FAQ and CTA to 12 standard rulesets.
