@@ -1,3 +1,8 @@
+## 2026-12-23 — Global NIBVOK chat
+- Added a blue, bottom-right chat launcher and panel to all 208 HTML pages, backed by `/chat-widget.css` and `/chat-widget.js`.
+- The front-end assistant supports quick replies, a typing indicator, focus management, Escape/close behavior, and mobile placement below the launcher.
+- Replies are rule-based from the live site’s pricing, crash-safe, FIPS, whitepaper, security, and getting-started facts. Contact support remains the human handoff path; the backend can replace `answerFor` with an API when available.
+
 ## 2026-12-23 — Crash-safe use-case section
 - Added a professional “Where it applies” section immediately after the crash-safe hero: five use-case cards (medical, industrial/IoT, aerospace/defense, automotive/transportation, remote edge/telecom), fit criteria, failure-mode note, and quote/proof CTAs.
 - Wording keeps the technical cause clear: power loss between reserve and commit can leave an uncommitted one-time leaf; a reboot that reuses it can forge the tree.
