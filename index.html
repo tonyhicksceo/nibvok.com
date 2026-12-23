@@ -118,6 +118,32 @@
   .hero-sidebar .sb-note{font-size:11.5px;line-height:1.4;color:var(--muted);margin:10px 0 0;border-top:1px solid var(--line);padding-top:8px}
   .hero-sidebar .sb-more{display:inline-block;margin-top:12px;font:700 12px/1.4 var(--mono);color:var(--accent-ink);text-decoration:underline}
   .hero-sidebar .sb-more:hover{color:var(--ink)}
+
+  /* More reading */
+  .more-reading{padding:clamp(64px,8vw,110px) 0;border-top:1px solid var(--line)}
+  .more-reading-head{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:end}
+  .more-reading h2{max-width:940px;font-size:clamp(34px,4.2vw,56px);line-height:1.02;margin:14px 0 0}
+  .more-reading-head .kicker{margin:0}
+  .more-reading-link{font:700 12px/1.4 var(--mono);color:var(--accent-ink);text-decoration:underline;white-space:nowrap}
+  .more-reading-link:hover{color:var(--ink)}
+  .more-read-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:34px}
+  .more-read-card{background:var(--card);border:1px solid var(--line);border-top:3px solid var(--line-2);padding:24px 22px 24px;display:flex;flex-direction:column;min-height:240px}
+  .more-read-card:nth-child(2){border-top-color:var(--accent)}
+  .more-read-kicker{font:700 10px/1.3 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--accent-ink);margin:0 0 14px}
+  .more-read-card h3{font-size:24px;line-height:1.12;letter-spacing:-.01em;margin:0 0 10px}
+  .more-read-card h3 a{color:inherit;text-decoration:none}
+  .more-read-card h3 a:hover{text-decoration:underline}
+  .more-read-card p{font-size:15px;line-height:1.6;color:#3C382E;margin:0 0 18px}
+  .more-read-link{margin-top:auto;font:700 12px/1.4 var(--mono);color:var(--accent-ink);text-decoration:underline}
+  .more-read-link:hover{color:var(--ink)}
+
+  @media(max-width:980px){
+    .more-reading-head{grid-template-columns:1fr;align-items:start}
+    .more-read-grid{grid-template-columns:1fr}
+  }
+  @media(max-width:640px){
+    .more-read-card{min-height:0}
+  }
   .hero h1{font-size:clamp(40px,5.6vw,68px);margin:18px 0 20px;letter-spacing:-.01em}
   .hero h1 em{font-style:italic;color:var(--accent-ink)}
   .hero .lede{font-size:clamp(19px,1.6vw,23px);color:#3C382E;max-width:34ch}
@@ -680,6 +706,44 @@ header.site-mega-open .site-mega{display:block}
 
           </div>
       </div>
+
+  <section class="more-reading" aria-labelledby="more-reading-title">
+    <div class="wrap">
+      <div class="more-reading-head">
+        <div>
+          <p class="kicker">More from the library</p>
+          <h2 id="more-reading-title">Keep reading the execution-boundary material.</h2>
+        </div>
+        <a class="more-reading-link" href="/faq/">All resources →</a>
+      </div>
+      <div class="more-read-grid">
+        <article class="more-read-card">
+          <p class="more-read-kicker">Article · Crash-safe signing</p>
+          <h3><a href="/pages/crash-safe.html">Crash-Safe Signing for the Physical World</a></h3>
+          <p>Field devices using LMS/XMSS can lose power mid-signature. The guide explains the reserve-sign-commit failure mode and the 12/12 harness.</p>
+          <a class="more-read-link" href="/pages/crash-safe.html">Read the full article →</a>
+        </article>
+        <article class="more-read-card">
+          <p class="more-read-kicker">Article · Governance framework</p>
+          <h3><a href="/pages/the-governance-framework/">The Governance Framework</a></h3>
+          <p>The rules and decision model behind execution-boundary governance: deterministic verdicts, audit, and enforcement.</p>
+          <a class="more-read-link" href="/pages/the-governance-framework/">Read the full article →</a>
+        </article>
+        <article class="more-read-card">
+          <p class="more-read-kicker">Article · Security</p>
+          <h3><a href="/pages/security/">AI Security &amp; the Execution Boundary</a></h3>
+          <p>Why prompt injection and data exfiltration are blocked at the boundary, and how the engine decides each tool call.</p>
+          <a class="more-read-link" href="/pages/security/">Read the full article →</a>
+        </article>
+        <article class="more-read-card">
+          <p class="more-read-kicker">Article · PQC</p>
+          <h3><a href="/pages/pqc-governance-stack/">PQC Governance Stack</a></h3>
+          <p>Post-quantum migration for governance records: FIPS 203/204/205, long-lived signatures, and the stack.</p>
+          <a class="more-read-link" href="/pages/pqc-governance-stack/">Read the full article →</a>
+        </article>
+      </div>
+    </div>
+  </section>
 
         <!-- CORE LAYERS + PII SCANNING -->
   <section id="layers">

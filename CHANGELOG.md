@@ -1,3 +1,7 @@
+## 2026-12-23 — Homepage article shelf
+- Added a “More from the library” section under the hero/Top 6 link with four article cards: Crash-Safe Signing for the Physical World, The Governance Framework, AI Security & the Execution Boundary, and PQC Governance Stack.
+- Each card links to the full article and carries a “Read the full article” CTA; the section collapses to one column on mobile and uses the site’s existing card/typography tokens.
+
 ## 2026-12-23 — Global NIBVOK chat
 - Added a blue, bottom-right chat launcher and panel to all 208 HTML pages, backed by `/chat-widget.css` and `/chat-widget.js`.
 - The front-end assistant supports quick replies, a typing indicator, focus management, Escape/close behavior, and mobile placement below the launcher.
