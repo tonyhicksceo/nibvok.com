@@ -1,3 +1,7 @@
+## 2026-12-24 — Governance framework diagram
+- Added the NIBVOK execution-boundary diagram to the second content block (Overview / What it does) on the governance framework book page, with a caption.
+- Added the page to the sitemap.
+
 ## 2026-12-24 — Gateway cross-link
 - Added “Evaluate NIBVOK Gateway →” to the homepage “More from the library” footer, under “More articles →”.
 - Added a one-line gateway product entry to the Top 6 AI Security Platforms article’s source/footer block.

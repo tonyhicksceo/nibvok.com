@@ -172,6 +172,10 @@ header.site-mega-open .site-mega{display:block}
   .site-mega{position:static;border:0;box-shadow:none}
   .site-mega-inner{grid-template-columns:1fr;gap:18px;padding:16px 0 20px}
 }
+</style><style>
+  .gov-diagram{margin:24px 0 0}
+  .gov-diagram img{display:block;width:100%;max-width:640px;height:auto;border:1px solid var(--line);border-radius:4px;background:#fff}
+  .gov-diagram figcaption{font-family:var(--mono);font-size:11.5px;line-height:1.4;color:var(--muted);margin-top:8px}
 </style></head>
 <body>
 <header>
@@ -276,7 +280,7 @@ document.querySelector('.nav-toggle').addEventListener('click',function(){var n=
     <p class="kicker"><b>NIBVOK · Books</b> · Live</p>
     <h1>The Governance Framework</h1>
     <p class="lede">Deterministic rules that define acceptable agent behavior across autonomy levels — from tool-assisted to fully autonomous.</p>
-    <div class="head-cta"><button class="btn btn-primary" type="button" disabled>Buy — $5.99 <span class="pending-note">Checkout pending</span></button> <a class="btn btn-ghost" href="../../contact/index.html">Contact sales →</a></div>
+    <div class="head-cta"><button class="btn btn-primary" type="button" data-checkout="book_42-rules-all-ai-agents" onclick="buyNow(this)">Buy — $5.99</button> <a class="btn btn-ghost" href="../../contact/index.html">Contact sales →</a></div>
     <div class="glance">
       <div><span>Price</span><b>$5.99</b></div>
       <div><span>Status</span><b>Live</b></div>
@@ -287,6 +291,11 @@ document.querySelector('.nav-toggle').addEventListener('click',function(){var n=
   <section><div class="wrap narrow">
     <div class="sec-head"><p class="kicker"><b>Overview</b></p><h2>What it does</h2></div>
     <p class="lead">The foundational governance framework: deterministic standing rules that define acceptable agent behavior across autonomy levels. It gives a team one rule book to work from instead of a different standard per agent, workflow, or model.</p>
+    <figure class="gov-diagram">
+      <img src="execution-boundary.png" alt="NIBVOK execution boundary: agent in allowed, model out written to ledger; prompt injection and data exfiltration blocked.">
+      <figcaption>The execution boundary: the brain is not the boundary.</figcaption>
+    </figure>
+
   </div></section>
 
   <section><div class="wrap narrow">
@@ -302,13 +311,13 @@ document.querySelector('.nav-toggle').addEventListener('click',function(){var n=
   <section><div class="wrap narrow">
     <div class="sec-head"><p class="kicker"><b>Pricing</b></p><h2>Tiers</h2></div>
     <div class="tiers"><div class="tier"><b>$5.99 digital book</b></div></div>
-    <div class="cta-row"><button class="btn btn-primary" type="button" disabled>Buy — $5.99 <span class="pending-note">Checkout pending</span></button> <a class="btn btn-ghost" href="../../contact/index.html">Contact sales →</a></div>
+    <div class="cta-row"><button class="btn btn-primary" type="button" data-checkout="book_42-rules-all-ai-agents" onclick="buyNow(this)">Buy — $5.99</button> <a class="btn btn-ghost" href="../../contact/index.html">Contact sales →</a></div>
   </div></section>
 
   <section class="cta-band"><div class="wrap">
     <h2>Read The Governance Framework?</h2>
     <p>Get the foundational rule book for AI agent behavior — one deterministic framework, one standard across the collective.</p>
-    <div class="btns"><button class="btn btn-primary" type="button" disabled>Buy — $29 <span class="pending-note">Checkout pending</span></button> <a class="btn btn-ghost" href="../../contact/index.html">Contact sales →</a> <a class="btn btn-ghost" href="../crash-safe.html#library">All products →</a></div>
+    <div class="btns"><button class="btn btn-primary" type="button" data-checkout="book_42-rules-all-ai-agents" onclick="buyNow(this)">Buy — $5.99</button> <a class="btn btn-ghost" href="../../contact/index.html">Contact sales →</a> <a class="btn btn-ghost" href="../crash-safe.html#library">All products →</a></div>
   </div></section>
 
   <section><div class="wrap">
@@ -388,5 +397,28 @@ document.querySelector('.nav-toggle').addEventListener('click',function(){var n=
 })();
 </script><link rel="stylesheet" href="/chat-widget.css">
 <script src="/chat-widget.js" defer></script>
+
+<script>
+async function buyNow(btn){
+  const key = btn.getAttribute('data-checkout') || btn.getAttribute('data-key');
+  const label = btn.textContent;
+  btn.disabled = true;
+  btn.textContent = 'Opening checkout…';
+  try {
+    const r = await fetch('/api/create-checkout', {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({price_key: key})
+    });
+    const d = await r.json();
+    if (d && d.url) { window.location.href = d.url; return; }
+    throw new Error((d && d.error) || 'No checkout URL');
+  } catch (e) {
+    btn.disabled = false;
+    btn.textContent = label;
+    alert('Checkout unavailable — please try again shortly.');
+  }
+}
+</script>
 </body>
 </html>
