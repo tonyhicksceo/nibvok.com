@@ -1,3 +1,9 @@
+## 2026-12-23 — Seven-layer stack correction
+- Added the missing layer 01 (Post-Quantum Crypto) card to `/pages/security-governance/`; the page now lists 01–07, matching the SVG and the homepage pointer.
+- Retired “Quantum-Proof” in favor of “Post-Quantum”; described PQC as believed-resistant, with migration as a process.
+- Clarified FIPS #5586 is the OpenSSL FIPS Provider certificate, not a NIBVOK product certificate.
+- Softened 2046 verification, “legally provable evidence,” FedRAMP/GDPR, and credential-isolation absolutes to design/control language.
+
 ## 2026-12-23 — Front-end audit fixes
 - Dropped the whitepaper email gate; `/pages/whitepaper-gate/` now reads/downloads v4.0 directly with no form or gate.
 - Stripped `margin`/`comparable` data and the Cost Basis modal from `/products/`.

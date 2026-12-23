@@ -495,7 +495,7 @@ header.site-mega-open .site-mega{display:block}
           <p class="measure">Most security dies when the math breaks. Quantum computers will break today's crypto. NIBVOK built seven layers — from NIST-standard post-quantum algorithms to credential isolation — so your infrastructure stays verifiable for 20+ years. Five provisional patent applications filed.</p>
         </div>
 <figure class="stack-figure">
-          <svg xmlns="http://www.w3.org/2000/svg" width="600" height="780" viewBox="0 0 600 780" role="img" aria-label="Colorful seven-layer AI protection stack, with each layer a different color: quantum-proof crypto, 20-year signatures, OpenSSL FIPS Provider boundary, tamper-proof audit chain, verdict-gated governance, sovereign data lock, and credential isolation.">
+          <svg xmlns="http://www.w3.org/2000/svg" width="600" height="780" viewBox="0 0 600 780" role="img" aria-label="Colorful seven-layer AI protection stack, with each layer a different color: post-quantum crypto, 20-year signatures, OpenSSL FIPS Provider boundary, tamper-proof audit chain, verdict-gated governance, sovereign data lock, and credential isolation.">
 
   <rect width="600" height="780" fill="#0F172A"/>
   <rect x="16" y="16" width="568" height="748" rx="14" fill="#111C2E" stroke="#24344D"/>
@@ -506,7 +506,7 @@ header.site-mega-open .site-mega{display:block}
     <rect x="24" y="104" width="552" height="72" rx="10" fill="#2563EB"/>
     <circle cx="56" cy="140" r="16" fill="#FFFFFF" opacity="0.22"/>
     <text x="56" y="146" fill="#FFFFFF" font-size="15" font-weight="700" text-anchor="middle">01</text>
-    <text x="84" y="136" fill="#FFFFFF" font-size="17" font-weight="700">Quantum-Proof Crypto</text>
+    <text x="84" y="136" fill="#FFFFFF" font-size="17" font-weight="700">Post-Quantum Crypto</text>
     <text x="84" y="158" fill="#DBEAFE" font-size="11.5">ML-KEM · ML-DSA · SLH-DSA</text>
 
     <rect x="24" y="186" width="552" height="72" rx="10" fill="#0D9488"/>
@@ -552,16 +552,20 @@ header.site-mega-open .site-mega{display:block}
       </div>
       <div class="layers-grid">
         <article class="layer-card">
+          <div class="layer-top"><span class="layer-num">01</span><h3>Post-Quantum Crypto</h3></div>
+          <p>ML-KEM-768/1024 (FIPS 203), ML-DSA-65/87 (FIPS 204), and SLH-DSA (FIPS 205) for key establishment, signatures, and hash-based fallback. These algorithms are believed resistant to quantum attack; migration is a process, not a switch.</p>
+        </article>
+        <article class="layer-card">
           <div class="layer-top"><span class="layer-num">02</span><h3>20-Year Signatures</h3></div>
-          <p>LMS/XMSS hash-based signatures — NSA-recommended for infrastructure. Data you sign today will still verify in 2046. No lattice math, no quantum risk.</p>
+          <p>LMS/XMSS hash-based signatures — NSA-recommended for infrastructure. Data you sign today is designed to still verify in 2046; that depends on key management, algorithm security, and software maintenance. No lattice assumptions; hash security still matters.</p>
         </article>
         <article class="layer-card">
           <div class="layer-top"><span class="layer-num">03</span><h3>OpenSSL FIPS Provider Boundary</h3></div>
-          <p>Cryptographic boundary via the OpenSSL FIPS Provider 3.5.9 (CMVP #5586). DOT, DOD, and federal primes require it. Ours is live.</p>
+          <p>Cryptographic boundary via the OpenSSL FIPS Provider 3.5.9 (CMVP #5586, FIPS 140-3 Level 1, active through 2031). Federal acquisition and DOD/DOT requirements often call for FIPS-validated cryptography. Our boundary is live on that provider; the certificate is OpenSSL's, not a NIBVOK product certificate.</p>
         </article>
         <article class="layer-card">
           <div class="layer-top"><span class="layer-num">04</span><h3>Tamper-Proof Audit Chain</h3></div>
-          <p>Every action is hash-chained. Change one entry, every entry after it breaks. Gaps are flagged. Data becomes legally provable evidence.</p>
+          <p>Every action is hash-chained. Change one entry, every entry after it breaks. Gaps are flagged. That gives tamper-evident evidence; legal weight depends on the surrounding process and records.</p>
         </article>
         <article class="layer-card">
           <div class="layer-top"><span class="layer-num">05</span><h3>Verdict-Gated Governance</h3></div>
@@ -569,11 +573,11 @@ header.site-mega-open .site-mega{display:block}
         </article>
         <article class="layer-card">
           <div class="layer-top"><span class="layer-num">06</span><h3>Sovereign Data Lock</h3></div>
-          <p>Data bound to geographic jurisdiction — US stays in US, EU stays in EU. Enforced in software, not a line in the TOS. FedRAMP and GDPR, same system.</p>
+          <p>Data bound to geographic jurisdiction — US stays in US, EU stays in EU. Enforced in software, not a line in the TOS. Designed to support FedRAMP and GDPR data-residency requirements; it is not a certification or a guarantee by itself.</p>
         </article>
         <article class="layer-card">
           <div class="layer-top"><span class="layer-num">07</span><h3>Credential Isolation</h3></div>
-          <p>The signing key never touches the data-collection device. A stolen sensor returns temperature readings, not cryptographic forgery. No keys to extract. No credentials to compromise.</p>
+          <p>The signing key never touches the data-collection device. A stolen sensor returns temperature readings, not cryptographic forgery. No long-lived credentials sit on the device; key custody remains a separate control.</p>
         </article>
       </div>
 <div class="verdicts">
