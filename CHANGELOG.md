@@ -1,3 +1,8 @@
+## 2026-12-24 — Gateway cross-link
+- Added “Evaluate NIBVOK Gateway →” to the homepage “More from the library” footer, under “More articles →”.
+- Added a one-line gateway product entry to the Top 6 AI Security Platforms article’s source/footer block.
+- Updated homepage and Top 6 sitemap lastmods to 2026-12-24.
+
 ## 2026-12-24 — Homepage more-articles link
 - Made the “More from the library” section background beige (`--paper-2`) and added a backend hook (`#more-articles`) plus a “More articles →” link beneath the article grid.
 - The link targets `/faq/`; the backend can render additional article links into `#more-articles` and repoint the link.
