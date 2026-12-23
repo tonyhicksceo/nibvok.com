@@ -1,7 +1,11 @@
+## 2026-12-23 — One Rule / filing date
+- Applied the One Rule copy standard: no “the only one” / “we are the only” language; the category line remains “No single company markets a standalone product explicitly called ‘crash-safe signing,’” attributed to Google AI Overview, Dec 23, 2026.
+- Paired that quote with “We filed U.S. Provisional 64/218,434 on December 12, 2026.”
+- Updated the citation accessed date to December 23, 2026.
+
 ## 2026-12-23 — Crash-safe total redesign
-- Replaced `/pages/crash-safe.html` with a cobalt-hero redesign: inline edge-state diagram, HSM/PKI contrast naming Entrust, Keyfactor, Thales, and Cryptomathic, the Google AI Overview quote, a linked U.S. Provisional 64/218,434 in the hero, and a Sources & citations block.
+- Replaced `homepage-v13.html` with the cobalt-hero redesign: inline edge-state diagram, HSM/PKI contrast naming Entrust, Keyfactor, Thales, and Cryptomathic, the Google AI Overview quote, a linked U.S. Provisional 64/218,434 in the hero, and a Sources & citations block.
 - Added the solar-powered pavement marker example and the “No single company markets…” category quote; deployment-in-progress and patent-pending language preserved.
-- Cleaned the old `/pages/crash-safe.html` redirect so the explainer owns the canonical URL; the LMS module remains at `/pages/crash-safe-lms-module/`.
 
 ## 2026-12-17 — Hire scope / tier split
 - Added the what-every-hire-includes section to /agents/ with the standard 12 rulesets, the $299 Managed tier at 13 rulesets, the free Runtime 1-agent note, and a /pricing/ link.
@@ -324,7 +328,7 @@
 - SENSOR page: full rewrite to ?id= deep links — real identity (manufacturer, model, firmware, calibration, sampling rate, MQTT topic), stats (total/avg/range/quality), ML-DSA public key (copyable), latest hash, recent signed readings table.
 - CHAIN page: real blocks with real hashes + prev-hash linkage, security-level filter (replaces fake verdict filter), sensor/date filters → API params, Newer/Older pagination (284 pages), verify-integrity reports the backend's own chain_integrity vs total (genesis → head hashes shown).
 - All pages degrade gracefully to "backend offline" if the API is unreachable. Fake ALLOW/CONFIRM/DENY verdict fiction replaced by the real data model (status + quality + signatures).
-- NOTE: real backend data is infrastructure sensors from our partner (storage tanks, substations — current/temperature), so the fleet header now reads "Sensor Fleet" and verdict pills became status pills; the I-95 aerial remains the map backdrop per owner's earlier directive.
+- NOTE: real backend data is our infrastructure partner infrastructure sensors (storage tanks, substations — current/temperature), so the fleet header now reads "Sensor Fleet" and verdict pills became status pills; the I-95 aerial remains the map backdrop per owner's earlier directive.
 
 ## 2026-12-11 — Map tab "click a dot for info on marker" + overlay tightened to the road
 - NEW `.map-tab` on the LEFT of the southbound carriageway (left 3%, mid-photo): "▸ click a dot for info on marker" — cream chip, cobalt accent edge, pointer-events:none so it never blocks dots; visible on desktop and mobile, always inside the photo.
