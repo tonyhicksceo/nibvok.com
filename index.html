@@ -137,6 +137,14 @@
   .more-read-link{margin-top:auto;font:700 12px/1.4 var(--mono);color:var(--accent-ink);text-decoration:underline}
   .more-read-link:hover{color:var(--ink)}
 
+  .more-reading{background:var(--paper-2)}
+  .more-reading-foot{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-top:22px}
+  .more-articles-link{font:700 13px/1.4 var(--mono);color:var(--accent-ink);text-decoration:underline}
+  .more-articles-link:hover{color:var(--ink)}
+  .more-articles-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin-top:18px}
+  .more-articles-list a{font-size:15px;line-height:1.4;color:var(--ink);text-decoration:none}
+  .more-articles-list a:hover{text-decoration:underline}
+
   @media(max-width:980px){
     .more-reading-head{grid-template-columns:1fr;align-items:start}
     .more-read-grid{grid-template-columns:1fr}
@@ -741,6 +749,10 @@ header.site-mega-open .site-mega{display:block}
           <p>Post-quantum migration for governance records: FIPS 203/204/205, long-lived signatures, and the stack.</p>
           <a class="more-read-link" href="/pages/pqc-governance-stack/">Read the full article →</a>
         </article>
+      </div>
+      <div id="more-articles" class="more-articles-list" aria-label="More articles"></div>
+      <div class="more-reading-foot">
+        <a class="more-articles-link" href="/faq/">More articles →</a>
       </div>
     </div>
   </section>
