@@ -1,3 +1,12 @@
+## 2026-12-23 — Front-end audit fixes
+- Dropped the whitepaper email gate; `/pages/whitepaper-gate/` now reads/downloads v4.0 directly with no form or gate.
+- Stripped `margin`/`comparable` data and the Cost Basis modal from `/products/`.
+- Replaced the OEM page's old three-row copy with the expanded leaf-reuse, schedule, and economics text.
+- Dated the Gartner AI Governance MQ line to June 16, 2026; added canonical tags to the Top 6, OEM, and gate pages.
+- Fixed `/pages/ai-store.html` canonical/og:url to self; added canonical tags to legal duplicates and their directory pages.
+- Sitemap: removed eight redirect stubs, duplicate `.html` entries, and the `/verify.html` utility; added `/insights/`, the Top 6 article, and `/pages/crash-safe.html`; updated lastmods.
+- Deleted `NIBVOK-WHITEPAPER-v3.1.pdf`; redirect it to v4.0 at the nginx/Cloudflare layer.
+
 ## 2026-12-23 — One Rule / filing date
 - Applied the One Rule copy standard: no “the only one” / “we are the only” language; the category line remains “No single company markets a standalone product explicitly called ‘crash-safe signing,’” attributed to Google AI Overview, Dec 23, 2026.
 - Paired that quote with “We filed U.S. Provisional 64/218,434 on December 12, 2026.”

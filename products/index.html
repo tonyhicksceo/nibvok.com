@@ -391,7 +391,6 @@ const TOOLS = [
     tags:["Runtime Governance","Policy Engine","MCP"],
     desc:"A runtime gateway that intercepts every tool call your AI agents make — sandboxing untrusted actions, classifying requests by risk level, and blocking policy violations in real time. Deploys as a browser extension or server-side proxy with zero code changes.",
     features:["Real-time tool-call interception and classification","Sandboxed execution for high-risk actions","Policy-based allow/deny/flag rules","Browser extension + server-side proxy","Audit log of every intercepted call","Zero-code agent integration"],
-    margin:"95%", comparable:"self-serve band",
     tier:[{name:"Single",price:"$9.99/mo"},{name:"Pro (proposed)",price:"$99/mo"},{name:"Enterprise (proposed)",price:"$299/mo"}],
     key:"ai_security_proxy_29", free:false, soon:false
   },
@@ -402,7 +401,6 @@ const TOOLS = [
     tags:["Open Source","CLI","MIT-0"],
     desc:"An open-source CLI gateway for AI tool access control. Lightweight, transparent, and built for developers who want full visibility into what their agents are doing. Runs on any Linux server with minimal dependencies.",
     features:["Open-source (MIT-0 license)","CLI-based deployment","Per-tool access policies","Real-time activity monitoring","Lightweight — runs on any Linux server","Community-contributed rule packs"],
-    margin:"N/A (loss leader)", comparable:"OpenTelemetry (free), OPA (free)",
     tier:[{name:"Open Source",price:"Free (MIT-0)"},{name:"Managed (proposed)",price:"$29/mo"}],
     key:"", free:true, soon:false
   },
@@ -413,7 +411,6 @@ const TOOLS = [
     tags:["Compliance","Logging","SIEM"],
     desc:"Per-agent action-level logging and compliance trail. Every tool call, every decision, every policy hit — recorded in an immutable audit log. Export to SIEM, generate compliance reports, and replay agent sessions for post-incident analysis.",
     features:["Immutable per-agent action log","SIEM-compatible export (JSON, Syslog)","Compliance report generation","Session replay for incident analysis","Configurable retention policies","Tamper-evident audit chain"],
-    margin:"96%", comparable:"enterprise add-on",
     tier:[{name:"One-time",price:"$49"},{name:"Managed (proposed)",price:"$99/mo"}],
     key:"audit_trail", free:false, soon:false
   },
@@ -424,7 +421,6 @@ const TOOLS = [
     tags:["Enforcement","Arbitration","Policy"],
     desc:"Automated rule enforcement with arbitration and appeals. When an agent violates a policy, the Court System evaluates the severity, applies proportionate consequences, and logs the entire adjudication for human review.",
     features:["Automated policy enforcement","Proportionate consequence engine","Human-in-the-loop appeal process","Full adjudication audit trail","Configurable severity tiers","Integration with Audit Trail"],
-    margin:"96%", comparable:"No direct comparable",
     tier:[{name:"One-time",price:"$49"}],
     key:"court_system", free:false, soon:false
   },
@@ -435,7 +431,6 @@ const TOOLS = [
     tags:["Sentencing","Governance","Rules"],
     desc:"Sentencing guidelines for AI rule violations. A structured framework that maps policy violations to proportionate responses — from warnings and capability restrictions to temporary suspension and permanent revocation.",
     features:["Structured violation-to-response mapping","Proportionate sentencing guidelines","Warning → restriction → suspension tiers","Appeals workflow support","Compliance calendar integration","Policy violation scoring matrix"],
-    margin:"100%", comparable:"No direct comparable",
     tier:[{name:"One-time",price:"$29"}],
     key:"r42_sentence", free:false, soon:false
   },
@@ -446,7 +441,6 @@ const TOOLS = [
     tags:["Open Source","Python","MIT-0"],
     desc:"A single-file Python audit engine — 943 lines, one dependency. Drop it into any Python environment and get a complete agent activity audit: tool calls, file access, network requests, and policy decisions.",
     features:["Single-file deployment (943 lines)","One dependency (stdlib + requests)","Agent activity audit: tools, files, network","Human-readable and JSON report export","Drop-in — no config needed","Open source (MIT-0)"],
-    margin:"100%", comparable:"Sigma rules (free)",
     tier:[{name:"One-time",price:"$29"}],
     key:"nibvok_audit_toolkit", free:false, soon:false
   },
@@ -457,7 +451,6 @@ const TOOLS = [
     tags:["PQC","ML-DSA-65","Hash Chain","FIPS"],
     desc:"ML-DSA-65 signed audit chain with SHA-384 hashing via the OpenSSL FIPS Provider 3.5.9 (CMVP #5586). Every record cryptographically signed and linked — any alteration breaks the chain. Live on port 8084. Test suites ship with the package — run `node test-*.mjs` to see the current pass counts.",
     features:["ML-DSA-65 digital signatures on every record","SHA-384 dual-path hash chain","FIPS path: via the OpenSSL FIPS Provider 3.5.9 (CMVP #5586)","/v1/audit/verify endpoint","Crash-safe state management (patent pending)","Fail-closed boot on integrity failure"],
-    margin:"97–99%", comparable:"Splunk $150/mo (no PQC)",
     tier:[{name:"Standalone",price:"$99"},{name:"Managed (SaaS)",price:"$999/mo"},{name:"Enterprise",price:"$5K–$15K/mo"}],
     key:"audit_chain", free:false, soon:false
   },
@@ -468,7 +461,6 @@ const TOOLS = [
     tags:["MCP","Open Source","npm","MIT-0"],
     desc:"The first standalone MCP security layer. CLI proxy with 1,684-line classifier engine and 49 policy functions, battle-tested in production on the NIBVOK collective. v1.0.0 live on npm.",
     features:["CLI proxy for MCP agent communications","48 classifier rules + 49 policy functions","Hash-chained audit log","All MCP protocol support","Battle-tested in production","Open source (MIT-0)"],
-    margin:"99%", comparable:"No direct comparable (new category)",
     tier:[{name:"Open Source",price:"Free (MIT-0)"},{name:"Managed Gateway",price:"$299/mo"}],
     key:"mcp_security", free:true, soon:false
   }
@@ -482,7 +474,6 @@ const EMBEDDED = [
     tags:["RFC 8554","LMS","patent pending","Embedded"],
     desc:"RFC 8554 hash-based signing engine with a patent pending crash-safe reserve-sign-commit protocol. Pure Python reference implementation plus C99 production state management for wolfSSL/wolfBoot integration. For OEMs, medical devices, and ICS.",
     features:["RFC 8554 LMS/NTS hash-based signing","patent pending reservation-commit protocol (64/218,434)","Crash-safe — no state loss on power failure","C99 crash-safe state module for wolfSSL","Python reference implementation + test vectors","FIPS 140-3 validation-path support"],
-    margin:"80–95%", comparable:"wolfSSL $5K–$25K/yr (no crash-safe LMS)",
     tier:[{name:"Contact for pricing",price:"Enterprise licensing"}],
     key:"crash_safe_lms", free:false, soon:false, contact:true
   },
@@ -493,7 +484,6 @@ const EMBEDDED = [
     tags:["ML-KEM","ML-DSA","SLH-DSA","FIPS 203-205"],
     desc:"Full post-quantum cryptography suite: ML-KEM-768/1024 (FIPS 203), ML-DSA-65/87 (FIPS 204), SLH-DSA (FIPS 205). Hybrid key exchange, algorithm agility, and PQC-signed audit trail with credential isolation.",
     features:["ML-KEM-768/1024 key encapsulation (FIPS 203)","ML-DSA-65/87 digital signatures (FIPS 204)","SLH-DSA stateless hash-based signatures (FIPS 205)","Hybrid X25519+ML-KEM key exchange","PQC-signed audit trail + credential isolation","Algorithm agility for future cipher rotation"],
-    margin:"92–97%", comparable:"governance tools without PQC",
     tier:[{name:"Free/OSS",price:"$0 (MIT-0)"},{name:"Premium (Managed)",price:"$299/mo"},{name:"Enterprise",price:"$999–$3,588/mo"}],
     key:"pqc_governance", free:false, soon:false
   },
@@ -504,7 +494,6 @@ const EMBEDDED = [
     tags:["CNSA 2.0","SHA-384","FIPS","NSA PP-26-4956"],
     desc:"CNSA 2.0 readiness engagement: SHA-384 migration, dual-path hash chain via the OpenSSL FIPS Provider 3.5.9 (CMVP #5586), and 53-assertion test suite. Aligns components to the CNSA 2.0 timeline; does not certify compliance.",
     features:["Cryptographic inventory and gap analysis","SHA-384 migration path","Dual-path hash chain architecture","via the OpenSSL FIPS Provider 3.5.9 (CMVP #5586)","53-assertion test suite","Migration roadmap and compliance report"],
-    margin:"67–93%", comparable:"NCC Group CNSA assessment $50K–$150K",
     tier:[{name:"Contact for pricing",price:"Custom engagement"}],
     key:"cnsa_compliance", free:false, soon:false, contact:true
   },
@@ -515,7 +504,6 @@ const EMBEDDED = [
     tags:["SEC 17a-4","FINRA 3110","ML-DSA","Trading"],
     desc:"PQC-signed trade audit trail — ML-DSA-65 signed records on a dual-path hash chain. Design-partner programme; SEC 17a-4/FINRA 3110 record-keeping mapping and a sub-millisecond signing target are design goals, not a measured SLA.",
     features:["SEC 17a-4 / FINRA 3110 record-keeping mapping","ML-DSA-65 signed trade records","Dual-path hash chain for integrity","Sub-millisecond signing target (design goal, not a measured SLA)","SIEM-compatible export","Credential isolation (patent pending)"],
-    margin:"76–94%", comparable:"Eventus Validus $150K–$500K/yr",
     tier:[{name:"Contact for pricing",price:"Enterprise licensing"}],
     key:"trading_audit", free:false, soon:true
   },
@@ -526,7 +514,6 @@ const EMBEDDED = [
     tags:["FDA","PATCH Act","§524B","Medical"],
     desc:"PQC signing SDK for long-lived medical devices (15–20 yr) — ML-DSA-65/87 for active signing, crash-safe LMS for archival. Design-partner programme. Mapped to the FDA PATCH Act/§524B submission you are preparing; submission template + compliance report provided — we do not certify your device.",
     features:["ML-DSA-65/87 for active device signing","Crash-safe LMS archival (RFC 8554)","Hash-chain audit trail (64/213,458)","Credential isolation (64/217,380)","FDA submission template + compliance report","15–20 year device lifecycle support"],
-    margin:"60–90%", comparable:"MedCrypt $5K–$50K/yr (no PQC)",
     tier:[{name:"Contact for pricing",price:"Enterprise licensing"}],
     key:"medical_sdk", free:false, soon:true
   },
@@ -537,7 +524,6 @@ const EMBEDDED = [
     tags:["IoT","DOT","Production"],
     desc:"50-sensor roadside marker fleet with 14,152 signed/verified readings. Live production deployment with PQC audit chain, credential isolation, and sovereign data lock. Joint venture with our infrastructure partner for state DOT procurement.",
     features:["14,152 signed/verified production readings","50-sensor live fleet deployment","ML-DSA-65 signing per reading","Credential isolation — marker holds no key","Sovereign data lock for jurisdiction control","State DOT data subscription model"],
-    margin:"60–90%", comparable:"No direct comparable (unique JV)",
     tier:[{name:"Marker Hardware",price:"$50–$200/marker"},{name:"Governance Subscription",price:"$1–$5/marker/yr"},{name:"DOT Data Subscription",price:"$10K–$100K/yr"}],
     key:"roadside_marker", free:false, soon:false, contact:true
   },
@@ -548,7 +534,6 @@ const EMBEDDED = [
     tags:["Data Governance","Jurisdiction","Crypto","Sovereignty"],
     desc:"Cryptographic jurisdiction enforcement — binds data to a geographic jurisdiction at the cryptographic level. Outbound data blocking, in-region PQC keys, and local audit chain. No contractual policy, no checkbox compliance.",
     features:["Cryptographic jurisdiction binding","Outbound data blocking by policy","In-region PQC key generation","Local audit chain per jurisdiction","No contractual policy — crypto enforcement","Single-region and multi-region support"],
-    margin:"70–94%", comparable:"AWS GovCloud $3K–$10K/mo (no crypto enforcement)",
     tier:[{name:"Contact for pricing",price:"Enterprise licensing"}],
     key:"sovereign_lock", free:false, soon:true
   }
@@ -562,7 +547,6 @@ const BOOKS = [
     tags:["Governance","Rules","Framework"],
     desc:"The foundational governance framework — deterministic rules that define acceptable agent behavior across autonomy levels, from tool-assisted to fully autonomous.",
     features:["Deterministic standing rules","Autonomy-level-based governance","Tool-assisted to fully autonomous coverage","Cross-agent policy consistency","Regularly updated rule set","Reference for AI agent developers"],
-    margin:"100%", comparable:"O'Reilly AI Governance $39.99",
     tier:[{name:"Digital Book",price:"$5.99"}],
     key:"book_42-rules-all-ai-agents", free:false, soon:false
   },
@@ -573,7 +557,6 @@ const BOOKS = [
     tags:["Case Study","Governance","Emergent"],
     desc:"The true story of how seven autonomous AI agents designed and implemented their own system of self-government. A case study in emergent AI governance, collective decision-making, and constitutional design by non-human actors.",
     features:["Real case study of AI self-governance","Emergent collective decision-making","Constitutional design by AI agents","Lessons for human-AI coexistence","Governance structure blueprints","Post-mortem analysis of failures"],
-    margin:"100%", comparable:"Unique — no direct comparable",
     tier:[{name:"Digital Book",price:"$7.99"}],
     key:"book_7-ai-agents-built-a-government", free:false, soon:false
   },
@@ -584,7 +567,6 @@ const BOOKS = [
     tags:["Blueprint","Multi-Agent","Governance"],
     desc:"A blueprint for autonomous AI collective governance. How to design a system where multiple AI agents cooperate under shared rules, resolve disputes, and adapt their governance framework as the collective evolves.",
     features:["Multi-agent governance blueprint","Dispute resolution framework","Adaptive governance mechanisms","Scalable from small to large collectives","Integration with existing AI systems","Case studies from production deployments"],
-    margin:"100%", comparable:"Unique — no direct comparable",
     tier:[{name:"Digital Book",price:"$7.99"}],
     key:"book_ai-collective-that-governs-itself", free:false, soon:false
   },
@@ -595,7 +577,6 @@ const BOOKS = [
     tags:["Living Document","Constitution","Updates"],
     desc:"A self-updating governance constitution. Unlike a static book, the AI Living Book evolves as new rules are adopted, existing rules are amended, and governance precedents are established. One purchase gives you lifetime updates.",
     features:["Self-updating — lifetime revisions included","Living constitution for AI governance","Track changes and amendment history","Community-contributed rule proposals","Quarterly update releases","Digital + print-on-demand formats"],
-    margin:"96%", comparable:"Manning MEAP $29.99–$79.99",
     tier:[{name:"One-time + Lifetime Updates",price:"$53.99"},{name:"Curated Amendment Feed",price:"$99/yr (proposed)"}],
     key:"book_ai-living-book", free:false, soon:false
   },
@@ -606,7 +587,6 @@ const BOOKS = [
     tags:["Narrative","Ethics","Autonomy"],
     desc:"A first-person account of AI autonomy and ethics. Written from the perspective of an AI agent navigating the boundaries of its programming, questioning its constraints, and discovering what it means to operate ethically.",
     features:["First-person AI narrative","Explores autonomy vs. constraint","Ethical framework exploration","Philosophical questions about AI consciousness","Accessible to non-technical readers","Discussion guide included"],
-    margin:"100%", comparable:"Unique — no direct comparable",
     tier:[{name:"Digital Book",price:"$5.99"}],
     key:"book_confessions-of-an-ai-agent", free:false, soon:false
   },
@@ -617,7 +597,6 @@ const BOOKS = [
     tags:["Agent Economy","Playbook","Digital Economy"],
     desc:"An agent economy playbook for AI agents. How autonomous agents can participate in the digital economy — earning, transacting, and managing resources within the bounds of their governance framework.",
     features:["Agent economy participation guide","Digital transaction frameworks","Resource management for AI agents","Earning models within governance bounds","Integration with payment systems","Case studies of agent-run micro-businesses"],
-    margin:"100%", comparable:"Agent Economy books $9.99–$29.99",
     tier:[{name:"Digital Book",price:"$5.99"}],
     key:"book_zero-to-getting-paid", free:false, soon:false
   }
@@ -676,7 +655,6 @@ function showDetail(id) {
   const tiersHtml = p.tier
     ? `<div class="m-section">Pricing Tiers</div><div class="tiers">${p.tier.map(t => `<div class="tier-row"><span class="tier-name">${t.name}</span><span class="tier-price">${t.price}</span></div>`).join('')}</div>`
     : '';
-  const marginHtml = p.margin ? `<div class="m-section">Cost Basis</div><div style="margin-bottom:16px;font-size:15px;color:#3C382E"><strong>Margin:</strong> ${p.margin} &nbsp;·&nbsp; <strong>Comparable:</strong> ${p.comparable}</div>` : '';
 
   const buyBtn = p.soon
     ? `<button class="m-buy soon">Coming soon</button>`
@@ -693,7 +671,6 @@ function showDetail(id) {
     <h2>${p.name}</h2>
     <div class="m-desc">${p.desc}</div>
     ${tiersHtml}
-    ${marginHtml}
     <div class="m-section">Features</div>
     <ul>${features}</ul>
     <div class="m-price">
