@@ -188,7 +188,7 @@
     panel.classList.add('is-open');
     launcher.setAttribute('aria-expanded', 'true');
     launcher.setAttribute('aria-label', 'Close NIBVOK chat');
-    input.focus();
+    window.setTimeout(function () { input.focus(); }, 0);
   }
 
   function closeChat() {
