@@ -312,6 +312,17 @@
     .input-row textarea{order:-1;flex:1 1 100%;min-height:54px}
     .stats.nb-hide{display:none}
   }
+  /* Mobile freeze (owner 2026-12-24): lock the shell to the viewport so only the chat stream scrolls —
+     frozen header at top, no document scroll, no side-to-side slide; trust-strip removed on mobile. */
+  @media (max-width:760px){
+    html,body{height:100%;overflow:hidden}
+    .app{height:100dvh}
+    .trust-strip{display:none}
+    .chat-head{position:sticky;top:0;z-index:30;background:var(--paper);flex-wrap:nowrap;padding:8px 16px 10px}
+    .chat-head h1{font-size:15px;white-space:nowrap}
+    .chat-head .cert{font-size:9px;padding:3px 8px}
+    .agents-bar{padding:8px 16px 10px}
+  }
 </style>
 </head>
 <body>
