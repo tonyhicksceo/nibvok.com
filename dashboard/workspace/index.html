@@ -298,6 +298,21 @@
   .stream{min-height:0}
   .composer{flex:0 0 auto}
 </style>
+<style>
+  /* Mobile de-clutter (owner 2026-12-24): one agent, no suggestion chips, no SOX/guard lines, full-width input.
+     Stat boxes hide after the first visit or first keystroke via the script at the end of body. */
+  @media (max-width:760px){
+    .agent-chip:not(.active){display:none}
+    .agents-kick{display:none}
+    .chat-head .sub{display:none}
+    .composer-label{display:none}
+    .composer .chips{display:none}
+    .composer .guard{display:none}
+    .input-row{flex-wrap:wrap;align-items:stretch}
+    .input-row textarea{order:-1;flex:1 1 100%;min-height:54px}
+    .stats.nb-hide{display:none}
+  }
+</style>
 </head>
 <body>
 <div class="app">
@@ -966,6 +981,20 @@
 </script><script src="../../js/nibvok-legal-footer.js" defer></script>
 <link rel="stylesheet" href="/chat-widget.css">
 <script src="/chat-widget.js" defer></script>
+<script>
+  /* Mobile (owner 2026-12-24): stat boxes show only on the first-ever mobile visit —
+     hidden on any return visit or the first keystroke. Desktop unaffected. */
+  (function(){
+    try{
+      if(!window.matchMedia('(max-width:760px)').matches) return;
+      var k='nb_ws_stats_seen', s=document.querySelector('.stats');
+      if(localStorage.getItem(k) && s) s.classList.add('nb-hide');
+      localStorage.setItem(k,'1');
+      var ta=document.querySelector('.input-row textarea');
+      if(ta && s) ta.addEventListener('input',function(){ s.classList.add('nb-hide'); },{once:true});
+    }catch(e){}
+  })();
+</script>
 </body>
 </html>
 
