@@ -311,7 +311,6 @@
     .input-row{flex-wrap:wrap;align-items:stretch}
     .input-row textarea{min-height:54px}
     .input-row .input-wrap{order:-1;flex:1 1 100%}
-    .stats.nb-hide{display:none}
   }
   /* Composer (owner 2026-12-24): blue send button lives INSIDE the input box, far right — all breakpoints */
   .input-wrap{position:relative;flex:1;min-width:0;display:flex}
@@ -404,18 +403,6 @@
     <div class="stream">
       <div class="session-pill">TODAY · GOVERNED SESSION · LEDGER LIVE</div>
 
-      <a class="dash-entry" href="/dashboard/prompt-security/">
-        <div>
-          <h2>Prompt Security — GenAI usage</h2>
-          <p>Violations prevented, prompt volume, shadow AI apps, and agent verdicts in one view.</p>
-          <span class="go">Open dashboard →</span>
-        </div>
-        <div class="stats">
-          <div class="stat"><b>465</b><span>violations prevented</span></div>
-          <div class="stat"><b>2,026</b><span>prompts</span></div>
-          <div class="stat"><b>88</b><span>shadow apps</span></div>
-        </div>
-      </a>
 
       <div class="welcome-state">
         <p class="kicker">Good afternoon · you@company.com</p>
@@ -1009,20 +996,6 @@
 </script><script src="../../js/nibvok-legal-footer.js" defer></script>
 <link rel="stylesheet" href="/chat-widget.css">
 <script src="/chat-widget.js" defer></script>
-<script>
-  /* Mobile (owner 2026-12-24): stat boxes show only on the first-ever mobile visit —
-     hidden on any return visit or the first keystroke. Desktop unaffected. */
-  (function(){
-    try{
-      if(!window.matchMedia('(max-width:760px)').matches) return;
-      var k='nb_ws_stats_seen', s=document.querySelector('.stats');
-      if(localStorage.getItem(k) && s) s.classList.add('nb-hide');
-      localStorage.setItem(k,'1');
-      var ta=document.querySelector('.input-row textarea');
-      if(ta && s) ta.addEventListener('input',function(){ s.classList.add('nb-hide'); },{once:true});
-    }catch(e){}
-  })();
-</script>
 </body>
 </html>
 
