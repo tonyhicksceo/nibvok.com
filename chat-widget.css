@@ -115,5 +115,6 @@
 
 @media(max-width:640px){
   .nv-chat-launcher{right:14px;bottom:14px;padding:12px 14px 12px 12px}
+  .nv-chat-launcher-label{display:none}
   .nv-chat-panel{right:12px;bottom:82px;left:12px;width:auto;height:min(70vh,620px);min-height:0}
 }

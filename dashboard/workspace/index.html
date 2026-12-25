@@ -328,6 +328,16 @@
     .chat-head .cert{font-size:9px;padding:3px 8px}
     .agents-bar{padding:8px 16px 10px}
   }
+  /* Mobile polish (owner 2026-12-24): remove the black Tally pill at top (header already names Tally);
+     readable composer colors on any phone mode — model select becomes the blue box with all-white font,
+     message box forced light so its text is always visible. */
+  @media (max-width:760px){
+    .agents-bar{display:none!important}
+    html{color-scheme:light}
+    .model-sel{background:var(--accent);color:#fff;border-color:var(--accent)}
+    .model-sel option{color:#191611}
+    .input-wrap textarea{background:var(--card);color:var(--ink)}
+  }
 </style>
 </head>
 <body>
