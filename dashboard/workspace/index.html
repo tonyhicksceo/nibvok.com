@@ -330,6 +330,9 @@
   /* Mobile polish (owner 2026-12-24): remove the black Tally pill at top (header already names Tally);
      readable composer colors on any phone mode — model select becomes the blue box with all-white font,
      message box forced light so its text is always visible. */
+    /* User number (owner 2026-12-25): account's user number, upper right of the header. */
+  .chat-head .user-id{font-family:var(--mono);font-size:10.5px;letter-spacing:.06em;color:var(--accent-ink);border:1px solid var(--line-2);border-radius:3px;padding:5px 9px;white-space:nowrap;flex:none}
+  .chat-head .user-id[hidden]{display:none}
   @media (max-width:760px){
     .agents-bar{display:none!important}
     html{color-scheme:light}
@@ -398,6 +401,7 @@
       <h1>💰 Tally · Books &amp; Audit</h1>
       <div class="sub">SOX · GLBA · SEC · every call classified · scored · logged</div>
       <span class="cert">✔ NIBVOK-CERTIFIED</span>
+      <span class="user-id" id="user-id" hidden></span>
     </header><div class="trust-strip"><p>Trust is a feeling. <span>Verification is a control.</span></p></div>
 
     <div class="stream">
@@ -994,6 +998,18 @@
   if(document.body) paint(document.body);
 })();
 </script><script src="../../js/nibvok-legal-footer.js" defer></script>
+<script>
+  /* User number (owner 2026-12-25): show the account's user number, upper right. */
+  (function(){
+    function tok(){ try { return localStorage.getItem("nibvok_session"); } catch(e){ return null; } }
+    var t = tok(); if(!t) return;
+    fetch("/api/auth/me", {headers:{"Authorization":"Bearer "+t}})
+      .then(function(r){ if(!r.ok) return null; return r.json(); })
+      .then(function(j){ var el=document.getElementById("user-id"); var n=j&&(j.id||(j.user&&j.user.id));
+        if(el && n){ el.textContent="USER #"+n; el.hidden=false; } })
+      .catch(function(){});
+  })();
+</script>
 <link rel="stylesheet" href="/chat-widget.css">
 <script src="/chat-widget.js" defer></script>
 </body>
