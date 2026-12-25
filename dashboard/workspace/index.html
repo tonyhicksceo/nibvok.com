@@ -309,9 +309,14 @@
     .composer .chips{display:none}
     .composer .guard{display:none}
     .input-row{flex-wrap:wrap;align-items:stretch}
-    .input-row textarea{order:-1;flex:1 1 100%;min-height:54px}
+    .input-row textarea{min-height:54px}
+    .input-row .input-wrap{order:-1;flex:1 1 100%}
     .stats.nb-hide{display:none}
   }
+  /* Composer (owner 2026-12-24): blue send button lives INSIDE the input box, far right — all breakpoints */
+  .input-wrap{position:relative;flex:1;min-width:0;display:flex}
+  .input-wrap textarea{flex:1;padding-right:58px}
+  .input-wrap .send{position:absolute;right:6px;bottom:6px;width:34px;height:34px;border-radius:4px;box-shadow:0 2px 6px rgba(23,50,143,.22)}
   /* Mobile freeze (owner 2026-12-24): lock the shell to the viewport so only the chat stream scrolls —
      frozen header at top, no document scroll, no side-to-side slide; trust-strip removed on mobile. */
   @media (max-width:760px){
@@ -421,7 +426,6 @@
       <div class="input-row">
         <button class="c-tool" id="attach-btn" title="Attach files" aria-label="Attach files"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l8.57-8.57A4 4 0 1 1 18 8.84l-8.59 8.57a2 2 0 0 1-2.83-2.83l8.49-8.48"/></svg></button>
         <input type="file" id="file-input" multiple hidden>
-        <textarea placeholder="Delegate to Tally — plain language works…" aria-label="Message"></textarea>
         <select class="model-sel" id="model-sel" aria-label="Model">
           <option value="auto" selected>Auto · governed</option>
           <option value="gpt">GPT-5.2</option>
@@ -430,7 +434,10 @@
           <option value="local">Llama 4 · self-hosted</option>
         </select>
         <button class="c-tool" id="mic-btn" title="Dictate" aria-label="Dictate"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10v1a7 7 0 0 0 14 0v-1"/><path d="M12 18v4"/></svg></button>
-        <button class="send" aria-label="Send"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4z"/></svg></button>
+        <div class="input-wrap">
+          <textarea placeholder="Delegate to Tally — plain language works…" aria-label="Message"></textarea>
+          <button class="send" aria-label="Send"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4z"/></svg></button>
+        </div>
       </div>
       <p class="mic-note" id="mic-note">● listening… speak now — governed session</p>
       <div class="guard">every message governed · ALLOW · CONFIRM · DENY · sha256 ledger · fail-closed</div>
